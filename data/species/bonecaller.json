@@ -34,5 +34,6 @@
   "poison": 3,
   "confuse": 2,
   "death": 2
- }
+ },
+ "size": 90
 }

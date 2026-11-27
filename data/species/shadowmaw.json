@@ -34,5 +34,6 @@
   "ice": 2,
   "paralyze": 2,
   "death": 2
- }
+ },
+ "size": 90
 }

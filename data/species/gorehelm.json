@@ -35,5 +35,6 @@
   "surround": 2,
   "confuse": 2,
   "death": 3
- }
+ },
+ "size": 100
 }

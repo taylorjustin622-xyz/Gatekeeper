@@ -36,6 +36,9 @@ var tol_slider: HSlider
 var tol_lbl: Label
 var colors_st: Array
 var size_opt: OptionButton
+var for_mon: OptionButton
+var fill_slider: HSlider
+var fill_lbl: Label
 var clean_opt: OptionButton
 var align_opt: OptionButton
 var contrast: HSlider
@@ -179,6 +182,9 @@ func _load_monster_sprite(i: int) -> void:
 	_to_editor(d["px"], d["size"], d["palette"])
 	name_edit.text = String(sp.get("sprite", "")).get_file().get_basename()
 	assign.select(assign_ids.find(sp["id"]) + 1)
+	for_mon.select(assign_ids.find(sp["id"]) + 1)
+	fill_slider.set_value_no_signal(int(sp.get("size", 100)))
+	fill_lbl.text = "%d%%" % int(sp.get("size", 100))
 	src_img = img
 	crop_view.set_image(img)
 	_show_page("3 Edit")
@@ -264,10 +270,27 @@ func _build_forge(page: VBoxContainer) -> void:
 	var form := VBoxContainer.new()
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(form)
-	size_opt = UI.option(["48 x 48", "64 x 64"])
+	for_mon = UI.option(["(no monster)"] + assign_ids.map(func(i): return Data.db.species[i]["name"]))
+	for_mon.item_selected.connect(_pick_for_monster)
+	form.add_child(UI.row("For monster", for_mon))
+	var fr := HBoxContainer.new()
+	fill_slider = HSlider.new()
+	fill_slider.min_value = 30
+	fill_slider.max_value = 100
+	fill_slider.step = 5
+	fill_slider.value = 100
+	fill_slider.custom_minimum_size = Vector2(0, 40)
+	fill_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fill_slider.value_changed.connect(func(v): opts["fill"] = int(v); fill_lbl.text = "%d%%" % int(v); _queue())
+	fr.add_child(fill_slider)
+	fill_lbl = UI.label("100%", 15)
+	fill_lbl.custom_minimum_size = Vector2(44, 0)
+	fr.add_child(fill_lbl)
+	form.add_child(UI.row("Monster size", fr))
+	size_opt = UI.option(["64 x 64", "96 x 96"])
 	size_opt.select(1)
-	size_opt.item_selected.connect(func(i): opts["size"] = [48, 64][i]; _queue())
-	form.add_child(UI.row("Size", size_opt))
+	size_opt.item_selected.connect(func(i): opts["size"] = [64, 96][i]; _queue())
+	form.add_child(UI.row("Sprite box", size_opt))
 	colors_st = UI.stepper(2, Forge.MAX_COLORS, 1)
 	colors_st[2].call(Forge.MAX_COLORS)
 	colors_st[3].text_changed.connect(func(_t): opts["colors"] = colors_st[1].call(); _queue())
@@ -304,6 +327,15 @@ func _build_forge(page: VBoxContainer) -> void:
 	contrast.custom_minimum_size = Vector2(0, 40)
 	contrast.value_changed.connect(func(v): opts["contrast"] = int(v); _queue())
 	form.add_child(UI.row("Contrast", contrast))
+
+## Picking the monster sets its size (rookies small, bosses fill the box) and the save target.
+func _pick_for_monster(i: int) -> void:
+	assign.select(i)
+	if i <= 0:
+		return
+	var sp: Dictionary = Data.db.species[assign_ids[i - 1]]
+	fill_slider.value = int(sp.get("size", 100))
+	name_edit.text = String(sp.get("sprite", "")).get_file().get_basename() if sp.get("sprite", "") != "" else sp["id"]
 
 func _queue() -> void:
 	debounce.start()
@@ -395,7 +427,8 @@ func _build_edit(page: VBoxContainer) -> void:
 	for id in assign_ids:
 		assign.add_item("for " + Data.db.species[id]["name"])
 	page.add_child(UI.button("SAVE SPRITE", _save, 46))
-	_to_editor("0".repeat(64 * 64), 64, [Color8(24, 20, 32), Color8(70, 66, 96), Color8(112, 110, 140), Color8(158, 156, 180), Color8(204, 202, 220), Color8(244, 242, 250)])
+	_to_editor("0".repeat(96 * 96), 96, [Color8(24, 20, 32), Color8(52, 48, 72), Color8(80, 76, 104), Color8(110, 108, 136),
+		Color8(142, 140, 166), Color8(176, 174, 196), Color8(210, 208, 226), Color8(244, 242, 250)])
 	_set_tool("pen")
 
 func _to_editor(px: String, size: int, palette: Array) -> void:

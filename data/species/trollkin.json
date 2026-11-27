@@ -30,5 +30,6 @@
  "resist": {
   "poison": 1,
   "weaken": 1
- }
+ },
+ "size": 55
 }

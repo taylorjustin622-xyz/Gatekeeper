@@ -36,5 +36,6 @@
   "death": 3,
   "poison": 2,
   "sleep": 1
- }
+ },
+ "size": 100
 }

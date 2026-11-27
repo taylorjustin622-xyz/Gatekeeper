@@ -1,5 +1,5 @@
 ## Pixel Forge: turns any picture into a GBC-style monster sprite.
-## Default output: 64x64, up to 6 colours.
+## Default output: 96x96, up to 8 colours.
 ## Pipeline (ideas from the old sprite_editor import, ripper engines G/H and sprite_ripper):
 ##   crop -> shrink -> background removal (alpha, or flood-fill from the border with a colour
 ##   tolerance so the same colour inside the monster survives) -> trim -> fit into the sprite
@@ -9,10 +9,13 @@
 extends RefCounted
 
 const WORK_MAX := 256
-const MAX_COLORS := 6     # monster sprites: 1 outline + 5 shades
+const MAX_COLORS := 8     # monster sprites: up to 8 colours
+## How much of the sprite box a monster fills, by tier (rookie ... boss), so a baby goblin
+## stays smaller than a warlord. Species can override with "size" (percent).
+const TIER_FILL := [55, 65, 72, 80, 90, 100]
 
 static func default_opts() -> Dictionary:
-	return {"size": 64, "colors": 6, "bg_tol": 25, "outline": true, "cleanup": 1, "source": "pixel",
+	return {"size": 96, "colors": 8, "fill": 100, "bg_tol": 25, "outline": true, "cleanup": 1, "source": "pixel",
 		"crop": Rect2(0, 0, 1, 1), "align": "bottom", "contrast": 0}
 
 ## Shrinks and crops the source to a working image (RGBA8).
@@ -187,7 +190,7 @@ static func find_sprites(src: Image, tol: int = -1, min_area: int = 30) -> Array
 	return out
 
 ## Fits the masked monster into the sprite grid. Returns {cells: Array[Color or null], w}.
-static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, align: String, mode: bool = true) -> Array:
+static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, align: String, mode: bool = true, fill: float = 1.0) -> Array:
 	var w := img.get_width()
 	var h := img.get_height()
 	var bb := _bbox(m, w, h)
@@ -195,7 +198,7 @@ static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, 
 	cells.resize(size * size)
 	if bb.size.x == 0:
 		return cells
-	var inner := size - margin * 2
+	var inner := maxi(4, int((size - margin * 2) * clampf(fill, 0.2, 1.0)))
 	var scale := float(inner) / maxi(bb.size.x, bb.size.y)
 	var ow := clampi(roundi(bb.size.x * scale), 1, inner)
 	var oh := clampi(roundi(bb.size.y * scale), 1, inner)
@@ -326,7 +329,7 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 		img.adjust_bcs(1.0, 1.0 + int(opts["contrast"]) / 100.0, 1.0)
 	var m := mask(img, int(opts["bg_tol"]))
 	var margin := 1 if opts["outline"] else 0
-	var cells := _downsample(img, m, size, margin, opts["align"], opts.get("source", "pixel") == "pixel")
+	var cells := _downsample(img, m, size, margin, opts["align"], opts.get("source", "pixel") == "pixel", int(opts.get("fill", 100)) / 100.0)
 	var samples := []
 	for c in cells:
 		if c != null:

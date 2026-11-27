@@ -36,5 +36,6 @@
   "sleep": 3,
   "earth": 2,
   "death": 3
- }
+ },
+ "size": 100
 }

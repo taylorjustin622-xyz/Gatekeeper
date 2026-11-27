@@ -34,5 +34,6 @@
   "earth": 3,
   "poison": 2,
   "death": 2
- }
+ },
+ "size": 90
 }

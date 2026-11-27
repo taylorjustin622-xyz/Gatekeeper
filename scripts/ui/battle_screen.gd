@@ -210,11 +210,13 @@ func _anim_fx() -> Dictionary:
 	var fr: Dictionary = cur_anim["frames"][anim_frame]
 	return {"flash": bool(fr.get("flash", false)), "shake": int(fr.get("shake", 0))}
 
+const SPRITE := 48     # units: 96px monster sprites drawn 1:1
+
 func _enemy_pos(i: int) -> Vector2:
 	var n: int = eng.enemies.size()
-	var spacing := 48
-	var start_x := 80 - (n * spacing) / 2 + (spacing - 32) / 2
-	return Vector2(start_x + i * spacing, 52)
+	var spacing := 52
+	var start_x := 80 - (n * spacing) / 2 + (spacing - SPRITE) / 2
+	return Vector2(start_x + i * spacing, 44)
 
 func _draw_anim() -> void:
 	if cur_anim == null or anim_frame >= anim_tex.size():
@@ -223,11 +225,11 @@ func _draw_anim() -> void:
 	var spots := []
 	if cur_anim.get("place", "each") == "center":
 		var side: int = anim_targets[0][0]
-		spots.append(Vector2(64, 52) if side == 1 else Vector2(64, 1))
+		spots.append(Vector2(64, 56) if side == 1 else Vector2(64, 1))
 	else:
 		for t in anim_targets:
 			if t[0] == 1:
-				spots.append(_enemy_pos(t[1]))
+				spots.append(_enemy_pos(t[1]) + Vector2(8, 12))
 			else:
 				spots.append(Vector2(5 + t[1] * 51 + 8, 1))
 	for p in spots:
@@ -507,11 +509,11 @@ func _draw_enemies() -> void:
 		var tex: Texture2D = sprites.get(b.species_id)
 		var pos := _enemy_pos(i) + jitter
 		if tex:
-			draw_texture_rect(tex, Rect2(pos, Vector2(32, 32)), false)
+			draw_texture_rect(tex, Rect2(pos, Vector2(SPRITE, SPRITE)), false)
 		if state == "cmd_target" or state == "item_target":
 			if menu.size() > cursor and menu[cursor][1] is Array and menu[cursor][1][0] == 1 \
 					and menu[cursor][1][1] == i:
-				T.draw(self, "v", pos + Vector2(12, -10), C3)
+				T.draw(self, "v", pos + Vector2(SPRITE / 2 - 4, -8), C3)
 
 func _draw_bottom_box() -> void:
 	var r := Rect2(0, 94, 160, 50)

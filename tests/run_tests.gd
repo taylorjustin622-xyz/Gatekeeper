@@ -99,6 +99,8 @@ func test_data(db) -> void:
 	var per_fam := {}
 	for sid in db.species:
 		per_fam[db.species[sid]["family"]] = int(per_fam.get(db.species[sid]["family"], 0)) + 1
+	check(db.species.values().all(func(sp): return int(sp.get("size", 0)) >= 30), "every monster has a sprite size")
+	check(int(db.species["grubling"]["size"]) < int(db.species["gorehelm"]["size"]), "rookie smaller than boss")
 	check(per_fam.size() == 12 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 12 families %s" % [per_fam])
 	check(db.skills.size() >= 16, "16+ skills loaded")
 	for id in db.species:
@@ -371,9 +373,20 @@ func test_forge(_db) -> void:
 	# outline touches every edge of the monster
 	var img: Image = res["image"]
 	check(img.get_width() == 32 and img.get_pixel(0, 0).a == 0.0, "image transparent corner")
-	# defaults: 64px, up to 6 colours
-	var r64 := Forge.forge(photo, {"bg_tol": tol})
-	check(r64["px"].length() == 64 * 64 and r64["palette"].size() <= 6 and r64["palette"].size() >= 4, "default 64px / 6 colours (%d)" % r64["palette"].size())
+	# defaults: 96px, up to 8 colours
+	var r96 := Forge.forge(photo, {"bg_tol": tol})
+	check(r96["px"].length() == 96 * 96 and r96["palette"].size() <= 8 and r96["palette"].size() >= 4, "default 96px / 8 colours (%d)" % r96["palette"].size())
+	# size by tier: a 55% monster is smaller than a 100% one, and both stand on the bottom
+	var small := Forge.forge(photo, {"bg_tol": tol, "fill": 55})
+	var big_h := 0
+	var small_h := 0
+	for y in 96:
+		if r96["px"].substr(y * 96, 96).replace("0", "") != "":
+			big_h += 1
+		if small["px"].substr(y * 96, 96).replace("0", "") != "":
+			small_h += 1
+	check(small_h < big_h * 0.65 and small_h > big_h * 0.45, "fill 55%% -> about half as tall (%d vs %d)" % [small_h, big_h])
+	check(small["px"].substr(95 * 96, 96).replace("0", "") != "", "small monster still stands on the bottom")
 	# 48 px and no outline
 	var r48 := Forge.forge(photo, {"size": 48, "colors": 3, "bg_tol": tol, "outline": false, "cleanup": 2})
 	check(r48["px"].length() == 48 * 48 and r48["palette"].size() <= 3, "48px, 3 colours")

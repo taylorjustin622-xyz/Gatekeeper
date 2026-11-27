@@ -32,5 +32,6 @@
   "ice": 1,
   "paralyze": 1,
   "fire": 2
- }
+ },
+ "size": 65
 }

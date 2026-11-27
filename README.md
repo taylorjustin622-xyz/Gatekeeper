@@ -52,9 +52,10 @@ To update later, download the ZIP again and replace the folder.
   - **Breeding**: recipe priority (monster+monster, monster+family, family+family, family table,
     else the pedigree), eggs, plus, stat inheritance. The editor has comma-list recipe entry with
     locks and typo checks, the family table, a pair tester, a family tree view and rules.
-  - **Pixel Forge**: any picture (phone files or system picker) to a 64x64 (or 48x48) sprite with
-    up to 6 colours: crop, sheet slicing, background removal, palette, cleanup, outline; then edit
-    and save, optionally straight onto a monster.
+  - **Pixel Forge**: any picture (phone files or system picker) to a 96x96 (or 64x64) sprite with
+    up to 8 colours: crop, sheet slicing, background removal, palette, cleanup, outline; pick the
+    monster first and it is sized by tier (rookies ~55% of the box, bosses 100%); then edit and
+    save straight onto the monster.
   - **Tile Creator**: 32x32 tiles with 4-colour palettes (max 8 per set), behaviour flags, a 3x3
     repeat preview, and screenshot import that skips duplicate tiles. Saves JSON + a PNG atlas.
   - **Map Creator**: Ground / Deco / Logic layers; Pen, Rect, Fill, Pick and Hand; zoom; the
@@ -71,7 +72,7 @@ To update later, download the ZIP again and replace the folder.
   tall grass that return you to the map afterwards. Starter maps: Rootvale and its house; the
   south exit leads into the Mossy Cave gate (3 floors + boss).
 - **Screen**: 320x576 portrait, integer-scaled. The battle screen is laid out in 160x288 units
-  drawn at 2x, so text is chunky and 64px monsters show every pixel.
+  drawn at 2x, so text is chunky and 96px monsters show every pixel.
 - **Content**: 73 monsters in 12 families (the roster in `docs/monster_roster.md`, built by
   `tools/gen_roster.py` with placeholder art and stand-in moves) and 53 moves, including the 34 original moves from the old Python
   prototype (BloodWhip, LifeTap, SoulLink, GravityWell...), plus 50 move animations. All of it is

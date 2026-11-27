@@ -32,5 +32,6 @@
  "resist": {
   "surround": 1,
   "confuse": 1
- }
+ },
+ "size": 80
 }

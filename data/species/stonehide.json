@@ -34,5 +34,6 @@
   "weaken": 1,
   "earth": 2,
   "light": 2
- }
+ },
+ "size": 80
 }

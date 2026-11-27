@@ -32,5 +32,6 @@
   "poison": 3,
   "sleep": 2,
   "earth": 2
- }
+ },
+ "size": 65
 }

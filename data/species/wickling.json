@@ -33,5 +33,6 @@
   "poison": 2,
   "sleep": 1,
   "fire": 2
- }
+ },
+ "size": 55
 }

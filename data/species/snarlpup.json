@@ -30,5 +30,6 @@
  "resist": {
   "ice": 1,
   "paralyze": 1
- }
+ },
+ "size": 55
 }

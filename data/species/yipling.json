@@ -30,5 +30,6 @@
  "resist": {
   "poison": 2,
   "confuse": 1
- }
+ },
+ "size": 55
 }
