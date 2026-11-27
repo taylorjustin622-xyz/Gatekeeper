@@ -33,5 +33,5 @@
   "fire": 2,
   "blast": 1
  },
- "size": 80
+ "size": "large"
 }

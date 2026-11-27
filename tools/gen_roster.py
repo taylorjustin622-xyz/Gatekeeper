@@ -14,8 +14,11 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 ART = os.path.join(ROOT, "assets", "art", "monsters")
-N = 96                       # sprite size in pixels
-TIER_FILL = [55, 65, 72, 80, 90, 100]   # % of the box a monster fills, rookie .. boss
+SIZE_PX = {"small": 48, "medium": 64, "large": 96}
+# size class per monster, by how big the creature is (edit tools/size_classes.json)
+SIZE_CLASS = json.load(open(os.path.join(ROOT, "tools", "size_classes.json")))
+# hand-drawn 32px placeholders from the first prototype: kept as they are
+LEGACY = {"blobbit", "cinderling", "sproutkin", "bristlehog", "gustling", "burrowbug"}
 # sprites that are real art (made in Pixel Forge): never overwritten by --art
 REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "gorehelm"}
 
@@ -234,14 +237,15 @@ def palette(fam, idx, tier):
 
 class Art:
     """Draws on a mask with region labels, then shades + outlines."""
-    def __init__(self, scale):
-        self.img = Image.new("L", (N, N), 0)       # 0 empty, 1 body, 2 accent, 3 eye, 4 pupil
+    def __init__(self, scale, n):
+        self.n = n
+        self.img = Image.new("L", (n, n), 0)       # 0 empty, 1 body, 2 accent, 3 eye, 4 pupil
         self.d = ImageDraw.Draw(self.img)
         self.s = scale
 
     def P(self, x, y):
         # coordinates in a 64-box designed bottom-centre anchored
-        k = N / 64.0
+        k = self.n / 64.0
         return ((32 + (x - 32) * self.s) * k, (62 - (62 - y) * self.s) * k)
 
     def ell(self, x0, y0, x1, y1, v=1):
@@ -262,10 +266,10 @@ class Art:
 
     def render(self, pal):
         m = self.img.load()
-        out = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+        out = Image.new("RGBA", (self.n, self.n), (0, 0, 0, 0))
         o = out.load()
-        for y in range(N):
-            for x in range(N):
+        for y in range(self.n):
+            for x in range(self.n):
                 v = m[x, y]
                 if v == 0:
                     continue
@@ -276,7 +280,7 @@ class Art:
                     o[x, y] = pal["outline"]
                     continue
                 ul = m[x - 3, y - 3] if x >= 3 and y >= 3 else 0
-                dr = m[x + 3, y + 3] if x < N - 3 and y < N - 3 else 0
+                dr = m[x + 3, y + 3] if x < self.n - 3 and y < self.n - 3 else 0
                 if v == 2:
                     o[x, y] = pal["accent"]
                 elif ul == 0:
@@ -288,20 +292,19 @@ class Art:
         # outline: empty pixels touching the creature
         res = out.copy()
         r = res.load()
-        for y in range(N):
-            for x in range(N):
+        for y in range(self.n):
+            for x in range(self.n):
                 if o[x, y][3] == 0:
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         nx, ny = x + dx, y + dy
-                        if 0 <= nx < N and 0 <= ny < N and o[nx, ny][3] and m[nx, ny] != 4:
+                        if 0 <= nx < self.n and 0 <= ny < self.n and o[nx, ny][3] and m[nx, ny] != 4:
                             r[x, y] = pal["outline"]
                             break
         return res
 
-def draw(fam, idx, tier, seed):
+def draw(fam, idx, tier, seed, n=96):
     rnd = random.Random(seed)
-    sc = TIER_FILL[tier - 1] / 100.0
-    a = Art(sc)
+    a = Art(0.96, n)
     j = rnd.uniform(-2, 2)
     if fam == "orc":
         a.rect(22, 44, 28, 61); a.rect(36, 44, 42, 61)                # legs
@@ -433,12 +436,7 @@ def main():
             sid = mid(mon["name"])
             roster[fam].append(sid)
             if sid in have:
-                if redo_art and sid not in REAL_ART:
-                    sp_p = os.path.join(ROOT, "data", "species", sid + ".json")
-                    if os.path.exists(sp_p) and mon["tier"]:
-                        d = json.load(open(sp_p))
-                        d.setdefault("size", TIER_FILL[mon["tier"] - 1])
-                        json.dump(d, open(sp_p, "w"), indent=1)
+                if redo_art and sid not in REAL_ART and sid not in LEGACY:
                     _redo_art(fam, mon, sid)
                 continue
             tier = mon["tier"]
@@ -451,13 +449,14 @@ def main():
                 "max_level": MAXLV[tier - 1], "exp_type": EXP_TYPE[tier - 1], "wild_level": WILD[tier - 1],
                 "crit_type": 2 if w["atk"] >= 1.8 else (0 if tier == 1 else 1),
                 "skills": skills_for(fam, mon, known),
-                "size": TIER_FILL[tier - 1],
+                "size": SIZE_CLASS.get(sid, "medium"),
                 "resist": resist(fam, mon),
             }
             json.dump(sp, open(os.path.join(ROOT, "data", "species", sid + ".json"), "w"), indent=1)
             png = os.path.join(ART, sid + ".png")
             if not os.path.exists(png):
-                draw(fam, tier - 1, tier, hash(sid) & 0xffff).render(palette(fam, tier - 1, tier)).save(png)
+                n = SIZE_PX[sp["size"]]
+                draw(fam, tier - 1, tier, hash(sid) & 0xffff, n).render(palette(fam, tier - 1, tier)).save(png)
             index["species"].append(sid)
             have.add(sid)
             made += 1
@@ -469,34 +468,16 @@ def main():
             png = os.path.join(ART, sid + ".png")
             if sid not in listed and os.path.exists(png):
                 img = Image.open(png).convert("RGBA")
-                if img.size == (64, 64) and _is_doubled(img):
-                    _rookie_from_32(img.resize((32, 32), Image.NEAREST)).save(png)
-                sp_p = os.path.join(ROOT, "data", "species", sid + ".json")
-                d = json.load(open(sp_p))
-                d.setdefault("size", TIER_FILL[0])
-                json.dump(d, open(sp_p, "w"), indent=1)
+                pass
+
     build_breeding(fams, roster)
     print("new species:", made, "total:", len(index["species"]))
 
 def _redo_art(fam, mon, sid):
     png = os.path.join(ART, sid + ".png")
-    old = Image.open(png).convert("RGBA") if os.path.exists(png) else None
-    if old is not None and old.size == (64, 64) and _is_doubled(old):
-        # hand-made 32px placeholder shown at 2x: rebuild it at 3x so pixels stay square
-        _rookie_from_32(old.resize((32, 32), Image.NEAREST)).save(png)
-        return
-    if old is not None and old.size == (N, N):
-        return
+    n = SIZE_PX[SIZE_CLASS.get(sid, "medium")]
     tier = mon["tier"]
-    draw(fam, tier - 1, tier, hash(sid) & 0xffff).render(palette(fam, tier - 1, tier)).save(png)
-
-def _rookie_from_32(small):
-    """Old 32px placeholder -> rookie-sized (2x) and standing at the bottom of a 96 box."""
-    bb = small.getbbox()
-    small = small.crop(bb).resize(((bb[2] - bb[0]) * 2, (bb[3] - bb[1]) * 2), Image.NEAREST)
-    out = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    out.alpha_composite(small, ((N - small.width) // 2, N - 1 - small.height))
-    return out
+    draw(fam, tier - 1, tier, hash(sid) & 0xffff, n).render(palette(fam, tier - 1, tier)).save(png)
 
 def _is_doubled(img):
     px = img.load()

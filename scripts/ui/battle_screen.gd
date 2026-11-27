@@ -509,11 +509,14 @@ func _draw_enemies() -> void:
 		var tex: Texture2D = sprites.get(b.species_id)
 		var pos := _enemy_pos(i) + jitter
 		if tex:
-			draw_texture_rect(tex, Rect2(pos, Vector2(SPRITE, SPRITE)), false)
+			# drawn 1:1 at its own size (48/64/96 px), centred, feet on the ground line
+			var sz := tex.get_size() / UNIT
+			draw_texture_rect(tex, Rect2(pos + Vector2((SPRITE - sz.x) / 2.0, SPRITE - sz.y).floor(), sz), false)
 		if state == "cmd_target" or state == "item_target":
 			if menu.size() > cursor and menu[cursor][1] is Array and menu[cursor][1][0] == 1 \
 					and menu[cursor][1][1] == i:
-				T.draw(self, "v", pos + Vector2(SPRITE / 2 - 4, -8), C3)
+				var th: float = tex.get_size().y / UNIT if tex else SPRITE
+				T.draw(self, "v", pos + Vector2(SPRITE / 2 - 4, SPRITE - th - 9), C3)
 
 func _draw_bottom_box() -> void:
 	var r := Rect2(0, 94, 160, 50)

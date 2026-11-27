@@ -34,5 +34,5 @@
   "sleep": 1,
   "fire": 2
  },
- "size": 55
+ "size": "small"
 }

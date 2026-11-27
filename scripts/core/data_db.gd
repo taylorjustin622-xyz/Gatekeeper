@@ -123,6 +123,8 @@ func validate() -> Array:
 		for st in sp.get("curves", {}):
 			if not curves.has(sp["curves"][st]):
 				out.append("Monster %s uses a missing curve '%s' for %s." % [nm, sp["curves"][st], st])
+		if not String(sp.get("size", "medium")) in ["small", "medium", "large"]:
+			out.append("Monster %s has an unknown body size '%s'." % [nm, sp.get("size", "")])
 		var sk_list: Array = sp.get("skills", [])
 		if sk_list.size() > 8:
 			out.append("Monster %s knows more than 8 moves." % nm)

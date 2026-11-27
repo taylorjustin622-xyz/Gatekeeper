@@ -14,9 +14,13 @@ static var _cache_key := ""
 static var _cache_grid := 0.0
 static var _cache_nat: Image = null
 const MAX_COLORS := 8     # monster sprites: up to 8 colours
-## How much of the sprite box a monster fills, by tier (rookie ... boss), so a baby goblin
-## stays smaller than a warlord. Species can override with "size" (percent).
-const TIER_FILL := [55, 65, 72, 80, 90, 100]
+## Sprite size by how big the creature is (not how strong): pups and imps are small,
+## person-sized things medium, hulking and giant things large. Sprites are saved at this size
+## and drawn 1:1, all standing on the same ground line.
+const SIZE_PX := {"small": 48, "medium": 64, "large": 96}
+
+static func sprite_px(sp: Dictionary) -> int:
+	return SIZE_PX.get(String(sp.get("size", "large")), 96)
 
 static func default_opts() -> Dictionary:
 	return {"size": 96, "colors": 8, "fill": 100, "bg_tol": 25, "outline": true, "cleanup": 1, "source": "pixel",

@@ -43,5 +43,5 @@
   "agl": "linear_300",
   "int": "linear_100"
  },
- "size": 55
+ "size": "small"
 }

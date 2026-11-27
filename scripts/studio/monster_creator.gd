@@ -185,11 +185,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	ml[3].text_submitted.connect(func(_t): _changed())
 	f["max_level"] = ml
 	form.add_child(UI.row("Max level", ml[0]))
-	var sz := UI.stepper(30, 100, 5)
-	sz[3].text_changed.connect(func(_t): _changed())
-	sz[3].text_submitted.connect(func(_t): _changed())
-	f["size"] = sz
-	form.add_child(UI.row("Sprite size %", sz[0]))
+	_opt(form, "size", "Body size", ["small (48px)", "medium (64px)", "large (96px)"])
 
 	form.add_child(UI.label("STATS  (base at Lv1 + growth curve)", 15))
 	for st in STATS:
@@ -304,7 +300,7 @@ func _select(i: int) -> void:
 	f["crit_type"].select(clampi(int(sp.get("crit_type", 1)), 0, 3))
 	f["wild_level"].select(clampi(int(sp.get("wild_level", 3)), 0, 7))
 	f["max_level"][2].call(int(sp.get("max_level", 40)))
-	f["size"][2].call(int(sp.get("size", 100)))
+	f["size"].select(maxi(0, ["small", "medium", "large"].find(String(sp.get("size", "medium")))))
 	for st in STATS:
 		f["base_" + st][2].call(int(sp.get("base", {}).get(st, 10)))
 		f["curve_" + st].select(_curve_index(sp.get("curves", {}).get(st, "")))
@@ -330,7 +326,7 @@ func _changed() -> void:
 	sp["crit_type"] = f["crit_type"].selected
 	sp["wild_level"] = f["wild_level"].selected
 	sp["max_level"] = f["max_level"][1].call()
-	sp["size"] = f["size"][1].call()
+	sp["size"] = ["small", "medium", "large"][maxi(0, f["size"].selected)]
 	var base := {}
 	var cv := {}
 	for st in STATS:
@@ -418,7 +414,7 @@ func _new() -> void:
 	species.append({"id": _unique_id("new_monster"), "name": "NewMon", "family": "orc",
 		"sprite": sprite_paths[0] if not sprite_paths.is_empty() else "",
 		"base": {"hp": 20, "mp": 5, "atk": 12, "def": 10, "agl": 10, "int": 10}, "curves": cv,
-		"max_level": 40, "crit_type": 1, "exp_type": 2, "wild_level": 3, "skills": [], "resist": {}})
+		"max_level": 40, "crit_type": 1, "exp_type": 2, "wild_level": 3, "skills": [], "resist": {}, "size": "medium"})
 	cur = species.size() - 1
 	dirty = true
 	search.text = ""

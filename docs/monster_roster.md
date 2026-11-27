@@ -137,6 +137,14 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 5 | Emberwing | mid-high | firebird trailing sparks | INT | Flame Feather, Rebirth Spark (revive) |
 | 6 | Skyrender | elite / boss | colossal roc that blots out the sun | AGL, ATK | Hurricane (all), Talon Seize, Eclipse Wings |
 
+## Body sizes (sprite size)
+
+By how big the creature is, not how strong. Sprites are saved at this size and drawn 1:1.
+
+- **Small (48x48):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Cinderling, Cubbin, Frostwhelp, Grubling, Gustling, Inkling, Pebblet, Quillwing, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Yipling
+- **Medium (64x64):** Ashpelt, Ashseer, Barbwing, Bonecaller, Bonegnasher, Bramblestag, Clayman, Cliffshriek, Emberwing, Grand Magus, Gravewight, Hexbride, Hollowhelm, Honeymaw, Mesmeress, Mirrorshade, Mournmoth, Packstalker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
+- **Large (96x96):** Aurumdrake, Brickhulk, Cacklemaw, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gorehelm, Hootclaw, Ironpelt, Ironscale, Lunarch, Mossback, Moundking, Rimefang, Runebear, Runeforged, Skyrender, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
+
 ## Notes
 
 - **Burrowbug** (existing placeholder) doesn't fit any family: retire it, or rework it later.

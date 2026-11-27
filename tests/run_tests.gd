@@ -99,8 +99,16 @@ func test_data(db) -> void:
 	var per_fam := {}
 	for sid in db.species:
 		per_fam[db.species[sid]["family"]] = int(per_fam.get(db.species[sid]["family"], 0)) + 1
-	check(db.species.values().all(func(sp): return int(sp.get("size", 0)) >= 30), "every monster has a sprite size")
-	check(int(db.species["grubling"]["size"]) < int(db.species["gorehelm"]["size"]), "rookie smaller than boss")
+	check(db.species.values().all(func(sp): return sp.get("size", "") in ["small", "medium", "large"]), "every monster has a body size")
+	check(db.species["grubling"]["size"] == "small" and db.species["gorehelm"]["size"] == "large" and db.species["grand_magus"]["size"] == "medium", "size by body, not power")
+	var px_ok := true
+	for sid in db.species:
+		var img := Image.load_from_file(ProjectSettings.globalize_path(db.species[sid]["sprite"]))
+		var want: int = Forge.sprite_px(db.species[sid])
+		if img == null or img.get_width() != want or img.get_height() != want:
+			px_ok = false
+			print("  sprite size mismatch: ", sid)
+	check(px_ok, "every sprite saved at its body size (48/64/96)")
 	check(per_fam.size() == 12 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 12 families %s" % [per_fam])
 	check(db.skills.size() >= 16, "16+ skills loaded")
 	for id in db.species:

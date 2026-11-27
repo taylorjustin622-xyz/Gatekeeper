@@ -36,5 +36,5 @@
   "poison": 2,
   "death": 3
  },
- "size": 100
+ "size": "large"
 }
