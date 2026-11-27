@@ -1,7 +1,7 @@
 {
  "id": "gustling",
  "name": "Gustling",
- "family": "bird",
+ "family": "roc",
  "sprite": "res://assets/art/monsters/gustling.png",
  "base": {
   "hp": 16,

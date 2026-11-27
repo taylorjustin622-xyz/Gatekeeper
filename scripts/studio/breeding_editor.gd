@@ -81,7 +81,7 @@ func _ready() -> void:
 func _nm(id: String) -> String:
 	return Data.db.species[id]["name"] if Data.db.species.has(id) else id
 
-## "Blobbit" / "blobbit" / "jelly" / "Jelly family" -> id or family; "" if unknown.
+## "Blobbit" / "blobbit" / "arcane" / "Arcane family" -> id or family; "" if unknown.
 func _resolve(s: String) -> String:
 	var t := s.strip_edges().to_lower().trim_suffix(" family").trim_suffix("*")
 	if t == "":

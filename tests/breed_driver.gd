@@ -19,9 +19,9 @@ func _process(_d: float) -> bool:
 		25:
 			shot("1_recipes")
 			print("min width: ", be.get_combined_minimum_size().x)
-			be.in_a.text = "Gustling, bird*"
+			be.in_a.text = "Gustling, roc*"
 			be.lock_a.button_pressed = true
-			be.in_b.text = "Blobbit, Sprotkin, Jelly"
+			be.in_b.text = "Blobbit, Sprotkin, Arcane"
 			be.in_child.select(be.species_ids.find("burrowbug"))
 			be._add_recipes()
 			print("add: ", be.status_lbl.text)

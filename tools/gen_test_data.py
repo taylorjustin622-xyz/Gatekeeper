@@ -6,12 +6,12 @@ def sp(id,name,fam,base,gr,crit,expt,skills,res):
     return dict(id=id,name=name,family=fam,sprite=f"res://assets/art/monsters/{id}.png",base=base,growth=gr,
                 max_level=40,crit_type=crit,exp_type=expt,skills=skills,resist=res)
 species=[
- sp("blobbit","Blobbit","jelly",S(18,8,11,9,12,20),S(4,2,3,3,3,2),1,1,["mend","drowse","bubble_shield"],R(ice=1,sleep=1,poison=2)),
- sp("cinderling","Cinderling","dragon",S(24,6,16,12,8,12),S(5,1,4,3,2,1),1,3,["ember","scorch_breath","tailspin"],R(fire=3,blast=1,weaken=1)),
- sp("bristlehog","Bristlehog","beast",S(22,4,15,14,10,8),S(5,1,4,4,2,1),2,2,["twin_jab","ironhide","charge_up"],R(surround=1,confuse=1,paralyze=1)),
- sp("gustling","Gustling","bird",S(16,10,12,8,20,16),S(3,2,3,2,5,2),1,2,["gale","quicken","muddle"],R(wind=3,surround=2,sleep=1)),
- sp("sproutkin","Sproutkin","plant",S(20,10,10,11,9,18),S(4,3,2,3,2,2),0,1,["venom_spore","mend_all","soften"],R(poison=3,sleep=2,ice=1)),
- sp("burrowbug","Burrowbug","bug",S(19,6,13,16,11,10),S(4,1,3,4,3,1),1,1,["spark","frost_breath","sidestep"],R(bolt=2,blast=2,poison=1,death=1)),
+ sp("blobbit","Blobbit","arcane",S(18,8,11,9,12,20),S(4,2,3,3,3,2),1,1,["mend","drowse","bubble_shield"],R(ice=1,sleep=1,poison=2)),
+ sp("cinderling","Cinderling","wyrm",S(24,6,16,12,8,12),S(5,1,4,3,2,1),1,3,["ember","scorch_breath","tailspin"],R(fire=3,blast=1,weaken=1)),
+ sp("bristlehog","Bristlehog","ursine",S(22,4,15,14,10,8),S(5,1,4,4,2,1),2,2,["twin_jab","ironhide","charge_up"],R(surround=1,confuse=1,paralyze=1)),
+ sp("gustling","Gustling","roc",S(16,10,12,8,20,16),S(3,2,3,2,5,2),1,2,["gale","quicken","muddle"],R(wind=3,surround=2,sleep=1)),
+ sp("sproutkin","Sproutkin","wyld",S(20,10,10,11,9,18),S(4,3,2,3,2,2),0,1,["venom_spore","mend_all","soften"],R(poison=3,sleep=2,ice=1)),
+ sp("burrowbug","Burrowbug","naga",S(19,6,13,16,11,10),S(4,1,3,4,3,1),1,1,["spark","frost_breath","sidestep"],R(bolt=2,blast=2,poison=1,death=1)),
 ]
 for s in species: json.dump(s,open(f"data/species/{s['id']}.json","w"),indent=1)
 json.dump({"species":[s["id"] for s in species]},open("data/index.json","w"),indent=1)

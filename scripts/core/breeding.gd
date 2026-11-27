@@ -1,6 +1,6 @@
 ## Breeding: pedigree (A) + mate (B) -> an Egg that hatches into the child species.
 ## Data: data/breeding.json
-##   recipes:      [{a, b, child, either}]  a/b = species id OR family name ("beast")
+##   recipes:      [{a, b, child, either}]  a/b = species id OR family name ("warg")
 ##   family_table: {pedigree_family: {mate_family: child species id}}
 ##   rules:        {min_level, opposite_gender, stat_divisor, max_skills, plus_cap, max_level_per_plus}
 ## Priority (first match wins):

@@ -308,7 +308,7 @@ func test_breeding(db) -> void:
 	check(Breeding.ways_to_make(db, "cinderling").size() >= 2, "ways_to_make finds recipe + table")
 	var bad = DB.new()
 	bad.species = db.species
-	bad.breeding = {"recipes": [{"a": "blobit", "b": "jelly", "child": "nope"}], "family_table": {"jely": {}}}
+	bad.breeding = {"recipes": [{"a": "blobit", "b": "arcane", "child": "nope"}], "family_table": {"arcan": {}}}
 	check(Breeding.validate(bad).size() == 3, "typo check: %s" % [Breeding.validate(bad)])
 
 ## A fake "photo": noisy off-white background, a green blob monster with a white belly

@@ -12,7 +12,7 @@ extends RefCounted
 const TYPES := ["physical", "magic", "breath", "support", "special", "passive", "field"]
 const TARGETS := ["one_enemy", "all_enemies", "random_enemies", "one_ally", "all_allies", "self", "anyone", "none"]
 const ELEMENTS := ["none", "fire", "ice", "bolt", "wind", "blast", "light", "earth"]
-const FAMILIES := ["jelly", "dragon", "beast", "bird", "plant", "bug", "devil", "undead", "material", "water", "metal"]
+const FAMILIES := ["orc", "accursed", "gnoll", "wyrm", "naga", "golem", "arcane", "troll", "warg", "ursine", "wyld", "roc"]
 
 ## scope: target = applied to each target · hit = changes/rides on the damage · self = on the user
 ##        field = whole battle · passive = always on for monsters that know the move
@@ -124,7 +124,7 @@ static func default_entry(id: String) -> Dictionary:
 	if d.get("value", "") != "":
 		match d["value"]:
 			"family":
-				e["value"] = "dragon"
+				e["value"] = "wyrm"
 			"status":
 				e["value"] = "poison"
 			_:

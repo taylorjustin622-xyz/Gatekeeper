@@ -481,10 +481,8 @@ func _delete() -> void:
 
 func _save() -> void:
 	# Check the edited moves against everything else before writing anything.
-	var check = DB.new()
-	check.species = Data.db.species
-	check.anims = Data.db.anims
-	check.items = Data.db.items
+	var check = Data.db.clone_refs()
+	check.skills = {}
 	for sk in skills:
 		check.skills[sk["id"]] = sk
 	var problems: Array = check.validate()

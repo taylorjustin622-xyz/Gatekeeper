@@ -41,6 +41,21 @@ func load_all(root: String = "res://data") -> void:
 		for g in _read(root + "/gates.json").get("gates", []):
 			gates[g["id"]] = g
 
+## A copy that shares every table, for "what if" checks before saving: a tool swaps in its
+## own unsaved table (e.g. skills) and runs validate() on the whole game's data.
+func clone_refs():
+	var d = get_script().new()
+	d.species = species
+	d.skills = skills
+	d.items = items
+	d.anims = anims
+	d.curves = curves
+	d.breeding = breeding
+	d.tilesets = tilesets
+	d.maps = maps
+	d.gates = gates
+	return d
+
 ## Every <id>.json in a folder, keyed by id (file name).
 func _read_dir(dir: String) -> Dictionary:
 	var out := {}

@@ -22,37 +22,37 @@
   },
   {
    "a": "bristlehog",
-   "b": "plant",
+   "b": "wyld",
    "child": "sproutkin",
    "either": true
   },
   {
-   "a": "dragon",
-   "b": "jelly",
+   "a": "wyrm",
+   "b": "arcane",
    "child": "cinderling",
    "either": false
   },
   {
-   "a": "bird",
-   "b": "bug",
+   "a": "roc",
+   "b": "naga",
    "child": "gustling",
    "either": true
   }
  ],
  "family_table": {
-  "jelly": {
-   "beast": "bristlehog",
-   "bird": "gustling"
+  "arcane": {
+   "ursine": "bristlehog",
+   "roc": "gustling"
   },
-  "beast": {
-   "jelly": "blobbit",
-   "dragon": "cinderling"
+  "ursine": {
+   "arcane": "blobbit",
+   "wyrm": "cinderling"
   },
-  "plant": {
-   "bug": "burrowbug"
+  "wyld": {
+   "naga": "burrowbug"
   },
-  "bug": {
-   "plant": "sproutkin"
+  "naga": {
+   "wyld": "sproutkin"
   }
  }
 }

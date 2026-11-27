@@ -294,7 +294,7 @@ func _select(i: int) -> void:
 	f["id"].text = "id: " + sp.get("id", "")
 	f["sprite"].select(maxi(0, sprite_paths.find(sp.get("sprite", ""))))
 	sprite_rect.texture = Data.texture(sp.get("sprite", ""))
-	UI.select_text(f["family"], sp.get("family", "jelly"))
+	UI.select_text(f["family"], sp.get("family", "orc"))
 	f["exp_type"].select(clampi(int(sp.get("exp_type", 1)) - 1, 0, 3))
 	f["crit_type"].select(clampi(int(sp.get("crit_type", 1)), 0, 3))
 	f["wild_level"].select(clampi(int(sp.get("wild_level", 3)), 0, 7))
@@ -408,7 +408,7 @@ func _new() -> void:
 	var cv := {}
 	for st in STATS:
 		cv[st] = lin
-	species.append({"id": _unique_id("new_monster"), "name": "NewMon", "family": "beast",
+	species.append({"id": _unique_id("new_monster"), "name": "NewMon", "family": "orc",
 		"sprite": sprite_paths[0] if not sprite_paths.is_empty() else "",
 		"base": {"hp": 20, "mp": 5, "atk": 12, "def": 10, "agl": 10, "int": 10}, "curves": cv,
 		"max_level": 40, "crit_type": 1, "exp_type": 2, "wild_level": 3, "skills": [], "resist": {}})
@@ -449,11 +449,11 @@ func _delete() -> void:
 	_mark()
 
 func _save_species() -> void:
-	var check = DB.new()
-	check.skills = Data.db.skills
-	check.anims = Data.db.anims
+	var check = Data.db.clone_refs()
+	check.curves = {}
 	for c in curves:
 		check.curves[c["id"]] = c
+	check.species = {}
 	var names := {}
 	for sp in species:
 		check.species[sp["id"]] = sp

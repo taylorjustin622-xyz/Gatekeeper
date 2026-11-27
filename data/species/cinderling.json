@@ -1,7 +1,7 @@
 {
  "id": "cinderling",
  "name": "Cinderling",
- "family": "dragon",
+ "family": "wyrm",
  "sprite": "res://assets/art/monsters/cinderling.png",
  "base": {
   "hp": 24,

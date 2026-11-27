@@ -1,7 +1,7 @@
 {
  "id": "bristlehog",
  "name": "Bristlehog",
- "family": "beast",
+ "family": "ursine",
  "sprite": "res://assets/art/monsters/bristlehog.png",
  "base": {
   "hp": 22,

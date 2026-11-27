@@ -1,7 +1,7 @@
 {
  "id": "blobbit",
  "name": "Blobbit",
- "family": "jelly",
+ "family": "arcane",
  "sprite": "res://assets/art/monsters/blobbit.png",
  "base": {
   "hp": 18,
