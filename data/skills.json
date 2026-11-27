@@ -1,0 +1,241 @@
+{
+ "skills": [
+  {
+   "id": "ember",
+   "name": "Ember",
+   "kind": "damage",
+   "dmg_type": 1,
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "enemy_power": [
+    8,
+    4
+   ]
+  },
+  {
+   "id": "emberstorm",
+   "name": "Emberstorm",
+   "kind": "damage",
+   "dmg_type": 1,
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "enemy_power": [
+    10,
+    5
+   ]
+  },
+  {
+   "id": "spark",
+   "name": "Spark",
+   "kind": "damage",
+   "dmg_type": 1,
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    10,
+    5
+   ],
+   "enemy_power": [
+    10,
+    5
+   ]
+  },
+  {
+   "id": "gale",
+   "name": "Gale",
+   "kind": "damage",
+   "dmg_type": 1,
+   "element": "wind",
+   "target": "all_enemies",
+   "mp": 4,
+   "power": [
+    7,
+    5
+   ],
+   "enemy_power": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "scorch_breath",
+   "name": "ScorchBrth",
+   "kind": "damage",
+   "dmg_type": 2,
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 0,
+   "power": [
+    6,
+    4
+   ],
+   "enemy_power": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "frost_breath",
+   "name": "FrostBrth",
+   "kind": "damage",
+   "dmg_type": 2,
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 0,
+   "power": [
+    6,
+    4
+   ],
+   "enemy_power": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": "mend",
+   "name": "Mend",
+   "kind": "heal",
+   "target": "one_ally",
+   "mp": 2,
+   "power": [
+    25,
+    10
+   ],
+   "enemy_power": [
+    20,
+    8
+   ]
+  },
+  {
+   "id": "mend_all",
+   "name": "MendAll",
+   "kind": "heal",
+   "target": "all_allies",
+   "mp": 6,
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ]
+  },
+  {
+   "id": "drowse",
+   "name": "Drowse",
+   "kind": "status",
+   "status": "sleep",
+   "element": "sleep",
+   "acc": "b",
+   "target": "all_enemies",
+   "mp": 3
+  },
+  {
+   "id": "muddle",
+   "name": "Muddle",
+   "kind": "status",
+   "status": "confuse",
+   "element": "confuse",
+   "acc": "b",
+   "target": "one_enemy",
+   "mp": 3
+  },
+  {
+   "id": "venom_spore",
+   "name": "VenomSpore",
+   "kind": "status",
+   "status": "poison",
+   "element": "poison",
+   "acc": "a",
+   "target": "all_enemies",
+   "mp": 3
+  },
+  {
+   "id": "soften",
+   "name": "Soften",
+   "kind": "debuff",
+   "stat": "def",
+   "element": "weaken",
+   "acc": "a",
+   "target": "all_enemies",
+   "mp": 3
+  },
+  {
+   "id": "ironhide",
+   "name": "Ironhide",
+   "kind": "buff",
+   "stat": "def",
+   "target": "self",
+   "mp": 2
+  },
+  {
+   "id": "bubble_shield",
+   "name": "BubbleWall",
+   "kind": "buff",
+   "stat": "def",
+   "target": "all_allies",
+   "mp": 4
+  },
+  {
+   "id": "quicken",
+   "name": "Quicken",
+   "kind": "buff",
+   "stat": "agl",
+   "target": "all_allies",
+   "mp": 3
+  },
+  {
+   "id": "twin_jab",
+   "name": "TwinJab",
+   "kind": "strike",
+   "hits": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "target": "one_enemy",
+   "mp": 0
+  },
+  {
+   "id": "tailspin",
+   "name": "Tailspin",
+   "kind": "strike",
+   "hits": 4,
+   "mult": [
+    5,
+    8
+   ],
+   "random_targets": true,
+   "target": "all_enemies",
+   "mp": 0
+  },
+  {
+   "id": "charge_up",
+   "name": "ChargeUp",
+   "kind": "charge",
+   "target": "self",
+   "mp": 0
+  },
+  {
+   "id": "sidestep",
+   "name": "Sidestep",
+   "kind": "guard",
+   "guard": "dodge",
+   "target": "self",
+   "mp": 0,
+   "priority": 1536
+  }
+ ]
+}

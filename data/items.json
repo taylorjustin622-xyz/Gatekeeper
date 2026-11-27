@@ -1,0 +1,28 @@
+{
+ "items": [
+  {
+   "id": "herb",
+   "name": "Herb",
+   "kind": "heal",
+   "power": [
+    30,
+    5
+   ],
+   "price": 10
+  },
+  {
+   "id": "jerky",
+   "name": "Jerky",
+   "kind": "meat",
+   "fp": 30,
+   "price": 30
+  },
+  {
+   "id": "antidote",
+   "name": "Antidote",
+   "kind": "cure",
+   "status": "poison",
+   "price": 10
+  }
+ ]
+}

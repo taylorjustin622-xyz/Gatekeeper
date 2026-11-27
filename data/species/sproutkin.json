@@ -1,0 +1,44 @@
+{
+ "id": "sproutkin",
+ "name": "Sproutkin",
+ "family": "plant",
+ "sprite": "res://assets/art/monsters/sproutkin.png",
+ "base": {
+  "hp": 20,
+  "mp": 10,
+  "atk": 10,
+  "def": 11,
+  "agl": 9,
+  "int": 18
+ },
+ "growth": {
+  "hp": 4,
+  "mp": 3,
+  "atk": 2,
+  "def": 3,
+  "agl": 2,
+  "int": 2
+ },
+ "max_level": 40,
+ "crit_type": 0,
+ "exp_type": 1,
+ "skills": [
+  "venom_spore",
+  "mend_all",
+  "soften"
+ ],
+ "resist": {
+  "fire": 0,
+  "ice": 1,
+  "bolt": 0,
+  "wind": 0,
+  "blast": 0,
+  "sleep": 2,
+  "confuse": 0,
+  "poison": 3,
+  "paralyze": 0,
+  "surround": 0,
+  "weaken": 0,
+  "death": 0
+ }
+}

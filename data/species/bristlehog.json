@@ -1,0 +1,44 @@
+{
+ "id": "bristlehog",
+ "name": "Bristlehog",
+ "family": "beast",
+ "sprite": "res://assets/art/monsters/bristlehog.png",
+ "base": {
+  "hp": 22,
+  "mp": 4,
+  "atk": 15,
+  "def": 14,
+  "agl": 10,
+  "int": 8
+ },
+ "growth": {
+  "hp": 5,
+  "mp": 1,
+  "atk": 4,
+  "def": 4,
+  "agl": 2,
+  "int": 1
+ },
+ "max_level": 40,
+ "crit_type": 2,
+ "exp_type": 2,
+ "skills": [
+  "twin_jab",
+  "ironhide",
+  "charge_up"
+ ],
+ "resist": {
+  "fire": 0,
+  "ice": 0,
+  "bolt": 0,
+  "wind": 0,
+  "blast": 0,
+  "sleep": 0,
+  "confuse": 1,
+  "poison": 0,
+  "paralyze": 1,
+  "surround": 1,
+  "weaken": 0,
+  "death": 0
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "gustling",
+ "name": "Gustling",
+ "family": "bird",
+ "sprite": "res://assets/art/monsters/gustling.png",
+ "base": {
+  "hp": 16,
+  "mp": 10,
+  "atk": 12,
+  "def": 8,
+  "agl": 20,
+  "int": 16
+ },
+ "growth": {
+  "hp": 3,
+  "mp": 2,
+  "atk": 3,
+  "def": 2,
+  "agl": 5,
+  "int": 2
+ },
+ "max_level": 40,
+ "crit_type": 1,
+ "exp_type": 2,
+ "skills": [
+  "gale",
+  "quicken",
+  "muddle"
+ ],
+ "resist": {
+  "fire": 0,
+  "ice": 0,
+  "bolt": 0,
+  "wind": 3,
+  "blast": 0,
+  "sleep": 1,
+  "confuse": 0,
+  "poison": 0,
+  "paralyze": 0,
+  "surround": 2,
+  "weaken": 0,
+  "death": 0
+ }
+}

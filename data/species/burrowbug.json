@@ -1,0 +1,44 @@
+{
+ "id": "burrowbug",
+ "name": "Burrowbug",
+ "family": "bug",
+ "sprite": "res://assets/art/monsters/burrowbug.png",
+ "base": {
+  "hp": 19,
+  "mp": 6,
+  "atk": 13,
+  "def": 16,
+  "agl": 11,
+  "int": 10
+ },
+ "growth": {
+  "hp": 4,
+  "mp": 1,
+  "atk": 3,
+  "def": 4,
+  "agl": 3,
+  "int": 1
+ },
+ "max_level": 40,
+ "crit_type": 1,
+ "exp_type": 1,
+ "skills": [
+  "spark",
+  "frost_breath",
+  "sidestep"
+ ],
+ "resist": {
+  "fire": 0,
+  "ice": 0,
+  "bolt": 2,
+  "wind": 0,
+  "blast": 2,
+  "sleep": 0,
+  "confuse": 0,
+  "poison": 1,
+  "paralyze": 0,
+  "surround": 0,
+  "weaken": 0,
+  "death": 1
+ }
+}

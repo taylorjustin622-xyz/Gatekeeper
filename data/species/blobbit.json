@@ -1,0 +1,44 @@
+{
+ "id": "blobbit",
+ "name": "Blobbit",
+ "family": "jelly",
+ "sprite": "res://assets/art/monsters/blobbit.png",
+ "base": {
+  "hp": 18,
+  "mp": 8,
+  "atk": 11,
+  "def": 9,
+  "agl": 12,
+  "int": 20
+ },
+ "growth": {
+  "hp": 4,
+  "mp": 2,
+  "atk": 3,
+  "def": 3,
+  "agl": 3,
+  "int": 2
+ },
+ "max_level": 40,
+ "crit_type": 1,
+ "exp_type": 1,
+ "skills": [
+  "mend",
+  "drowse",
+  "bubble_shield"
+ ],
+ "resist": {
+  "fire": 0,
+  "ice": 1,
+  "bolt": 0,
+  "wind": 0,
+  "blast": 0,
+  "sleep": 1,
+  "confuse": 0,
+  "poison": 2,
+  "paralyze": 0,
+  "surround": 0,
+  "weaken": 0,
+  "death": 0
+ }
+}

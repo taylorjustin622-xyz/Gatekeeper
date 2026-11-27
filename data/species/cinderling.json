@@ -1,0 +1,44 @@
+{
+ "id": "cinderling",
+ "name": "Cinderling",
+ "family": "dragon",
+ "sprite": "res://assets/art/monsters/cinderling.png",
+ "base": {
+  "hp": 24,
+  "mp": 6,
+  "atk": 16,
+  "def": 12,
+  "agl": 8,
+  "int": 12
+ },
+ "growth": {
+  "hp": 5,
+  "mp": 1,
+  "atk": 4,
+  "def": 3,
+  "agl": 2,
+  "int": 1
+ },
+ "max_level": 40,
+ "crit_type": 1,
+ "exp_type": 3,
+ "skills": [
+  "ember",
+  "scorch_breath",
+  "tailspin"
+ ],
+ "resist": {
+  "fire": 3,
+  "ice": 0,
+  "bolt": 0,
+  "wind": 0,
+  "blast": 1,
+  "sleep": 0,
+  "confuse": 0,
+  "poison": 0,
+  "paralyze": 0,
+  "surround": 0,
+  "weaken": 1,
+  "death": 0
+ }
+}
