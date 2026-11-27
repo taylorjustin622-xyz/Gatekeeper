@@ -449,7 +449,8 @@ func test_forge(_db) -> void:
 	rng2.seed = 4
 	for ay in range(10, 70):
 		for ax in range(8, 58):
-			var col := Color8(60, 120, 50) if (ax + ay) % 5 else Color8(40, 80, 30)
+			# irregular shading, like real art (a regular stripe pattern has its own period)
+			var col: Color = [Color8(60, 120, 50), Color8(40, 80, 30), Color8(90, 150, 70)][rng2.randi() % 3]
 			if ax == 8 or ax == 57 or ay == 10 or ay == 69:
 				col = Color8(10, 10, 16)
 			if ax >= 30 and ax <= 36 and ay >= 30 and ay <= 40:

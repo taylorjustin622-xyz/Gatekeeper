@@ -359,7 +359,7 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 			if opts.get("gaps", true):
 				nm = remove_gaps(nat, nm, int(opts["bg_tol"]))
 			nm = defringe(nat, nm)
-			cells = _place_whole_steps(nat, nm, size, margin, fill, opts["align"])
+			cells = _place_whole_steps(nat, nm, size, margin, fill, opts["align"], float(opts.get("squeeze", 1.35)))
 	if cells.is_empty():
 		var img := prepare(src, opts["crop"])
 		if int(opts["contrast"]) != 0:
@@ -417,10 +417,13 @@ static func detect_grid(img: Image) -> float:
 	return (px[0] + py[0]) / 2.0
 
 ## [period, phase] along x (cols=true) or y.
+## Only the strongest edges vote (JPEG's faint 8x8 block seams would otherwise look like a
+## grid), and each candidate size is scored by how well those edges line up with it. Among
+## sizes that fit well, the largest wins: half the true size also lines up, double does not.
 static func _axis_period(img: Image, cols: bool) -> Array:
 	var n := img.get_width() if cols else img.get_height()
 	var other := img.get_height() if cols else img.get_width()
-	var step := maxi(1, other / 256)
+	var step := maxi(1, other / 384)
 	var diffs := PackedFloat32Array()
 	diffs.resize(n)
 	for i in range(1, n):
@@ -432,45 +435,41 @@ static func _axis_period(img: Image, cols: bool) -> Array:
 			sum += absf(a.get_luminance() - b.get_luminance()) + absf(a.r - b.r) * 0.3 + absf(a.b - b.b) * 0.3
 			j += step
 		diffs[i] = sum
-	var sorted := Array(diffs)
-	sorted.sort()
-	var thr: float = sorted[int(n * 0.8)]
-	var edges := []
+	var peaks := []
 	for i in range(2, n - 1):
-		if diffs[i] > thr and diffs[i] >= diffs[i - 1] and diffs[i] >= diffs[i + 1]:
-			edges.append(i)
-	if edges.size() < 12:
+		if diffs[i] > 0.0 and diffs[i] >= diffs[i - 1] and diffs[i] >= diffs[i + 1]:
+			peaks.append([i, diffs[i]])
+	if peaks.size() < 12:
 		return [0.0, 0.0]
-	var counts := {}
-	for k in range(1, edges.size()):
-		var g: int = edges[k] - edges[k - 1]
-		if g >= 3:
-			counts[g] = int(counts.get(g, 0)) + 1
-	if counts.is_empty():
-		return [0.0, 0.0]
-	var mode := 0
-	for g in counts:
-		if mode == 0 or counts[g] > counts[mode]:
-			mode = g
-	if counts[mode] < 6:
-		return [0.0, 0.0]
+	peaks.sort_custom(func(x, y): return x[1] > y[1])
+	peaks = peaks.slice(0, maxi(20, peaks.size() / 6))
 	var tot := 0.0
-	var cnt := 0
-	for k in range(1, edges.size()):
-		var g2: int = edges[k] - edges[k - 1]
-		if absi(g2 - mode) <= 1:
-			tot += g2
-			cnt += 1
-	var p := tot / maxi(1, cnt)
-	# phase: circular mean of edge positions modulo the period
-	var sx := 0.0
-	var sy := 0.0
-	for e in edges:
-		var a := TAU * fposmod(float(e), p) / p
-		sx += cos(a)
-		sy += sin(a)
-	var phase := fposmod(atan2(sy, sx) / TAU * p, p)
-	return [p, phase]
+	for pk in peaks:
+		tot += pk[1]
+	var scores := []
+	var best := 0.0
+	var pp := 4.0
+	var top := minf(64.0, n / 6.0)
+	while pp <= top:
+		var sx := 0.0
+		var sy := 0.0
+		for pk in peaks:
+			var ang: float = TAU * pk[0] / pp
+			sx += pk[1] * cos(ang)
+			sy += pk[1] * sin(ang)
+		var r := sqrt(sx * sx + sy * sy) / tot
+		scores.append([pp, r, sx, sy])
+		best = maxf(best, r)
+		pp += 0.05
+	if best < 0.6:
+		return [0.0, 0.0]
+	var pick: Array = []
+	for sc in scores:
+		if sc[1] >= best * 0.8:
+			pick = sc
+	var period: float = pick[0]
+	var phase := fposmod(atan2(pick[3], pick[2]) / TAU * period, period)
+	return [period, phase]
 
 ## One colour per art pixel: the median of a few samples around each cell's centre.
 static func native(img: Image, p: float) -> Image:
@@ -571,7 +570,7 @@ static func defringe(img: Image, m: PackedByteArray) -> PackedByteArray:
 
 ## Fit the monster into the box by shrinking only in whole steps (1x, 2x, 3x...): each output
 ## pixel is one block of art pixels; a block crossed by a dark line keeps the line.
-static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin: int, fill: float, align: String) -> Array:
+static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin: int, fill: float, align: String, squeeze_max: float = 1.35) -> Array:
 	var w := img.get_width()
 	var h := img.get_height()
 	var bb := _bbox(m, w, h)
@@ -582,7 +581,7 @@ static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin
 	var box := size - margin * 2
 	var inner := maxi(4, int(box * clampf(fill, 0.2, 1.0)))
 	var big := float(maxi(bb.size.x, bb.size.y))
-	if big > box and big <= box * 1.15 and fill >= 0.99:
+	if big > box and big <= box * squeeze_max and fill >= 0.99:
 		# only a little too big: drop a few evenly spaced rows/columns instead of halving it
 		var k := box / big
 		var nw := maxi(1, int(bb.size.x * k))
@@ -596,7 +595,7 @@ static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin
 				var sy := bb.position.y + mini(bb.size.y - 1, int((y + 0.5) / k))
 				img2.set_pixel(x, y, img.get_pixel(sx, sy))
 				m2[y * nw + x] = m[sy * w + sx]
-		return _place_whole_steps(img2, m2, size, margin, fill, align)
+		return _place_whole_steps(img2, m2, size, margin, fill, align, squeeze_max)
 	# the whole step closest to the wanted size, but never bigger than the box
 	var r := maxi(maxi(1, ceili(big / box)), roundi(big / inner))
 	var ow := ceili(bb.size.x / float(r))
