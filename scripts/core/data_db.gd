@@ -4,6 +4,7 @@ extends RefCounted
 var species: Dictionary = {}
 var skills: Dictionary = {}
 var items: Dictionary = {}
+var anims: Dictionary = {}
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -16,6 +17,9 @@ func load_all(root: String = "res://data") -> void:
 		skills[sk["id"]] = sk
 	for it in _read(root + "/items.json").get("items", []):
 		items[it["id"]] = it
+	if FileAccess.file_exists(root + "/anims.json"):
+		for an in _read(root + "/anims.json").get("anims", []):
+			anims[an["id"]] = an
 
 func _read(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)

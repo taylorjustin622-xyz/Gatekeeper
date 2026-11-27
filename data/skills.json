@@ -15,7 +15,8 @@
    "enemy_power": [
     8,
     4
-   ]
+   ],
+   "anim": "ember_fx"
   },
   {
    "id": "emberstorm",
@@ -32,7 +33,8 @@
    "enemy_power": [
     10,
     5
-   ]
+   ],
+   "anim": "emberstorm_fx"
   },
   {
    "id": "spark",
@@ -49,7 +51,8 @@
    "enemy_power": [
     10,
     5
-   ]
+   ],
+   "anim": "spark_fx"
   },
   {
    "id": "gale",
@@ -66,7 +69,8 @@
    "enemy_power": [
     6,
     4
-   ]
+   ],
+   "anim": "gale_fx"
   },
   {
    "id": "scorch_breath",
@@ -83,7 +87,8 @@
    "enemy_power": [
     6,
     4
-   ]
+   ],
+   "anim": "scorch_breath_fx"
   },
   {
    "id": "frost_breath",
@@ -100,7 +105,8 @@
    "enemy_power": [
     6,
     4
-   ]
+   ],
+   "anim": "frost_breath_fx"
   },
   {
    "id": "mend",
@@ -115,7 +121,8 @@
    "enemy_power": [
     20,
     8
-   ]
+   ],
+   "anim": "mend_fx"
   },
   {
    "id": "mend_all",
@@ -130,7 +137,8 @@
    "enemy_power": [
     14,
     6
-   ]
+   ],
+   "anim": "mend_all_fx"
   },
   {
    "id": "drowse",
@@ -140,7 +148,8 @@
    "element": "sleep",
    "acc": "b",
    "target": "all_enemies",
-   "mp": 3
+   "mp": 3,
+   "anim": "drowse_fx"
   },
   {
    "id": "muddle",
@@ -150,7 +159,8 @@
    "element": "confuse",
    "acc": "b",
    "target": "one_enemy",
-   "mp": 3
+   "mp": 3,
+   "anim": "muddle_fx"
   },
   {
    "id": "venom_spore",
@@ -160,7 +170,8 @@
    "element": "poison",
    "acc": "a",
    "target": "all_enemies",
-   "mp": 3
+   "mp": 3,
+   "anim": "venom_spore_fx"
   },
   {
    "id": "soften",
@@ -170,7 +181,8 @@
    "element": "weaken",
    "acc": "a",
    "target": "all_enemies",
-   "mp": 3
+   "mp": 3,
+   "anim": "soften_fx"
   },
   {
    "id": "ironhide",
@@ -178,7 +190,8 @@
    "kind": "buff",
    "stat": "def",
    "target": "self",
-   "mp": 2
+   "mp": 2,
+   "anim": "ironhide_fx"
   },
   {
    "id": "bubble_shield",
@@ -186,7 +199,8 @@
    "kind": "buff",
    "stat": "def",
    "target": "all_allies",
-   "mp": 4
+   "mp": 4,
+   "anim": "bubble_shield_fx"
   },
   {
    "id": "quicken",
@@ -194,7 +208,8 @@
    "kind": "buff",
    "stat": "agl",
    "target": "all_allies",
-   "mp": 3
+   "mp": 3,
+   "anim": "quicken_fx"
   },
   {
    "id": "twin_jab",
@@ -206,7 +221,8 @@
     4
    ],
    "target": "one_enemy",
-   "mp": 0
+   "mp": 0,
+   "anim": "twin_jab_fx"
   },
   {
    "id": "tailspin",
@@ -219,14 +235,16 @@
    ],
    "random_targets": true,
    "target": "all_enemies",
-   "mp": 0
+   "mp": 0,
+   "anim": "tailspin_fx"
   },
   {
    "id": "charge_up",
    "name": "ChargeUp",
    "kind": "charge",
    "target": "self",
-   "mp": 0
+   "mp": 0,
+   "anim": "charge_up_fx"
   },
   {
    "id": "sidestep",

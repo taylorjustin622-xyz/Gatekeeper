@@ -3,6 +3,8 @@
 ## engine will produce for each resistance level.
 extends VBoxContainer
 
+signal edit_anim(anim_id: String, move_name: String)
+
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const F = preload("res://scripts/core/formulas.gd")
 
@@ -36,6 +38,7 @@ var status_lbl: Label
 var preview: Label
 var rows := {}               # row name -> HBoxContainer
 var f := {}                  # field name -> control or [container, get, set, line]
+var anim_ids: Array = []     # parallel to the Animation dropdown ("" = none)
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
@@ -93,6 +96,15 @@ func _build() -> void:
 	form.add_child(rows["random"])
 	_step(form, "priority", "Speed bonus", 0, 2048, 256)
 
+	var arow := HBoxContainer.new()
+	f["anim"] = UI.option([])
+	f["anim"].size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	f["anim"].item_selected.connect(func(_i): _changed())
+	arow.add_child(f["anim"])
+	arow.add_child(UI.button("Edit", _edit_anim, 40))
+	form.add_child(UI.row("Animation", arow))
+	refresh_anims()
+
 	preview = UI.label("", 14, UI.ACCENT)
 	preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	form.add_child(preview)
@@ -129,6 +141,25 @@ func _pair(form: Control, key: String, caption: String, lo: int, hi: int) -> voi
 	f[key] = [a, b]
 	rows[key] = UI.row(caption, box)
 	form.add_child(rows[key])
+
+## Rebuild the Animation dropdown from Data; optionally link `select_id` to the current move.
+func refresh_anims(select_id: String = "") -> void:
+	anim_ids = [""]
+	f["anim"].clear()
+	f["anim"].add_item("(none)")
+	for id in Data.db.anims:
+		anim_ids.append(id)
+		f["anim"].add_item(Data.db.anims[id].get("name", id))
+	if cur >= 0 and cur < skills.size():
+		var want: String = select_id if select_id != "" else skills[cur].get("anim", "")
+		f["anim"].select(maxi(0, anim_ids.find(want)))
+		if select_id != "" and skills[cur].get("anim", "") != select_id and anim_ids.has(select_id):
+			_changed()
+
+func _edit_anim() -> void:
+	if cur < 0:
+		return
+	edit_anim.emit(skills[cur].get("anim", ""), skills[cur].get("name", ""))
 
 # --- Data in/out --------------------------------------------------------------------------
 
@@ -179,6 +210,7 @@ func _select(i: int) -> void:
 	f["mult"][1][2].call(int(m[1]))
 	f["random"].button_pressed = bool(sk.get("random_targets", false))
 	f["priority"][2].call(int(sk.get("priority", 0)))
+	f["anim"].select(maxi(0, anim_ids.find(sk.get("anim", ""))))
 	loading = false
 	list.ensure_current_is_visible()
 	_update_rows()
@@ -218,6 +250,9 @@ func _changed(kind_changed: bool = false) -> void:
 	if "priority" in used:
 		sk["guard"] = "dodge"
 		sk["priority"] = f["priority"][1].call()
+	var aid: String = anim_ids[f["anim"].selected] if f["anim"].selected >= 0 else ""
+	if aid != "":
+		sk["anim"] = aid
 	skills[cur] = sk
 	dirty = true
 	status_lbl.text = "Unsaved changes"

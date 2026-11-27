@@ -3,14 +3,16 @@ extends Control
 
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const MoveCreator = preload("res://scripts/studio/move_creator.gd")
+const AnimMaker = preload("res://scripts/studio/anim_maker.gd")
 
 const TOOLS := [
-	["Moves", "move"], ["Monsters", ""], ["Breeding", ""], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
+	["Moves", "move"], ["Anims", "anim"], ["Monsters", ""], ["Breeding", ""], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
 ]
 
 var body: Control
 var title: Label
 var tool_bar: HFlowContainer
+var tools := {}               # id -> tool node (kept alive so unsaved work survives switching)
 
 func _ready() -> void:
 	Game.set_mode("ui")
@@ -49,14 +51,30 @@ func _ready() -> void:
 	root.add_child(body)
 	_open("move", "Moves")
 
-func _open(id: String, name_: String) -> void:
+func _open(id: String, name_: String) -> Control:
 	if id == "":
-		return
-	for c in body.get_children():
-		c.queue_free()
+		return null
 	title.text = name_.to_upper()
-	match id:
-		"move":
-			var m := MoveCreator.new()
-			m.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			body.add_child(m)
+	if not tools.has(id):
+		var t: Control
+		match id:
+			"move":
+				t = MoveCreator.new()
+				t.edit_anim.connect(_on_edit_anim)
+			"anim":
+				t = AnimMaker.new()
+				t.closed.connect(_on_anim_closed)
+		t.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		body.add_child(t)
+		tools[id] = t
+	for k in tools:
+		tools[k].visible = k == id
+	return tools[id]
+
+func _on_edit_anim(anim_id: String, move_name: String) -> void:
+	var maker = _open("anim", "Anims")
+	maker.open_anim(anim_id, move_name)
+
+func _on_anim_closed(anim_id: String) -> void:
+	var mc = _open("move", "Moves")
+	mc.refresh_anims(anim_id if Data.db.anims.has(anim_id) else "")

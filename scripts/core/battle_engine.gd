@@ -1,6 +1,6 @@
 ## Pure-logic 3v3 battle. Each call returns a list of events for the UI to play back:
 ##   {t:"msg", text}  {t:"hp", side, slot, hp, max}  {t:"mp", side, slot, mp, max}
-##   {t:"hit", side, slot}  {t:"faint", side, slot}  {t:"end", result}
+##   {t:"anim", id, targets:[[side, slot]...]}  {t:"hit", side, slot}  {t:"faint", side, slot}  {t:"end", result}
 extends RefCounted
 
 const F = preload("res://scripts/core/formulas.gd")
@@ -283,6 +283,12 @@ func _use_skill(b, sk: Dictionary, targets: Array) -> void:
 	var kind: String = sk.get("kind", "")
 	var verb := "breathes" if int(sk.get("dmg_type", 0)) == 2 else "uses"
 	_msg("%s %s %s!" % [b.name, verb, sk["name"]])
+	if sk.get("anim", "") != "":
+		var spots := []
+		for t in targets:
+			if t != null and t.alive():
+				spots.append([t.side, t.slot])
+		events.append({"t": "anim", "id": sk["anim"], "targets": spots})
 	var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [0, 0]))
 	match kind:
 		"damage":

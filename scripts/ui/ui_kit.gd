@@ -82,6 +82,8 @@ static func option(items: Array) -> OptionButton:
 	for it in items:
 		o.add_item(str(it))
 	o.custom_minimum_size = Vector2(0, 40)
+	o.fit_to_longest_item = false   # long names must not widen the phone layout
+	o.clip_text = true
 	return o
 
 static func select_text(o: OptionButton, text: String) -> void:

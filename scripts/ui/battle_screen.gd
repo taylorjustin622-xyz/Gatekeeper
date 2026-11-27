@@ -3,6 +3,7 @@
 extends Node2D
 
 const T = preload("res://scripts/ui/pixel_text.gd")
+const A = preload("res://scripts/core/anim.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 
@@ -40,6 +41,13 @@ var cmd_slot := 0
 var commands := {}
 var pending := {}            # command or item being built
 var pressed := {}
+
+# Move animation playback
+var cur_anim = null          # anim dictionary while playing
+var anim_tex: Array = []
+var anim_frame := 0
+var anim_tick := 0.0
+var anim_targets: Array = []
 
 func _ready() -> void:
 	Game.set_mode("pixel")
@@ -111,6 +119,15 @@ func _advance() -> void:
 				disp_mp[e["side"]][e["slot"]] = e["mp"]
 			"hit":
 				flash["%d:%d" % [e["side"], e["slot"]]] = 0.4
+			"anim":
+				if Data.db.anims.has(e["id"]) and not e["targets"].is_empty():
+					cur_anim = Data.db.anims[e["id"]]
+					anim_tex = A.frame_textures(cur_anim)
+					anim_frame = 0
+					anim_tick = 0.0
+					anim_targets = e["targets"]
+					queue_redraw()
+					return
 			"faint":
 				fainted[e["side"]][e["slot"]] = true
 			"end":
@@ -146,12 +163,59 @@ func _process(delta: float) -> void:
 		if flash[k] <= 0:
 			flash.erase(k)
 		dirty = true
-	if state == "msgs":
+	if cur_anim != null:
+		anim_tick += delta * 30.0
+		var dur := maxi(1, int(cur_anim["frames"][anim_frame].get("dur", 3)))
+		if anim_tick >= dur:
+			anim_tick -= dur
+			anim_frame += 1
+			if anim_frame >= anim_tex.size():
+				_stop_anim()
+				return
+		queue_redraw()
+	elif state == "msgs":
 		msg_timer -= delta
 		if msg_timer <= 0:
 			_advance()
 	if dirty:
 		queue_redraw()
+
+func _stop_anim() -> void:
+	cur_anim = null
+	anim_tex = []
+	queue_redraw()
+	_advance()
+
+func _anim_fx() -> Dictionary:
+	if cur_anim == null or anim_frame >= cur_anim["frames"].size():
+		return {"flash": false, "shake": 0}
+	var fr: Dictionary = cur_anim["frames"][anim_frame]
+	return {"flash": bool(fr.get("flash", false)), "shake": int(fr.get("shake", 0))}
+
+func _enemy_pos(i: int) -> Vector2:
+	var n: int = eng.enemies.size()
+	var spacing := 48
+	var start_x := 80 - (n * spacing) / 2 + (spacing - 32) / 2
+	return Vector2(start_x + i * spacing, 52)
+
+func _draw_anim() -> void:
+	if cur_anim == null or anim_frame >= anim_tex.size():
+		return
+	var tex: Texture2D = anim_tex[anim_frame]
+	var spots := []
+	if cur_anim.get("place", "each") == "center":
+		var side: int = anim_targets[0][0]
+		spots.append(Vector2(64, 52) if side == 1 else Vector2(64, 1))
+	else:
+		for t in anim_targets:
+			if t[0] == 1:
+				spots.append(_enemy_pos(t[1]))
+			else:
+				spots.append(Vector2(5 + t[1] * 51 + 8, 1))
+	for p in spots:
+		draw_texture_rect(tex, Rect2(p, Vector2(32, 32)), false)
+	if _anim_fx()["flash"]:
+		draw_rect(Rect2(0, 0, 160, 144), Color(C3, 0.6))
 
 # --- Input --------------------------------------------------------------------------------
 
@@ -183,7 +247,10 @@ func _press(b: String) -> void:
 		return
 	if state == "msgs":
 		if b == "a" or b == "b":
-			_advance()
+			if cur_anim != null:
+				_stop_anim()
+			else:
+				_advance()
 		return
 	var n := menu.size()
 	var cols := 2 if state in ["main", "cmd_action"] else 1
@@ -354,6 +421,7 @@ func _draw() -> void:
 	_draw_party_box()
 	_draw_enemies()
 	_draw_bottom_box()
+	_draw_anim()
 	_draw_controls()
 
 func _box(r: Rect2) -> void:
@@ -379,8 +447,8 @@ func _draw_party_box() -> void:
 
 func _draw_enemies() -> void:
 	var n: int = eng.enemies.size()
-	var spacing := 48
-	var start_x := 80 - (n * spacing) / 2 + (spacing - 32) / 2
+	var shake: int = _anim_fx()["shake"]
+	var jitter := Vector2(shake if anim_frame % 2 == 0 else -shake, 0)
 	for i in n:
 		if fainted[1][i]:
 			continue
@@ -389,7 +457,7 @@ func _draw_enemies() -> void:
 			continue
 		var b = eng.enemies[i]
 		var tex: Texture2D = sprites.get(b.species_id)
-		var pos := Vector2(start_x + i * spacing, 52)
+		var pos := _enemy_pos(i) + jitter
 		if tex:
 			draw_texture_rect(tex, Rect2(pos, Vector2(32, 32)), false)
 		if state == "cmd_target" or state == "item_target":
