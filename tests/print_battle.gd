@@ -7,7 +7,7 @@ const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 func _init() -> void:
 	var db = DB.new()
 	db.load_all()
-	var rng = Rng.new(42)
+	var rng = Rng.new(7)
 	var party := [Battler.from_species(db.species["cinderling"], 6, rng),
 		Battler.from_species(db.species["blobbit"], 6, rng),
 		Battler.from_species(db.species["bristlehog"], 6, rng)]

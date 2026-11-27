@@ -4,6 +4,8 @@ extends Node2D
 
 const T = preload("res://scripts/ui/pixel_text.gd")
 const A = preload("res://scripts/core/anim.gd")
+const AI = preload("res://scripts/core/ai.gd")
+const E = preload("res://scripts/core/effects.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 
@@ -130,6 +132,8 @@ func _advance() -> void:
 					return
 			"faint":
 				fainted[e["side"]][e["slot"]] = true
+			"revive":
+				fainted[e["side"]][e["slot"]] = false
 			"end":
 				after_msgs = "recruit" if eng.result == "win" and eng.recruit != null else "after"
 	_enter(after_msgs)
@@ -325,7 +329,7 @@ func _choose(v) -> void:
 				"one_enemy":
 					_enter_targets(1)
 				"one_ally":
-					_enter_targets(0)
+					_enter_targets(0, "cmd_target", E.has_effect(sk, "revive"))
 				_:
 					commands[_slot_of(cmd_slot)] = pending
 					_next_command()
@@ -394,17 +398,17 @@ func _enter_cmd_skills() -> void:
 	var b = _living_party()[cmd_slot]
 	for sid in b.skills:
 		var sk: Dictionary = Data.db.skills[sid]
-		if int(sk.get("mp", 0)) <= b.mp:
+		if AI.usable_in_battle(sk) and int(sk.get("mp", 0)) <= b.mp:
 			menu.append(["%-10s%2d" % [sk["name"], int(sk.get("mp", 0))], sid])
 	menu.append(["BACK", ""])
 	queue_redraw()
 
-func _enter_targets(side: int, st: String = "cmd_target") -> void:
+func _enter_targets(side: int, st: String = "cmd_target", fallen_ok: bool = false) -> void:
 	state = st
 	cursor = 0
 	menu = []
 	for b in eng.side_list(side):
-		if b.alive():
+		if b.alive() or fallen_ok:
 			menu.append(["%s" % b.name, [side, b.slot]])
 	queue_redraw()
 

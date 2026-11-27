@@ -1,15 +1,25 @@
 ## Pure-logic 3v3 battle. Each call returns a list of events for the UI to play back:
 ##   {t:"msg", text}  {t:"hp", side, slot, hp, max}  {t:"mp", side, slot, mp, max}
-##   {t:"anim", id, targets:[[side, slot]...]}  {t:"hit", side, slot}  {t:"faint", side, slot}  {t:"end", result}
+##   {t:"anim", id, targets:[[side, slot]...]}  {t:"hit", side, slot}  {t:"faint", side, slot}
+##   {t:"revive", side, slot}  {t:"end", result}
+## Moves follow the format documented in effects.gd.
 extends RefCounted
 
 const F = preload("res://scripts/core/formulas.gd")
 const P = preload("res://scripts/core/personality.gd")
 const AI = preload("res://scripts/core/ai.gd")
+const E = preload("res://scripts/core/effects.gd")
 
 ## Tuning assumption (not from the original): FP every defeated wild monster gets at
 ## victory, before the wild-level multiplier. Makes recruiting possible without meat.
 const RECRUIT_BASE_FP := 400
+## Timed effects that count down at the end of each turn (key -> message when it ends).
+const TIMED := {
+	"blind": "%s can see again.", "seal_magic": "%s can cast again.", "seal_breath": "%s can breathe again.",
+	"curse": "%s's curse lifted.", "mana_leak": "%s stops leaking mana.", "evasion": "",
+	"reflect_magic": "", "reflect_breath": "", "reflect_phys": "", "resist_magic": "", "resist_breath": "",
+	"regen_guard": "", "mana_shield": "", "guardian": "", "taunt": "", "covered": "", "invincible": "",
+}
 
 var db
 var rng
@@ -23,6 +33,8 @@ var run_attempts := 0
 var plan_counts: Dictionary = {}
 var recruit = null        # enemy battler that wants to join, after a win
 var events: Array = []
+var field: Dictionary = {}            # gravity / fog -> turns left
+var synergy := [false, false]         # per side: next attack x1.5
 
 func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = {}) -> void:
 	db = p_db
@@ -30,14 +42,18 @@ func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = 
 	party = p_party
 	enemies = p_enemies
 	owned_species = p_owned
-	for i in party.size():
-		party[i].side = 0
-		party[i].slot = i
-		party[i].reset_battle_stats()
-	for i in enemies.size():
-		enemies[i].side = 1
-		enemies[i].slot = i
-		enemies[i].reset_battle_stats()
+	for side in 2:
+		var lst: Array = party if side == 0 else enemies
+		for i in lst.size():
+			var b = lst[i]
+			b.side = side
+			b.slot = i
+			b.reset_battle_stats()
+			for sid in b.skills:
+				var sk: Dictionary = db.skills.get(sid, {})
+				for e in sk.get("effects", []):
+					if E.info(e.get("id", "")).get("scope", "") == "passive":
+						b.fx[e["id"]] = 1
 
 func start() -> Array:
 	events = []
@@ -50,6 +66,10 @@ func start() -> Array:
 func living(side: int) -> Array:
 	var src: Array = party if side == 0 else enemies
 	return src.filter(func(b): return b.alive())
+
+func fallen(side: int) -> Array:
+	var src: Array = party if side == 0 else enemies
+	return src.filter(func(b): return not b.alive())
 
 func side_list(side: int) -> Array:
 	return party if side == 0 else enemies
@@ -114,8 +134,7 @@ func _ally_action(b, plan: String, commands: Dictionary) -> Dictionary:
 			return {"kind": "idle", "skill": "", "targets": [], "why": "disobey"}
 		"defend":
 			return {"kind": "defend", "skill": "", "targets": [], "why": "disobey"}
-	var foes := living(1)
-	return {"kind": "attack", "skill": "", "targets": [rng.pick(foes)], "why": "disobey"}
+	return {"kind": "attack", "skill": "", "targets": [rng.pick(living(1))], "why": "disobey"}
 
 func _resolve_command(b, c: Dictionary) -> Dictionary:
 	var kind: String = c.get("kind", "attack")
@@ -124,27 +143,40 @@ func _resolve_command(b, c: Dictionary) -> Dictionary:
 		if sk.is_empty():
 			kind = "attack"
 		else:
-			var foes := living(1)
-			var friends := living(0)
 			var tgt := []
 			match sk.get("target", "one_enemy"):
-				"all_enemies":
-					tgt = foes
-				"all_allies":
-					tgt = friends
-				"self":
-					tgt = [b]
-				_:
+				"one_enemy", "one_ally":
 					var lst: Array = side_list(int(c.get("target_side", 1)))
 					var ts := int(c.get("target_slot", 0))
 					tgt = [lst[ts]] if ts < lst.size() else []
+				_:
+					tgt = targets_for(b, sk)
 			return {"kind": "skill", "skill": sk["id"], "targets": tgt}
 	if kind == "defend":
 		return {"kind": "defend", "skill": "", "targets": []}
 	var ts2 := int(c.get("target_slot", 0))
 	return {"kind": "attack", "skill": "", "targets": [enemies[ts2]] if ts2 < enemies.size() else []}
 
-func _priority(b, a: Dictionary) -> int:
+## Default target list for a move (AI and multi-target commands).
+func targets_for(b, sk: Dictionary) -> Array:
+	var foes := living(1 - b.side)
+	var friends := living(b.side)
+	var reviving := E.has_effect(sk, "revive")
+	match sk.get("target", "one_enemy"):
+		"all_enemies", "random_enemies":
+			return foes
+		"all_allies":
+			return side_list(b.side).duplicate() if reviving else friends
+		"self", "none":
+			return [b]
+		"anyone":
+			return [rng.pick(foes + friends)]
+		"one_ally":
+			if reviving and not fallen(b.side).is_empty():
+				return [fallen(b.side)[0]]
+	return AI.pick_skill_targets(b, sk, foes, friends, rng)
+
+func _priority(_b, a: Dictionary) -> int:
 	if a["kind"] == "defend":
 		return 1536
 	if a["kind"] == "skill":
@@ -152,15 +184,10 @@ func _priority(b, a: Dictionary) -> int:
 	return 0
 
 func _run_actions(actions: Array) -> void:
-	# Guards take effect before anyone moves.
 	for pair in actions:
-		var b = pair[0]
-		var a: Dictionary = pair[1]
-		b.guard = ""
-		if a["kind"] == "defend":
-			b.guard = "defend"
-		elif a["kind"] == "skill" and db.skills[a["skill"]].get("kind", "") == "guard":
-			b.guard = String(db.skills[a["skill"]].get("guard", "dodge"))
+		pair[0].guard = ""
+		if pair[1]["kind"] == "defend":
+			pair[0].guard = "defend"
 	var order := []
 	for pair in actions:
 		var score: int = F.speed_score(pair[0].b_agl, rng) + _priority(pair[0], pair[1])
@@ -189,6 +216,25 @@ func _act(b, a: Dictionary) -> void:
 			b.sleep_turns += 1
 			_msg("%s is fast asleep." % b.name)
 			return
+	if b.fx.has("stun"):
+		b.fx.erase("stun")
+		_msg("%s is stunned and can't move!" % b.name)
+		return
+	if b.fx.has("paralyze"):
+		if rng.rand(4) == 0:
+			b.fx.erase("paralyze")
+			_msg("%s can move again!" % b.name)
+		else:
+			_msg("%s is paralyzed!" % b.name)
+			return
+	if b.fx.has("curse") and rng.rand(4) == 0:
+		_msg("%s is frozen by a curse!" % b.name)
+		return
+	if b.fx.has("mana_leak") and b.mp > 0:
+		var leak := maxi(1, b.max_mp / 10)
+		b.mp = maxi(0, b.mp - leak)
+		_msg("Mana leaks from %s!" % b.name)
+		_mp(b)
 	if b.confused:
 		if rng.rand(4) == 0:
 			b.confused = false
@@ -208,28 +254,26 @@ func _act(b, a: Dictionary) -> void:
 			if t == null:
 				return
 			_msg("%s attacks!" % b.name)
-			_strike(b, t, 1, 1)
+			_attack(b, t, 1, 1, {})
 		"skill":
-			_use_skill(b, db.skills[a["skill"]], a["targets"])
+			use_move(b, db.skills[a["skill"]], a["targets"])
 
 func _confused_action(b) -> Dictionary:
 	var r: int = rng.rand(4)
 	if r < 2:
-		var mates := living(b.side)
 		_msg("%s is confused!" % b.name)
-		return {"kind": "attack", "skill": "", "targets": [rng.pick(mates)]}
+		return {"kind": "attack", "skill": "", "targets": [rng.pick(living(b.side))]}
 	if r == 2:
 		return {"kind": "attack", "skill": "", "targets": [rng.pick(living(1 - b.side))]}
 	var choices := ["attack"]
 	for sid in b.skills:
-		if int(db.skills[sid].get("mp", 0)) <= b.mp:
+		var sk: Dictionary = db.skills.get(sid, {})
+		if AI.usable_in_battle(sk) and int(sk.get("mp", 0)) <= b.mp:
 			choices.append(sid)
 	var pick: String = rng.pick(choices)
 	if pick == "attack":
 		return {"kind": "attack", "skill": "", "targets": [rng.pick(living(1 - b.side))]}
-	var sk: Dictionary = db.skills[pick]
-	return {"kind": "skill", "skill": pick,
-			"targets": AI.pick_skill_targets(b, sk, living(1 - b.side), living(b.side), rng)}
+	return {"kind": "skill", "skill": pick, "targets": targets_for(b, db.skills[pick])}
 
 func _retarget(b, targets: Array, side: int):
 	if not targets.is_empty() and targets[0] != null and targets[0].alive():
@@ -237,146 +281,629 @@ func _retarget(b, targets: Array, side: int):
 	var lst := living(side)
 	return null if lst.is_empty() else rng.pick(lst)
 
-## One physical hit. at_num/at_den scale the attacker's ATK (TwinJab 3/4 etc.).
-func _strike(a, t, at_num: int, at_den: int) -> void:
-	if t.guard == "dodge" and rng.rand(2) == 0:
+## Cover / Guardian / Taunt: a protector on the target's side takes single hits.
+func _redirect(attacker, t):
+	if t.side == attacker.side:
+		return t
+	for d in living(t.side):
+		if d != t and (d.fx.has("guardian") or (d.fx.has("taunt") and rng.rand(2) == 0)):
+			_msg("%s draws the attack!" % d.name)
+			return d
+	if t.fx.has("covered"):
+		var protector = t.fx.get("covered_by")
+		if protector != null and protector.alive() and protector != t:
+			_msg("%s covers %s!" % [protector.name, t.name])
+			return protector
+	return t
+
+# --- Physical hits ------------------------------------------------------------------------
+
+## One physical hit. at_num/at_den scale ATK. sk = the move (empty for a plain attack).
+## Returns damage dealt (0 = miss or blocked).
+func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 100) -> int:
+	t = _redirect(a, t)
+	if t.fx.has("reflect_phys") and t != a:
+		_msg("%s's mirror bounces the attack!" % t.name)
+		t = a
+	if a.fx.has("blind") and rng.rand(256) < 160:
+		_msg("%s can't see and misses!" % a.name)
+		return 0
+	if t.fx.has("evasion") and rng.rand(2) == 0:
 		_msg("%s nimbly dodged!" % t.name)
-		return
-	if rng.chance256(F.dodge_chance(t.b_agl)):
-		_msg("%s dodged the attack!" % t.name)
-		return
+		return 0
 	var at: int = a.b_atk * at_num / at_den
+	var df: int = t.b_def
+	var pierce := E.get_effect(sk, "pierce")
+	if not pierce.is_empty():
+		df = df * (100 - int(pierce.get("value", 50))) / 100
 	var dmg := 0
-	if F.crit_roll(a.crit_type, rng):
+	var com := E.get_effect(sk, "crit_or_miss")
+	if not com.is_empty():
+		if rng.rand(100) < int(com.get("value", 50)):
+			_msg("A critical hit!")
+			dmg = F.crit_damage(at, rng)
+		else:
+			_msg("It missed!")
+			return 0
+	elif rng.chance256(F.dodge_chance(t.b_agl)):
+		_msg("%s dodged the attack!" % t.name)
+		return 0
+	elif F.crit_roll(a.crit_type, rng):
 		_msg("A critical hit!")
 		dmg = F.crit_damage(at, rng)
 	else:
-		dmg = F.normal_damage(at, t.b_def, rng)
+		dmg = F.normal_damage(at, df, rng)
 		if a.charged:
 			dmg = F.charged_damage(dmg, rng)
 	a.charged = false
+	if not sk.is_empty():
+		dmg = _apply_move_modifiers(a, t, sk, dmg)
+	dmg = dmg * scale_pct / 100
 	if t.guard == "defend":
 		dmg /= 2
 	dmg = F.slot_scale(dmg, a.side, a.slot)
-	_damage(t, dmg)
+	return _damage(t, dmg, a, "physical")
 
-func _damage(t, dmg: int) -> void:
+func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
+	var el: String = sk.get("element", "none")
+	if el != "none" and sk.get("type", "") == "physical":
+		dmg = F.resist_scale(dmg, 3, t.res(el))
+	var sl := E.get_effect(sk, "slayer")
+	if not sl.is_empty() and t.family == String(sl.get("value", "")):
+		dmg = dmg * 3 / 2
+	if E.has_effect(sk, "punish_buffs") and _is_buffed(t):
+		_msg("It shatters %s's defenses!" % t.name)
+		dmg *= 2
+		_strip_buffs(t)
+	if synergy[a.side]:
+		synergy[a.side] = false
+		_msg("Synergy boost!")
+		dmg = dmg * 3 / 2
+	return dmg
+
+func _is_buffed(t) -> bool:
+	return t.b_atk > t.atk or t.b_def > t.def or t.b_agl > t.agl or t.charged \
+		or t.fx.has("reflect_magic") or t.fx.has("reflect_breath") or t.fx.has("reflect_phys") \
+		or t.fx.has("invincible") or t.guard == "defend"
+
+func _strip_buffs(t) -> void:
+	t.b_atk = mini(t.b_atk, t.atk)
+	t.b_def = mini(t.b_def, t.def)
+	t.b_agl = mini(t.b_agl, t.agl)
+	t.charged = false
+	for k in ["reflect_magic", "reflect_breath", "reflect_phys", "invincible", "evasion", "regen_guard",
+			"mana_shield", "resist_magic", "resist_breath", "echo"]:
+		t.fx.erase(k)
+
+## Apply damage with shields and on-damage passives. Returns damage dealt.
+func _damage(t, dmg: int, source = null, kind: String = "") -> int:
+	if t.fx.has("invincible"):
+		_msg("%s is unharmed!" % t.name)
+		return 0
+	if t.fx.has("mana_shield") and dmg > 0 and t.mp > 0:
+		var absorbed := mini(t.mp, dmg)
+		t.mp -= absorbed
+		dmg -= absorbed
+		_msg("%s's mana shield absorbs %d!" % [t.name, absorbed])
+		_mp(t)
 	var dealt: int = t.take_damage(dmg)
 	if dealt <= 0:
 		_msg("%s takes no damage." % t.name)
-		return
+		return 0
 	events.append({"t": "hit", "side": t.side, "slot": t.slot})
 	_msg("%s takes %d damage." % [t.name, dealt])
+	if t.alive() and kind == "physical" and t.fx.has("regen_guard"):
+		var h: int = t.heal(dealt / 2)
+		if h > 0:
+			_msg("RegenGuard restores %d HP to %s." % [h, t.name])
+	if t.alive() and t.fx.has("second_wind") and t.hp * 10 < t.max_hp:
+		t.fx.erase("second_wind")
+		t.heal(t.max_hp / 4)
+		_msg("%s catches a second wind!" % t.name)
 	_hp(t)
 	if not t.alive():
-		_msg("%s is defeated!" % t.name)
-		events.append({"t": "faint", "side": t.side, "slot": t.slot})
+		_faint(t, source)
+	return dealt
 
-func _use_skill(b, sk: Dictionary, targets: Array) -> void:
-	var cost := int(sk.get("mp", 0))
+func _faint(t, source) -> void:
+	_msg("%s is defeated!" % t.name)
+	events.append({"t": "faint", "side": t.side, "slot": t.slot})
+	var cursed: bool = t.fx.has("final_curse")
+	t.fx.clear()
+	if cursed and source != null and source != t and source.alive():
+		var pick: String = rng.pick(["debuff_def", "seal_magic", "debuff_agl"])
+		_msg("%s's final curse strikes %s!" % [t.name, source.name])
+		_apply_target_effect(t, source, {"id": pick, "value": 4, "chance": 100}, {})
+
+# --- Moves --------------------------------------------------------------------------------
+
+func use_move(b, sk: Dictionary, targets: Array, free: bool = false) -> void:
+	var cost := 0 if free else int(sk.get("mp", 0))
+	var type: String = sk.get("type", "magic")
 	if cost > b.mp:
 		_msg("%s tried %s, but lacks MP!" % [b.name, sk["name"]])
+		return
+	if not AI.usable_in_battle(sk):
+		_msg("%s tried %s, but it does nothing here." % [b.name, sk["name"]])
+		return
+	if type == "magic" and (b.fx.has("seal_magic") or field.has("fog")):
+		_msg("%s tries %s, but the magic is sealed!" % [b.name, sk["name"]])
+		return
+	if type == "breath" and b.fx.has("seal_breath"):
+		_msg("%s tries %s, but can't breathe it out!" % [b.name, sk["name"]])
+		return
+	if field.has("gravity") and (sk.get("element", "") == "wind" or sk.get("airborne", false)):
+		_msg("Gravity pins %s down. %s fails!" % [b.name, sk["name"]])
 		return
 	b.mp -= cost
 	if cost > 0:
 		_mp(b)
-	var kind: String = sk.get("kind", "")
-	var verb := "breathes" if int(sk.get("dmg_type", 0)) == 2 else "uses"
-	_msg("%s %s %s!" % [b.name, verb, sk["name"]])
+	_msg("%s %s %s!" % [b.name, "breathes" if type == "breath" else "uses", sk["name"]])
+	var live_targets: Array = targets.filter(func(t): return t != null)
 	if sk.get("anim", "") != "":
 		var spots := []
-		for t in targets:
-			if t != null and t.alive():
+		for t in live_targets:
+			if t.alive() or E.has_effect(sk, "revive"):
 				spots.append([t.side, t.slot])
-		events.append({"t": "anim", "id": sk["anim"], "targets": spots})
-	var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [0, 0]))
-	match kind:
-		"damage":
-			for t in targets:
-				if not t.alive():
-					continue
-				var d := F.skill_roll(int(power[0]), int(power[1]), rng)
-				d = F.resist_scale(d, int(sk.get("dmg_type", 1)), t.res(sk.get("element", "")))
-				if t.guard == "defend":
-					d /= 2
-				if d <= 0:
-					_msg("%s is unaffected!" % t.name)
-				else:
-					_damage(t, d)
-		"heal":
-			for t in targets:
-				if not t.alive():
-					continue
-				var h: int = t.heal(F.skill_roll(int(power[0]), int(power[1]), rng))
-				_msg("%s recovers %d HP." % [t.name, h])
-				_hp(t)
-		"status":
-			var st: String = sk.get("status", "")
-			for t in targets:
-				if not t.alive():
-					continue
-				if rng.chance256(F.status_chance(sk.get("acc", "b"), t.res(sk.get("element", "")))):
-					_apply_status(t, st)
-				else:
-					_msg("%s resisted!" % t.name)
-		"buff":
-			for t in targets:
-				if not t.alive():
-					continue
-				if sk.get("stat", "def") == "def":
-					t.b_def = F.def_up(t.b_def, t.def, t.side == 0)
-					_msg("%s's defense rose!" % t.name)
-				else:
-					t.b_agl = F.agl_up(t.b_agl, t.agl)
-					_msg("%s's agility rose!" % t.name)
-		"debuff":
-			for t in targets:
-				if not t.alive():
-					continue
-				if rng.chance256(F.status_chance(sk.get("acc", "a"), t.res(sk.get("element", "")))):
-					t.b_def = F.stat_down(t.b_def)
-					_msg("%s's defense fell!" % t.name)
-				else:
-					_msg("%s resisted!" % t.name)
-		"strike":
-			var hits := int(sk.get("hits", 1))
-			var m: Array = sk.get("mult", [1, 1])
-			for i in hits:
-				var t = rng.pick(living(1 - b.side)) if sk.get("random_targets", false) \
-					else _retarget(b, targets, 1 - b.side)
+		if not spots.is_empty():
+			events.append({"t": "anim", "id": sk["anim"], "targets": spots})
+
+	# Effects on the user / the whole battle happen once.
+	for e in sk.get("effects", []):
+		var scope: String = E.info(e.get("id", "")).get("scope", "")
+		if scope == "self":
+			if not _apply_self_effect(b, sk, e):
+				return   # e.g. random_move replaced this move
+		elif scope == "field":
+			_apply_field_effect(b, e)
+	if not b.alive():
+		return
+
+	var repeats := 1
+	if type == "magic" and b.fx.has("echo") and E.deals_damage(sk):
+		b.fx.erase("echo")
+		repeats = 2
+	for rep in repeats:
+		if rep == 1:
+			_msg("%s's spell echoes!" % b.name)
+		_move_on_targets(b, sk, live_targets, 50 if rep == 1 else 100)
+
+func _move_on_targets(b, sk: Dictionary, targets: Array, scale_pct: int) -> void:
+	var damaging := E.deals_damage(sk)
+	var type: String = sk.get("type", "magic")
+	var decay := E.get_effect(sk, "decay")
+	var scale := scale_pct
+	var list := targets
+	var tgt_kind: String = sk.get("target", "")
+	if tgt_kind == "random_enemies":
+		list = []
+		for i in maxi(1, int(sk.get("hits", 4))):
+			list.append(null)   # picked per hit
+	for raw in list:
+		var t = raw
+		if t == null:
+			t = rng.pick(living(1 - b.side))
+			if t == null:
+				break
+		if not t.alive() and not E.has_effect(sk, "revive"):
+			if damaging and tgt_kind == "one_enemy":
+				t = _retarget(b, [], 1 - b.side)
 				if t == null:
 					break
-				_strike(b, t, int(m[0]), int(m[1]))
-		"charge":
-			b.charged = true
-			_msg("%s is gathering power!" % b.name)
-		"guard":
-			_msg("%s gets ready to dodge." % b.name)
+			else:
+				continue
+		var dealt := 0
+		if damaging:
+			if type == "physical":
+				var hits := 1 if tgt_kind == "random_enemies" else maxi(1, int(sk.get("hits", 1)))
+				var m: Array = sk.get("mult", [1, 1])
+				for h in hits:
+					if not t.alive():
+						if tgt_kind == "one_enemy":
+							t = _retarget(b, [], 1 - b.side)
+						if t == null or not t.alive():
+							break
+					dealt += _attack(b, t, int(m[0]), maxi(1, int(m[1])), sk, scale)
+			else:
+				var tt = _redirect(b, t) if tgt_kind == "one_enemy" else t
+				tt = _reflect_spell(b, tt, type)
+				dealt = _spell_damage(b, tt, sk, scale)
+				t = tt
+			if dealt > 0:
+				_hit_riders(b, t, sk, dealt)
+		if t == null:
+			break
+		for e in sk.get("effects", []):
+			var eid: String = e.get("id", "")
+			if E.info(eid).get("scope", "") == "target":
+				if t.alive() or eid == "revive":
+					_apply_target_effect(b, t, e, sk)
+			elif eid == "stun_if_faster" and t.alive() and dealt > 0:
+				if b.b_agl > t.b_agl and rng.rand(100) < int(e.get("chance", 70)):
+					t.fx["stun"] = 1
+					_msg("%s is stunned!" % t.name)
+		if not decay.is_empty():
+			scale = scale * int(decay.get("value", 70)) / 100
+		if not b.alive() or over:
+			break
 
-func _apply_status(t, st: String) -> void:
-	match st:
+func _reflect_spell(b, t, type: String):
+	if t == b or t.side == b.side:
+		return t
+	if type == "magic" and t.fx.has("reflect_magic"):
+		_msg("%s's wall reflects the spell!" % t.name)
+		return b
+	if type == "breath" and t.fx.has("reflect_breath"):
+		_msg("%s's wind turns the breath back!" % t.name)
+		return b
+	return t
+
+func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
+	var d := 0
+	var fixed := E.get_effect(sk, "fixed_level")
+	var pct := E.get_effect(sk, "hp_percent")
+	if not fixed.is_empty():
+		d = b.level * int(fixed.get("value", 3))
+	elif not pct.is_empty():
+		d = maxi(1, t.hp * int(pct.get("value", 10)) / 100)
+	else:
+		var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [0, 0]))
+		d = F.skill_roll(int(power[0]), int(power[1]), rng)
+		var el: String = sk.get("element", "none")
+		d = F.resist_scale(d, E.dmg_table_type(sk), t.res(el) if el != "none" else 0)
+		if sk.get("type", "") == "magic" and t.fx.has("resist_magic"):
+			d /= 2
+		if sk.get("type", "") == "breath" and t.fx.has("resist_breath"):
+			d /= 2
+		d = _apply_move_modifiers(b, t, sk, d)
+	d = d * scale_pct / 100
+	if t.guard == "defend":
+		d /= 2
+	if d <= 0:
+		_msg("%s is unaffected!" % t.name)
+		return 0
+	return _damage(t, d, b, sk.get("type", ""))
+
+func _num(e: Dictionary, fallback: int) -> int:
+	var v = e.get("value", fallback)
+	return int(v) if typeof(v) != TYPE_STRING else fallback
+
+func _hit_riders(b, t, sk: Dictionary, dealt: int) -> void:
+	for e in sk.get("effects", []):
+		var v := _num(e, 0)
+		match e.get("id", ""):
+			"drain_hp":
+				var h: int = b.heal(mini(200, maxi(1, dealt * v / 100)))
+				if h > 0:
+					_msg("%s drains %d HP." % [b.name, h])
+					_hp(b)
+			"steal_mp_hit":
+				var stolen := mini(t.mp, maxi(1, dealt * v / 100))
+				if stolen > 0:
+					t.mp -= stolen
+					b.mp = mini(b.max_mp, b.mp + stolen)
+					_msg("%s steals %d MP!" % [b.name, stolen])
+					_mp(t)
+					_mp(b)
+			"party_heal":
+				var mates := living(b.side)
+				if not mates.is_empty():
+					var each := maxi(1, dealt * v / 100 / mates.size())
+					for m in mates:
+						m.heal(each)
+						_hp(m)
+					_msg("The party heals %d HP each!" % each)
+			"recoil":
+				if b.alive():
+					_msg("%s is hurt by the recoil." % b.name)
+					_damage(b, maxi(1, dealt * v / 100), null, "")
+
+func _apply_self_effect(b, sk: Dictionary, e: Dictionary) -> bool:
+	var v := _num(e, 1)
+	match e.get("id", ""):
+		"guardian":
+			b.fx["guardian"] = v + 1
+			_msg("%s stands guard over the party!" % b.name)
+		"taunt":
+			b.fx["taunt"] = v + 1
+			_msg("%s draws the enemy's attention!" % b.name)
+		"sacrifice_nuke":
+			_msg("%s gives everything in a final blast!" % b.name)
+			var power := maxi(b.max_hp * 2, b.b_atk * 2)
+			b.take_damage(b.hp)
+			_hp(b)
+			_faint(b, null)
+			for f in living(1 - b.side):
+				_damage(f, F.resist_scale(power, 1, f.res("blast")), null, "")
+		"sacrifice_revive":
+			_msg("%s offers its life for its friends!" % b.name)
+			b.take_damage(b.hp)
+			_hp(b)
+			_faint(b, null)
+			for m in side_list(b.side):
+				if m != b:
+					if not m.alive():
+						m.reset_battle_stats()
+						events.append({"t": "revive", "side": m.side, "slot": m.slot})
+					m.hp = m.max_hp
+					_hp(m)
+			_msg("The party is restored!")
+		"sacrifice_heal":
+			_msg("%s pours out its life force!" % b.name)
+			b.take_damage(b.hp)
+			_hp(b)
+			_faint(b, null)
+			for m in living(b.side):
+				m.hp = m.max_hp
+				_hp(m)
+		"random_move":
+			var pool := []
+			for sid in db.skills:
+				var other: Dictionary = db.skills[sid]
+				if sid != sk["id"] and AI.usable_in_battle(other) and not E.has_effect(other, "random_move") \
+						and not E.has_effect(other, "sacrifice_nuke") and not E.has_effect(other, "sacrifice_revive") \
+						and not E.has_effect(other, "sacrifice_heal"):
+					pool.append(sid)
+			if not pool.is_empty():
+				var pick: Dictionary = db.skills[rng.pick(pool)]
+				_msg("...and it becomes %s!" % pick["name"])
+				use_move(b, pick, targets_for(b, pick), true)
+			return false
+		"summon":
+			var down := fallen(b.side)
+			if not down.is_empty() and rng.rand(100) < int(e.get("chance", 50)):
+				var m = down[0]
+				m.reset_battle_stats()
+				m.hp = m.max_hp / 2
+				events.append({"t": "revive", "side": m.side, "slot": m.slot})
+				_hp(m)
+				_msg("%s answers the call!" % m.name)
+			else:
+				_msg("But no one came!")
+	return true
+
+func _apply_field_effect(b, e: Dictionary) -> void:
+	var v := _num(e, 3)
+	match e.get("id", ""):
+		"gravity":
+			field["gravity"] = v
+			_msg("Gravity grows heavy!")
+		"fog":
+			field["fog"] = v
+			_msg("A thick fog rolls in. Magic is sealed!")
+		"synergy":
+			synergy[b.side] = true
+			_msg("%s's side is in sync!" % b.name)
+		"void":
+			field.clear()
+			synergy = [false, false]
+			for m in living(0) + living(1):
+				_strip_buffs(m)
+			_msg("A void wave washes every effect away!")
+
+func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
+	var id: String = e.get("id", "")
+	var d := E.info(id)
+	var raw = e.get("value", d.get("def_value", 0))
+	var v := int(raw) if typeof(raw) != TYPE_STRING else 0
+	# Hostile ailments roll against resistance.
+	if d.get("group", "") in ["Status", "Debuff"] and d.get("chance", false):
+		var res_key: String = d.get("res", "")
+		var res: int = t.res(res_key) if res_key != "" else 0
+		if not E.status_roll(int(e.get("chance", 100)), res, rng):
+			_msg("%s resisted!" % t.name)
+			return
+	match id:
 		"sleep":
 			if t.sleep_turns == 0:
 				t.sleep_turns = 1
 				_msg("%s fell asleep!" % t.name)
-			else:
-				_msg("%s is already asleep." % t.name)
 		"confuse":
 			t.confused = true
 			_msg("%s became confused!" % t.name)
-		"poison":
-			if t.poison == 0:
-				t.poison = 1
-				_msg("%s was poisoned!" % t.name)
+		"poison", "deadly_poison":
+			var lvl := 2 if id == "deadly_poison" else 1
+			if t.poison < lvl:
+				t.poison = lvl
+				_msg("%s was %s!" % [t.name, "badly poisoned" if lvl == 2 else "poisoned"])
+		"paralyze":
+			t.fx["paralyze"] = 1
+			_msg("%s is paralyzed!" % t.name)
+		"stun":
+			t.fx["stun"] = 1
+			_msg("%s is stunned!" % t.name)
+		"blind", "seal_magic", "seal_breath", "curse", "mana_leak":
+			t.fx[id] = maxi(1, v) + 1
+			var words := {"blind": "is blinded", "seal_magic": "can't cast magic", "seal_breath": "can't use breath",
+				"curse": "is cursed", "mana_leak": "is leaking mana"}
+			_msg("%s %s!" % [t.name, words[id]])
+		"random_status":
+			var pick: String = rng.pick(["sleep", "confuse", "poison", "paralyze", "blind", "curse"])
+			_apply_target_effect(b, t, {"id": pick, "value": 4, "chance": 100}, sk)
+		"instant_death":
+			_msg("%s is struck down!" % t.name)
+			_damage(t, t.hp, b, "")
+		"heal":
+			var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [20, 5]))
+			var h: int = t.heal(F.skill_roll(int(power[0]), int(power[1]), rng) + b.intel / 16)
+			_msg("%s recovers %d HP." % [t.name, h])
+			_hp(t)
+		"heal_full":
+			var h2: int = t.heal(t.max_hp)
+			_msg("%s recovers %d HP." % [t.name, h2])
+			_hp(t)
+		"revive":
+			if t.alive():
+				return
+			if rng.rand(100) >= int(e.get("chance", 100)):
+				_msg("%s didn't wake..." % t.name)
+				return
+			t.reset_battle_stats()
+			t.hp = maxi(1, t.max_hp * maxi(1, v) / 100)
+			events.append({"t": "revive", "side": t.side, "slot": t.slot})
+			_msg("%s is revived!" % t.name)
+			_hp(t)
+		"cure":
+			if _cure(t, String(raw)):
+				_msg("%s is cured!" % t.name)
+		"cure_all":
+			var any := false
+			for s in E.AILMENTS:
+				any = _cure(t, s) or any
+			if any:
+				_msg("%s is cured of all ailments!" % t.name)
+		"mp_restore":
+			t.mp = mini(t.max_mp, t.mp + v)
+			_msg("%s's MP is restored." % t.name)
+			_mp(t)
+		"mp_gift":
+			var cost: int = maxi(1, b.hp * v / 100)
+			if b.hp > cost:
+				b.hp -= cost
+				var gift: int = maxi(1, t.max_mp / 5)
+				t.mp = mini(t.max_mp, t.mp + gift)
+				_msg("%s gives %d HP to restore %d MP!" % [b.name, cost, gift])
+				_hp(b)
+				_mp(t)
+		"equalize_hp":
+			var mates := living(t.side)
+			if mates.is_empty() or t != mates[0]:
+				return   # all_allies reaches each ally; share only once
+			var total := 0
+			for m in mates:
+				total += m.hp
+			var avg: int = total / mates.size()
+			for m in mates:
+				m.hp = mini(m.max_hp, avg)
+				_hp(m)
+			_msg("Life force is shared: %d HP each." % avg)
+		"buff_atk":
+			t.b_atk = mini(t.b_atk + t.atk / 2, t.atk * 2)
+			_msg("%s's attack rose!" % t.name)
+		"buff_def":
+			t.b_def = F.def_up(t.b_def, t.def, t.side == 0)
+			_msg("%s's defense rose!" % t.name)
+		"buff_agl":
+			t.b_agl = F.agl_up(t.b_agl, t.agl)
+			_msg("%s's agility rose!" % t.name)
+		"evasion", "reflect_magic", "reflect_breath", "reflect_phys", "resist_magic", "resist_breath", \
+				"regen_guard", "mana_shield":
+			t.fx[id] = maxi(1, v) + 1
+			var words2 := {"evasion": "moves like the wind", "reflect_magic": "is shielded from magic",
+				"reflect_breath": "is shielded from breath", "reflect_phys": "is shielded by a mirror",
+				"resist_magic": "resists magic", "resist_breath": "resists breath",
+				"regen_guard": "gains RegenGuard", "mana_shield": "raises a mana shield"}
+			_msg("%s %s!" % [t.name, words2[id]])
+		"invincible":
+			t.fx["invincible"] = 1
+			_msg("%s turns to iron!" % t.name)
+		"echo":
+			t.fx["echo"] = 1
+			_msg("%s's next spell will echo!" % t.name)
+		"charge":
+			t.charged = true
+			_msg("%s is gathering power!" % t.name)
+		"debuff_atk":
+			t.b_atk = F.stat_down(t.b_atk)
+			_msg("%s's attack fell!" % t.name)
+		"debuff_def":
+			t.b_def = F.stat_down(t.b_def)
+			_msg("%s's defense fell!" % t.name)
+		"debuff_agl":
+			t.b_agl = F.stat_down(t.b_agl)
+			_msg("%s's agility fell!" % t.name)
+		"debuff_all":
+			t.b_atk = F.stat_down(t.b_atk)
+			t.b_def = F.stat_down(t.b_def)
+			t.b_agl = F.stat_down(t.b_agl)
+			_msg("%s is weakened all over!" % t.name)
+		"dispel":
+			_strip_buffs(t)
+			_msg("%s's buffs vanished!" % t.name)
+		"mp_drain", "mp_steal":
+			var amt: int = mini(t.mp, v + rng.rand(maxi(1, v / 2)))
+			t.mp -= amt
+			_mp(t)
+			if id == "mp_steal":
+				b.mp = mini(b.max_mp, b.mp + amt)
+				_mp(b)
+				_msg("%s steals %d MP!" % [b.name, amt])
 			else:
-				_msg("%s is already poisoned." % t.name)
+				_msg("%s loses %d MP!" % [t.name, amt])
+		"steal_atk":
+			var taken: int = t.b_atk - F.stat_down(t.b_atk)
+			t.b_atk -= taken
+			b.b_atk = mini(b.b_atk + taken, b.atk * 2)
+			_msg("%s saps %s's strength!" % [b.name, t.name])
+		"contagion":
+			var moved := false
+			if b.poison > 0 and t.poison == 0:
+				t.poison = b.poison
+				b.poison = 0
+				moved = true
+			for s in ["paralyze", "blind", "seal_magic", "seal_breath", "curse", "mana_leak"]:
+				if b.fx.has(s):
+					t.fx[s] = b.fx[s]
+					b.fx.erase(s)
+					moved = true
+			if b.confused:
+				b.confused = false
+				t.confused = true
+				moved = true
+			_msg(("%s passes its ailments to %s!" % [b.name, t.name]) if moved else "There was nothing to pass on.")
+		"copy_resists":
+			b.resist = t.resist.duplicate()
+			b.family = t.family
+			_msg("%s mimics %s's resistances!" % [b.name, t.name])
+		"cover":
+			if t == b:
+				return
+			t.fx["covered"] = maxi(1, v) + 1
+			t.fx["covered_by"] = b
+			_msg("%s will protect %s!" % [b.name, t.name])
+
+func _cure(t, status: String) -> bool:
+	match status:
+		"sleep":
+			if t.sleep_turns > 0:
+				t.sleep_turns = 0
+				return true
+		"confuse":
+			if t.confused:
+				t.confused = false
+				return true
+		"poison":
+			if t.poison > 0:
+				t.poison = 0
+				return true
+		_:
+			if t.fx.has(status):
+				t.fx.erase(status)
+				return true
+	return false
 
 func _end_of_turn() -> void:
 	for b in party + enemies:
 		b.guard = ""
-		if b.alive() and b.poison > 0:
-			_msg("%s is hurt by poison." % b.name)
+		if not b.alive():
+			continue
+		if b.poison > 0:
+			_msg("%s is hurt by %s." % [b.name, "deadly poison" if b.poison == 2 else "poison"])
 			_damage(b, F.poison_damage(b.max_hp, b.poison == 2, rng))
+		for k in TIMED:
+			if b.fx.has(k) and typeof(b.fx[k]) == TYPE_INT:
+				b.fx[k] -= 1
+				if b.fx[k] <= 0:
+					b.fx.erase(k)
+					if k == "covered":
+						b.fx.erase("covered_by")
+					if TIMED[k] != "" and b.alive():
+						_msg(TIMED[k] % b.name)
+	for k in field.keys():
+		field[k] -= 1
+		if field[k] <= 0:
+			field.erase(k)
+			_msg("The %s fades." % ("gravity" if k == "gravity" else "fog"))
 
 # --- Items --------------------------------------------------------------------------------
 
@@ -440,7 +967,6 @@ func _victory() -> void:
 			_hp(b)
 		P.train(b.personality, plan, b.level)
 	_msg("Each monster earned %d EXP." % total)
-	# The friendliest defeated monster may want to join.
 	var best = null
 	for e in enemies:
 		if best == null or e.fp > best.fp:

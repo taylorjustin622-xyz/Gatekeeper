@@ -1,6 +1,9 @@
 ## Loads all JSON game data. Used by the Data autoload and directly by tests.
 extends RefCounted
 
+const E = preload("res://scripts/core/effects.gd")
+const RESERVED := ["attack", "defend", "run", "item"]
+
 var species: Dictionary = {}
 var skills: Dictionary = {}
 var items: Dictionary = {}
@@ -31,3 +34,51 @@ func _read(path: String) -> Dictionary:
 		push_error("Data: bad JSON in " + path)
 		return {}
 	return parsed
+
+## Checks every reference and rule; returns a list of readable problems (empty = all good).
+## The Studio runs this on save, so broken data never reaches the game.
+func validate() -> Array:
+	var out := []
+	var names := {}
+	for id in skills:
+		var sk: Dictionary = skills[id]
+		var nm := String(sk.get("name", ""))
+		if nm.strip_edges() == "":
+			out.append("Move %s has no name." % id)
+		if id.to_lower() in RESERVED or nm.to_lower() in RESERVED:
+			out.append("Move %s uses a reserved name (Attack/Defend are built in)." % nm)
+		if names.has(nm.to_lower()):
+			out.append("Two moves are named %s." % nm)
+		names[nm.to_lower()] = true
+		if not String(sk.get("type", "")) in E.TYPES:
+			out.append("Move %s has an unknown type '%s'." % [nm, sk.get("type", "")])
+		if not String(sk.get("target", "")) in E.TARGETS:
+			out.append("Move %s has an unknown target '%s'." % [nm, sk.get("target", "")])
+		if not String(sk.get("element", "none")) in E.ELEMENTS:
+			out.append("Move %s has an unknown element '%s'." % [nm, sk.get("element", "")])
+		if sk.get("anim", "") != "" and not anims.has(sk["anim"]):
+			out.append("Move %s points at a missing animation '%s'." % [nm, sk["anim"]])
+		for e in sk.get("effects", []):
+			var eid := String(e.get("id", ""))
+			if E.info(eid).is_empty():
+				out.append("Move %s has an unknown effect '%s'." % [nm, eid])
+			elif eid == "slayer" and not String(e.get("value", "")) in E.FAMILIES:
+				out.append("Move %s: slayer needs a family, not '%s'." % [nm, e.get("value", "")])
+			elif eid == "cure" and not String(e.get("value", "")) in E.AILMENTS:
+				out.append("Move %s: cure needs an ailment, not '%s'." % [nm, e.get("value", "")])
+	for id in species:
+		var sp: Dictionary = species[id]
+		var nm := String(sp.get("name", id))
+		if not FileAccess.file_exists(String(sp.get("sprite", ""))) and not ResourceLoader.exists(String(sp.get("sprite", ""))):
+			out.append("Monster %s is missing its sprite." % nm)
+		if not String(sp.get("family", "")) in E.FAMILIES:
+			out.append("Monster %s has an unknown family '%s'." % [nm, sp.get("family", "")])
+		var sk_list: Array = sp.get("skills", [])
+		if sk_list.size() > 8:
+			out.append("Monster %s knows more than 8 moves." % nm)
+		for sid in sk_list:
+			if String(sid).to_lower() in RESERVED:
+				out.append("Monster %s lists '%s' as a move; it is built in." % [nm, sid])
+			elif not skills.has(sid):
+				out.append("Monster %s knows a missing move '%s'." % [nm, sid])
+	return out

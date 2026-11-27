@@ -3,8 +3,8 @@
   {
    "id": "ember",
    "name": "Ember",
-   "kind": "damage",
-   "dmg_type": 1,
+   "desc": "Small fire spell on one foe.",
+   "type": "magic",
    "element": "fire",
    "target": "one_enemy",
    "mp": 2,
@@ -12,17 +12,14 @@
     8,
     4
    ],
-   "enemy_power": [
-    8,
-    4
-   ],
+   "effects": [],
    "anim": "ember_fx"
   },
   {
    "id": "emberstorm",
    "name": "Emberstorm",
-   "kind": "damage",
-   "dmg_type": 1,
+   "desc": "Fire spell on all foes.",
+   "type": "magic",
    "element": "fire",
    "target": "all_enemies",
    "mp": 6,
@@ -34,13 +31,14 @@
     10,
     5
    ],
+   "effects": [],
    "anim": "emberstorm_fx"
   },
   {
    "id": "spark",
    "name": "Spark",
-   "kind": "damage",
-   "dmg_type": 1,
+   "desc": "Lightning on one foe.",
+   "type": "magic",
    "element": "bolt",
    "target": "one_enemy",
    "mp": 3,
@@ -48,17 +46,14 @@
     10,
     5
    ],
-   "enemy_power": [
-    10,
-    5
-   ],
+   "effects": [],
    "anim": "spark_fx"
   },
   {
    "id": "gale",
    "name": "Gale",
-   "kind": "damage",
-   "dmg_type": 1,
+   "desc": "Cutting wind on all foes.",
+   "type": "magic",
    "element": "wind",
    "target": "all_enemies",
    "mp": 4,
@@ -70,13 +65,14 @@
     6,
     4
    ],
+   "effects": [],
    "anim": "gale_fx"
   },
   {
    "id": "scorch_breath",
    "name": "ScorchBrth",
-   "kind": "damage",
-   "dmg_type": 2,
+   "desc": "Fiery breath on all foes.",
+   "type": "breath",
    "element": "fire",
    "target": "all_enemies",
    "mp": 0,
@@ -84,17 +80,14 @@
     6,
     4
    ],
-   "enemy_power": [
-    6,
-    4
-   ],
+   "effects": [],
    "anim": "scorch_breath_fx"
   },
   {
    "id": "frost_breath",
    "name": "FrostBrth",
-   "kind": "damage",
-   "dmg_type": 2,
+   "desc": "Icy breath on all foes.",
+   "type": "breath",
    "element": "ice",
    "target": "all_enemies",
    "mp": 0,
@@ -102,16 +95,15 @@
     6,
     4
    ],
-   "enemy_power": [
-    6,
-    4
-   ],
+   "effects": [],
    "anim": "frost_breath_fx"
   },
   {
    "id": "mend",
    "name": "Mend",
-   "kind": "heal",
+   "desc": "Heals one ally.",
+   "type": "magic",
+   "element": "none",
    "target": "one_ally",
    "mp": 2,
    "power": [
@@ -122,12 +114,19 @@
     20,
     8
    ],
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
    "anim": "mend_fx"
   },
   {
    "id": "mend_all",
    "name": "MendAll",
-   "kind": "heal",
+   "desc": "Heals the whole party.",
+   "type": "magic",
+   "element": "none",
    "target": "all_allies",
    "mp": 6,
    "power": [
@@ -138,122 +137,759 @@
     14,
     6
    ],
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
    "anim": "mend_all_fx"
   },
   {
    "id": "drowse",
    "name": "Drowse",
-   "kind": "status",
-   "status": "sleep",
-   "element": "sleep",
-   "acc": "b",
+   "desc": "Puts foes to sleep.",
+   "type": "magic",
+   "element": "none",
    "target": "all_enemies",
    "mp": 3,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 85
+    }
+   ],
    "anim": "drowse_fx"
   },
   {
    "id": "muddle",
    "name": "Muddle",
-   "kind": "status",
-   "status": "confuse",
-   "element": "confuse",
-   "acc": "b",
+   "desc": "Confuses one foe.",
+   "type": "magic",
+   "element": "none",
    "target": "one_enemy",
    "mp": 3,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 85
+    }
+   ],
    "anim": "muddle_fx"
   },
   {
    "id": "venom_spore",
    "name": "VenomSpore",
-   "kind": "status",
-   "status": "poison",
-   "element": "poison",
-   "acc": "a",
+   "desc": "Poison spores on all foes.",
+   "type": "breath",
+   "element": "none",
    "target": "all_enemies",
    "mp": 3,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 100
+    }
+   ],
    "anim": "venom_spore_fx"
   },
   {
    "id": "soften",
    "name": "Soften",
-   "kind": "debuff",
-   "stat": "def",
-   "element": "weaken",
-   "acc": "a",
+   "desc": "Lowers all foes' defense.",
+   "type": "magic",
+   "element": "none",
    "target": "all_enemies",
    "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 100
+    }
+   ],
    "anim": "soften_fx"
   },
   {
    "id": "ironhide",
    "name": "Ironhide",
-   "kind": "buff",
-   "stat": "def",
+   "desc": "Raises own defense.",
+   "type": "magic",
+   "element": "none",
    "target": "self",
    "mp": 2,
+   "effects": [
+    {
+     "id": "buff_def"
+    }
+   ],
    "anim": "ironhide_fx"
   },
   {
    "id": "bubble_shield",
    "name": "BubbleWall",
-   "kind": "buff",
-   "stat": "def",
+   "desc": "Raises the party's defense.",
+   "type": "magic",
+   "element": "none",
    "target": "all_allies",
    "mp": 4,
+   "effects": [
+    {
+     "id": "buff_def"
+    }
+   ],
    "anim": "bubble_shield_fx"
   },
   {
    "id": "quicken",
    "name": "Quicken",
-   "kind": "buff",
-   "stat": "agl",
+   "desc": "Raises the party's agility.",
+   "type": "magic",
+   "element": "none",
    "target": "all_allies",
    "mp": 3,
+   "effects": [
+    {
+     "id": "buff_agl"
+    }
+   ],
    "anim": "quicken_fx"
   },
   {
    "id": "twin_jab",
    "name": "TwinJab",
-   "kind": "strike",
-   "hits": 2,
+   "desc": "Two quick hits.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
    "mult": [
     3,
     4
    ],
-   "target": "one_enemy",
-   "mp": 0,
+   "hits": 2,
+   "effects": [],
    "anim": "twin_jab_fx"
   },
   {
    "id": "tailspin",
    "name": "Tailspin",
-   "kind": "strike",
-   "hits": 4,
+   "desc": "Four hits on random foes.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 0,
    "mult": [
     5,
     8
    ],
-   "random_targets": true,
-   "target": "all_enemies",
-   "mp": 0,
+   "hits": 4,
+   "effects": [],
    "anim": "tailspin_fx"
   },
   {
    "id": "charge_up",
    "name": "ChargeUp",
-   "kind": "charge",
+   "desc": "Next hit lands about 2.5x.",
+   "type": "support",
+   "element": "none",
    "target": "self",
    "mp": 0,
+   "effects": [
+    {
+     "id": "charge"
+    }
+   ],
    "anim": "charge_up_fx"
   },
   {
    "id": "sidestep",
    "name": "Sidestep",
-   "kind": "guard",
-   "guard": "dodge",
+   "desc": "Dodges half the hits this turn; acts first.",
+   "type": "special",
+   "element": "none",
    "target": "self",
    "mp": 0,
-   "priority": 1536
+   "priority": 1536,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "blood_whip",
+   "name": "BloodWhip",
+   "desc": "Damage converts to party healing.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    4,
+    5
+   ],
+   "effects": [
+    {
+     "id": "party_heal",
+     "value": 100
+    }
+   ],
+   "anim": "blood_whip_fx"
+  },
+  {
+   "id": "life_tap",
+   "name": "LifeTap",
+   "desc": "Drains 10% of the foe's HP (max 200).",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "hp_percent",
+     "value": 10
+    },
+    {
+     "id": "drain_hp",
+     "value": 100
+    }
+   ],
+   "anim": "life_tap_fx"
+  },
+  {
+   "id": "raven_beak",
+   "name": "RavenBeak",
+   "desc": "Hit, then steal MP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx"
+  },
+  {
+   "id": "sonic_thrust",
+   "name": "SonicThrust",
+   "desc": "Strikes first and pierces half of DEF.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "sonic_thrust_fx"
+  },
+  {
+   "id": "can_opener",
+   "name": "CanOpener",
+   "desc": "Double damage against buffed foes; breaks buffs.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "punish_buffs"
+    }
+   ],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "ghost_strike",
+   "name": "GhostStrike",
+   "desc": "True damage: level x 3.",
+   "type": "special",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "fixed_level",
+     "value": 3
+    }
+   ],
+   "anim": "ghost_strike_fx"
+  },
+  {
+   "id": "mirror_shield",
+   "name": "MirrorShield",
+   "desc": "Reflects physical attacks.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "reflect_phys",
+     "value": 2
+    }
+   ],
+   "anim": "mirror_shield_fx"
+  },
+  {
+   "id": "mp_gift",
+   "name": "MPGift",
+   "desc": "Sacrifice HP to give MP.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_gift",
+     "value": 25
+    }
+   ],
+   "anim": "mp_gift_fx"
+  },
+  {
+   "id": "venom_mist",
+   "name": "VenomMist",
+   "desc": "Badly poisons all foes.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 80
+    }
+   ],
+   "anim": "venom_mist_fx"
+  },
+  {
+   "id": "elemental_ward",
+   "name": "ElementalWard",
+   "desc": "The party resists breath attacks.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "resist_breath",
+     "value": 4
+    }
+   ],
+   "anim": "elemental_ward_fx"
+  },
+  {
+   "id": "graveyard_call",
+   "name": "GraveyardCall",
+   "desc": "Calls a fallen ally back to fight.",
+   "type": "special",
+   "element": "none",
+   "target": "self",
+   "mp": 15,
+   "effects": [
+    {
+     "id": "summon",
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx"
+  },
+  {
+   "id": "sacrifice_play",
+   "name": "SacrificePlay",
+   "desc": "Falls to fully heal the party.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "sacrifice_heal"
+    }
+   ],
+   "anim": "sacrifice_play_fx"
+  },
+  {
+   "id": "rust_breath",
+   "name": "RustBreath",
+   "desc": "Lowers all foes' defense and agility.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 85
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 85
+    }
+   ],
+   "anim": "rust_breath_fx"
+  },
+  {
+   "id": "mana_leak",
+   "name": "ManaLeak",
+   "desc": "The foe loses MP each time it acts.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "mana_leak",
+     "chance": 100,
+     "value": 5
+    }
+   ],
+   "anim": "mana_leak_fx"
+  },
+  {
+   "id": "second_wind",
+   "name": "SecondWind",
+   "desc": "Passive: once per battle, heals 25% when nearly down.",
+   "type": "passive",
+   "element": "none",
+   "target": "none",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "second_wind"
+    }
+   ]
+  },
+  {
+   "id": "mana_shield",
+   "name": "ManaShield",
+   "desc": "Damage is taken from MP first.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "mana_shield",
+     "value": 3
+    }
+   ],
+   "anim": "mana_shield_fx"
+  },
+  {
+   "id": "solar_flare",
+   "name": "SolarFlare",
+   "desc": "Light damage to all foes and may blind.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 10,
+   "power": [
+    36,
+    18
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 60,
+     "value": 4
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "synergy",
+   "name": "Synergy",
+   "desc": "Your side's next attack hits 1.5x.",
+   "type": "support",
+   "element": "none",
+   "target": "none",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "synergy"
+    }
+   ],
+   "anim": "synergy_fx"
+  },
+  {
+   "id": "gravity_well",
+   "name": "GravityWell",
+   "desc": "Grounds wind and airborne moves.",
+   "type": "magic",
+   "element": "none",
+   "target": "none",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "gravity",
+     "value": 3
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "final_curse",
+   "name": "FinalCurse",
+   "desc": "Passive: curses whoever fells it.",
+   "type": "passive",
+   "element": "none",
+   "target": "none",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "final_curse"
+    }
+   ]
+  },
+  {
+   "id": "mimicry",
+   "name": "Mimicry",
+   "desc": "Copies the foe's resistances.",
+   "type": "special",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "copy_resists"
+    }
+   ],
+   "anim": "mimicry_fx"
+  },
+  {
+   "id": "blood_link",
+   "name": "BloodLink",
+   "desc": "Curses the foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 80,
+     "value": 6
+    }
+   ],
+   "anim": "blood_link_fx"
+  },
+  {
+   "id": "flash_step",
+   "name": "FlashStep",
+   "desc": "A weak hit that strikes first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "priority": 1024,
+   "effects": [],
+   "anim": "flash_step_fx"
+  },
+  {
+   "id": "void_wave",
+   "name": "VoidWave",
+   "desc": "Removes every field effect and buff.",
+   "type": "magic",
+   "element": "none",
+   "target": "none",
+   "mp": 15,
+   "effects": [
+    {
+     "id": "void"
+    }
+   ],
+   "anim": "void_wave_fx"
+  },
+  {
+   "id": "contagion",
+   "name": "Contagion",
+   "desc": "Passes your ailments to the foe.",
+   "type": "special",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "contagion"
+    }
+   ],
+   "anim": "contagion_fx"
+  },
+  {
+   "id": "spirit_sap",
+   "name": "SpiritSap",
+   "desc": "Steals the foe's attack power.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_atk",
+     "chance": 80
+    }
+   ],
+   "anim": "spirit_sap_fx"
+  },
+  {
+   "id": "lure",
+   "name": "Lure",
+   "desc": "Draws single-target attacks.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "taunt",
+     "value": 3
+    }
+   ],
+   "anim": "lure_fx"
+  },
+  {
+   "id": "chaos_breath",
+   "name": "ChaosBreath",
+   "desc": "A random ailment on every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 100
+    }
+   ],
+   "anim": "chaos_breath_fx"
+  },
+  {
+   "id": "gamble_slash",
+   "name": "GambleSlash",
+   "desc": "A critical hit or a miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx"
+  },
+  {
+   "id": "echo_chant",
+   "name": "EchoChant",
+   "desc": "The ally's next spell casts twice.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "echo"
+    }
+   ],
+   "anim": "echo_chant_fx"
+  },
+  {
+   "id": "pressure_point",
+   "name": "PressurePoint",
+   "desc": "Stuns the foe if the user is faster.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "stun_if_faster",
+     "chance": 70
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "shatter",
+   "name": "Shatter",
+   "desc": "Breaks buffs; double damage against them.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "punish_buffs"
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "soul_link",
+   "name": "SoulLink",
+   "desc": "The party shares its HP evenly.",
+   "type": "special",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "equalize_hp"
+    }
+   ],
+   "anim": "soul_link_fx"
+  },
+  {
+   "id": "regen_guard",
+   "name": "RegenGuard",
+   "desc": "Heals half of physical damage taken.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "regen_guard",
+     "value": 3
+    }
+   ],
+   "anim": "regen_guard_fx"
   }
  ]
 }

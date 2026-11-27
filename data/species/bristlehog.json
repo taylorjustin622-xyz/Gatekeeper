@@ -25,7 +25,9 @@
  "skills": [
   "twin_jab",
   "ironhide",
-  "charge_up"
+  "charge_up",
+  "can_opener",
+  "pressure_point"
  ],
  "resist": {
   "fire": 0,

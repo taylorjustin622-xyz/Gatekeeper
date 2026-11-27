@@ -25,7 +25,9 @@
  "skills": [
   "mend",
   "drowse",
-  "bubble_shield"
+  "bubble_shield",
+  "soul_link",
+  "regen_guard"
  ],
  "resist": {
   "fire": 0,

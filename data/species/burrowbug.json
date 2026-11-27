@@ -25,7 +25,9 @@
  "skills": [
   "spark",
   "frost_breath",
-  "sidestep"
+  "sidestep",
+  "mirror_shield",
+  "second_wind"
  ],
  "resist": {
   "fire": 0,

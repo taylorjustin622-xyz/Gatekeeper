@@ -25,7 +25,9 @@
  "skills": [
   "gale",
   "quicken",
-  "muddle"
+  "muddle",
+  "flash_step",
+  "gravity_well"
  ],
  "resist": {
   "fire": 0,

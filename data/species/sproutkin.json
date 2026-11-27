@@ -25,7 +25,9 @@
  "skills": [
   "venom_spore",
   "mend_all",
-  "soften"
+  "soften",
+  "venom_mist",
+  "life_tap"
  ],
  "resist": {
   "fire": 0,

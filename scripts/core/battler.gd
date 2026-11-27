@@ -44,6 +44,7 @@ var poison := 0        # 0 none, 1 poison, 2 deadly
 var charged := false
 var guard := ""        # "", "defend", "dodge"
 var fp := 10           # friendship points toward joining
+var fx: Dictionary = {}  # timed battle effects: ailments, shields, reflects, passives...
 var hits_taken := 0
 
 static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
@@ -123,6 +124,7 @@ func reset_battle_stats() -> void:
 	charged = false
 	guard = ""
 	fp = 10
+	fx = {}
 
 func alive() -> bool:
 	return hp > 0

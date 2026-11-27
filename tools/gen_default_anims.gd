@@ -25,6 +25,22 @@ const PLAN := {
 	"twin_jab": ["slash", "plain", 16, "each"],
 	"tailspin": ["slash", "fire", 16, "each"],
 	"charge_up": ["rise", "fire", 16, "each"],
+	"blood_whip": ["slash", "dark", 16, "each"], "life_tap": ["swirl", "dark", 16, "each"],
+	"raven_beak": ["slash", "plain", 16, "each"], "sonic_thrust": ["slash", "wind", 16, "each"],
+	"can_opener": ["burst", "plain", 16, "each"], "ghost_strike": ["sparkle", "dark", 16, "each"],
+	"mirror_shield": ["sparkle", "plain", 16, "each"], "mp_gift": ["rise", "ice", 16, "each"],
+	"venom_mist": ["rain", "dark", 32, "center"], "elemental_ward": ["sparkle", "wind", 16, "each"],
+	"graveyard_call": ["rise", "dark", 16, "each"], "sacrifice_play": ["rise", "heal", 16, "each"],
+	"rust_breath": ["rain", "fire", 32, "center"], "mana_leak": ["rain", "ice", 16, "each"],
+	"mana_shield": ["sparkle", "ice", 16, "each"], "solar_flare": ["burst", "bolt", 32, "center"],
+	"synergy": ["sparkle", "bolt", 16, "each"], "gravity_well": ["swirl", "dark", 32, "center"],
+	"mimicry": ["swirl", "plain", 16, "each"], "blood_link": ["sparkle", "dark", 16, "each"],
+	"flash_step": ["slash", "bolt", 16, "each"], "void_wave": ["swirl", "plain", 32, "center"],
+	"contagion": ["rain", "heal", 16, "each"], "spirit_sap": ["swirl", "fire", 16, "each"],
+	"lure": ["sparkle", "fire", 16, "each"], "chaos_breath": ["swirl", "dark", 32, "center"],
+	"gamble_slash": ["slash", "fire", 16, "each"], "echo_chant": ["sparkle", "wind", 16, "each"],
+	"pressure_point": ["burst", "plain", 16, "each"], "shatter": ["burst", "ice", 16, "each"],
+	"soul_link": ["rise", "heal", 16, "each"], "regen_guard": ["rise", "heal", 16, "each"],
 }
 
 func _init() -> void:

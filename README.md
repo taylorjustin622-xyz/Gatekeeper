@@ -37,12 +37,19 @@ To update later, download the ZIP again and replace the folder.
 - **Playable test battle** (`scenes/battle_test.tscn`): Fight, Plan (Charge, Mixed, Cautious,
   Command), Item (Herb, Jerky, Antidote) and Run, plus recruiting.
 - **Studio** (`scenes/studio.tscn`): the in-game creator tools, built touch-first for a phone.
-  - **Move Creator**: create, copy, delete and edit moves. Which fields show depends on the move's kind,
-    and a live preview shows damage or hit chance at each resistance level. It also lists which
-    monsters know the move, and won't let you delete a move a monster still uses. Saving writes
-    `data/skills.json`, so the next test battle uses your changes.
+  - **Move Creator**: searchable move list. Each move has a type (Physical, Magic, Breath, Support,
+    Special, Passive, Field), a target, an element, MP, and power (or ATK multiplier and hits).
+    On top of that, a list of effects from the **effect library** (`scripts/core/effects.gd`): 70+
+    effects in 11 groups (statuses, restoring, buffs, debuffs, damage riders, protect, sacrifice,
+    special, field, passive, overworld), each with its own chance and value. The live summary shows
+    damage at each resistance level and which monsters know the move. Saving runs the data check
+    first and refuses broken data.
+  - **Animation Maker**: frame-by-frame move animations (16x16 or 32x32), onion skin, per-frame
+    flash and shake, one-tap generators, live preview. Battles play them.
   - Coming next: Monsters, Breeding, Maps, Tiles and Pixel Forge.
-- **Content**: 6 test monsters and 19 skills, defined as JSON in `data/`.
+- **Content**: 6 test monsters and 53 moves, including the 34 original moves from the old Python
+  prototype (BloodWhip, LifeTap, SoulLink, GravityWell...), plus 50 move animations. All of it is
+  JSON in `data/`.
 
 ## Layout
 
