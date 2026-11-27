@@ -61,10 +61,15 @@ To update later, download the ZIP again and replace the folder.
     screen guide (10x9 tiles = one game screen); undo. Things: NPCs (talk, healer, shop, farm,
     breeder, boss), warps, signs, the player start, chests and visible monsters. Map page:
     name, tileset, size and the wild encounter table. **WALK** saves and opens the walk-test.
-  - Coming next: Gates (dungeon generator presets).
+  - **Gate editor**: dungeon presets (tileset tiles, floors, screens per floor, levels per floor,
+    battle chance, boss with dialogue), a weighted monster pool with floor ranges, hand-made
+    10x9 rooms whose exits are detected from their edges, and a floor preview with any seed.
+    Floors are generated: screens joined by a random tree plus loops, hand-made rooms where the
+    exits fit, stairs in the farthest screen, the boss guarding the exit on the last floor.
 - **Walk-test** (`scenes/walk.tscn`): grid walking, ledge hops, warps between maps, signs, NPCs
   (talking across counters, the healer heals), chests, visible monsters, and wild battles in
-  tall grass that return you to the map afterwards. Starter maps: Rootvale and its house.
+  tall grass that return you to the map afterwards. Starter maps: Rootvale and its house; the
+  south exit leads into the Mossy Cave gate (3 floors + boss).
 - **Screen**: 320x576 portrait, integer-scaled. The battle screen is laid out in 160x288 units
   drawn at 2x, so text is chunky and 64px monsters show every pixel.
 - **Content**: 6 test monsters and 53 moves, including the 34 original moves from the old Python
@@ -75,9 +80,9 @@ To update later, download the ZIP again and replace the folder.
 
 ```
 data/            species/*.json, skills.json, items.json, index.json, curves.json,
-                 breeding.json, anims.json, tilesets/*.json, maps/*.json
+                 breeding.json, anims.json, tilesets/*.json, maps/*.json, gates.json
 scripts/core/    pure logic: rng, formulas, battler, personality, ai, battle_engine, effects,
-                 curves, breeding, pixel_forge, tiles, maps, anim
+                 curves, breeding, pixel_forge, tiles, maps, gates, anim
 scripts/studio/  the Studio tools
 scripts/ui/      pixel_text (8x8 bitmap font), battle_screen, walk_screen, launcher
 scripts/autoload Data (loads JSON), Game (party, inventory)

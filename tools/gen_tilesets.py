@@ -272,9 +272,65 @@ inside = {"id": "interior", "name": "Interior", "palettes": IN_PALS, "tiles": [
     t("dark", 2, grid(3), solid=True),
 ]}
 
+# --- cave (gates) -------------------------------------------------------------------------
+CAVE_PALS = [
+    ["#d8d0c0", "#a09080", "#605448", "#201810"],  # 0 rock
+    ["#e8f0ff", "#90b0f0", "#5060c0", "#181840"],  # 1 crystal / gate
+    ["#f0e0b0", "#c0a060", "#806030", "#281808"],  # 2 sand floor
+]
+
+def cave_floor():
+    return speckle(speckle(grid(1), 2, 12, 31), 0, 5, 32)
+
+def cave_wall():
+    g = grid(2)
+    for y in range(S):
+        for x in range(S):
+            if (x * 7 + y * 3) % 11 == 0:
+                g[y][x] = 1
+            if (x + y * 5) % 13 == 0:
+                g[y][x] = 3
+    for x in range(S):
+        g[S - 1][x] = 3
+    return g
+
+def stairs_down():
+    g = cave_floor()
+    rect(g, 2, 2, 13, 13, 3)
+    for i in range(4):
+        rect(g, 3 + i, 3 + i * 3, 12 - i, 4 + i * 3, 2 - (i % 2))
+    return g
+
+def portal():
+    g = grid(3)
+    circle(g, 8, 8, 7, 2, ring=0)
+    circle(g, 8, 8, 4.5, 1)
+    circle(g, 8, 8, 2, 0)
+    return g
+
+def pillar():
+    g = cave_floor()
+    circle(g, 8, 8, 6.5, 2, ring=3)
+    circle(g, 7, 6, 2, 1)
+    return g
+
+def sand_floor():
+    return speckle(speckle(grid(1), 0, 10, 41), 2, 8, 42)
+
+cave = {"id": "cave", "name": "Cave", "palettes": CAVE_PALS, "tiles": [
+    t("cave floor", 0, cave_floor()),
+    t("cave wall", 0, cave_wall(), solid=True),
+    t("stairs down", 0, stairs_down()),
+    t("gate portal", 1, portal()),
+    t("void", 0, grid(3), solid=True),
+    t("pillar", 0, pillar(), solid=True),
+    t("sand floor", 2, sand_floor()),
+    t("crystal", 1, pillar(), solid=True),
+]}
+
 root = os.path.join(os.path.dirname(__file__), "..", "data", "tilesets")
 os.makedirs(root, exist_ok=True)
-for ts in (over, inside):
+for ts in (over, inside, cave):
     with open(os.path.join(root, ts["id"] + ".json"), "w") as f:
         json.dump(ts, f, indent=1)
     print(ts["id"], len(ts["tiles"]), "tiles")

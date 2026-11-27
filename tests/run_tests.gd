@@ -11,6 +11,7 @@ const Breeding = preload("res://scripts/core/breeding.gd")
 const Forge = preload("res://scripts/core/pixel_forge.gd")
 const Tiles = preload("res://scripts/core/tiles.gd")
 const Maps = preload("res://scripts/core/maps.gd")
+const Gates = preload("res://scripts/core/gates.gd")
 
 var passed := 0
 var failed := 0
@@ -33,6 +34,7 @@ func _init() -> void:
 	test_forge(db)
 	test_tiles(db)
 	test_maps(db)
+	test_gates(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -499,3 +501,73 @@ func test_maps(db) -> void:
 	bad["entities"] = [{"type": "spawn", "x": 0, "y": 0}, {"type": "spawn", "x": 1, "y": 0},
 		{"type": "warp", "x": 2, "y": 2, "to": "nowhere"}, {"type": "monster", "x": 1, "y": 1, "species": "x"}]
 	check(Maps.validate(bad, db).size() == 4, "validator catches 4 problems: %s" % [Maps.validate(bad, db)])
+
+func test_gates(db) -> void:
+	check(db.gates.has("mossy_cave"), "starter gates load")
+	for id in db.gates:
+		check(Gates.validate(db.gates[id], db).is_empty(), "gate %s valid %s" % [id, Gates.validate(db.gates[id], db)])
+	var mc: Dictionary = db.gates["mossy_cave"]
+	check(Gates.chunk_exits(mc["chunks"][0]) == "NS", "pillar hall exits NS")
+	check(Gates.chunk_exits(mc["chunks"][1]) == "EW", "wide hall exits EW")
+	check(Gates.chunk_exits(mc["chunks"][2]) == "NSEW", "donut exits NSEW")
+	check(Gates.chunk_exits(mc["chunks"][3]) == "N", "dead end N")
+	var all_ok := true
+	var bad_seed := -1
+	for id in db.gates:
+		var p: Dictionary = db.gates[id]
+		var ts: Dictionary = db.tilesets[p["tileset"]]
+		for seed_v in 40:
+			for fl in range(1, int(p["floors"]) + 1):
+				var m := Gates.generate(p, fl, seed_v)
+				var start := Maps.spawn(m)
+				var seen := Gates.reachable(m, ts, start)
+				# every floor tile must be reachable, and so must every warp
+				for y in int(m["h"]):
+					for x in int(m["w"]):
+						if Maps.get_cell(m, "ground", x, y) == int(p["tiles"]["floor"]) and not seen.has(Vector2i(x, y)) and Maps.entity_at(m, x, y) < 0:
+							all_ok = false
+							bad_seed = seed_v
+				for e in m["entities"]:
+					if e["type"] in ["warp", "monster"] and not seen.has(Vector2i(int(e["x"]), int(e["y"]))):
+						all_ok = false
+						bad_seed = seed_v
+				var has_next: bool = m["entities"].any(func(e): return e["type"] == "warp" and int(e.get("floor", 0)) == fl + 1)
+				if fl < int(p["floors"]) and not has_next:
+					all_ok = false
+				if fl == int(p["floors"]):
+					var boss: Array = m["entities"].filter(func(e): return e.get("boss", false))
+					if boss.size() != 1 or int(boss[0]["level"]) != Gates.floor_level_range(p, fl)[1] + int(p["boss"]["bonus"]):
+						all_ok = false
+				if not Maps.validate(m, db).is_empty():
+					all_ok = false
+					print(Maps.validate(m, db))
+	check(all_ok, "every floor of every gate fully connected, stairs/boss placed (bad seed %d)" % bad_seed)
+	var a := Gates.generate(mc, 2, 9)
+	var b := Gates.generate(mc, 2, 9)
+	check(a["ground"] == b["ground"], "same seed -> same floor")
+	check(Gates.generate(mc, 2, 10)["ground"] != a["ground"], "different seed -> different floor")
+	check(a["encounters"]["pool"].has("gustling") and not a["encounters"]["pool"].has("cinderling"), "floor 2 pool")
+	check(a["encounters"]["lv"] == [5, 7], "floor 2 levels 5-7 (%s)" % [a["encounters"]["lv"]])
+	check(a["encounters"]["everywhere"], "gate floors encounter everywhere")
+	var f1 := Gates.generate(mc, 1, 3)
+	check(f1["entities"].any(func(e): return e["type"] == "warp" and int(e.get("floor", -1)) == 0), "floor 1 has a way out")
+	var rng = Rng.new(1)
+	var hit := false
+	for i in 200:
+		if not Maps.roll_encounter(f1, db.tilesets["cave"], Maps.spawn(f1), rng).is_empty():
+			hit = true
+	check(hit, "wild monsters anywhere on a gate floor")
+	# chunk templates actually get used
+	var used := false
+	for seed_v in 10:
+		var m := Gates.generate(mc, 1, seed_v)
+		for y in int(m["h"]) - 8:
+			for x in int(m["w"]) - 9:
+				if Maps.get_cell(m, "ground", x + 2, y + 2) == 5 and Maps.get_cell(m, "ground", x + 7, y + 2) == 5 and Maps.get_cell(m, "ground", x + 2, y + 6) == 5:
+					used = true
+	check(used, "hand-made Pillar Hall shows up")
+	var bad := Gates.new_preset("x", "X")
+	bad["pool"] = [{"species": "nope"}]
+	bad["boss"]["species"] = "ghost"
+	bad["chunks"] = [{"name": "c", "rows": ["W"]}]
+	check(Gates.validate(bad, db).size() == 3, "gate validator: %s" % [Gates.validate(bad, db)])

@@ -1,0 +1,161 @@
+{
+ "gates": [
+  {
+   "id": "mossy_cave",
+   "name": "Mossy Cave",
+   "tileset": "cave",
+   "floors": 3,
+   "cols": 3,
+   "rows": 3,
+   "base_level": 3,
+   "growth": 2,
+   "rate": 10,
+   "min": 1,
+   "max": 2,
+   "pool": [
+    {
+     "species": "burrowbug",
+     "weight": 40,
+     "from": 1,
+     "to": 3
+    },
+    {
+     "species": "blobbit",
+     "weight": 30,
+     "from": 1,
+     "to": 2
+    },
+    {
+     "species": "gustling",
+     "weight": 20,
+     "from": 2,
+     "to": 3
+    },
+    {
+     "species": "cinderling",
+     "weight": 5,
+     "from": 3,
+     "to": 3
+    }
+   ],
+   "tiles": {
+    "floor": 0,
+    "wall": 1,
+    "stairs": 2,
+    "gate": 3,
+    "void": 4,
+    "pillar": 5
+   },
+   "boss": {
+    "species": "bristlehog",
+    "bonus": 3,
+    "text": "The Mossy Cave's guardian blocks the gate!"
+   },
+   "chunks": [
+    {
+     "name": "Pillar Hall",
+     "rows": [
+      "WWWW..WWWW",
+      "W........W",
+      "W.P....P.W",
+      "W........W",
+      "W........W",
+      "W........W",
+      "W.P....P.W",
+      "W........W",
+      "WWWW..WWWW"
+     ]
+    },
+    {
+     "name": "Wide Hall",
+     "rows": [
+      "WWWWWWWWWW",
+      "WWWWWWWWWW",
+      "W........W",
+      "W........W",
+      "..........",
+      "W........W",
+      "W........W",
+      "WWWWWWWWWW",
+      "WWWWWWWWWW"
+     ]
+    },
+    {
+     "name": "Donut",
+     "rows": [
+      "WWWW..WWWW",
+      "W........W",
+      "W..PPPP..W",
+      "W..P..P..W",
+      "...P..P...",
+      "W..PPPP..W",
+      "W........W",
+      "W........W",
+      "WWWW..WWWW"
+     ]
+    },
+    {
+     "name": "Dead End N",
+     "rows": [
+      "WWWW..WWWW",
+      "WWW....WWW",
+      "WW......WW",
+      "WW......WW",
+      "WW......WW",
+      "WWW....WWW",
+      "WWWWWWWWWW",
+      "WWWWWWWWWW",
+      "WWWWWWWWWW"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sunken_keep",
+   "name": "Sunken Keep",
+   "tileset": "cave",
+   "floors": 5,
+   "cols": 4,
+   "rows": 3,
+   "base_level": 10,
+   "growth": 3,
+   "rate": 12,
+   "min": 1,
+   "max": 3,
+   "pool": [
+    {
+     "species": "gustling",
+     "weight": 30,
+     "from": 1,
+     "to": 5
+    },
+    {
+     "species": "cinderling",
+     "weight": 30,
+     "from": 1,
+     "to": 5
+    },
+    {
+     "species": "bristlehog",
+     "weight": 20,
+     "from": 3,
+     "to": 5
+    }
+   ],
+   "tiles": {
+    "floor": 6,
+    "wall": 1,
+    "stairs": 2,
+    "gate": 3,
+    "void": 4,
+    "pillar": 7
+   },
+   "boss": {
+    "species": "cinderling",
+    "bonus": 4,
+    "text": "Ember lord of the Keep: 'Turn back!'"
+   },
+   "chunks": []
+  }
+ ]
+}

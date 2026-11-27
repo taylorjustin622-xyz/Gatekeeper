@@ -13,6 +13,7 @@ var curves: Dictionary = {}       # id -> {id, name, data[100]}
 var breeding: Dictionary = {}     # {recipes: [...], family_table: {...}}
 var tilesets: Dictionary = {}     # id -> tileset (see core/tiles.gd)
 var maps: Dictionary = {}         # id -> map (see core/maps.gd)
+var gates: Dictionary = {}        # id -> gate preset (see core/gates.gd)
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -36,6 +37,9 @@ func load_all(root: String = "res://data") -> void:
 			anims[an["id"]] = an
 	tilesets = _read_dir(root + "/tilesets")
 	maps = _read_dir(root + "/maps")
+	if FileAccess.file_exists(root + "/gates.json"):
+		for g in _read(root + "/gates.json").get("gates", []):
+			gates[g["id"]] = g
 
 ## Every <id>.json in a folder, keyed by id (file name).
 func _read_dir(dir: String) -> Dictionary:
@@ -117,4 +121,6 @@ func validate() -> Array:
 		out.append_array(preload("res://scripts/core/tiles.gd").validate(tilesets[id]))
 	for id in maps:
 		out.append_array(preload("res://scripts/core/maps.gd").validate(maps[id], self))
+	for id in gates:
+		out.append_array(preload("res://scripts/core/gates.gd").validate(gates[id], self))
 	return out

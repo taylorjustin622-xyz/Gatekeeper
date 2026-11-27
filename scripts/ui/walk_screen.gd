@@ -8,6 +8,7 @@ const T = preload("res://scripts/ui/pixel_text.gd")
 const M = preload("res://scripts/core/maps.gd")
 const Tiles = preload("res://scripts/core/tiles.gd")
 const Battler = preload("res://scripts/core/battler.gd")
+const Gates = preload("res://scripts/core/gates.gd")
 
 const UNIT := 2
 const TILE := 16                 # units per tile (32 screen px)
@@ -187,6 +188,9 @@ func _arrived() -> void:
 	steps += 1
 	_save_pos()
 	var e := M.entity_at(map, pos.x, pos.y)
+	if e >= 0 and map["entities"][e]["type"] == "warp" and map["entities"][e].has("gate"):
+		_gate_warp(map["entities"][e])
+		return
 	if e >= 0 and map["entities"][e]["type"] == "warp":
 		var w: Dictionary = map["entities"][e]
 		var to: String = w.get("to", "")
@@ -204,6 +208,42 @@ func _arrived() -> void:
 		held.clear()
 		pending_battle = foes
 		flash = 0.6
+
+## Gate warps: floor N = go to (or generate) floor N; floor 0 = leave the gate.
+func _gate_warp(w: Dictionary) -> void:
+	held.clear()
+	var gid: String = w["gate"]
+	var fl := int(w.get("floor", 1))
+	if not Data.db.gates.has(gid):
+		_say("This gate is sealed.")
+		return
+	var p: Dictionary = Data.db.gates[gid]
+	var in_gate: bool = Game.walk.get("gate", {}).get("id", "") == gid
+	if fl == 0:
+		var back: Dictionary = Game.walk.get("gate", {}).get("return", {})
+		_clear_gate_maps()
+		Game.walk.erase("gate")
+		if back.is_empty() or not Data.db.maps.has(back.get("map", "")):
+			_load_map(Data.db.maps.keys()[0], M.spawn(Data.db.maps[Data.db.maps.keys()[0]]), "down")
+		else:
+			_load_map(back["map"], back["pos"], "down")
+		if w.has("note"):
+			_say(w["note"])
+		return
+	if not in_gate:
+		# entering from outside: remember where to come back to, roll a new layout
+		Game.walk["gate"] = {"id": gid, "seed": Game.rng.rand(1000000),
+			"return": {"map": map["id"], "pos": move_from}}
+	var g: Dictionary = Game.walk["gate"]
+	var fm := Gates.generate(p, fl, int(g["seed"]))
+	Data.db.maps[fm["id"]] = fm
+	_load_map(fm["id"], M.spawn(fm), "down")
+	_say("%s  floor %d of %d" % [p["name"], fl, int(p["floors"])] if fl > 1 or not in_gate else "%s  floor %d" % [p["name"], fl])
+
+func _clear_gate_maps() -> void:
+	for id in Data.db.maps.keys():
+		if String(id).begins_with("gate_"):
+			Data.db.maps.erase(id)
 
 # --- input --------------------------------------------------------------------------------
 
@@ -289,7 +329,8 @@ func _interact() -> void:
 					_say("The chest was empty.")
 		"monster":
 			var sp: Dictionary = Data.db.species.get(e.get("species", ""), {})
-			_say("%s blocks the way!" % sp.get("name", "A monster"), func():
+			var line: String = e.get("text", "") if e.get("text", "") != "" else "%s blocks the way!" % sp.get("name", "A monster")
+			_say(line, func():
 				pending_battle = [{"species": e["species"], "level": int(e.get("level", 5)), "entity": _ekey(e)}]
 				flash = 0.6)
 

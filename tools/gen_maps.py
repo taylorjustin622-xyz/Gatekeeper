@@ -61,8 +61,8 @@ town.update({
     "entities": [
         {"type": "spawn", "x": 10, "y": 6},
         {"type": "warp", "x": 10, "y": 4, "to": "rootvale_house", "tx": 4, "ty": 7, "face": "up"},
-        {"type": "warp", "x": 9, "y": 17, "to": "", "tx": 0, "ty": 0, "face": "down", "note": "edge of the demo"},
-        {"type": "warp", "x": 10, "y": 17, "to": "", "tx": 0, "ty": 0, "face": "down", "note": "edge of the demo"},
+        {"type": "warp", "x": 9, "y": 17, "to": "", "gate": "mossy_cave", "floor": 1},
+        {"type": "warp", "x": 10, "y": 17, "to": "", "gate": "mossy_cave", "floor": 1},
         {"type": "sign", "x": 8, "y": 10, "text": "ROOTVALE\nThe gates sleep beneath the old tree."},
         {"type": "npc", "x": 14, "y": 4, "role": "talk", "facing": "down", "name": "Old Wren",
          "text": "Tall grass hides wild monsters. Walk through it and see!"},

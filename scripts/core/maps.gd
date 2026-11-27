@@ -3,7 +3,8 @@
 ##   id, name, tileset, w, h,
 ##   ground: [w*h tile index], deco: [w*h tile index or -1], logic: [w*h 0 auto|1 block|2 open],
 ##   entities: [{type: npc|warp|sign|spawn|chest|monster, x, y, ...}],
-##   encounters: {rate (0-100 % per step on encounter tiles), min, max, lv: [lo, hi], pool: {species: weight}}
+##   encounters: {rate (0-100 % per step on encounter tiles, or every tile if everywhere), min, max,
+##                lv: [lo, hi], pool: {species: weight}, everywhere?}
 ## }
 ## Walking: a cell is blocked if logic==1, or (logic==0 and its ground/deco tile is solid or water),
 ## or an npc/sign/chest/monster stands there. logic==2 forces walkable.
@@ -158,7 +159,7 @@ static func roll_encounter(m: Dictionary, ts: Dictionary, pos: Vector2i, rng) ->
 	var pool: Dictionary = enc.get("pool", {})
 	if pool.is_empty() or int(enc.get("rate", 0)) <= 0:
 		return []
-	if not has_flag(m, ts, pos.x, pos.y, "encounter"):
+	if not enc.get("everywhere", false) and not has_flag(m, ts, pos.x, pos.y, "encounter"):
 		return []
 	if rng.rand(100) >= int(enc["rate"]):
 		return []
@@ -206,7 +207,10 @@ static func validate(m: Dictionary, db) -> Array:
 				spawns += 1
 			"warp":
 				var to: String = e.get("to", "")
-				if to != "" and to != m["id"] and not db.maps.has(to):
+				if e.has("gate"):
+					if not db.gates.has(e["gate"]):
+						out.append("Map %s: warp at %d,%d leads to missing gate '%s'." % [nm, int(e["x"]), int(e["y"]), e["gate"]])
+				elif to != "" and to != m["id"] and not db.maps.has(to):
 					out.append("Map %s: warp at %d,%d goes to missing map '%s'." % [nm, int(e["x"]), int(e["y"]), to])
 			"monster":
 				if not db.species.has(e.get("species", "")):

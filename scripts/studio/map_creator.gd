@@ -433,10 +433,23 @@ func _show_entity() -> void:
 		"warp":
 			var ids: Array = maps.map(func(x): return x["id"])
 			var names: Array = ["(nowhere yet)"] + maps.map(func(x): return x["name"])
+			var gids: Array = Data.db.gates.keys()
+			for gid in gids:
+				names.append("GATE: " + Data.db.gates[gid]["name"])
 			var o := UI.option(names)
-			o.select(ids.find(e.get("to", "")) + 1)
+			if e.has("gate"):
+				o.select(1 + ids.size() + gids.find(e["gate"]))
+			else:
+				o.select(ids.find(e.get("to", "")) + 1)
 			o.item_selected.connect(func(i):
-				e["to"] = ids[i - 1] if i > 0 else ""
+				if i > ids.size():
+					e["gate"] = gids[i - 1 - ids.size()]
+					e["floor"] = 1
+					e["to"] = ""
+				else:
+					e.erase("gate")
+					e.erase("floor")
+					e["to"] = ids[i - 1] if i > 0 else ""
 				_mark())
 			ent_form.add_child(UI.row("Goes to", o))
 			_f_num(e, "tx", "Arrive x", 0, 255)
@@ -620,6 +633,7 @@ func _check() -> Array:
 	db.species = Data.db.species
 	db.items = Data.db.items
 	db.tilesets = Data.db.tilesets
+	db.gates = Data.db.gates
 	for mp in maps:
 		db.maps[mp["id"]] = mp
 	var out := []
