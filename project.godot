@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Gatekeeper"
 config/description="An original GBC-style monster-taming RPG."
-run/main_scene="res://scenes/battle_test.tscn"
+run/main_scene="res://scenes/launcher.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 
 [autoload]

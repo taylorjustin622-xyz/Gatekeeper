@@ -10,7 +10,8 @@ All names, art and music are original. Only the game mechanics are modelled on t
 1. Install **Godot Engine 4.4** for Android: Google Play, search "Godot Engine".
 2. On this GitHub page, tap **Code → Download ZIP**. Extract it, for example to `Documents/Gatekeeper`.
 3. Open Godot. Tap **Import**, pick the folder's `project.godot` and open it.
-4. Tap ▶ (Run Project). The top half is the game screen. The bottom half has the D-pad and the A/B buttons.
+4. Tap ▶ (Run Project). The launcher offers **Play Test Battle** and **Studio**.
+   In battle, the top half is the game screen and the bottom half has the D-pad, A/B and MENU.
 
 To update later, download the ZIP again and replace the folder.
 
@@ -35,6 +36,12 @@ To update later, download the ZIP again and replace the folder.
   original's ~150 rules.
 - **Playable test battle** (`scenes/battle_test.tscn`): Fight, Plan (Charge, Mixed, Cautious,
   Command), Item (Herb, Jerky, Antidote) and Run, plus recruiting.
+- **Studio** (`scenes/studio.tscn`): the in-game creator tools, built touch-first for a phone.
+  - **Move Creator**: create, copy, delete and edit moves. Which fields show depends on the move's kind,
+    and a live preview shows damage or hit chance at each resistance level. It also lists which
+    monsters know the move, and won't let you delete a move a monster still uses. Saving writes
+    `data/skills.json`, so the next test battle uses your changes.
+  - Coming next: Monsters, Breeding, Maps, Tiles and Pixel Forge.
 - **Content**: 6 test monsters and 19 skills, defined as JSON in `data/`.
 
 ## Layout

@@ -16,6 +16,7 @@ const BTN := {
 	"up": Rect2(28, 178, 24, 24), "down": Rect2(28, 226, 24, 24),
 	"left": Rect2(4, 202, 24, 24), "right": Rect2(52, 202, 24, 24),
 	"a": Rect2(122, 188, 32, 32), "b": Rect2(84, 212, 32, 32),
+	"menu": Rect2(108, 262, 48, 18),
 }
 const MSG_DELAY := 0.9
 
@@ -41,6 +42,7 @@ var pending := {}            # command or item being built
 var pressed := {}
 
 func _ready() -> void:
+	Game.set_mode("pixel")
 	for id in Data.db.species:
 		sprites[id] = load(Data.db.species[id]["sprite"])
 	if Game.party.is_empty():
@@ -176,6 +178,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 		queue_redraw()
 
 func _press(b: String) -> void:
+	if b == "menu":
+		Game.goto("res://scenes/launcher.tscn")
+		return
 	if state == "msgs":
 		if b == "a" or b == "b":
 			_advance()
@@ -459,4 +464,6 @@ func _draw_controls() -> void:
 		draw_circle(r.get_center(), 16, C2 if pressed.has(bn) else C0)
 		T.draw(self, bn.to_upper(), r.get_center() - Vector2(4, 4), C3)
 	T.draw(self, "GATEKEEPER", Vector2(40, 156), C2)
-	T.draw(self, "PLAN:" + plan.to_upper(), Vector2(40, 266), C3)
+	T.draw(self, "PLAN:" + plan.to_upper(), Vector2(4, 267), C3)
+	draw_rect(BTN["menu"], C2 if pressed.has("menu") else C0)
+	T.draw(self, "MENU", BTN["menu"].position + Vector2(8, 5), C3)

@@ -1,0 +1,62 @@
+## Gatekeeper Studio: in-game creator tools, touch-first and portrait.
+extends Control
+
+const UI = preload("res://scripts/ui/ui_kit.gd")
+const MoveCreator = preload("res://scripts/studio/move_creator.gd")
+
+const TOOLS := [
+	["Moves", "move"], ["Monsters", ""], ["Breeding", ""], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
+]
+
+var body: Control
+var title: Label
+var tool_bar: HFlowContainer
+
+func _ready() -> void:
+	Game.set_mode("ui")
+	theme = UI.make_theme()
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	UI.bg(self)
+	var margin := MarginContainer.new()
+	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 8)
+	add_child(margin)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 8)
+	margin.add_child(root)
+
+	var top := HBoxContainer.new()
+	top.add_child(UI.button("< Back", func(): Game.goto("res://scenes/launcher.tscn")))
+	title = UI.label("STUDIO", 20)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top.add_child(title)
+	top.add_child(UI.button("Test", func(): Game.goto("res://scenes/battle_test.tscn")))
+	root.add_child(top)
+
+	tool_bar = HFlowContainer.new()
+	for t in TOOLS:
+		var b := UI.button(t[0], _open.bind(t[1], t[0]), 38)
+		b.disabled = t[1] == ""
+		if b.disabled:
+			b.tooltip_text = "Coming soon"
+		tool_bar.add_child(b)
+	root.add_child(tool_bar)
+
+	body = VBoxContainer.new()
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(body)
+	_open("move", "Moves")
+
+func _open(id: String, name_: String) -> void:
+	if id == "":
+		return
+	for c in body.get_children():
+		c.queue_free()
+	title.text = name_.to_upper()
+	match id:
+		"move":
+			var m := MoveCreator.new()
+			m.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			body.add_child(m)
