@@ -24,7 +24,10 @@ func _ready() -> void:
 	sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	v.add_child(sprite)
-	v.add_child(UI.button("PLAY TEST BATTLE", func(): Game.goto("res://scenes/battle_test.tscn"), 56))
+	v.add_child(UI.button("WALK AROUND", func():
+		Game.walk = {"map": "rootvale"}
+		Game.goto("res://scenes/walk.tscn"), 56))
+	v.add_child(UI.button("PLAY TEST BATTLE", func(): Game.pending_foes = []; Game.goto("res://scenes/battle_test.tscn"), 56))
 	v.add_child(UI.button("STUDIO", func(): Game.goto("res://scenes/studio.tscn"), 56))
 	var note := UI.label("M1 build", 13, UI.ACCENT)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

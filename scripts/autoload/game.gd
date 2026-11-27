@@ -9,6 +9,10 @@ var farm: Array = []
 var inventory := {"herb": 5, "jerky": 3, "antidote": 2}
 var owned_species: Dictionary = {}
 var gold := 0
+## Walk-test / overworld state: {map, pos, face, from_studio, opened: {}, beaten: {}}
+var walk: Dictionary = {}
+## Set by the overworld before a battle: [{species, level, entity?}]. Empty = random test battle.
+var pending_foes: Array = []
 
 ## "pixel": the 320x576 game screen (2x a Game Boy-style 160x288 layout), integer-scaled.
 ## "ui": a 360-wide touch layout for the Studio and menus.

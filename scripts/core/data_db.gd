@@ -115,4 +115,6 @@ func validate() -> Array:
 	out.append_array(preload("res://scripts/core/breeding.gd").validate(self))
 	for id in tilesets:
 		out.append_array(preload("res://scripts/core/tiles.gd").validate(tilesets[id]))
+	for id in maps:
+		out.append_array(preload("res://scripts/core/maps.gd").validate(maps[id], self))
 	return out

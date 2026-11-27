@@ -10,6 +10,7 @@ const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const Breeding = preload("res://scripts/core/breeding.gd")
 const Forge = preload("res://scripts/core/pixel_forge.gd")
 const Tiles = preload("res://scripts/core/tiles.gd")
+const Maps = preload("res://scripts/core/maps.gd")
 
 var passed := 0
 var failed := 0
@@ -31,6 +32,7 @@ func _init() -> void:
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
+	test_maps(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -440,3 +442,60 @@ func test_tiles(db) -> void:
 	check(Tiles.atlas_image(ts).get_width() == 8 * 32, "atlas 8 tiles wide")
 	ts["tiles"][1]["flags"]["bogus"] = true
 	check(not Tiles.validate(ts).is_empty(), "unknown flag caught")
+
+func test_maps(db) -> void:
+	check(db.maps.has("rootvale") and db.maps.has("rootvale_house"), "starter maps load")
+	for id in db.maps:
+		check(Maps.validate(db.maps[id], db).is_empty(), "map %s valid %s" % [id, Maps.validate(db.maps[id], db)])
+	var m: Dictionary = db.maps["rootvale"]
+	var ts: Dictionary = db.tilesets["overworld"]
+	var sp := Maps.spawn(m)
+	check(sp == Vector2i(10, 6), "spawn")
+	check(Maps.step(m, ts, sp, "down")["ok"], "walk on path")
+	check(not Maps.step(m, ts, Vector2i(2, 2), "up")["ok"], "trees block")
+	check(not Maps.step(m, ts, Vector2i(12, 7), "right")["ok"], "water blocks")
+	check(Maps.step(m, ts, Vector2i(12, 7), "right", true)["ok"], "water ok when swimming")
+	var hop := Maps.step(m, ts, Vector2i(14, 12), "down")
+	check(hop["ok"] and hop["jump"] and hop["to"] == Vector2i(14, 14), "ledge hop down")
+	check(not Maps.step(m, ts, Vector2i(14, 14), "up")["ok"], "ledge blocks going up")
+	check(not Maps.step(m, ts, Vector2i(14, 5), "up")["ok"], "npc blocks")
+	check(Maps.facing_entity(m, ts, Vector2i(14, 5), "up") >= 0, "face the npc")
+	var house: Dictionary = db.maps["rootvale_house"]
+	var healer := Maps.facing_entity(house, db.tilesets["interior"], Vector2i(4, 4), "up")
+	check(healer >= 0 and house["entities"][healer]["role"] == "healer", "talk across the counter")
+	# logic overrides
+	var t := Maps.new_map("t", "T", "overworld", 5, 5, 0)
+	Maps.set_cell(t, "ground", 2, 1, 9)    # rock
+	check(Maps.blocked(t, ts, 2, 1), "rock solid")
+	Maps.set_cell(t, "logic", 2, 1, 2)
+	check(not Maps.blocked(t, ts, 2, 1), "logic open overrides")
+	Maps.set_cell(t, "logic", 1, 1, 1)
+	check(Maps.blocked(t, ts, 1, 1), "logic block")
+	check(Maps.flood_fill(t, "ground", Vector2i(0, 0), 2) == 24, "flood fill stops at the rock")
+	Maps.rect_fill(t, "deco", Vector2i(3, 3), Vector2i(1, 1), 16)
+	check(Maps.get_cell(t, "deco", 2, 2) == 16 and Maps.get_cell(t, "deco", 0, 0) == -1, "rect fill any corner order")
+	t["entities"].append({"type": "sign", "x": 4, "y": 4, "text": "x"})
+	Maps.resize(t, 3, 3)
+	check(t["ground"].size() == 9 and t["entities"].is_empty(), "resize crops layers and entities")
+	Maps.resize(t, 6, 4, 2)
+	check(Maps.get_cell(t, "ground", 5, 3) == 2 and Maps.get_cell(t, "ground", 0, 0) == 2, "resize grows")
+	# encounters only on encounter tiles, from the pool, within levels
+	var rng = Rng.new(5)
+	var hits := 0
+	var ok_pool := true
+	for i in 400:
+		var f := Maps.roll_encounter(m, ts, Vector2i(4, 14), rng)
+		if not f.is_empty():
+			hits += 1
+			for x in f:
+				if not x["species"] in ["blobbit", "sproutkin", "burrowbug"] or x["level"] < 2 or x["level"] > 5:
+					ok_pool = false
+			check(f.size() >= 1 and f.size() <= 2, "foe count in range")
+	check(hits > 20 and hits < 90, "encounter rate ~12%% (%d/400)" % hits)
+	check(ok_pool, "foes from the pool at the right levels")
+	check(Maps.roll_encounter(m, ts, Vector2i(10, 8), rng).is_empty(), "no encounters on the path")
+	# validator
+	var bad := Maps.new_map("bad", "Bad", "nope", 3, 3)
+	bad["entities"] = [{"type": "spawn", "x": 0, "y": 0}, {"type": "spawn", "x": 1, "y": 0},
+		{"type": "warp", "x": 2, "y": 2, "to": "nowhere"}, {"type": "monster", "x": 1, "y": 1, "species": "x"}]
+	check(Maps.validate(bad, db).size() == 4, "validator catches 4 problems: %s" % [Maps.validate(bad, db)])

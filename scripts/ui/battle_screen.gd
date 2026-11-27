@@ -67,16 +67,25 @@ func _ready() -> void:
 			Game.owned_species[id] = true
 	new_battle()
 
+var from_walk := false
+
 func new_battle() -> void:
-	for b in Game.party:
-		b.hp = b.max_hp
-		b.mp = b.max_mp
-		b.poison = 0
-	var ids: Array = Data.db.species.keys()
+	from_walk = not Game.pending_foes.is_empty()
 	var foes := []
-	for i in 1 + Game.rng.rand(3):
-		var lv: int = 3 + Game.rng.rand(4)
-		foes.append(Battler.from_species(Data.db.species[Game.rng.pick(ids)], lv, Game.rng, true))
+	if from_walk:
+		# overworld battle: party keeps its HP/MP
+		for f in Game.pending_foes:
+			if Data.db.species.has(f["species"]):
+				foes.append(Battler.from_species(Data.db.species[f["species"]], int(f["level"]), Game.rng, true))
+	else:
+		for b in Game.party:
+			b.hp = b.max_hp
+			b.mp = b.max_mp
+			b.poison = 0
+		var ids: Array = Data.db.species.keys()
+		for i in 1 + Game.rng.rand(3):
+			var lv: int = 3 + Game.rng.rand(4)
+			foes.append(Battler.from_species(Data.db.species[Game.rng.pick(ids)], lv, Game.rng, true))
 	var seen := {}
 	for f in foes:
 		seen[f.species_id] = int(seen.get(f.species_id, 0)) + 1
@@ -162,7 +171,7 @@ func _enter(s: String) -> void:
 			menu = [["YES", true], ["NO", false]]
 			log_lines = T.wrap("Let %s join?" % eng.recruit.name, 18)
 		"after":
-			menu = [["NEXT BATTLE", "next"]]
+			menu = [["CONTINUE", "next"]] if from_walk else [["NEXT BATTLE", "next"]]
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -252,7 +261,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 func _press(b: String) -> void:
 	if b == "menu":
-		Game.goto("res://scenes/launcher.tscn")
+		if from_walk:
+			_back_to_walk()
+		else:
+			Game.goto("res://scenes/launcher.tscn")
 		return
 	if state == "msgs":
 		if b == "a" or b == "b":
@@ -374,7 +386,27 @@ func _choose(v) -> void:
 				log_lines = T.wrap("%s went away." % eng.recruit.name, 18)
 			_enter("after")
 		"after":
-			new_battle()
+			if from_walk:
+				_back_to_walk()
+			else:
+				new_battle()
+
+## Back to the map. A beaten visible monster disappears; a lost battle wakes you at the start.
+func _back_to_walk() -> void:
+	var ent = Game.pending_foes[0].get("entity", "") if not Game.pending_foes.is_empty() else ""
+	Game.pending_foes = []
+	if eng.result == "win" and ent != "":
+		Game.walk["beaten"][ent] = true
+	if eng.result == "lose":
+		for b in Game.party:
+			b.hp = b.max_hp
+			b.mp = b.max_mp
+			b.poison = 0
+		Game.walk["wiped"] = true
+	for b in Game.party:
+		if b.hp <= 0:
+			b.hp = 1
+	Game.goto("res://scenes/walk.tscn")
 
 # --- Command plan -------------------------------------------------------------------------
 

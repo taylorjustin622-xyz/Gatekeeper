@@ -7,15 +7,16 @@ const MonsterCreator = preload("res://scripts/studio/monster_creator.gd")
 const BreedingEditor = preload("res://scripts/studio/breeding_editor.gd")
 const PixelForgeTool = preload("res://scripts/studio/pixel_forge_tool.gd")
 const TileCreator = preload("res://scripts/studio/tile_creator.gd")
+const MapCreator = preload("res://scripts/studio/map_creator.gd")
 const AnimMaker = preload("res://scripts/studio/anim_maker.gd")
 
 const TOOLS := [
-	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", ""], ["Tiles", "tiles"], ["Pixel Forge", "forge"],
+	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", "maps"], ["Tiles", "tiles"], ["Pixel Forge", "forge"],
 ]
 
 var body: Control
 var title: Label
-var tool_bar: HFlowContainer
+var tool_bar: HBoxContainer
 var tools := {}               # id -> tool node (kept alive so unsaved work survives switching)
 
 func _ready() -> void:
@@ -41,14 +42,18 @@ func _ready() -> void:
 	top.add_child(UI.button("Test", func(): Game.goto("res://scenes/battle_test.tscn")))
 	root.add_child(top)
 
-	tool_bar = HFlowContainer.new()
+	var bar_scroll := ScrollContainer.new()
+	bar_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	bar_scroll.custom_minimum_size = Vector2(0, 46)
+	tool_bar = HBoxContainer.new()
 	for t in TOOLS:
 		var b := UI.button(t[0], _open.bind(t[1], t[0]), 38)
 		b.disabled = t[1] == ""
 		if b.disabled:
 			b.tooltip_text = "Coming soon"
 		tool_bar.add_child(b)
-	root.add_child(tool_bar)
+	bar_scroll.add_child(tool_bar)
+	root.add_child(bar_scroll)
 
 	body = VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -76,6 +81,8 @@ func _open(id: String, name_: String) -> Control:
 				t = PixelForgeTool.new()
 			"tiles":
 				t = TileCreator.new()
+			"maps":
+				t = MapCreator.new()
 		t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(t)
 		tools[id] = t

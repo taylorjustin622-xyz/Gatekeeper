@@ -57,7 +57,14 @@ To update later, download the ZIP again and replace the folder.
     and save, optionally straight onto a monster.
   - **Tile Creator**: 32x32 tiles with 4-colour palettes (max 8 per set), behaviour flags, a 3x3
     repeat preview, and screenshot import that skips duplicate tiles. Saves JSON + a PNG atlas.
-  - Coming next: Maps (with walk-test) and Gates.
+  - **Map Creator**: Ground / Deco / Logic layers; Pen, Rect, Fill, Pick and Hand; zoom; the
+    screen guide (10x9 tiles = one game screen); undo. Things: NPCs (talk, healer, shop, farm,
+    breeder, boss), warps, signs, the player start, chests and visible monsters. Map page:
+    name, tileset, size and the wild encounter table. **WALK** saves and opens the walk-test.
+  - Coming next: Gates (dungeon generator presets).
+- **Walk-test** (`scenes/walk.tscn`): grid walking, ledge hops, warps between maps, signs, NPCs
+  (talking across counters, the healer heals), chests, visible monsters, and wild battles in
+  tall grass that return you to the map afterwards. Starter maps: Rootvale and its house.
 - **Screen**: 320x576 portrait, integer-scaled. The battle screen is laid out in 160x288 units
   drawn at 2x, so text is chunky and 64px monsters show every pixel.
 - **Content**: 6 test monsters and 53 moves, including the 34 original moves from the old Python
@@ -68,11 +75,11 @@ To update later, download the ZIP again and replace the folder.
 
 ```
 data/            species/*.json, skills.json, items.json, index.json, curves.json,
-                 breeding.json, anims.json, tilesets/*.json
+                 breeding.json, anims.json, tilesets/*.json, maps/*.json
 scripts/core/    pure logic: rng, formulas, battler, personality, ai, battle_engine, effects,
-                 curves, breeding, pixel_forge, tiles, anim
+                 curves, breeding, pixel_forge, tiles, maps, anim
 scripts/studio/  the Studio tools
-scripts/ui/      pixel_text (8x8 bitmap font), battle_screen
+scripts/ui/      pixel_text (8x8 bitmap font), battle_screen, walk_screen, launcher
 scripts/autoload Data (loads JSON), Game (party, inventory)
 assets/          fonts/, art/monsters/
 tests/           headless tests and a UI driver
@@ -88,4 +95,5 @@ xvfb-run godot --path . -s tests/ui_driver.gd --rendering-driver opengl3   # UI 
 python3 tools/gen_assets.py path/to/font8x8_basic.h  # regenerate font + placeholder sprites
 python3 tools/gen_test_data.py                       # regenerate test JSON
 python3 tools/gen_tilesets.py                        # regenerate the starter tilesets
+python3 tools/gen_maps.py                            # regenerate the starter maps
 ```
