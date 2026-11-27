@@ -41,15 +41,13 @@
  ],
  "family_table": {
   "arcane": {
-   "ursine": "bristlehog",
-   "roc": "gustling"
-  },
-  "ursine": {
-   "arcane": "blobbit",
-   "wyrm": "cinderling"
+   "roc": "gustling",
+   "wyld": "bristlehog"
   },
   "wyld": {
-   "naga": "burrowbug"
+   "naga": "burrowbug",
+   "arcane": "blobbit",
+   "wyrm": "cinderling"
   },
   "naga": {
    "wyld": "sproutkin"
