@@ -17,10 +17,10 @@ const MAX_COLORS := 8     # monster sprites: up to 8 colours
 ## Sprite size by how big the creature is (not how strong): pups and imps are small,
 ## person-sized things medium, hulking and giant things large. Sprites are saved at this size
 ## and drawn 1:1, all standing on the same ground line.
-const SIZE_PX := {"small": 48, "medium": 64, "large": 96}
+const SIZE_PX := {"small": 64, "medium": 96, "large": 128}
 
 static func sprite_px(sp: Dictionary) -> int:
-	return SIZE_PX.get(String(sp.get("size", "large")), 96)
+	return SIZE_PX.get(String(sp.get("size", "medium")), 96)
 
 static func default_opts() -> Dictionary:
 	return {"size": 96, "colors": 8, "fill": 100, "bg_tol": 25, "outline": true, "cleanup": 1, "source": "pixel",

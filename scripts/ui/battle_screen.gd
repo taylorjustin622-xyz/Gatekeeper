@@ -60,6 +60,8 @@ func _ready() -> void:
 	scale = Vector2(UNIT, UNIT)
 	for id in Data.db.species:
 		sprites[id] = Data.texture(Data.db.species[id]["sprite"])
+		if sprites[id]:
+			sprite_top[id] = sprites[id].get_image().get_used_rect().position.y
 	if Game.party.is_empty():
 		for id in ["cinderling", "blobbit", "bristlehog"]:
 			var b = Battler.from_species(Data.db.species[id], 5, Game.rng)
@@ -210,13 +212,18 @@ func _anim_fx() -> Dictionary:
 	var fr: Dictionary = cur_anim["frames"][anim_frame]
 	return {"flash": bool(fr.get("flash", false)), "shake": int(fr.get("shake", 0))}
 
-const SPRITE := 48     # units: 96px monster sprites drawn 1:1
+const SPRITE := 48     # units: the slot used for move animations and targeting
+const GROUND := 101    # units: where every monster's feet stand
+var sprite_top := {}   # species -> first non-empty row of its sprite (px), for the target arrow
+
+## Enemies are spread evenly across the screen (1, 2 or 3 columns); sprites are drawn 1:1 at
+## their body size (64/96/128 px), so big ones may overlap their neighbours a little.
+func _enemy_cx(i: int) -> float:
+	var n: int = maxi(1, eng.enemies.size())
+	return 160.0 * (i + 0.5) / n
 
 func _enemy_pos(i: int) -> Vector2:
-	var n: int = eng.enemies.size()
-	var spacing := 52
-	var start_x := 80 - (n * spacing) / 2 + (spacing - SPRITE) / 2
-	return Vector2(start_x + i * spacing, 44)
+	return Vector2(roundf(_enemy_cx(i) - SPRITE / 2.0), GROUND - SPRITE)
 
 func _draw_anim() -> void:
 	if cur_anim == null or anim_frame >= anim_tex.size():
@@ -235,7 +242,7 @@ func _draw_anim() -> void:
 	for p in spots:
 		draw_texture_rect(tex, Rect2(p, Vector2(32, 32)), false)
 	if _anim_fx()["flash"]:
-		draw_rect(Rect2(0, 0, 160, 144), Color(C3, 0.6))
+		draw_rect(Rect2(0, 0, 160, 150), Color(C3, 0.6))
 
 # --- Input --------------------------------------------------------------------------------
 
@@ -493,9 +500,9 @@ const ARENA_LOW := Color8(70, 94, 92)
 
 func _draw_enemies() -> void:
 	# muted backdrop so dark monsters (black armour, shadows) stay readable
-	draw_rect(Rect2(0, 34, 160, 60), ARENA_TOP)
-	draw_rect(Rect2(0, 70, 160, 24), ARENA_LOW)
-	draw_rect(Rect2(0, 70, 160, 1), Color(ARENA_TOP, 1).lightened(0.1))
+	draw_rect(Rect2(0, 34, 160, 70), ARENA_TOP)
+	draw_rect(Rect2(0, 80, 160, 24), ARENA_LOW)
+	draw_rect(Rect2(0, 80, 160, 1), Color(ARENA_TOP, 1).lightened(0.1))
 	var n: int = eng.enemies.size()
 	var shake: int = _anim_fx()["shake"]
 	var jitter := Vector2(shake if anim_frame % 2 == 0 else -shake, 0)
@@ -507,19 +514,21 @@ func _draw_enemies() -> void:
 			continue
 		var b = eng.enemies[i]
 		var tex: Texture2D = sprites.get(b.species_id)
-		var pos := _enemy_pos(i) + jitter
+		var cx := _enemy_cx(i) + jitter.x
+		var head := float(GROUND - SPRITE)
 		if tex:
-			# drawn 1:1 at its own size (48/64/96 px), centred, feet on the ground line
+			# drawn 1:1 at its own size, centred, feet on the ground line
 			var sz := tex.get_size() / UNIT
-			draw_texture_rect(tex, Rect2(pos + Vector2((SPRITE - sz.x) / 2.0, SPRITE - sz.y).floor(), sz), false)
+			var top_left := Vector2(cx - sz.x / 2.0, GROUND - sz.y).round()
+			draw_texture_rect(tex, Rect2(top_left, sz), false)
+			head = top_left.y + float(sprite_top.get(b.species_id, 0)) / UNIT
 		if state == "cmd_target" or state == "item_target":
 			if menu.size() > cursor and menu[cursor][1] is Array and menu[cursor][1][0] == 1 \
 					and menu[cursor][1][1] == i:
-				var th: float = tex.get_size().y / UNIT if tex else SPRITE
-				T.draw(self, "v", pos + Vector2(SPRITE / 2 - 4, SPRITE - th - 9), C3)
+				T.draw(self, "v", Vector2(roundf(cx) - 4, maxf(35.0, head - 9)), C3)
 
 func _draw_bottom_box() -> void:
-	var r := Rect2(0, 94, 160, 50)
+	var r := Rect2(0, 104, 160, 46)
 	_box(r)
 	if state == "msgs":
 		_draw_log()
@@ -534,20 +543,20 @@ func _draw_bottom_box() -> void:
 				var lines := []
 				for k in counts:
 					lines.append(k if counts[k] == 1 else "%s x%d" % [k, counts[k]])
-				_draw_lines(lines.slice(0, 2), Vector2(6, 99))
+				_draw_lines(lines.slice(0, 2), Vector2(6, 109))
 			else:
-				_draw_lines(log_lines, Vector2(6, 99))
-			_draw_grid_menu(Vector2(6, 119))
+				_draw_lines(log_lines, Vector2(6, 109))
+			_draw_grid_menu(Vector2(6, 129))
 		"cmd_action":
-			_draw_lines(log_lines, Vector2(6, 99))
-			_draw_grid_menu(Vector2(6, 119))
+			_draw_lines(log_lines, Vector2(6, 109))
+			_draw_grid_menu(Vector2(6, 129))
 		_:
-			_draw_list_menu(Vector2(6, 99))
+			_draw_list_menu(Vector2(6, 109))
 
 func _draw_log() -> void:
-	_draw_lines(log_lines, Vector2(6, 99))
+	_draw_lines(log_lines, Vector2(6, 109))
 	if msg_timer > 0 and int(msg_timer * 4) % 2 == 0:
-		T.draw(self, "v", Vector2(146, 134), C2)
+		T.draw(self, "v", Vector2(146, 142), C2)
 
 func _draw_lines(lines: Array, pos: Vector2) -> void:
 	for i in lines.size():
@@ -558,7 +567,7 @@ func _draw_grid_menu(pos: Vector2) -> void:
 		var p := pos + Vector2((i % 2) * 76, (i / 2) * 10)
 		T.draw(self, (">" if i == cursor else " ") + menu[i][0], p, C3 if i == cursor else C2)
 	if state == "main":
-		T.draw(self, plan.substr(0, 3).to_upper(), Vector2(128, 99), C1)
+		T.draw(self, plan.substr(0, 3).to_upper(), Vector2(128, 109), C1)
 
 func _draw_list_menu(pos: Vector2) -> void:
 	var top := clampi(cursor - 3, 0, maxi(0, menu.size() - 4))
@@ -571,8 +580,8 @@ func _draw_list_menu(pos: Vector2) -> void:
 		T.draw(self, (">" if i == cursor else " ") + String(menu[i][0]).substr(0, 17), p, C3 if i == cursor else C2)
 
 func _draw_controls() -> void:
-	draw_rect(Rect2(0, 144, 160, 144), C1)
-	draw_rect(Rect2(0, 144, 160, 2), C0)
+	draw_rect(Rect2(0, 150, 160, 138), C1)
+	draw_rect(Rect2(0, 150, 160, 2), C0)
 	# D-pad
 	draw_rect(Rect2(28, 202, 24, 24), C0)
 	for bn in ["up", "down", "left", "right"]:
@@ -584,7 +593,7 @@ func _draw_controls() -> void:
 		var r: Rect2 = BTN[bn]
 		draw_circle(r.get_center(), 16, C2 if pressed.has(bn) else C0)
 		T.draw(self, bn.to_upper(), r.get_center() - Vector2(4, 4), C3)
-	T.draw(self, "GATEKEEPER", Vector2(40, 156), C2)
+	T.draw(self, "GATEKEEPER", Vector2(40, 160), C2)
 	T.draw(self, "PLAN:" + plan.to_upper(), Vector2(4, 267), C3)
 	draw_rect(BTN["menu"], C2 if pressed.has("menu") else C0)
 	T.draw(self, "MENU", BTN["menu"].position + Vector2(8, 5), C3)

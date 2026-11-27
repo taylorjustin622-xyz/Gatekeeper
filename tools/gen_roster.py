@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 ART = os.path.join(ROOT, "assets", "art", "monsters")
-SIZE_PX = {"small": 48, "medium": 64, "large": 96}
+SIZE_PX = {"small": 64, "medium": 96, "large": 128}
 # size class per monster, by how big the creature is (edit tools/size_classes.json)
 SIZE_CLASS = json.load(open(os.path.join(ROOT, "tools", "size_classes.json")))
 # hand-drawn 32px placeholders from the first prototype: kept as they are

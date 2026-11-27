@@ -141,9 +141,9 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 
 By how big the creature is, not how strong. Sprites are saved at this size and drawn 1:1.
 
-- **Small (48x48):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Cinderling, Cubbin, Frostwhelp, Grubling, Gustling, Inkling, Pebblet, Quillwing, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Yipling
-- **Medium (64x64):** Ashpelt, Ashseer, Barbwing, Bonecaller, Bonegnasher, Bramblestag, Clayman, Cliffshriek, Emberwing, Grand Magus, Gravewight, Hexbride, Hollowhelm, Honeymaw, Mesmeress, Mirrorshade, Mournmoth, Packstalker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
-- **Large (96x96):** Aurumdrake, Brickhulk, Cacklemaw, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gorehelm, Hootclaw, Ironpelt, Ironscale, Lunarch, Mossback, Moundking, Rimefang, Runebear, Runeforged, Skyrender, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
+- **Small (64x64):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Cinderling, Cubbin, Frostwhelp, Grubling, Gustling, Inkling, Pebblet, Quillwing, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Yipling
+- **Medium (96x96):** Ashpelt, Ashseer, Barbwing, Bonecaller, Bonegnasher, Bramblestag, Clayman, Cliffshriek, Emberwing, Grand Magus, Gravewight, Hexbride, Hollowhelm, Honeymaw, Mesmeress, Mirrorshade, Mournmoth, Packstalker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
+- **Large (128x128):** Aurumdrake, Brickhulk, Cacklemaw, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gorehelm, Hootclaw, Ironpelt, Ironscale, Lunarch, Mossback, Moundking, Rimefang, Runebear, Runeforged, Skyrender, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
 
 ## Notes
 

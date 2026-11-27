@@ -181,7 +181,7 @@ func _load_monster_sprite(i: int) -> void:
 	name_edit.text = String(sp.get("sprite", "")).get_file().get_basename()
 	assign.select(assign_ids.find(sp["id"]) + 1)
 	for_mon.select(assign_ids.find(sp["id"]) + 1)
-	size_opt.select([48, 64, 96].find(Forge.sprite_px(sp)))
+	size_opt.select([64, 96, 128].find(Forge.sprite_px(sp)))
 	opts["size"] = Forge.sprite_px(sp)
 	src_img = img
 	crop_view.set_image(img)
@@ -271,9 +271,9 @@ func _build_forge(page: VBoxContainer) -> void:
 	for_mon = UI.option(["(no monster)"] + assign_ids.map(func(i): return Data.db.species[i]["name"]))
 	for_mon.item_selected.connect(_pick_for_monster)
 	form.add_child(UI.row("For monster", for_mon))
-	size_opt = UI.option(["48 x 48 (small)", "64 x 64 (medium)", "96 x 96 (large)"])
-	size_opt.select(2)
-	size_opt.item_selected.connect(func(i): opts["size"] = [48, 64, 96][i]; _queue())
+	size_opt = UI.option(["64 x 64 (small)", "96 x 96 (medium)", "128 x 128 (large)"])
+	size_opt.select(1)
+	size_opt.item_selected.connect(func(i): opts["size"] = [64, 96, 128][i]; _queue())
 	form.add_child(UI.row("Sprite box", size_opt))
 	colors_st = UI.stepper(2, Forge.MAX_COLORS, 1)
 	colors_st[2].call(Forge.MAX_COLORS)
@@ -319,7 +319,7 @@ func _pick_for_monster(i: int) -> void:
 		return
 	var sp: Dictionary = Data.db.species[assign_ids[i - 1]]
 	var n := Forge.sprite_px(sp)
-	size_opt.select([48, 64, 96].find(n))
+	size_opt.select([64, 96, 128].find(n))
 	opts["size"] = n
 	opts["fill"] = 100
 	_queue()

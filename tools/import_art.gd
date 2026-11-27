@@ -1,5 +1,5 @@
 ## Batch art import: converts pictures with Pixel Forge and saves them as monster sprites,
-## at each monster's body size (small 48 / medium 64 / large 96).
+## at each monster's body size (small 64 / medium 96 / large 128).
 ##   godot --headless --path . -s tools/import_art.gd -- wickling=/path/a.jpg hollowhelm=/path/b.jpg
 ## Options (before the pairs): colors=8 outline=0 tol=auto preview=/tmp/sheet.png
 extends SceneTree
@@ -50,11 +50,11 @@ func _init() -> void:
 				print("%s: %s %dpx, art grid %.1f, monster %s, %d colours" % [id, db.species[id]["size"],
 					o["size"], r["grid"], r["image"].get_used_rect().size, r["palette"].size()])
 	if preview != "" and not done.is_empty():
-		var sheet := Image.create(done.size() * 100, 100, false, Image.FORMAT_RGBA8)
+		var sheet := Image.create(done.size() * 132, 132, false, Image.FORMAT_RGBA8)
 		sheet.fill(Color8(104, 128, 124))
 		for i in done.size():
 			var im: Image = done[i]
-			sheet.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(i * 100 + (100 - im.get_width()) / 2, 98 - im.get_height()))
+			sheet.blend_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(i * 132 + (132 - im.get_width()) / 2, 130 - im.get_height()))
 		sheet.resize(sheet.get_width() * 3, sheet.get_height() * 3, Image.INTERPOLATE_NEAREST)
 		sheet.save_png(preview)
 	quit()

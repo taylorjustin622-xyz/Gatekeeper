@@ -185,7 +185,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	ml[3].text_submitted.connect(func(_t): _changed())
 	f["max_level"] = ml
 	form.add_child(UI.row("Max level", ml[0]))
-	_opt(form, "size", "Body size", ["small (48px)", "medium (64px)", "large (96px)"])
+	_opt(form, "size", "Body size", ["small (64px)", "medium (96px)", "large (128px)"])
 
 	form.add_child(UI.label("STATS  (base at Lv1 + growth curve)", 15))
 	for st in STATS:
