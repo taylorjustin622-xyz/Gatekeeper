@@ -348,7 +348,7 @@ func test_forge(_db) -> void:
 	check(not Forge.has_transparent_border(photo), "photo has a solid background")
 	var tol := Forge.auto_tolerance(photo)
 	check(tol >= 8 and tol <= 60, "auto tolerance in range: %d" % tol)
-	var res := Forge.forge(photo, {"size": 32, "colors": 4, "bg_tol": tol, "outline": true, "cleanup": 1})
+	var res := Forge.forge(photo, {"size": 32, "colors": 4, "bg_tol": tol, "outline": true, "cleanup": 1, "source": "paint"})
 	check(res["error"] == "", "forge ok: " + str(res.get("error", "")))
 	var px: String = res["px"]
 	check(px.length() == 32 * 32, "32x32 pixels")
@@ -434,6 +434,33 @@ func test_forge(_db) -> void:
 		mix.append(Color8(20, 20, 25))
 	var pal3 := Forge.palette(mix, 3)
 	check(pal3.any(func(c): return c.g > c.r + 0.1), "distinct green gets its own palette slot")
+	# pixel art: a 60x50 sprite drawn with 7px "art pixels" on white, with a boxed-in white gap
+	var art := Image.create(560, 560, false, Image.FORMAT_RGBA8)
+	art.fill(Color(1, 1, 1))
+	var rng2 := RandomNumberGenerator.new()
+	rng2.seed = 4
+	for ay in range(10, 70):
+		for ax in range(8, 58):
+			var col := Color8(60, 120, 50) if (ax + ay) % 5 else Color8(40, 80, 30)
+			if ax == 8 or ax == 57 or ay == 10 or ay == 69:
+				col = Color8(10, 10, 16)
+			if ax >= 30 and ax <= 36 and ay >= 30 and ay <= 40:
+				col = Color(1, 1, 1)          # background showing through a gap
+			if ax >= 20 and ax <= 22 and ay == 20:
+				col = Color8(240, 240, 200)   # small pale highlight: must survive
+			art.fill_rect(Rect2i(ax * 7, ay * 7, 7, 7), col)
+	check(absf(Forge.detect_grid(art) - 7.0) < 0.3, "pixel grid detected (%.2f)" % Forge.detect_grid(art))
+	var rg := Forge.forge(art, {"size": 96, "fill": 100, "outline": false, "colors": 6})
+	check(absf(rg["grid"] - 7.0) < 0.3, "forge used the grid")
+	var gimg: Image = rg["image"]
+	var gused: Rect2i = gimg.get_used_rect()
+	check(gused.size.y == 60 and gused.size.x == 50, "art read 1:1 on its own grid, no stretch (%s)" % [gused.size])
+	var gap_ok := gimg.get_pixel(gused.position.x + 25, gused.position.y + 25).a == 0.0
+	check(gap_ok, "boxed-in background gap removed")
+	check(gimg.get_pixel(gused.position.x + 13, gused.position.y + 10).a > 0.0, "small highlight kept")
+	var half := Forge.forge(art, {"size": 96, "fill": 33, "outline": false, "colors": 6})
+	var hu: Rect2i = half["image"].get_used_rect()
+	check(hu.size.y == 30 and hu.size.x == 25, "shrinks by whole steps only (%s)" % [hu.size])
 	# cleanup removes a lone speck
 	var idx := PackedByteArray()
 	idx.resize(64)

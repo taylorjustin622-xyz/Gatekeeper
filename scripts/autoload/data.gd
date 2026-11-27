@@ -23,7 +23,11 @@ func texture(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path]
 	var tex: Texture2D = null
-	if FileAccess.file_exists(path + ".import") and ResourceLoader.exists(path):
+	# Use Godot's imported copy only if it is newer than the PNG (Pixel Forge may have just
+	# re-saved the file while the game is running).
+	var imported := FileAccess.file_exists(path + ".import") and ResourceLoader.exists(path) \
+		and FileAccess.get_modified_time(path + ".import") >= FileAccess.get_modified_time(path)
+	if imported:
 		tex = load(path)
 	elif FileAccess.file_exists(path):
 		var img := Image.load_from_file(ProjectSettings.globalize_path(path))

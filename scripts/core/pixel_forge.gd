@@ -9,6 +9,10 @@
 extends RefCounted
 
 const WORK_MAX := 256
+# last pixel-grid reading (the Studio converts the same picture twice per change)
+static var _cache_key := ""
+static var _cache_grid := 0.0
+static var _cache_nat: Image = null
 const MAX_COLORS := 8     # monster sprites: up to 8 colours
 ## How much of the sprite box a monster fills, by tier (rookie ... boss), so a baby goblin
 ## stays smaller than a warlord. Species can override with "size" (percent).
@@ -324,12 +328,41 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 	var opts := default_opts()
 	opts.merge(o, true)
 	var size := int(opts["size"])
-	var img := prepare(src, opts["crop"])
-	if int(opts["contrast"]) != 0:
-		img.adjust_bcs(1.0, 1.0 + int(opts["contrast"]) / 100.0, 1.0)
-	var m := mask(img, int(opts["bg_tol"]))
 	var margin := 1 if opts["outline"] else 0
-	var cells := _downsample(img, m, size, margin, opts["align"], opts.get("source", "pixel") == "pixel", int(opts.get("fill", 100)) / 100.0)
+	var fill := int(opts.get("fill", 100)) / 100.0
+	var cells := []
+	var grid := 0.0
+	if opts.get("source", "pixel") == "pixel":
+		# Pixel art: read the picture on its own pixel grid, then shrink only by whole steps,
+		# so nothing is stretched or skewed.
+		var key := "%d|%s" % [src.get_instance_id(), str(opts["crop"])]
+		var nat: Image = null
+		if _cache_key == key:
+			grid = _cache_grid
+			nat = _cache_nat
+		else:
+			var full := crop_full(src, opts["crop"])
+			grid = detect_grid(full)
+			nat = native(full, grid) if grid >= 3.0 else null
+			_cache_key = key
+			_cache_grid = grid
+			_cache_nat = nat
+		if grid >= 3.0 and nat != null:
+			nat = nat.duplicate()
+			if int(opts["contrast"]) != 0:
+				nat.adjust_bcs(1.0, 1.0 + int(opts["contrast"]) / 100.0, 1.0)
+			var nm := mask(nat, int(opts["bg_tol"]))
+			if opts.get("gaps", true):
+				nm = remove_gaps(nat, nm, int(opts["bg_tol"]))
+			cells = _place_whole_steps(nat, nm, size, margin, fill, opts["align"])
+	if cells.is_empty():
+		var img := prepare(src, opts["crop"])
+		if int(opts["contrast"]) != 0:
+			img.adjust_bcs(1.0, 1.0 + int(opts["contrast"]) / 100.0, 1.0)
+		var m := mask(img, int(opts["bg_tol"]))
+		if opts.get("gaps", true) and opts.get("source", "pixel") == "pixel":
+			m = remove_gaps(img, m, int(opts["bg_tol"]))
+		cells = _downsample(img, m, size, margin, opts["align"], opts.get("source", "pixel") == "pixel", fill)
 	var samples := []
 	for c in cells:
 		if c != null:
@@ -351,7 +384,220 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 		full.push_front(outline_color(pal))
 		idx = add_outline(idx, size, 1)
 	var px := idx_to_str(idx)
-	return {"px": px, "palette": full, "size": size, "image": to_image(px, size, full), "error": ""}
+	return {"px": px, "palette": full, "size": size, "image": to_image(px, size, full), "error": "", "grid": grid}
+
+# --- pixel-art grid ----------------------------------------------------------------------
+
+static func crop_full(src: Image, crop: Rect2) -> Image:
+	var img: Image = src.duplicate()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var r := Rect2i(int(crop.position.x * img.get_width()), int(crop.position.y * img.get_height()),
+		maxi(1, int(crop.size.x * img.get_width())), maxi(1, int(crop.size.y * img.get_height())))
+	r = r.intersection(Rect2i(0, 0, img.get_width(), img.get_height()))
+	return img.get_region(r) if r.size.x > 0 and r.size.y > 0 else img
+
+## Size of one art pixel in screen pixels (0 if the picture isn't clean pixel art).
+## Finds strong colour edges along rows and columns and takes the most common spacing.
+static func detect_grid(img: Image) -> float:
+	var w := img.get_width()
+	var h := img.get_height()
+	if w < 48 or h < 48:
+		return 0.0
+	var px := _axis_period(img, true)
+	var py := _axis_period(img, false)
+	if px[0] < 3.0 or py[0] < 3.0 or absf(px[0] - py[0]) > maxf(px[0], py[0]) * 0.12:
+		return 0.0
+	return (px[0] + py[0]) / 2.0
+
+## [period, phase] along x (cols=true) or y.
+static func _axis_period(img: Image, cols: bool) -> Array:
+	var n := img.get_width() if cols else img.get_height()
+	var other := img.get_height() if cols else img.get_width()
+	var step := maxi(1, other / 256)
+	var diffs := PackedFloat32Array()
+	diffs.resize(n)
+	for i in range(1, n):
+		var sum := 0.0
+		var j := 0
+		while j < other:
+			var a := img.get_pixel(i, j) if cols else img.get_pixel(j, i)
+			var b := img.get_pixel(i - 1, j) if cols else img.get_pixel(j, i - 1)
+			sum += absf(a.get_luminance() - b.get_luminance()) + absf(a.r - b.r) * 0.3 + absf(a.b - b.b) * 0.3
+			j += step
+		diffs[i] = sum
+	var sorted := Array(diffs)
+	sorted.sort()
+	var thr: float = sorted[int(n * 0.8)]
+	var edges := []
+	for i in range(2, n - 1):
+		if diffs[i] > thr and diffs[i] >= diffs[i - 1] and diffs[i] >= diffs[i + 1]:
+			edges.append(i)
+	if edges.size() < 12:
+		return [0.0, 0.0]
+	var counts := {}
+	for k in range(1, edges.size()):
+		var g: int = edges[k] - edges[k - 1]
+		if g >= 3:
+			counts[g] = int(counts.get(g, 0)) + 1
+	if counts.is_empty():
+		return [0.0, 0.0]
+	var mode := 0
+	for g in counts:
+		if mode == 0 or counts[g] > counts[mode]:
+			mode = g
+	if counts[mode] < 6:
+		return [0.0, 0.0]
+	var tot := 0.0
+	var cnt := 0
+	for k in range(1, edges.size()):
+		var g2: int = edges[k] - edges[k - 1]
+		if absi(g2 - mode) <= 1:
+			tot += g2
+			cnt += 1
+	var p := tot / maxi(1, cnt)
+	# phase: circular mean of edge positions modulo the period
+	var sx := 0.0
+	var sy := 0.0
+	for e in edges:
+		var a := TAU * fposmod(float(e), p) / p
+		sx += cos(a)
+		sy += sin(a)
+	var phase := fposmod(atan2(sy, sx) / TAU * p, p)
+	return [p, phase]
+
+## One colour per art pixel: the median of a few samples around each cell's centre.
+static func native(img: Image, p: float) -> Image:
+	var phx: float = _axis_period(img, true)[1]
+	var phy: float = _axis_period(img, false)[1]
+	var w := img.get_width()
+	var h := img.get_height()
+	var cols := int((w - phx) / p)
+	var rows := int((h - phy) / p)
+	var out := Image.create(maxi(1, cols), maxi(1, rows), false, Image.FORMAT_RGBA8)
+	var d := maxi(1, int(p / 5.0))
+	for y in rows:
+		for x in cols:
+			var cx := int(phx + (x + 0.5) * p)
+			var cy := int(phy + (y + 0.5) * p)
+			var rs := []
+			var gs := []
+			var bs := []
+			var a_s := []
+			for dy in [-d, 0, d]:
+				for dx in [-d, 0, d]:
+					var c := img.get_pixel(clampi(cx + dx, 0, w - 1), clampi(cy + dy, 0, h - 1))
+					rs.append(c.r)
+					gs.append(c.g)
+					bs.append(c.b)
+					a_s.append(c.a)
+			rs.sort()
+			gs.sort()
+			bs.sort()
+			a_s.sort()
+			out.set_pixel(x, y, Color(rs[4], gs[4], bs[4], a_s[4]))
+	return out
+
+## Background boxed in by the monster (between an arm and the body, inside a banner pole...):
+## patches of the background colour that the edge flood fill couldn't reach.
+static func remove_gaps(img: Image, m: PackedByteArray, tol: int) -> PackedByteArray:
+	if has_transparent_border(img):
+		return m
+	var w := img.get_width()
+	var h := img.get_height()
+	var key := border_key(img)
+	var t := maxf(0.035, tol / 100.0 * 0.25)
+	var out := m.duplicate()
+	var seen := PackedByteArray()
+	seen.resize(w * h)
+	for y in h:
+		for x in w:
+			var i := y * w + x
+			if m[i] == 0 or seen[i] == 1 or _dist(img.get_pixel(x, y), key) > t:
+				continue
+			var comp := []
+			var stack := [Vector2i(x, y)]
+			seen[i] = 1
+			while not stack.is_empty():
+				var q: Vector2i = stack.pop_back()
+				comp.append(q)
+				for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					var n: Vector2i = q + d
+					if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h:
+						continue
+					var j := n.y * w + n.x
+					if m[j] == 1 and seen[j] == 0 and _dist(img.get_pixel(n.x, n.y), key) <= t:
+						seen[j] = 1
+						stack.append(n)
+			# tiny specks are highlights (eye glints); bigger patches are background
+			if comp.size() >= 4:
+				for q in comp:
+					out[q.y * w + q.x] = 0
+	return out
+
+## Fit the monster into the box by shrinking only in whole steps (1x, 2x, 3x...): each output
+## pixel is one block of art pixels; a block crossed by a dark line keeps the line.
+static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin: int, fill: float, align: String) -> Array:
+	var w := img.get_width()
+	var h := img.get_height()
+	var bb := _bbox(m, w, h)
+	var cells := []
+	cells.resize(size * size)
+	if bb.size.x == 0:
+		return []
+	var box := size - margin * 2
+	var inner := maxi(4, int(box * clampf(fill, 0.2, 1.0)))
+	var big := float(maxi(bb.size.x, bb.size.y))
+	# the whole step closest to the wanted size, but never bigger than the box
+	var r := maxi(maxi(1, ceili(big / box)), roundi(big / inner))
+	var ow := ceili(bb.size.x / float(r))
+	var oh := ceili(bb.size.y / float(r))
+	var ox := (size - ow) / 2
+	var oy := size - margin - oh if align == "bottom" else (size - oh) / 2
+	for cy in oh:
+		for cx in ow:
+			var fg := 0
+			var dark := 0
+			var darkest := Color(1, 1, 1)
+			var votes := {}
+			for j in r:
+				for i in r:
+					var x := bb.position.x + cx * r + i
+					var y := bb.position.y + cy * r + j
+					if x >= bb.end.x or y >= bb.end.y or m[y * w + x] == 0:
+						continue
+					fg += 1
+					var c := img.get_pixel(x, y)
+					if c.get_luminance() < 0.07:
+						dark += 1
+						if c.get_luminance() < darkest.get_luminance():
+							darkest = c
+					var q := Color8(int(c.r8 / 16) * 16, int(c.g8 / 16) * 16, int(c.b8 / 16) * 16)
+					if not votes.has(q):
+						votes[q] = [0, Vector3()]
+					votes[q][0] += 1
+					votes[q][1] += Vector3(c.r, c.g, c.b)
+			if fg * 2 < r * r and fg < 2:
+				continue
+			if fg * 2 < r * r and dark == 0:
+				continue
+			var col: Color
+			if dark > 0 and dark * 4 >= r * r:
+				col = Color(darkest.r, darkest.g, darkest.b)
+			else:
+				var best := 0
+				var acc := Vector3()
+				for k in votes:
+					if votes[k][0] > best:
+						best = votes[k][0]
+						acc = votes[k][1] / votes[k][0]
+				col = Color(acc.x, acc.y, acc.z)
+			var px := ox + cx
+			var py := oy + cy
+			if px >= 0 and py >= 0 and px < size and py < size:
+				cells[py * size + px] = col
+	return cells
 
 ## Cleanup passes. 1: remove lone specks + majority smoothing. 2: also spurs and pinholes.
 static func cleanup(idx: PackedByteArray, size: int, level: int) -> PackedByteArray:
