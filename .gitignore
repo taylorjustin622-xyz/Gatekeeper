@@ -1,0 +1,10 @@
+# Godot 4
+.godot/
+/android/
+*.import.tmp
+export_presets.cfg
+*.apk
+*.aab
+# OS
+.DS_Store
+Thumbs.db
