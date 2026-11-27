@@ -1,0 +1,37 @@
+{
+ "id": "hollowhelm",
+ "name": "Hollowhelm",
+ "family": "accursed",
+ "sprite": "res://assets/art/monsters/hollowhelm.png",
+ "base": {
+  "hp": 16,
+  "mp": 10,
+  "atk": 12,
+  "def": 22,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_bloom_500",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "drowse",
+  "blood_link",
+  "rust_breath"
+ ],
+ "resist": {
+  "curse": 3,
+  "death": 2,
+  "poison": 2,
+  "sleep": 3
+ }
+}

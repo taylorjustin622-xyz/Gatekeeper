@@ -1,0 +1,41 @@
+{
+ "id": "crystalloid",
+ "name": "Crystalloid",
+ "family": "golem",
+ "sprite": "res://assets/art/monsters/crystalloid.png",
+ "base": {
+  "hp": 26,
+  "mp": 15,
+  "atk": 19,
+  "def": 35,
+  "agl": 19,
+  "int": 35
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_700",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "spark",
+  "mirror_shield",
+  "tailspin",
+  "ironhide",
+  "sonic_thrust"
+ ],
+ "resist": {
+  "poison": 3,
+  "sleep": 3,
+  "earth": 2,
+  "bolt": 2,
+  "light": 2,
+  "death": 2
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "runebear",
+ "name": "Runebear",
+ "family": "ursine",
+ "sprite": "res://assets/art/monsters/runebear.png",
+ "base": {
+  "hp": 45,
+  "mp": 15,
+  "atk": 19,
+  "def": 19,
+  "agl": 19,
+  "int": 34
+ },
+ "curves": {
+  "hp": "linear_700",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "mend_all",
+  "mend",
+  "twin_jab",
+  "charge_up",
+  "ironhide"
+ ],
+ "resist": {
+  "weaken": 2,
+  "earth": 3,
+  "death": 2
+ }
+}

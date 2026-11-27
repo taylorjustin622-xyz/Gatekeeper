@@ -1,0 +1,39 @@
+{
+ "id": "mirrorshade",
+ "name": "Mirrorshade",
+ "family": "arcane",
+ "sprite": "res://assets/art/monsters/mirrorshade.png",
+ "base": {
+  "hp": 26,
+  "mp": 15,
+  "atk": 19,
+  "def": 19,
+  "agl": 35,
+  "int": 35
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_700",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "mirror_shield",
+  "mimicry",
+  "spark",
+  "mend",
+  "mana_shield"
+ ],
+ "resist": {
+  "confuse": 3,
+  "seal": 2,
+  "sleep": 1,
+  "death": 2
+ }
+}

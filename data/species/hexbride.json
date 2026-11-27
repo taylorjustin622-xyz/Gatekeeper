@@ -1,0 +1,39 @@
+{
+ "id": "hexbride",
+ "name": "Hexbride",
+ "family": "accursed",
+ "sprite": "res://assets/art/monsters/hexbride.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "muddle",
+  "blood_link",
+  "life_tap",
+  "ghost_strike",
+  "final_curse"
+ ],
+ "resist": {
+  "curse": 3,
+  "death": 3,
+  "poison": 2,
+  "sleep": 1
+ }
+}

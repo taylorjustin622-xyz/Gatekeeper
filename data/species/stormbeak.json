@@ -1,0 +1,36 @@
+{
+ "id": "stormbeak",
+ "name": "Stormbeak",
+ "family": "roc",
+ "sprite": "res://assets/art/monsters/stormbeak.png",
+ "base": {
+  "hp": 17,
+  "mp": 10,
+  "atk": 12,
+  "def": 12,
+  "agl": 22,
+  "int": 22
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_500",
+  "int": "linear_500"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "spark",
+  "gale",
+  "flash_step"
+ ],
+ "resist": {
+  "wind": 3,
+  "surround": 1,
+  "bolt": 2
+ }
+}

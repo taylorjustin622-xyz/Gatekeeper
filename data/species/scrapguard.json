@@ -1,0 +1,35 @@
+{
+ "id": "scrapguard",
+ "name": "Scrapguard",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/scrapguard.png",
+ "base": {
+  "hp": 27,
+  "mp": 9,
+  "atk": 11,
+  "def": 20,
+  "agl": 5,
+  "int": 11
+ },
+ "curves": {
+  "hp": "early_bloom_500",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_bloom_500",
+  "agl": "linear_200",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "bubble_shield",
+  "lure",
+  "flash_step"
+ ],
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ }
+}

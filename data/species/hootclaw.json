@@ -1,0 +1,35 @@
+{
+ "id": "hootclaw",
+ "name": "Hootclaw",
+ "family": "ursine",
+ "sprite": "res://assets/art/monsters/hootclaw.png",
+ "base": {
+  "hp": 17,
+  "mp": 10,
+  "atk": 22,
+  "def": 12,
+  "agl": 22,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_500",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "muddle",
+  "rust_breath",
+  "sonic_thrust"
+ ],
+ "resist": {
+  "weaken": 1,
+  "earth": 1
+ }
+}

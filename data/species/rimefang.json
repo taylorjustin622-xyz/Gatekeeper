@@ -1,0 +1,39 @@
+{
+ "id": "rimefang",
+ "name": "Rimefang",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/rimefang.png",
+ "base": {
+  "hp": 29,
+  "mp": 17,
+  "atk": 39,
+  "def": 22,
+  "agl": 22,
+  "int": 22
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_700",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_500"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 2,
+ "skills": [
+  "frost_breath",
+  "ironhide",
+  "flash_step",
+  "regen_guard",
+  "twin_jab"
+ ],
+ "resist": {
+  "poison": 2,
+  "weaken": 2,
+  "ice": 2,
+  "death": 2
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "winterhowl",
+ "name": "Winterhowl",
+ "family": "warg",
+ "sprite": "res://assets/art/monsters/winterhowl.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 15,
+  "def": 15,
+  "agl": 28,
+  "int": 28
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "scorch_breath",
+  "frost_breath",
+  "quicken",
+  "flash_step"
+ ],
+ "resist": {
+  "ice": 2,
+  "paralyze": 1
+ }
+}

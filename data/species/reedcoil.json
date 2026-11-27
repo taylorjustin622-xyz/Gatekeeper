@@ -1,0 +1,36 @@
+{
+ "id": "reedcoil",
+ "name": "Reedcoil",
+ "family": "naga",
+ "sprite": "res://assets/art/monsters/reedcoil.png",
+ "base": {
+  "hp": 16,
+  "mp": 10,
+  "atk": 12,
+  "def": 22,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_bloom_500",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "pressure_point",
+  "solar_flare",
+  "venom_spore"
+ ],
+ "resist": {
+  "poison": 3,
+  "ice": 1,
+  "sleep": 1
+ }
+}

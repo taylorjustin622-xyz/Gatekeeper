@@ -1,0 +1,38 @@
+{
+ "id": "shadowmaw",
+ "name": "Shadowmaw",
+ "family": "warg",
+ "sprite": "res://assets/art/monsters/shadowmaw.png",
+ "base": {
+  "hp": 29,
+  "mp": 17,
+  "atk": 22,
+  "def": 22,
+  "agl": 39,
+  "int": 22
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_700",
+  "int": "linear_500"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "sidestep",
+  "gamble_slash",
+  "flash_step",
+  "quicken",
+  "twin_jab"
+ ],
+ "resist": {
+  "ice": 2,
+  "paralyze": 2,
+  "death": 2
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "moundking",
+ "name": "Moundking",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/moundking.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 46,
+  "def": 26,
+  "agl": 26,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "mend",
+  "tailspin",
+  "pressure_point",
+  "regen_guard",
+  "twin_jab",
+  "ironhide"
+ ],
+ "resist": {
+  "poison": 2,
+  "weaken": 2,
+  "earth": 2,
+  "death": 3
+ }
+}

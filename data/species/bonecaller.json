@@ -1,0 +1,38 @@
+{
+ "id": "bonecaller",
+ "name": "Bonecaller",
+ "family": "gnoll",
+ "sprite": "res://assets/art/monsters/bonecaller.png",
+ "base": {
+  "hp": 29,
+  "mp": 17,
+  "atk": 22,
+  "def": 22,
+  "agl": 22,
+  "int": 39
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "blood_link",
+  "mend_all",
+  "mend",
+  "twin_jab",
+  "raven_beak"
+ ],
+ "resist": {
+  "poison": 3,
+  "confuse": 2,
+  "death": 2
+ }
+}

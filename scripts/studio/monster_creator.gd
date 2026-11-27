@@ -164,7 +164,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	var tv := VBoxContainer.new()
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f["name"] = LineEdit.new()
-	f["name"].max_length = 10
+	f["name"].max_length = 12
 	f["name"].text_changed.connect(func(_t): _changed())
 	tv.add_child(f["name"])
 	f["id"] = UI.label("", 13, UI.ACCENT)
@@ -424,7 +424,7 @@ func _copy() -> void:
 		return
 	var sp: Dictionary = species[cur].duplicate(true)
 	sp["id"] = _unique_id(sp["id"] + "_copy")
-	sp["name"] = (String(sp["name"]) + "2").substr(0, 10)
+	sp["name"] = (String(sp["name"]) + "2").substr(0, 12)
 	species.insert(cur + 1, sp)
 	cur += 1
 	dirty = true

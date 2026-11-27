@@ -1,0 +1,39 @@
+{
+ "id": "elderhorn",
+ "name": "Elderhorn",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/elderhorn.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 26,
+  "def": 26,
+  "agl": 26,
+  "int": 46
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "mend_all",
+  "mend",
+  "tailspin",
+  "venom_spore",
+  "sidestep",
+  "soul_link"
+ ],
+ "resist": {
+  "earth": 3,
+  "poison": 2,
+  "death": 3
+ }
+}

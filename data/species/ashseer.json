@@ -1,0 +1,39 @@
+{
+ "id": "ashseer",
+ "name": "Ashseer",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/ashseer.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "ember",
+  "blood_link",
+  "twin_jab",
+  "charge_up",
+  "tailspin"
+ ],
+ "resist": {
+  "surround": 2,
+  "confuse": 2,
+  "fire": 2,
+  "death": 2
+ }
+}

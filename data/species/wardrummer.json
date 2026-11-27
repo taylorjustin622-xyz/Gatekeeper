@@ -1,0 +1,35 @@
+{
+ "id": "wardrummer",
+ "name": "Wardrummer",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/wardrummer.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 16,
+  "def": 16,
+  "agl": 16,
+  "int": 16
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "rust_breath",
+  "quicken",
+  "twin_jab"
+ ],
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "bonegnasher",
+ "name": "Bonegnasher",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/bonegnasher.png",
+ "base": {
+  "hp": 24,
+  "mp": 14,
+  "atk": 46,
+  "def": 9,
+  "agl": 18,
+  "int": 9
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_700",
+  "def": "linear_300",
+  "agl": "linear_400",
+  "int": "linear_300"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "tailspin",
+  "charge_up",
+  "twin_jab",
+  "can_opener"
+ ],
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ }
+}

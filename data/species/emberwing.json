@@ -1,0 +1,39 @@
+{
+ "id": "emberwing",
+ "name": "Emberwing",
+ "family": "roc",
+ "sprite": "res://assets/art/monsters/emberwing.png",
+ "base": {
+  "hp": 29,
+  "mp": 17,
+  "atk": 22,
+  "def": 22,
+  "agl": 22,
+  "int": 39
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "ember",
+  "graveyard_call",
+  "flash_step",
+  "gale",
+  "quicken"
+ ],
+ "resist": {
+  "wind": 3,
+  "surround": 2,
+  "fire": 2,
+  "death": 2
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "tomebiter",
+ "name": "Tomebiter",
+ "family": "arcane",
+ "sprite": "res://assets/art/monsters/tomebiter.png",
+ "base": {
+  "hp": 17,
+  "mp": 10,
+  "atk": 22,
+  "def": 12,
+  "agl": 12,
+  "int": 22
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_500"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "echo_chant",
+  "spark",
+  "mend"
+ ],
+ "resist": {
+  "confuse": 2,
+  "seal": 1,
+  "sleep": 1
+ }
+}

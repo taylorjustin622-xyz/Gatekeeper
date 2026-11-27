@@ -1,0 +1,40 @@
+{
+ "id": "stormwyrm",
+ "name": "Stormwyrm",
+ "family": "wyrm",
+ "sprite": "res://assets/art/monsters/stormwyrm.png",
+ "base": {
+  "hp": 26,
+  "mp": 15,
+  "atk": 19,
+  "def": 19,
+  "agl": 35,
+  "int": 35
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_700",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "scorch_breath",
+  "spark",
+  "pressure_point",
+  "ember",
+  "tailspin"
+ ],
+ "resist": {
+  "fire": 3,
+  "blast": 2,
+  "bolt": 2,
+  "light": 2,
+  "death": 2
+ }
+}

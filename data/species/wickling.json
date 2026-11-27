@@ -1,0 +1,37 @@
+{
+ "id": "wickling",
+ "name": "Wickling",
+ "family": "accursed",
+ "sprite": "res://assets/art/monsters/wickling.png",
+ "base": {
+  "hp": 8,
+  "mp": 15,
+  "atk": 10,
+  "def": 6,
+  "agl": 10,
+  "int": 18
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_bloom_500",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_peak_325",
+  "int": "early_bloom_500"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "ember",
+  "solar_flare"
+ ],
+ "resist": {
+  "curse": 2,
+  "death": 2,
+  "poison": 2,
+  "sleep": 1,
+  "fire": 2
+ }
+}

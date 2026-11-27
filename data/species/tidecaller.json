@@ -1,0 +1,37 @@
+{
+ "id": "tidecaller",
+ "name": "Tidecaller",
+ "family": "naga",
+ "sprite": "res://assets/art/monsters/tidecaller.png",
+ "base": {
+  "hp": 21,
+  "mp": 23,
+  "atk": 16,
+  "def": 16,
+  "agl": 16,
+  "int": 28
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_600",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_600"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "mend_all",
+  "mend",
+  "venom_spore",
+  "drowse"
+ ],
+ "resist": {
+  "poison": 3,
+  "ice": 1,
+  "sleep": 1
+ }
+}

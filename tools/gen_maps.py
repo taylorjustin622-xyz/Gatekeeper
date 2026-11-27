@@ -70,7 +70,8 @@ town.update({
         {"type": "monster", "x": 16, "y": 15, "species": "bristlehog", "level": 6},
     ],
     "encounters": {"rate": 12, "min": 1, "max": 2, "lv": [2, 5],
-                   "pool": {"blobbit": 40, "sproutkin": 35, "burrowbug": 25}},
+                   "pool": {"blobbit": 20, "sproutkin": 20, "grubling": 20, "yipling": 20, "snarlpup": 15,
+                            "pebblet": 15, "cubbin": 10, "burrowbug": 5}},
 })
 
 house = blank(10, 9, WOOD)

@@ -1,0 +1,39 @@
+{
+ "id": "aurumdrake",
+ "name": "Aurumdrake",
+ "family": "wyrm",
+ "sprite": "res://assets/art/monsters/aurumdrake.png",
+ "base": {
+  "hp": 45,
+  "mp": 27,
+  "atk": 33,
+  "def": 33,
+  "agl": 33,
+  "int": 33
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "scorch_breath",
+  "emberstorm",
+  "bubble_shield",
+  "ember",
+  "tailspin",
+  "frost_breath"
+ ],
+ "resist": {
+  "fire": 3,
+  "blast": 2,
+  "death": 3
+ }
+}

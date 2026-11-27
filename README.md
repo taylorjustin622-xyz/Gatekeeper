@@ -72,7 +72,8 @@ To update later, download the ZIP again and replace the folder.
   south exit leads into the Mossy Cave gate (3 floors + boss).
 - **Screen**: 320x576 portrait, integer-scaled. The battle screen is laid out in 160x288 units
   drawn at 2x, so text is chunky and 64px monsters show every pixel.
-- **Content**: 6 test monsters and 53 moves, including the 34 original moves from the old Python
+- **Content**: 73 monsters in 12 families (the roster in `docs/monster_roster.md`, built by
+  `tools/gen_roster.py` with placeholder art and stand-in moves) and 53 moves, including the 34 original moves from the old Python
   prototype (BloodWhip, LifeTap, SoulLink, GravityWell...), plus 50 move animations. All of it is
   JSON in `data/`.
 
@@ -101,4 +102,5 @@ python3 tools/gen_assets.py path/to/font8x8_basic.h  # regenerate font + placeho
 python3 tools/gen_test_data.py                       # regenerate test JSON
 python3 tools/gen_tilesets.py                        # regenerate the starter tilesets
 python3 tools/gen_maps.py                            # regenerate the starter maps
+python3 tools/gen_roster.py                          # add new roster monsters (skips existing)
 ```

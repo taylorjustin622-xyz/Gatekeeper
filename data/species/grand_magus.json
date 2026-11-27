@@ -1,0 +1,41 @@
+{
+ "id": "grand_magus",
+ "name": "Grand Magus",
+ "family": "arcane",
+ "sprite": "res://assets/art/monsters/grand_magus.png",
+ "base": {
+  "hp": 36,
+  "mp": 39,
+  "atk": 27,
+  "def": 27,
+  "agl": 27,
+  "int": 49
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_850",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "emberstorm",
+  "spark",
+  "echo_chant",
+  "mend",
+  "mana_shield",
+  "mp_gift"
+ ],
+ "resist": {
+  "confuse": 3,
+  "seal": 2,
+  "sleep": 1,
+  "bolt": 2,
+  "death": 3
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "rootboar",
+ "name": "Rootboar",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/rootboar.png",
+ "base": {
+  "hp": 23,
+  "mp": 14,
+  "atk": 31,
+  "def": 17,
+  "agl": 17,
+  "int": 17
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "sonic_thrust",
+  "venom_spore",
+  "mend_all",
+  "sidestep"
+ ],
+ "resist": {
+  "earth": 2,
+  "poison": 1
+ }
+}

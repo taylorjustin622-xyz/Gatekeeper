@@ -1,0 +1,36 @@
+{
+ "id": "brickhulk",
+ "name": "Brickhulk",
+ "family": "golem",
+ "sprite": "res://assets/art/monsters/brickhulk.png",
+ "base": {
+  "hp": 18,
+  "mp": 11,
+  "atk": 13,
+  "def": 35,
+  "agl": 6,
+  "int": 13
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_700",
+  "agl": "linear_200",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "bubble_shield",
+  "ironhide",
+  "sonic_thrust"
+ ],
+ "resist": {
+  "poison": 3,
+  "sleep": 2,
+  "earth": 2
+ }
+}

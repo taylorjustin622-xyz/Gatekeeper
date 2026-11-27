@@ -1,0 +1,38 @@
+{
+ "id": "stonehide",
+ "name": "Stonehide",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/stonehide.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 28,
+  "def": 28,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "ironhide",
+  "flash_step",
+  "regen_guard",
+  "twin_jab"
+ ],
+ "resist": {
+  "poison": 1,
+  "weaken": 1,
+  "earth": 2,
+  "light": 2
+ }
+}

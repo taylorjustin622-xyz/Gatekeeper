@@ -1,0 +1,36 @@
+{
+ "id": "ashpelt",
+ "name": "Ashpelt",
+ "family": "warg",
+ "sprite": "res://assets/art/monsters/ashpelt.png",
+ "base": {
+  "hp": 16,
+  "mp": 10,
+  "atk": 12,
+  "def": 12,
+  "agl": 22,
+  "int": 12
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_bloom_500",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "quicken",
+  "sidestep",
+  "flash_step"
+ ],
+ "resist": {
+  "ice": 1,
+  "paralyze": 1,
+  "fire": 2
+ }
+}

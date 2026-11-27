@@ -1,0 +1,36 @@
+{
+ "id": "clayman",
+ "name": "Clayman",
+ "family": "golem",
+ "sprite": "res://assets/art/monsters/clayman.png",
+ "base": {
+  "hp": 28,
+  "mp": 9,
+  "atk": 12,
+  "def": 12,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "early_bloom_500",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "mend",
+  "ironhide",
+  "sonic_thrust"
+ ],
+ "resist": {
+  "poison": 3,
+  "sleep": 2,
+  "earth": 2
+ }
+}

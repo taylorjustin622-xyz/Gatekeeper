@@ -36,6 +36,30 @@
      "weight": 5,
      "from": 3,
      "to": 3
+    },
+    {
+     "species": "wickling",
+     "weight": 30,
+     "from": 1,
+     "to": 3
+    },
+    {
+     "species": "slitherkin",
+     "weight": 25,
+     "from": 1,
+     "to": 2
+    },
+    {
+     "species": "trollkin",
+     "weight": 20,
+     "from": 2,
+     "to": 3
+    },
+    {
+     "species": "inkling",
+     "weight": 10,
+     "from": 3,
+     "to": 3
     }
    ],
    "tiles": {
@@ -47,9 +71,9 @@
     "pillar": 5
    },
    "boss": {
-    "species": "bristlehog",
+    "species": "mossback",
     "bonus": 3,
-    "text": "The Mossy Cave's guardian blocks the gate!"
+    "text": "A troll covered in moss rises from the dark!"
    },
    "chunks": [
     {
@@ -140,6 +164,30 @@
      "weight": 20,
      "from": 3,
      "to": 5
+    },
+    {
+     "species": "hollowhelm",
+     "weight": 30,
+     "from": 1,
+     "to": 5
+    },
+    {
+     "species": "reedcoil",
+     "weight": 25,
+     "from": 1,
+     "to": 4
+    },
+    {
+     "species": "venomtongue",
+     "weight": 15,
+     "from": 3,
+     "to": 5
+    },
+    {
+     "species": "mournmoth",
+     "weight": 20,
+     "from": 2,
+     "to": 5
     }
    ],
    "tiles": {
@@ -151,9 +199,9 @@
     "pillar": 7
    },
    "boss": {
-    "species": "cinderling",
+    "species": "hexbride",
     "bonus": 4,
-    "text": "Ember lord of the Keep: 'Turn back!'"
+    "text": "The Hexbride lifts her veil: 'You will stay. Forever.'"
    },
    "chunks": []
   }

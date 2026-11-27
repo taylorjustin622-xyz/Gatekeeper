@@ -1,0 +1,34 @@
+{
+ "id": "trollkin",
+ "name": "Trollkin",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/trollkin.png",
+ "base": {
+  "hp": 23,
+  "mp": 8,
+  "atk": 9,
+  "def": 9,
+  "agl": 9,
+  "int": 9
+ },
+ "curves": {
+  "hp": "early_bloom_500",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "mend_all",
+  "mend"
+ ],
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ }
+}

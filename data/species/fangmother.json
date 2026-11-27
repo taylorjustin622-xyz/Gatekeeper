@@ -1,0 +1,39 @@
+{
+ "id": "fangmother",
+ "name": "Fangmother",
+ "family": "gnoll",
+ "sprite": "res://assets/art/monsters/fangmother.png",
+ "base": {
+  "hp": 36,
+  "mp": 21,
+  "atk": 48,
+  "def": 26,
+  "agl": 48,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_850",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "quicken",
+  "twin_jab",
+  "raven_beak",
+  "muddle",
+  "gamble_slash",
+  "contagion"
+ ],
+ "resist": {
+  "poison": 3,
+  "confuse": 2,
+  "death": 3
+ }
+}

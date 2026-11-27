@@ -1,0 +1,40 @@
+{
+ "id": "lunarch",
+ "name": "Lunarch",
+ "family": "warg",
+ "sprite": "res://assets/art/monsters/lunarch.png",
+ "base": {
+  "hp": 36,
+  "mp": 21,
+  "atk": 48,
+  "def": 26,
+  "agl": 48,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_850",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "quicken",
+  "tailspin",
+  "sonic_thrust",
+  "flash_step",
+  "twin_jab",
+  "pressure_point"
+ ],
+ "resist": {
+  "ice": 2,
+  "paralyze": 2,
+  "light": 2,
+  "death": 3
+ }
+}

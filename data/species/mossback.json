@@ -1,0 +1,35 @@
+{
+ "id": "mossback",
+ "name": "Mossback",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/mossback.png",
+ "base": {
+  "hp": 32,
+  "mp": 11,
+  "atk": 13,
+  "def": 13,
+  "agl": 13,
+  "int": 13
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "mend",
+  "ironhide",
+  "regen_guard"
+ ],
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ }
+}

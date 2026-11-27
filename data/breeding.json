@@ -37,20 +37,272 @@
    "b": "naga",
    "child": "gustling",
    "either": true
+  },
+  {
+   "a": "bonegnasher",
+   "b": "wardrummer",
+   "child": "ashseer",
+   "either": true
+  },
+  {
+   "a": "ashseer",
+   "b": "rimefang",
+   "child": "gorehelm",
+   "either": true
+  },
+  {
+   "a": "gravewight",
+   "b": "mournmoth",
+   "child": "hexbride",
+   "either": true
+  },
+  {
+   "a": "hexbride",
+   "b": "mesmeress",
+   "child": "dreadmonarch",
+   "either": true
+  },
+  {
+   "a": "cacklemaw",
+   "b": "packstalker",
+   "child": "bonecaller",
+   "either": true
+  },
+  {
+   "a": "bonecaller",
+   "b": "shadowmaw",
+   "child": "fangmother",
+   "either": true
+  },
+  {
+   "a": "ironscale",
+   "b": "barbwing",
+   "child": "stormwyrm",
+   "either": true
+  },
+  {
+   "a": "stormwyrm",
+   "b": "emberwing",
+   "child": "aurumdrake",
+   "either": true
+  },
+  {
+   "a": "tidecaller",
+   "b": "venomtongue",
+   "child": "mesmeress",
+   "either": true
+  },
+  {
+   "a": "runeforged",
+   "b": "brickhulk",
+   "child": "crystalloid",
+   "either": true
+  },
+  {
+   "a": "crystalloid",
+   "b": "mirrorshade",
+   "child": "titanforge",
+   "either": true
+  },
+  {
+   "a": "watcheye",
+   "b": "tomebiter",
+   "child": "mirrorshade",
+   "either": true
+  },
+  {
+   "a": "stonehide",
+   "b": "mossback",
+   "child": "rimefang",
+   "either": true
+  },
+  {
+   "a": "winterhowl",
+   "b": "direfang",
+   "child": "shadowmaw",
+   "either": true
+  },
+  {
+   "a": "ironpelt",
+   "b": "hootclaw",
+   "child": "runebear",
+   "either": true
+  },
+  {
+   "a": "runebear",
+   "b": "bloomtail",
+   "child": "ursamaul",
+   "either": true
+  },
+  {
+   "a": "rootboar",
+   "b": "bramblestag",
+   "child": "bloomtail",
+   "either": true
+  },
+  {
+   "a": "cliffshriek",
+   "b": "stormbeak",
+   "child": "emberwing",
+   "either": true
   }
  ],
  "family_table": {
   "arcane": {
    "roc": "gustling",
-   "wyld": "bristlehog"
+   "wyld": "bristlehog",
+   "orc": "inkling",
+   "accursed": "tomebiter",
+   "gnoll": "watcheye",
+   "wyrm": "inkling",
+   "naga": "tomebiter",
+   "golem": "watcheye",
+   "troll": "tomebiter",
+   "warg": "watcheye",
+   "ursine": "inkling"
   },
   "wyld": {
    "naga": "burrowbug",
    "arcane": "blobbit",
-   "wyrm": "cinderling"
+   "wyrm": "cinderling",
+   "orc": "bristlehog",
+   "accursed": "bramblestag",
+   "gnoll": "rootboar",
+   "golem": "rootboar",
+   "troll": "bramblestag",
+   "warg": "rootboar",
+   "ursine": "bristlehog",
+   "roc": "rootboar"
   },
   "naga": {
-   "wyld": "sproutkin"
+   "wyld": "sproutkin",
+   "orc": "reedcoil",
+   "accursed": "venomtongue",
+   "gnoll": "tidecaller",
+   "wyrm": "reedcoil",
+   "golem": "tidecaller",
+   "arcane": "reedcoil",
+   "troll": "venomtongue",
+   "warg": "tidecaller",
+   "ursine": "reedcoil",
+   "roc": "tidecaller"
+  },
+  "orc": {
+   "accursed": "wardrummer",
+   "gnoll": "bonegnasher",
+   "wyrm": "scrapguard",
+   "naga": "wardrummer",
+   "golem": "bonegnasher",
+   "arcane": "scrapguard",
+   "troll": "wardrummer",
+   "warg": "bonegnasher",
+   "ursine": "scrapguard",
+   "wyld": "wardrummer",
+   "roc": "bonegnasher"
+  },
+  "accursed": {
+   "orc": "hollowhelm",
+   "gnoll": "gravewight",
+   "wyrm": "hollowhelm",
+   "naga": "mournmoth",
+   "golem": "gravewight",
+   "arcane": "hollowhelm",
+   "troll": "mournmoth",
+   "warg": "gravewight",
+   "ursine": "hollowhelm",
+   "wyld": "mournmoth",
+   "roc": "gravewight"
+  },
+  "gnoll": {
+   "orc": "scavenhide",
+   "accursed": "packstalker",
+   "wyrm": "scavenhide",
+   "naga": "packstalker",
+   "golem": "cacklemaw",
+   "arcane": "scavenhide",
+   "troll": "packstalker",
+   "warg": "cacklemaw",
+   "ursine": "scavenhide",
+   "wyld": "packstalker",
+   "roc": "cacklemaw"
+  },
+  "wyrm": {
+   "orc": "frostwhelp",
+   "accursed": "barbwing",
+   "gnoll": "ironscale",
+   "naga": "barbwing",
+   "golem": "ironscale",
+   "arcane": "frostwhelp",
+   "troll": "barbwing",
+   "warg": "ironscale",
+   "ursine": "frostwhelp",
+   "wyld": "barbwing",
+   "roc": "ironscale"
+  },
+  "golem": {
+   "orc": "clayman",
+   "accursed": "brickhulk",
+   "gnoll": "runeforged",
+   "wyrm": "clayman",
+   "naga": "brickhulk",
+   "arcane": "clayman",
+   "troll": "brickhulk",
+   "warg": "runeforged",
+   "ursine": "clayman",
+   "wyld": "brickhulk",
+   "roc": "runeforged"
+  },
+  "troll": {
+   "orc": "tollgrub",
+   "accursed": "mossback",
+   "gnoll": "stonehide",
+   "wyrm": "tollgrub",
+   "naga": "mossback",
+   "golem": "stonehide",
+   "arcane": "tollgrub",
+   "warg": "stonehide",
+   "ursine": "tollgrub",
+   "wyld": "mossback",
+   "roc": "stonehide"
+  },
+  "warg": {
+   "orc": "ashpelt",
+   "accursed": "direfang",
+   "gnoll": "winterhowl",
+   "wyrm": "ashpelt",
+   "naga": "direfang",
+   "golem": "winterhowl",
+   "arcane": "ashpelt",
+   "troll": "direfang",
+   "ursine": "ashpelt",
+   "wyld": "direfang",
+   "roc": "winterhowl"
+  },
+  "ursine": {
+   "orc": "honeymaw",
+   "accursed": "hootclaw",
+   "gnoll": "ironpelt",
+   "wyrm": "honeymaw",
+   "naga": "hootclaw",
+   "golem": "ironpelt",
+   "arcane": "honeymaw",
+   "troll": "hootclaw",
+   "warg": "ironpelt",
+   "wyld": "hootclaw",
+   "roc": "ironpelt"
+  },
+  "roc": {
+   "orc": "quillwing",
+   "accursed": "stormbeak",
+   "gnoll": "cliffshriek",
+   "wyrm": "quillwing",
+   "naga": "stormbeak",
+   "golem": "cliffshriek",
+   "arcane": "quillwing",
+   "troll": "stormbeak",
+   "warg": "cliffshriek",
+   "ursine": "quillwing",
+   "wyld": "stormbeak"
   }
  }
 }

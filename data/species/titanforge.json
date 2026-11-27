@@ -1,0 +1,40 @@
+{
+ "id": "titanforge",
+ "name": "Titanforge",
+ "family": "golem",
+ "sprite": "res://assets/art/monsters/titanforge.png",
+ "base": {
+  "hp": 56,
+  "mp": 19,
+  "atk": 42,
+  "def": 42,
+  "agl": 23,
+  "int": 23
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_850",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "ironhide",
+  "tailspin",
+  "sonic_thrust",
+  "gravity_well",
+  "mirror_shield",
+  "shatter"
+ ],
+ "resist": {
+  "poison": 3,
+  "sleep": 3,
+  "earth": 2,
+  "death": 3
+ }
+}

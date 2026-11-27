@@ -95,7 +95,11 @@ func test_personality() -> void:
 	check(P.obedience(r, 250, "charge", rng) == "idle", "feral, flat traits idles")
 
 func test_data(db) -> void:
-	check(db.species.size() == 6, "6 species loaded")
+	check(db.species.size() >= 72, "full roster loaded (%d)" % db.species.size())
+	var per_fam := {}
+	for sid in db.species:
+		per_fam[db.species[sid]["family"]] = int(per_fam.get(db.species[sid]["family"], 0)) + 1
+	check(per_fam.size() == 12 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 12 families %s" % [per_fam])
 	check(db.skills.size() >= 16, "16+ skills loaded")
 	for id in db.species:
 		for sid in db.species[id]["skills"]:
@@ -278,7 +282,10 @@ func test_breeding(db) -> void:
 	check(Breeding.find_child(db, "blobbit", "cinderling")["rule"] != "family", "one-way recipe not reversed")
 	check(Breeding.find_child(db, "blobbit", "bristlehog")["child"] == "bristlehog" and Breeding.find_child(db, "blobbit", "bristlehog")["rule"] == "table", "family table")
 	check(Breeding.find_child(db, "gustling", "cinderling")["rule"] == "special", "special beats table")
-	check(Breeding.find_child(db, "sproutkin", "gustling")["child"] == "sproutkin", "default = pedigree")
+	check(Breeding.find_child(db, "cinderling", "frostwhelp")["child"] == "cinderling", "same family, no recipe: pedigree")
+	check(Breeding.find_child(db, "ironscale", "barbwing")["child"] == "stormwyrm", "tier 4 + tier 3 -> tier 5")
+	check(Breeding.find_child(db, "stormwyrm", "emberwing")["child"] == "aurumdrake", "boss recipe with partner family")
+	check(Breeding.find_child(db, "grubling", "yipling")["rule"] == "table", "cross-family table filled")
 	# the pair rules
 	var a = Battler.from_species(db.species["blobbit"], 12, rng)
 	var b = Battler.from_species(db.species["sproutkin"], 12, rng)
@@ -490,7 +497,7 @@ func test_maps(db) -> void:
 		if not f.is_empty():
 			hits += 1
 			for x in f:
-				if not x["species"] in ["blobbit", "sproutkin", "burrowbug"] or x["level"] < 2 or x["level"] > 5:
+				if not db.maps["rootvale"]["encounters"]["pool"].has(x["species"]) or x["level"] < 2 or x["level"] > 5:
 					ok_pool = false
 			check(f.size() >= 1 and f.size() <= 2, "foe count in range")
 	check(hits > 20 and hits < 90, "encounter rate ~12%% (%d/400)" % hits)
