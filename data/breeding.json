@@ -1,0 +1,58 @@
+{
+ "rules": {
+  "min_level": 10,
+  "opposite_gender": true,
+  "stat_divisor": 4,
+  "max_skills": 8,
+  "plus_cap": 99,
+  "max_level_per_plus": 0
+ },
+ "recipes": [
+  {
+   "a": "blobbit",
+   "b": "sproutkin",
+   "child": "burrowbug",
+   "either": true
+  },
+  {
+   "a": "cinderling",
+   "b": "gustling",
+   "child": "bristlehog",
+   "either": true
+  },
+  {
+   "a": "bristlehog",
+   "b": "plant",
+   "child": "sproutkin",
+   "either": true
+  },
+  {
+   "a": "dragon",
+   "b": "jelly",
+   "child": "cinderling",
+   "either": false
+  },
+  {
+   "a": "bird",
+   "b": "bug",
+   "child": "gustling",
+   "either": true
+  }
+ ],
+ "family_table": {
+  "jelly": {
+   "beast": "bristlehog",
+   "bird": "gustling"
+  },
+  "beast": {
+   "jelly": "blobbit",
+   "dragon": "cinderling"
+  },
+  "plant": {
+   "bug": "burrowbug"
+  },
+  "bug": {
+   "plant": "sproutkin"
+  }
+ }
+}

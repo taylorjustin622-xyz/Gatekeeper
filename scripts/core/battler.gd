@@ -38,6 +38,9 @@ var curves: Dictionary = {}     # stat -> curve id
 var personality := {"bravery": 128, "prudence": 128, "caring": 128, "motivation": 128}
 var wildness := 0
 var plus := 0
+var gender := "+"         # "+" or "-" (breeding needs one of each)
+var is_egg := false
+var parents: Array = []
 
 # Battle-only state
 var side := 0          # 0 = player party, 1 = enemies
@@ -75,6 +78,7 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 	for i in range(2, lvl + 1):
 		b._grow(rng, i)
 	b.level = lvl
+	b.gender = "+" if rng.rand(2) == 0 else "-"
 	b.xp = F.exp_for_level(lvl, b.exp_type)
 	if wild:
 		# Wild monsters roll 80-100% of their stats.
@@ -167,4 +171,5 @@ func to_dict() -> Dictionary:
 		"hp": hp, "max_hp": max_hp, "mp": mp, "max_mp": max_mp,
 		"atk": atk, "def": def, "agl": agl, "int": intel,
 		"skills": skills, "personality": personality, "wildness": wildness,
+		"gender": gender, "is_egg": is_egg, "parents": parents,
 	}

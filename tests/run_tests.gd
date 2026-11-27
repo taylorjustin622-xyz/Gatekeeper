@@ -7,6 +7,7 @@ const F = preload("res://scripts/core/formulas.gd")
 const P = preload("res://scripts/core/personality.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
+const Breeding = preload("res://scripts/core/breeding.gd")
 
 var passed := 0
 var failed := 0
@@ -25,6 +26,7 @@ func _init() -> void:
 	db.load_all()
 	test_data(db)
 	test_effects(db)
+	test_breeding(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -256,3 +258,47 @@ func test_battles(db) -> void:
 	eng2.start()
 	eng2.try_run()
 	check(eng2.result == "run", "auto-escape from weak foes")
+
+func test_breeding(db) -> void:
+	var rng = Rng.new(7)
+	check(Breeding.validate(db).is_empty(), "breeding.json valid: %s" % [Breeding.validate(db)])
+	# priority tiers
+	check(Breeding.find_child(db, "blobbit", "sproutkin")["child"] == "burrowbug", "species+species recipe")
+	check(Breeding.find_child(db, "sproutkin", "blobbit")["child"] == "burrowbug", "either order")
+	check(Breeding.find_child(db, "bristlehog", "sproutkin")["rule"] == "mixed", "species+family recipe")
+	check(Breeding.find_child(db, "cinderling", "blobbit")["child"] == "cinderling", "family+family recipe")
+	check(Breeding.find_child(db, "blobbit", "cinderling")["rule"] != "family", "one-way recipe not reversed")
+	check(Breeding.find_child(db, "blobbit", "bristlehog")["child"] == "bristlehog" and Breeding.find_child(db, "blobbit", "bristlehog")["rule"] == "table", "family table")
+	check(Breeding.find_child(db, "gustling", "cinderling")["rule"] == "special", "special beats table")
+	check(Breeding.find_child(db, "sproutkin", "gustling")["child"] == "sproutkin", "default = pedigree")
+	# the pair rules
+	var a = Battler.from_species(db.species["blobbit"], 12, rng)
+	var b = Battler.from_species(db.species["sproutkin"], 12, rng)
+	a.gender = "+"
+	b.gender = "-"
+	a.plus = 3
+	check(Breeding.check_pair(db, a, b) == "", "valid pair")
+	check(Breeding.check_pair(db, a, a) != "", "no self-breeding")
+	b.gender = "+"
+	check(Breeding.check_pair(db, a, b) != "", "same gender refused")
+	b.gender = "-"
+	var low = Battler.from_species(db.species["gustling"], 5, rng)
+	low.gender = "-"
+	check(Breeding.check_pair(db, a, low) != "", "level 10 rule")
+	var egg = Breeding.breed(db, a, b, rng)
+	check(egg.is_egg and egg.species_id == "burrowbug", "egg of the right species")
+	check(egg.plus == 4, "plus = max + 1")
+	var base: Dictionary = db.species["burrowbug"]["base"]
+	check(egg.atk >= int(base["atk"]) + (a.atk + b.atk) / 4 - 1, "stat bonus = parents / 4")
+	check(egg.skills.size() <= 8, "skills capped at 8")
+	for s in db.species["burrowbug"]["skills"]:
+		check(s in egg.skills, "keeps own move " + s)
+	check(a.skills[0] in egg.skills, "inherits pedigree move")
+	check(Breeding.check_pair(db, egg, b) != "", "eggs can't breed")
+	Breeding.hatch(egg)
+	check(not egg.is_egg, "hatched")
+	check(Breeding.ways_to_make(db, "cinderling").size() >= 2, "ways_to_make finds recipe + table")
+	var bad = DB.new()
+	bad.species = db.species
+	bad.breeding = {"recipes": [{"a": "blobit", "b": "jelly", "child": "nope"}], "family_table": {"jely": {}}}
+	check(Breeding.validate(bad).size() == 3, "typo check: %s" % [Breeding.validate(bad)])

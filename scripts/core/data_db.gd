@@ -93,4 +93,5 @@ func validate() -> Array:
 				out.append("Monster %s lists '%s' as a move; it is built in." % [nm, sid])
 			elif not skills.has(sid):
 				out.append("Monster %s knows a missing move '%s'." % [nm, sid])
+	out.append_array(preload("res://scripts/core/breeding.gd").validate(self))
 	return out
