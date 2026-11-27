@@ -458,6 +458,19 @@ func test_forge(_db) -> void:
 	var gap_ok := gimg.get_pixel(gused.position.x + 25, gused.position.y + 25).a == 0.0
 	check(gap_ok, "boxed-in background gap removed")
 	check(gimg.get_pixel(gused.position.x + 13, gused.position.y + 10).a > 0.0, "small highlight kept")
+	# soft fringe: pale pixels just outside a dark outline get stripped
+	var fr := Image.create(10, 10, false, Image.FORMAT_RGBA8)
+	fr.fill(Color(1, 1, 1))
+	fr.fill_rect(Rect2i(2, 2, 6, 6), Color8(10, 10, 16))
+	fr.fill_rect(Rect2i(3, 3, 4, 4), Color8(90, 140, 60))
+	fr.set_pixel(1, 4, Color8(200, 200, 205))   # fringe pixel outside the outline
+	var fm := PackedByteArray()
+	fm.resize(100)
+	for y in 10:
+		for x in 10:
+			fm[y * 10 + x] = 1 if (x >= 2 and x <= 7 and y >= 2 and y <= 7) or (x == 1 and y == 4) else 0
+	var dm := Forge.defringe(fr, fm)
+	check(dm[4 * 10 + 1] == 0 and dm[4 * 10 + 2] == 1 and dm[5 * 10 + 5] == 1, "fringe outside the outline removed, outline + fill kept")
 	var half := Forge.forge(art, {"size": 96, "fill": 33, "outline": false, "colors": 6})
 	var hu: Rect2i = half["image"].get_used_rect()
 	check(hu.size.y == 30 and hu.size.x == 25, "shrinks by whole steps only (%s)" % [hu.size])

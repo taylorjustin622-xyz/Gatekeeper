@@ -354,6 +354,7 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 			var nm := mask(nat, int(opts["bg_tol"]))
 			if opts.get("gaps", true):
 				nm = remove_gaps(nat, nm, int(opts["bg_tol"]))
+			nm = defringe(nat, nm)
 			cells = _place_whole_steps(nat, nm, size, margin, fill, opts["align"])
 	if cells.is_empty():
 		var img := prepare(src, opts["crop"])
@@ -536,6 +537,34 @@ static func remove_gaps(img: Image, m: PackedByteArray, tol: int) -> PackedByteA
 					out[q.y * w + q.x] = 0
 	return out
 
+## Soft edge pixels outside the outline (the art tool's blend between a dark outline and the
+## white background): pale pixels touching the background with a dark outline pixel beside them.
+static func defringe(img: Image, m: PackedByteArray) -> PackedByteArray:
+	var w := img.get_width()
+	var h := img.get_height()
+	var out := m.duplicate()
+	for pass_i in 2:
+		var src := out.duplicate()
+		for y in h:
+			for x in w:
+				var i := y * w + x
+				if src[i] == 0:
+					continue
+				var c := img.get_pixel(x, y)
+				if c.get_luminance() < 0.45:
+					continue
+				var touches_bg := false
+				var by_outline := false
+				for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+					var n: Vector2i = Vector2i(x, y) + d
+					if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or src[n.y * w + n.x] == 0:
+						touches_bg = true
+					elif img.get_pixel(n.x, n.y).get_luminance() < 0.1:
+						by_outline = true
+				if touches_bg and by_outline:
+					out[i] = 0
+	return out
+
 ## Fit the monster into the box by shrinking only in whole steps (1x, 2x, 3x...): each output
 ## pixel is one block of art pixels; a block crossed by a dark line keeps the line.
 static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin: int, fill: float, align: String) -> Array:
@@ -578,12 +607,13 @@ static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin
 						votes[q] = [0, Vector3()]
 					votes[q][0] += 1
 					votes[q][1] += Vector3(c.r, c.g, c.b)
-			if fg * 2 < r * r and fg < 2:
-				continue
 			if fg * 2 < r * r and dark == 0:
 				continue
 			var col: Color
-			if dark > 0 and dark * 4 >= r * r:
+			if fg * 2 < r * r:
+				# mostly background: an edge block is outline or nothing, never a pale fringe
+				col = Color(darkest.r, darkest.g, darkest.b)
+			elif dark > 0 and dark * 4 >= r * r:
 				col = Color(darkest.r, darkest.g, darkest.b)
 			else:
 				var best := 0
