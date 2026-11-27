@@ -11,6 +11,40 @@ func _ready() -> void:
 func reload() -> void:
 	db = DB.new()
 	db.load_all()
+	_tex_cache.clear()
+
+var _tex_cache := {}
+
+## Loads a sprite. Falls back to reading the PNG directly, so art made in Pixel Forge works
+## before Godot has imported it.
+func texture(path: String) -> Texture2D:
+	if path == "":
+		return null
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	var tex: Texture2D = null
+	if FileAccess.file_exists(path + ".import") and ResourceLoader.exists(path):
+		tex = load(path)
+	elif FileAccess.file_exists(path):
+		var img := Image.load_from_file(ProjectSettings.globalize_path(path))
+		if img != null and not img.is_empty():
+			tex = ImageTexture.create_from_image(img)
+	_tex_cache[path] = tex
+	return tex
+
+## Lists monster sprite paths (imported or not).
+func sprite_paths(dir: String = "res://assets/art/monsters") -> Array:
+	var out := {}
+	for fn in DirAccess.get_files_at(dir):
+		var n: String = fn.trim_suffix(".import").trim_suffix(".remap")
+		if n.ends_with(".png"):
+			out[dir + "/" + n] = true
+	var arr := out.keys()
+	arr.sort()
+	return arr
+
+func forget_texture(path: String) -> void:
+	_tex_cache.erase(path)
 
 ## Writes JSON to res://data/<rel>. Works when running from the Godot editor (phone or PC).
 func save_json(rel: String, value) -> String:

@@ -5,10 +5,11 @@ const UI = preload("res://scripts/ui/ui_kit.gd")
 const MoveCreator = preload("res://scripts/studio/move_creator.gd")
 const MonsterCreator = preload("res://scripts/studio/monster_creator.gd")
 const BreedingEditor = preload("res://scripts/studio/breeding_editor.gd")
+const PixelForgeTool = preload("res://scripts/studio/pixel_forge_tool.gd")
 const AnimMaker = preload("res://scripts/studio/anim_maker.gd")
 
 const TOOLS := [
-	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
+	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", "forge"],
 ]
 
 var body: Control
@@ -70,6 +71,8 @@ func _open(id: String, name_: String) -> Control:
 				t = MonsterCreator.new()
 			"breed":
 				t = BreedingEditor.new()
+			"forge":
+				t = PixelForgeTool.new()
 		t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(t)
 		tools[id] = t

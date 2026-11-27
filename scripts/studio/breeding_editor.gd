@@ -380,8 +380,7 @@ func _run_tester() -> void:
 	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var spr: String = db.species[f["child"]].get("sprite", "")
-	if ResourceLoader.exists(spr):
-		tex.texture = load(spr)
+	tex.texture = Data.texture(spr)
 	h.add_child(tex)
 	var v := VBoxContainer.new()
 	v.add_child(UI.label("EGG: " + _nm(f["child"]), 18))

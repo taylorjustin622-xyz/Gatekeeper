@@ -8,6 +8,7 @@ const P = preload("res://scripts/core/personality.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const Breeding = preload("res://scripts/core/breeding.gd")
+const Forge = preload("res://scripts/core/pixel_forge.gd")
 
 var passed := 0
 var failed := 0
@@ -27,6 +28,7 @@ func _init() -> void:
 	test_data(db)
 	test_effects(db)
 	test_breeding(db)
+	test_forge(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -302,3 +304,99 @@ func test_breeding(db) -> void:
 	bad.species = db.species
 	bad.breeding = {"recipes": [{"a": "blobit", "b": "jelly", "child": "nope"}], "family_table": {"jely": {}}}
 	check(Breeding.validate(bad).size() == 3, "typo check: %s" % [Breeding.validate(bad)])
+
+## A fake "photo": noisy off-white background, a green blob monster with a white belly
+## (same colour as the background, inside the body) and dark eyes.
+func _fake_photo(w: int, h: int, cx: int, cy: int, r: int, img: Image = null) -> Image:
+	if img == null:
+		img = Image.create(w, h, false, Image.FORMAT_RGBA8)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 3
+		for y in h:
+			for x in w:
+				var n := rng.randf_range(-0.03, 0.03)
+				img.set_pixel(x, y, Color(0.95 + n, 0.95 + n, 0.93 + n))
+	for y in range(cy - r, cy + r):
+		for x in range(cx - r, cx + r):
+			var d := Vector2(x - cx, y - cy).length()
+			if d < r:
+				var c := Color(0.2, 0.6, 0.25) if d > r * 0.45 else Color(0.95, 0.95, 0.93)
+				if y > cy:
+					c = c.darkened(0.25)
+				img.set_pixel(x, y, c)
+	for e in [-1, 1]:
+		img.fill_rect(Rect2i(cx + e * r / 3 - 3, cy - r / 2 - 3, 6, 6), Color(0.1, 0.05, 0.1))
+	return img
+
+func test_forge(_db) -> void:
+	var photo := _fake_photo(400, 300, 200, 160, 110)
+	check(not Forge.has_transparent_border(photo), "photo has a solid background")
+	var tol := Forge.auto_tolerance(photo)
+	check(tol >= 8 and tol <= 60, "auto tolerance in range: %d" % tol)
+	var res := Forge.forge(photo, {"size": 32, "colors": 4, "bg_tol": tol, "outline": true, "cleanup": 1})
+	check(res["error"] == "", "forge ok: " + str(res.get("error", "")))
+	var px: String = res["px"]
+	check(px.length() == 32 * 32, "32x32 pixels")
+	check(res["palette"].size() <= 4, "at most 4 colours")
+	var used := {}
+	for ch in px:
+		used[ch] = true
+	check(used.has("0") and used.has("1"), "has transparency and outline")
+	var edge_ok := true
+	for i in 32:
+		for p in [i, 31 * 32 + i, i * 32, i * 32 + 31]:
+			if px.unicode_at(p) - 48 > 1:
+				edge_ok = false
+	check(edge_ok, "body never touches the edge (outline fits)")
+	check(px.substr(31 * 32, 32).contains("1"), "bottom aligned: outline on the last row")
+	# belly is background-coloured but enclosed: must survive the flood fill
+	var centre: int = px.unicode_at(19 * 32 + 16) - 48
+	check(centre > 1, "enclosed belly kept (got %d)" % centre)
+	var pal: Array = res["palette"]
+	for i in range(1, pal.size()):
+		check(pal[i - 1].get_luminance() <= pal[i].get_luminance() + 0.001, "palette dark->light")
+	# outline touches every edge of the monster
+	var img: Image = res["image"]
+	check(img.get_width() == 32 and img.get_pixel(0, 0).a == 0.0, "image transparent corner")
+	# 48 px and no outline
+	var r48 := Forge.forge(photo, {"size": 48, "colors": 3, "bg_tol": tol, "outline": false, "cleanup": 2})
+	check(r48["px"].length() == 48 * 48 and r48["palette"].size() <= 3, "48px, 3 colours")
+	check(not r48["px"].contains("4"), "no slot above colour count")
+	# transparent PNG input uses alpha
+	var clear := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	clear.fill(Color(0, 0, 0, 0))
+	clear.fill_rect(Rect2i(20, 10, 20, 40), Color(0.8, 0.3, 0.3))
+	check(Forge.has_transparent_border(clear), "alpha source detected")
+	var rc := Forge.forge(clear, {"size": 32, "outline": true})
+	check(rc["error"] == "" and rc["px"].count("0") < 32 * 32, "alpha forge ok")
+	# empty picture -> friendly error
+	var blank := Image.create(50, 50, false, Image.FORMAT_RGBA8)
+	blank.fill(Color.WHITE)
+	check(Forge.forge(blank, {})["error"] != "", "blank picture gives an error")
+	# sheet slicing: three monsters in reading order
+	var sheet := _fake_photo(600, 400, 100, 100, 60)
+	sheet = _fake_photo(0, 0, 300, 100, 60, sheet)
+	sheet = _fake_photo(0, 0, 200, 300, 60, sheet)
+	var boxes := Forge.find_sprites(sheet)
+	check(boxes.size() == 3, "found 3 sprites on the sheet (%d)" % boxes.size())
+	if boxes.size() == 3:
+		check(boxes[0].position.x < boxes[1].position.x and boxes[2].position.y > boxes[0].position.y, "reading order")
+		var one := Forge.forge(sheet, {"crop": boxes[2]})
+		check(one["error"] == "", "forge from a sheet crop")
+	# round trip an existing sprite
+	var spr := Image.load_from_file(ProjectSettings.globalize_path("res://assets/art/monsters/blobbit.png"))
+	var back := Forge.from_image(spr)
+	var again := Forge.to_image(back["px"], back["size"], back["palette"])
+	var same := true
+	for y in 32:
+		for x in 32:
+			var a := spr.get_pixel(x, y)
+			var b := again.get_pixel(x, y)
+			if (a.a >= 0.5) != (b.a >= 0.5) or (a.a >= 0.5 and not a.is_equal_approx(Color(b.r, b.g, b.b, a.a))):
+				same = false
+	check(same, "existing sprite round-trips exactly")
+	# cleanup removes a lone speck
+	var idx := PackedByteArray()
+	idx.resize(64)
+	idx[27] = 2
+	check(Forge.cleanup(idx, 8, 1)[27] == 0, "lone speck removed")

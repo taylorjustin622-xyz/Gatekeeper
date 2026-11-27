@@ -1,8 +1,9 @@
 ## Touch pixel canvas: pen (with line interpolation), fill, erase, undo, onion skin, grid.
-## Pixels are palette indices 0..3 (0 = transparent). Reused by the Animation Maker and Pixel Forge.
+## Pixels are palette indices 0..N (0 = transparent; anims use 0..3, monster sprites 0..4). Reused by the Animation Maker and Pixel Forge.
 extends Control
 
 signal painted
+signal picked(idx: int)
 
 var grid_size := 16
 var px := PackedByteArray()
@@ -10,7 +11,7 @@ var colors: Array = [Color.TRANSPARENT, Color.WHITE, Color.GRAY, Color.BLACK]
 var onion := PackedByteArray()
 var show_onion := true
 var show_grid := true
-var tool := "pen"            # pen | erase | fill
+var tool := "pen"            # pen | erase | fill | pick
 var color_idx := 1
 var mirror_x := false
 
@@ -26,7 +27,7 @@ func set_pixels(s: String, size: int) -> void:
 	grid_size = size
 	px.resize(size * size)
 	for i in size * size:
-		px[i] = clampi((s.unicode_at(i) - 48) if i < s.length() else 0, 0, 3)
+		px[i] = clampi((s.unicode_at(i) - 48) if i < s.length() else 0, 0, 9)
 	queue_redraw()
 
 func get_pixels() -> String:
@@ -78,12 +79,12 @@ func _draw() -> void:
 			draw_rect(Rect2(o + Vector2(x, y) * c, Vector2(c, c)), Color8(26, 38, 44) if dark else Color8(34, 48, 56))
 	if show_onion and onion.size() == px.size():
 		for i in onion.size():
-			if onion[i] > 0:
+			if onion[i] > 0 and onion[i] < colors.size():
 				var col: Color = colors[onion[i]]
 				col.a = 0.28
 				draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), col)
 	for i in px.size():
-		if px[i] > 0:
+		if px[i] > 0 and px[i] < colors.size():
 			draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), colors[px[i]])
 	if show_grid and c >= 6:
 		var gc := Color(1, 1, 1, 0.07)
@@ -115,6 +116,10 @@ func _to_cell(p: Vector2) -> Vector2i:
 
 func _apply(p: Vector2) -> void:
 	var cell := _to_cell(p)
+	if tool == "pick":
+		if cell.x >= 0 and cell.y >= 0 and cell.x < grid_size and cell.y < grid_size:
+			picked.emit(px[cell.y * grid_size + cell.x])
+		return
 	if tool == "fill":
 		if _last == Vector2i(-1, -1):
 			_fill(cell, color_idx)

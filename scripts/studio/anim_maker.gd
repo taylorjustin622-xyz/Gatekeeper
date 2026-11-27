@@ -46,7 +46,7 @@ func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 	p_species = Data.db.species.keys()
 	for id in p_species:
-		p_sprites.append(load(Data.db.species[id]["sprite"]))
+		p_sprites.append(Data.texture(Data.db.species[id]["sprite"]))
 	_build()
 	_load_from_data()
 

@@ -63,6 +63,16 @@ var census_level: OptionButton
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
+	visibility_changed.connect(func():
+		if visible and f.has("sprite"):
+			# Other tools (Pixel Forge) may have changed monsters; pick that up if we have no edits.
+			if not dirty and not curves_dirty:
+				_load()
+				cur = clampi(cur, 0, species.size() - 1)
+				_refresh_list()
+			_fill_sprites()
+			if cur >= 0:
+				_select(cur))
 	_load()
 	var tabs := HBoxContainer.new()
 	for p in ["Edit", "Curves", "Sim", "VS", "Census"]:
@@ -234,16 +244,8 @@ func _opt(form: Control, key: String, caption: String, items: Array) -> void:
 	form.add_child(UI.row(caption, o))
 
 func _fill_sprites() -> void:
-	sprite_paths = []
+	sprite_paths = Data.sprite_paths()
 	f["sprite"].clear()
-	var dir := "res://assets/art/monsters"
-	var seen := {}
-	for fn in DirAccess.get_files_at(dir):
-		var n: String = fn.trim_suffix(".import")
-		if n.ends_with(".png") and not seen.has(n):
-			seen[n] = true
-			sprite_paths.append(dir + "/" + n)
-	sprite_paths.sort()
 	for p in sprite_paths:
 		f["sprite"].add_item(p.get_file().get_basename())
 
@@ -273,7 +275,7 @@ func _refresh_list() -> void:
 		if q != "" and not (String(sp["name"]).to_lower().contains(q) or String(sp.get("family", "")).contains(q)):
 			continue
 		shown.append(i)
-		var tex = load(sp.get("sprite", "")) if ResourceLoader.exists(sp.get("sprite", "")) else null
+		var tex = Data.texture(sp.get("sprite", ""))
 		list.add_item("%s  [%s]" % [sp["name"], sp.get("family", "?")], tex)
 		if i == cur:
 			list.select(shown.size() - 1)
@@ -291,7 +293,7 @@ func _select(i: int) -> void:
 	f["name"].text = sp.get("name", "")
 	f["id"].text = "id: " + sp.get("id", "")
 	f["sprite"].select(maxi(0, sprite_paths.find(sp.get("sprite", ""))))
-	sprite_rect.texture = load(sp["sprite"]) if ResourceLoader.exists(sp.get("sprite", "")) else null
+	sprite_rect.texture = Data.texture(sp.get("sprite", ""))
 	UI.select_text(f["family"], sp.get("family", "jelly"))
 	f["exp_type"].select(clampi(int(sp.get("exp_type", 1)) - 1, 0, 3))
 	f["crit_type"].select(clampi(int(sp.get("crit_type", 1)), 0, 3))
@@ -316,7 +318,7 @@ func _changed() -> void:
 	sp["name"] = f["name"].text.strip_edges()
 	if f["sprite"].selected >= 0 and f["sprite"].selected < sprite_paths.size():
 		sp["sprite"] = sprite_paths[f["sprite"].selected]
-		sprite_rect.texture = load(sp["sprite"])
+		sprite_rect.texture = Data.texture(sp["sprite"])
 	sp["family"] = f["family"].get_item_text(f["family"].selected)
 	sp["exp_type"] = f["exp_type"].selected + 1
 	sp["crit_type"] = f["crit_type"].selected

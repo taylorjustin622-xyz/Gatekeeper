@@ -54,7 +54,7 @@ var anim_targets: Array = []
 func _ready() -> void:
 	Game.set_mode("pixel")
 	for id in Data.db.species:
-		sprites[id] = load(Data.db.species[id]["sprite"])
+		sprites[id] = Data.texture(Data.db.species[id]["sprite"])
 	if Game.party.is_empty():
 		for id in ["cinderling", "blobbit", "bristlehog"]:
 			var b = Battler.from_species(Data.db.species[id], 5, Game.rng)
