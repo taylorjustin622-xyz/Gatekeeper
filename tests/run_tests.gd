@@ -466,6 +466,18 @@ func test_forge(_db) -> void:
 	var gap_ok := gimg.get_pixel(gused.position.x + 25, gused.position.y + 25).a == 0.0
 	check(gap_ok, "boxed-in background gap removed")
 	check(gimg.get_pixel(gused.position.x + 13, gused.position.y + 10).a > 0.0, "small highlight kept")
+	# slightly-too-big art is squeezed a little, not halved
+	var tall := Image.create(70, 1050, false, Image.FORMAT_RGBA8)
+	tall.fill(Color(1, 1, 1))
+	tall.fill_rect(Rect2i(10, 10, 50, 1030), Color8(10, 10, 16))
+	tall.fill_rect(Rect2i(20, 20, 30, 1010), Color8(150, 60, 160))
+	var tall_big := Image.create(700, 1050, false, Image.FORMAT_RGBA8)
+	tall_big.fill(Color(1, 1, 1))
+	for ty in 105:
+		for tx in 70:
+			tall_big.fill_rect(Rect2i(tx * 10, ty * 10, 10, 10), tall.get_pixel(tx, ty * 10))
+	var sq := Forge.forge(tall_big, {"size": 96, "outline": false, "colors": 4})
+	check(sq["image"].get_used_rect().size.y >= 94, "103px art in a 96 box keeps its size (%s)" % [sq["image"].get_used_rect().size])
 	# soft fringe: pale pixels just outside a dark outline get stripped
 	var fr := Image.create(10, 10, false, Image.FORMAT_RGBA8)
 	fr.fill(Color(1, 1, 1))

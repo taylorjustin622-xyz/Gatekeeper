@@ -582,6 +582,21 @@ static func _place_whole_steps(img: Image, m: PackedByteArray, size: int, margin
 	var box := size - margin * 2
 	var inner := maxi(4, int(box * clampf(fill, 0.2, 1.0)))
 	var big := float(maxi(bb.size.x, bb.size.y))
+	if big > box and big <= box * 1.15 and fill >= 0.99:
+		# only a little too big: drop a few evenly spaced rows/columns instead of halving it
+		var k := box / big
+		var nw := maxi(1, int(bb.size.x * k))
+		var nh := maxi(1, int(bb.size.y * k))
+		var img2 := Image.create(nw, nh, false, Image.FORMAT_RGBA8)
+		var m2 := PackedByteArray()
+		m2.resize(nw * nh)
+		for y in nh:
+			for x in nw:
+				var sx := bb.position.x + mini(bb.size.x - 1, int((x + 0.5) / k))
+				var sy := bb.position.y + mini(bb.size.y - 1, int((y + 0.5) / k))
+				img2.set_pixel(x, y, img.get_pixel(sx, sy))
+				m2[y * nw + x] = m[sy * w + sx]
+		return _place_whole_steps(img2, m2, size, margin, fill, align)
 	# the whole step closest to the wanted size, but never bigger than the box
 	var r := maxi(maxi(1, ceili(big / box)), roundi(big / inner))
 	var ow := ceili(bb.size.x / float(r))
