@@ -44,9 +44,22 @@ To update later, download the ZIP again and replace the folder.
     special, field, passive, overworld), each with its own chance and value. The live summary shows
     damage at each resistance level and which monsters know the move. Saving runs the data check
     first and refuses broken data.
-  - **Animation Maker**: frame-by-frame move animations (16x16 or 32x32), onion skin, per-frame
-    flash and shake, one-tap generators, live preview. Battles play them.
-  - Coming next: Monsters, Breeding, Maps, Tiles and Pixel Forge.
+  - **Animation Maker**: frame-by-frame move animations (32x32 or 64x64), onion skin, per-frame
+    flash and shake, one-tap generators, live preview, zoom. Battles play them.
+  - **Monster Creator**: species (sprite, family, base stats, a named growth curve per stat,
+    resistances, up to 8 moves), plus Curves (draggable graph, shapes, scale to total), Sim, VS
+    and Census pages.
+  - **Breeding**: recipe priority (monster+monster, monster+family, family+family, family table,
+    else the pedigree), eggs, plus, stat inheritance. The editor has comma-list recipe entry with
+    locks and typo checks, the family table, a pair tester, a family tree view and rules.
+  - **Pixel Forge**: any picture (phone files or system picker) to a 64x64 (or 48x48) sprite with
+    up to 6 colours: crop, sheet slicing, background removal, palette, cleanup, outline; then edit
+    and save, optionally straight onto a monster.
+  - **Tile Creator**: 32x32 tiles with 4-colour palettes (max 8 per set), behaviour flags, a 3x3
+    repeat preview, and screenshot import that skips duplicate tiles. Saves JSON + a PNG atlas.
+  - Coming next: Maps (with walk-test) and Gates.
+- **Screen**: 320x576 portrait, integer-scaled. The battle screen is laid out in 160x288 units
+  drawn at 2x, so text is chunky and 64px monsters show every pixel.
 - **Content**: 6 test monsters and 53 moves, including the 34 original moves from the old Python
   prototype (BloodWhip, LifeTap, SoulLink, GravityWell...), plus 50 move animations. All of it is
   JSON in `data/`.
@@ -54,8 +67,11 @@ To update later, download the ZIP again and replace the folder.
 ## Layout
 
 ```
-data/            species/*.json, skills.json, items.json, index.json
-scripts/core/    pure logic: rng, formulas, battler, personality, ai, battle_engine
+data/            species/*.json, skills.json, items.json, index.json, curves.json,
+                 breeding.json, anims.json, tilesets/*.json
+scripts/core/    pure logic: rng, formulas, battler, personality, ai, battle_engine, effects,
+                 curves, breeding, pixel_forge, tiles, anim
+scripts/studio/  the Studio tools
 scripts/ui/      pixel_text (8x8 bitmap font), battle_screen
 scripts/autoload Data (loads JSON), Game (party, inventory)
 assets/          fonts/, art/monsters/
@@ -71,4 +87,5 @@ godot --headless --path . -s tests/print_battle.gd   # print one battle log
 xvfb-run godot --path . -s tests/ui_driver.gd --rendering-driver opengl3   # UI screenshots
 python3 tools/gen_assets.py path/to/font8x8_basic.h  # regenerate font + placeholder sprites
 python3 tools/gen_test_data.py                       # regenerate test JSON
+python3 tools/gen_tilesets.py                        # regenerate the starter tilesets
 ```

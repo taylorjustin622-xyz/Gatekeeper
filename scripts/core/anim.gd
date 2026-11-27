@@ -1,6 +1,6 @@
 ## Move animations: data helpers, rendering and procedural generators.
 ## An animation is JSON:
-##   {id, name, size (16|32), place ("each"|"center"), palette: [4 hex colours, index 0 = clear],
+##   {id, name, size (32|64), place ("each"|"center"), palette: [4 hex colours, index 0 = clear],
 ##    frames: [{px: size*size chars '0'-'3', dur: ticks at 30/s, flash: bool, shake: px}]}
 extends RefCounted
 
@@ -9,7 +9,7 @@ const PLACES := ["each", "center"]
 static func blank_px(size: int) -> String:
 	return "0".repeat(size * size)
 
-static func new_anim(id: String, size: int = 16) -> Dictionary:
+static func new_anim(id: String, size: int = 32) -> Dictionary:
 	return {"id": id, "name": "NewAnim", "size": size, "place": "each",
 		"palette": ["#00000000", "#f8f0b0", "#e88030", "#702818"],
 		"frames": [{"px": blank_px(size), "dur": 3, "flash": false, "shake": 0}]}
@@ -23,7 +23,7 @@ static func palette_colors(anim: Dictionary) -> Array:
 	return out
 
 static func frame_image(anim: Dictionary, idx: int) -> Image:
-	var size := int(anim.get("size", 16))
+	var size := int(anim.get("size", 32))
 	var img := Image.create(size, size, false, Image.FORMAT_RGBA8)
 	var frames: Array = anim.get("frames", [])
 	if idx < 0 or idx >= frames.size():
@@ -67,7 +67,7 @@ static func generate(kind: String, size: int, seed_value: int = 1) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	var frames := []
-	var k := size / 16.0          # scale factor so shapes look the same at 16 and 32
+	var k := size / 16.0          # scale factor so shapes look the same at any size
 	var c := size / 2.0
 	match kind:
 		"burst":

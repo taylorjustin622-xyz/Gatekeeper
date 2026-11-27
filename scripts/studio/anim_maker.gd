@@ -1,5 +1,5 @@
 ## Animation Maker: frame-by-frame pixel animations for moves (data/anims.json).
-## Draw on a 16x16 or 32x32 canvas with 3 colours + clear, onion skin, per-frame timing,
+## Draw on a 32x32 or 64x64 canvas with 3 colours + clear, onion skin, per-frame timing,
 ## flash and shake, one-tap generators, and a live preview over a monster.
 extends VBoxContainer
 
@@ -77,7 +77,7 @@ func _build() -> void:
 	name_edit.text_changed.connect(func(_t): _meta_changed())
 	v.add_child(UI.row("Name", name_edit))
 	var opts := HBoxContainer.new()
-	size_opt = UI.option(["16x16", "32x32"])
+	size_opt = UI.option(["32x32", "64x64"])
 	size_opt.item_selected.connect(func(_i): _resize())
 	place_opt = UI.option(["on each target", "once, centred"])
 	place_opt.item_selected.connect(func(_i): _meta_changed())
@@ -281,7 +281,7 @@ func _select(i: int) -> void:
 	var an: Dictionary = anims[i]
 	loading = true
 	name_edit.text = an.get("name", "")
-	size_opt.select(1 if int(an.get("size", 16)) == 32 else 0)
+	size_opt.select(1 if int(an.get("size", 32)) == 64 else 0)
 	place_opt.select(1 if an.get("place", "each") == "center" else 0)
 	loading = false
 	picker.select(i)
@@ -309,7 +309,7 @@ func _show_frame() -> void:
 	var frames: Array = an["frames"]
 	frame = clampi(frame, 0, frames.size() - 1)
 	var fr: Dictionary = frames[frame]
-	canvas.set_pixels(fr.get("px", ""), int(an.get("size", 16)))
+	canvas.set_pixels(fr.get("px", ""), int(an.get("size", 32)))
 	canvas.set_onion(frames[frame - 1]["px"] if frame > 0 else "")
 	canvas.clear_undo()
 	loading = true
@@ -376,9 +376,9 @@ func _fx_changed() -> void:
 func _resize() -> void:
 	if loading or cur < 0:
 		return
-	var new_size := 32 if size_opt.selected == 1 else 16
+	var new_size := 64 if size_opt.selected == 1 else 32
 	var an: Dictionary = anims[cur]
-	var old := int(an.get("size", 16))
+	var old := int(an.get("size", 32))
 	if new_size == old:
 		return
 	for fr in an["frames"]:
@@ -500,8 +500,8 @@ func _unique_id(base: String) -> String:
 	return "%s_%d" % [id, n]
 
 func _new() -> void:
-	var an := A.new_anim(_unique_id("anim"), 16)
-	an["frames"] = A.generate("burst", 16, randi() % 1000)
+	var an := A.new_anim(_unique_id("anim"), 32)
+	an["frames"] = A.generate("burst", 32, randi() % 1000)
 	anims.append(an)
 	_mark_dirty()
 	_refresh_picker()

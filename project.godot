@@ -17,8 +17,8 @@ Game="*res://scripts/autoload/game.gd"
 
 [display]
 
-window/size/viewport_width=160
-window/size/viewport_height=288
+window/size/viewport_width=320
+window/size/viewport_height=576
 window/size/window_width_override=480
 window/size/window_height_override=864
 window/stretch/mode="viewport"

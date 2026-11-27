@@ -12,6 +12,7 @@ var onion := PackedByteArray()
 var show_onion := true
 var show_grid := true
 var tool := "pen"            # pen | erase | fill | pick | hand
+var opaque_zero := false     # tiles: colour 0 is a real colour
 var zoom := 1                # 1..4; with "hand" to pan
 var pan := Vector2.ZERO
 var color_idx := 1
@@ -97,7 +98,7 @@ func _draw() -> void:
 				col.a = 0.28
 				draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), col)
 	for i in px.size():
-		if px[i] > 0 and px[i] < colors.size():
+		if (px[i] > 0 or opaque_zero) and px[i] < colors.size():
 			draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), colors[px[i]])
 	if show_grid and c >= 6:
 		var gc := Color(1, 1, 1, 0.07)

@@ -9,6 +9,7 @@ const Battler = preload("res://scripts/core/battler.gd")
 const BattleEngine = preload("res://scripts/core/battle_engine.gd")
 const Breeding = preload("res://scripts/core/breeding.gd")
 const Forge = preload("res://scripts/core/pixel_forge.gd")
+const Tiles = preload("res://scripts/core/tiles.gd")
 
 var passed := 0
 var failed := 0
@@ -29,6 +30,7 @@ func _init() -> void:
 	test_effects(db)
 	test_breeding(db)
 	test_forge(db)
+	test_tiles(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -358,6 +360,9 @@ func test_forge(_db) -> void:
 	# outline touches every edge of the monster
 	var img: Image = res["image"]
 	check(img.get_width() == 32 and img.get_pixel(0, 0).a == 0.0, "image transparent corner")
+	# defaults: 64px, up to 6 colours
+	var r64 := Forge.forge(photo, {"bg_tol": tol})
+	check(r64["px"].length() == 64 * 64 and r64["palette"].size() <= 6 and r64["palette"].size() >= 4, "default 64px / 6 colours (%d)" % r64["palette"].size())
 	# 48 px and no outline
 	var r48 := Forge.forge(photo, {"size": 48, "colors": 3, "bg_tol": tol, "outline": false, "cleanup": 2})
 	check(r48["px"].length() == 48 * 48 and r48["palette"].size() <= 3, "48px, 3 colours")
@@ -388,8 +393,8 @@ func test_forge(_db) -> void:
 	var back := Forge.from_image(spr)
 	var again := Forge.to_image(back["px"], back["size"], back["palette"])
 	var same := true
-	for y in 32:
-		for x in 32:
+	for y in spr.get_height():
+		for x in spr.get_width():
 			var a := spr.get_pixel(x, y)
 			var b := again.get_pixel(x, y)
 			if (a.a >= 0.5) != (b.a >= 0.5) or (a.a >= 0.5 and not a.is_equal_approx(Color(b.r, b.g, b.b, a.a))):
@@ -400,3 +405,38 @@ func test_forge(_db) -> void:
 	idx.resize(64)
 	idx[27] = 2
 	check(Forge.cleanup(idx, 8, 1)[27] == 0, "lone speck removed")
+
+func test_tiles(db) -> void:
+	check(db.tilesets.has("overworld") and db.tilesets.has("interior"), "starter tilesets load")
+	for id in db.tilesets:
+		check(Tiles.validate(db.tilesets[id]).is_empty(), "tileset %s valid %s" % [id, Tiles.validate(db.tilesets[id])])
+		for t in db.tilesets[id]["tiles"]:
+			check(String(t["px"]).length() == 32 * 32, "tile is 32x32")
+	var ts := Tiles.new_tileset("t", "T")
+	check(ts["tiles"].size() == 1 and Tiles.tile_image(ts, ts["tiles"][0]).get_width() == 32, "new tileset")
+	# a fake screenshot: 4x3 tiles, two of them identical, one with 6 colours
+	var shot := Image.create(128, 96, false, Image.FORMAT_RGBA8)
+	shot.fill(Color8(200, 230, 180))
+	shot.fill_rect(Rect2i(32, 0, 32, 32), Color8(40, 90, 200))
+	shot.fill_rect(Rect2i(36, 4, 8, 8), Color8(240, 240, 255))
+	shot.fill_rect(Rect2i(64, 0, 32, 32), Color8(40, 90, 200))
+	shot.fill_rect(Rect2i(68, 4, 8, 8), Color8(240, 240, 255))
+	for i in 6:
+		shot.fill_rect(Rect2i(96 + i * 5, 32, 5, 32), Color8(30 * i, 200 - 25 * i, 60 + 30 * i))
+	var r := Tiles.import_image(ts, shot)
+	check(r["cells"] == 12, "12 cells")
+	# blank (dup of nothing? blank tile is colour 0 of default palette, differs) + grass + water + stripes
+	check(r["added"] == 3, "3 unique tiles added (%s)" % [r])
+	check(r["duplicates"] == 9, "9 duplicates skipped")
+	check(r["reduced"] == 1, "6-colour tile reduced to 4")
+	check(Tiles.validate(ts).is_empty(), "imported set valid")
+	var again := Tiles.import_image(ts, shot)
+	check(again["added"] == 0, "re-import adds nothing")
+	# 2x screenshot
+	var big := shot.duplicate()
+	big.resize(256, 192, Image.INTERPOLATE_NEAREST)
+	var ts2 := Tiles.new_tileset("u", "U")
+	check(Tiles.import_image(ts2, big, 2)["added"] == 3, "2x screenshot imports the same tiles")
+	check(Tiles.atlas_image(ts).get_width() == 8 * 32, "atlas 8 tiles wide")
+	ts["tiles"][1]["flags"]["bogus"] = true
+	check(not Tiles.validate(ts).is_empty(), "unknown flag caught")

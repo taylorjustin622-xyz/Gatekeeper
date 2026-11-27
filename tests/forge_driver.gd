@@ -16,8 +16,8 @@ func _process(_d: float) -> bool:
 		15:
 			current_scene._open("forge", "Pixel Forge")
 			pf = current_scene.tools["forge"]
-			pf.br_dir = "/tmp/forge_in"
-			pf._open_browser()
+			pf.crop_view.visible = false
+			pf.browser.open("/tmp/forge_in")
 		30:
 			shot("1_browser")
 			print("min width: ", pf.get_combined_minimum_size().x)

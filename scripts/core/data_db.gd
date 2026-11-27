@@ -11,6 +11,8 @@ var items: Dictionary = {}
 var anims: Dictionary = {}
 var curves: Dictionary = {}       # id -> {id, name, data[100]}
 var breeding: Dictionary = {}     # {recipes: [...], family_table: {...}}
+var tilesets: Dictionary = {}     # id -> tileset (see core/tiles.gd)
+var maps: Dictionary = {}         # id -> map (see core/maps.gd)
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -32,6 +34,23 @@ func load_all(root: String = "res://data") -> void:
 	if FileAccess.file_exists(root + "/anims.json"):
 		for an in _read(root + "/anims.json").get("anims", []):
 			anims[an["id"]] = an
+	tilesets = _read_dir(root + "/tilesets")
+	maps = _read_dir(root + "/maps")
+
+## Every <id>.json in a folder, keyed by id (file name).
+func _read_dir(dir: String) -> Dictionary:
+	var out := {}
+	if not DirAccess.dir_exists_absolute(dir):
+		return out
+	var names := Array(DirAccess.get_files_at(dir))
+	names.sort()
+	for fn in names:
+		if fn.ends_with(".json"):
+			var d := _read(dir + "/" + fn)
+			if not d.is_empty():
+				d["id"] = fn.get_basename()
+				out[d["id"]] = d
+	return out
 
 func _read(path: String) -> Dictionary:
 	var f := FileAccess.open(path, FileAccess.READ)
@@ -94,4 +113,6 @@ func validate() -> Array:
 			elif not skills.has(sid):
 				out.append("Monster %s knows a missing move '%s'." % [nm, sid])
 	out.append_array(preload("res://scripts/core/breeding.gd").validate(self))
+	for id in tilesets:
+		out.append_array(preload("res://scripts/core/tiles.gd").validate(tilesets[id]))
 	return out

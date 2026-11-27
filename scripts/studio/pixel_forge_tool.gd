@@ -9,11 +9,8 @@ extends VBoxContainer
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const Forge = preload("res://scripts/core/pixel_forge.gd")
 const PixelCanvas = preload("res://scripts/studio/pixel_canvas.gd")
+const FileBrowser = preload("res://scripts/studio/file_browser.gd")
 
-const PHONE_DIRS := ["/storage/emulated/0/Pictures", "/storage/emulated/0/Download",
-	"/storage/emulated/0/DCIM", "/storage/emulated/0"]
-const IMG_EXT := ["png", "jpg", "jpeg", "webp", "bmp"]
-const PER_PAGE := 9
 
 var pages := {}
 var page_btns := {}
@@ -23,14 +20,7 @@ var status_lbl: Label
 var src_img: Image
 var src_name := "sprite"
 var crop_view
-var browser: VBoxContainer
-var br_path: Label
-var br_grid: GridContainer
-var br_files: Array = []
-var br_dir := ""
-var br_page := 0
-var br_queue: Array = []
-var thumbs := {}
+var browser
 var sheet_boxes: Array = []
 var sheet_i := -1
 var from_mon: OptionButton
@@ -117,27 +107,10 @@ func _build_source(page: VBoxContainer) -> void:
 	mr.add_child(from_mon)
 	page.add_child(mr)
 
-	browser = VBoxContainer.new()
+	browser = FileBrowser.new()
 	browser.visible = false
-	browser.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var bh := HBoxContainer.new()
-	bh.add_child(UI.button("Up", _browse_up, 40))
-	br_path = UI.label("", 12, UI.ACCENT)
-	br_path.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	br_path.clip_text = true
-	bh.add_child(br_path)
-	bh.add_child(UI.button("X", func(): browser.visible = false; crop_view.visible = true, 40))
-	browser.add_child(bh)
-	br_grid = GridContainer.new()
-	br_grid.columns = 3
-	br_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	browser.add_child(br_grid)
-	var nav := HBoxContainer.new()
-	for spec in [["<<", -99], ["<", -1], [">", 1], [">>", 99]]:
-		var b := UI.button(spec[0], _browse_page.bind(spec[1]), 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nav.add_child(b)
-	browser.add_child(nav)
+	browser.file_chosen.connect(load_file)
+	browser.closed.connect(func(): browser.visible = false; crop_view.visible = true)
 	page.add_child(browser)
 
 	crop_view = CropView.new()
@@ -223,98 +196,8 @@ func _open_native() -> void:
 	native.popup_centered_ratio(0.9)
 
 func _open_browser() -> void:
-	if OS.get_name() == "Android":
-		OS.request_permissions()
-	if br_dir == "":
-		for d in PHONE_DIRS + [OS.get_system_dir(OS.SYSTEM_DIR_PICTURES), OS.get_environment("HOME"), "res://"]:
-			if d != "" and DirAccess.dir_exists_absolute(d):
-				br_dir = d
-				break
-	browser.visible = true
 	crop_view.visible = false
-	_browse(br_dir)
-
-func _browse(dir: String) -> void:
-	br_dir = dir
-	br_page = 0
-	br_path.text = dir
-	br_files = []
-	var da := DirAccess.open(dir)
-	if da == null:
-		_say("Can't open %s (permission?)." % dir)
-		_show_browser_page()
-		return
-	da.include_hidden = false
-	var dirs := Array(da.get_directories())
-	dirs.sort()
-	for d in dirs:
-		br_files.append({"name": d, "dir": true})
-	var files := []
-	for fn in da.get_files():
-		if fn.get_extension().to_lower() in IMG_EXT:
-			files.append(fn)
-	files.sort()
-	for fn in files:
-		br_files.append({"name": fn, "dir": false})
-	_show_browser_page()
-
-func _browse_up() -> void:
-	var up := br_dir.get_base_dir()
-	if up != "" and up != br_dir:
-		_browse(up)
-
-func _browse_page(d: int) -> void:
-	var last := maxi(0, (br_files.size() - 1) / PER_PAGE)
-	br_page = clampi(br_page + d, 0, last) if absi(d) < 99 else (0 if d < 0 else last)
-	_show_browser_page()
-
-func _show_browser_page() -> void:
-	for c in br_grid.get_children():
-		c.queue_free()
-	br_queue = []
-	var start := br_page * PER_PAGE
-	for i in range(start, mini(start + PER_PAGE, br_files.size())):
-		var e: Dictionary = br_files[i]
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(100, 96)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.expand_icon = true
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		b.add_theme_font_size_override("font_size", 11)
-		var path := br_dir.path_join(e["name"])
-		b.text = ("[%s]" % e["name"]) if e["dir"] else e["name"]
-		if e["dir"]:
-			b.pressed.connect(_browse.bind(path))
-		else:
-			b.pressed.connect(load_file.bind(path))
-			if thumbs.has(path):
-				b.icon = thumbs[path]
-			else:
-				br_queue.append([path, b])
-		br_grid.add_child(b)
-	var pages_n := maxi(1, ceili(br_files.size() / float(PER_PAGE)))
-	br_path.text = "%s  (%d/%d)" % [br_dir, br_page + 1, pages_n]
-
-## Thumbnails load one per frame so the screen never freezes.
-func _process(_d: float) -> void:
-	if br_queue.is_empty():
-		return
-	var job: Array = br_queue.pop_front()
-	var b: Button = job[1]
-	if not is_instance_valid(b):
-		return
-	var img := Image.load_from_file(job[0])
-	if img == null or img.is_empty():
-		return
-	var m := maxi(img.get_width(), img.get_height())
-	var s := 72.0 / m
-	img.resize(maxi(1, int(img.get_width() * s)), maxi(1, int(img.get_height() * s)),
-		Image.INTERPOLATE_NEAREST if m <= 96 else Image.INTERPOLATE_BILINEAR)
-	var tex := ImageTexture.create_from_image(img)
-	thumbs[job[0]] = tex
-	b.icon = tex
+	browser.open()
 
 func _crop_full() -> void:
 	crop_view.crop = Rect2(0, 0, 1, 1)
@@ -381,11 +264,12 @@ func _build_forge(page: VBoxContainer) -> void:
 	var form := VBoxContainer.new()
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(form)
-	size_opt = UI.option(["32 x 32", "48 x 48"])
-	size_opt.item_selected.connect(func(i): opts["size"] = [32, 48][i]; _queue())
+	size_opt = UI.option(["48 x 48", "64 x 64"])
+	size_opt.select(1)
+	size_opt.item_selected.connect(func(i): opts["size"] = [48, 64][i]; _queue())
 	form.add_child(UI.row("Size", size_opt))
-	colors_st = UI.stepper(2, 4, 1)
-	colors_st[2].call(4)
+	colors_st = UI.stepper(2, Forge.MAX_COLORS, 1)
+	colors_st[2].call(Forge.MAX_COLORS)
 	colors_st[3].text_changed.connect(func(_t): opts["colors"] = colors_st[1].call(); _queue())
 	colors_st[3].text_submitted.connect(func(_t): opts["colors"] = colors_st[1].call(); _queue())
 	form.add_child(UI.row("Colours", colors_st[0]))
@@ -484,7 +368,7 @@ func _build_edit(page: VBoxContainer) -> void:
 		t2.add_child(b)
 	page.add_child(t2)
 	var sw := HBoxContainer.new()
-	for i in 4:
+	for i in Forge.MAX_COLORS:
 		var cp := ColorPickerButton.new()
 		cp.custom_minimum_size = Vector2(0, 40)
 		cp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -508,24 +392,24 @@ func _build_edit(page: VBoxContainer) -> void:
 	for id in assign_ids:
 		assign.add_item("for " + Data.db.species[id]["name"])
 	page.add_child(UI.button("SAVE SPRITE", _save, 46))
-	_to_editor("0".repeat(32 * 32), 32, [Color8(24, 24, 32), Color8(90, 90, 110), Color8(160, 160, 176), Color8(232, 232, 240)])
+	_to_editor("0".repeat(64 * 64), 64, [Color8(24, 20, 32), Color8(70, 66, 96), Color8(112, 110, 140), Color8(158, 156, 180), Color8(204, 202, 220), Color8(244, 242, 250)])
 	_set_tool("pen")
 
 func _to_editor(px: String, size: int, palette: Array) -> void:
 	pal = palette.duplicate()
-	while pal.size() < 4:
+	while pal.size() < Forge.MAX_COLORS:
 		pal.append(Color8(232, 232, 240))
 	canvas.colors = [Color.TRANSPARENT] + pal
 	canvas.set_pixels(px, size)
 	canvas.clear_undo()
-	for i in 4:
+	for i in Forge.MAX_COLORS:
 		pickers[i].color = pal[i]
 		pickers[i].disabled = i >= palette.size()
 	_slot(1 if palette.size() < 2 else 2)
 
 func _slot(i: int) -> void:
 	canvas.color_idx = i
-	for k in 4:
+	for k in Forge.MAX_COLORS:
 		pickers[k].set_pressed_no_signal(k + 1 == i)
 
 func _recolor(c: Color, i: int) -> void:
@@ -557,7 +441,7 @@ func _auto_outline() -> void:
 
 func _used_palette() -> Array:
 	var n := 0
-	for i in 4:
+	for i in Forge.MAX_COLORS:
 		if not pickers[i].disabled:
 			n = i + 1
 	return pal.slice(0, maxi(n, 1))

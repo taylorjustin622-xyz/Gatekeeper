@@ -10,7 +10,7 @@ var inventory := {"herb": 5, "jerky": 3, "antidote": 2}
 var owned_species: Dictionary = {}
 var gold := 0
 
-## "pixel": the 160x288 Game Boy screen, integer-scaled.
+## "pixel": the 320x576 game screen (2x a Game Boy-style 160x288 layout), integer-scaled.
 ## "ui": a 360-wide touch layout for the Studio and menus.
 func set_mode(mode: String) -> void:
 	var w := get_window()
@@ -18,7 +18,7 @@ func set_mode(mode: String) -> void:
 		w.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 		w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 		w.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
-		w.content_scale_size = Vector2i(160, 288)
+		w.content_scale_size = Vector2i(320, 576)
 	else:
 		w.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND

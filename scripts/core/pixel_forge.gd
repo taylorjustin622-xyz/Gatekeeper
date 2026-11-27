@@ -1,4 +1,5 @@
 ## Pixel Forge: turns any picture into a GBC-style monster sprite.
+## Default output: 64x64, up to 6 colours.
 ## Pipeline (ideas from the old sprite_editor import, ripper engines G/H and sprite_ripper):
 ##   crop -> shrink -> background removal (alpha, or flood-fill from the border with a colour
 ##   tolerance so the same colour inside the monster survives) -> trim -> fit into the sprite
@@ -8,9 +9,10 @@
 extends RefCounted
 
 const WORK_MAX := 256
+const MAX_COLORS := 6     # monster sprites: 1 outline + 5 shades
 
 static func default_opts() -> Dictionary:
-	return {"size": 32, "colors": 4, "bg_tol": 25, "outline": true, "cleanup": 1,
+	return {"size": 64, "colors": 6, "bg_tol": 25, "outline": true, "cleanup": 1,
 		"crop": Rect2(0, 0, 1, 1), "align": "bottom", "contrast": 0}
 
 ## Shrinks and crops the source to a working image (RGBA8).
@@ -314,7 +316,7 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 			samples.append(c)
 	if samples.is_empty():
 		return {"error": "Couldn't find a monster - try a lower background tolerance or a tighter crop."}
-	var ncol := clampi(int(opts["colors"]), 2, 4)
+	var ncol := clampi(int(opts["colors"]), 2, MAX_COLORS)
 	var fills := ncol - (1 if opts["outline"] else 0)
 	var pal := palette(samples, fills)
 	var base := 1 if opts["outline"] else 0
@@ -402,7 +404,7 @@ static func to_image(px: String, size: int, pal: Array) -> Image:
 
 ## Loads an existing sprite PNG back into pixels + palette (for re-editing).
 ## Exact if it has <= max_colors colours, otherwise quantised.
-static func from_image(img: Image, max_colors: int = 4) -> Dictionary:
+static func from_image(img: Image, max_colors: int = MAX_COLORS) -> Dictionary:
 	var im: Image = img.duplicate()
 	im.convert(Image.FORMAT_RGBA8)
 	var size := maxi(im.get_width(), im.get_height())

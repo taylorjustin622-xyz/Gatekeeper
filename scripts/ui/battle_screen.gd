@@ -1,5 +1,7 @@
-## Playable 3v3 test battle. Top 160x144 is the "Game Boy screen"; bottom 160x144 holds
-## touch controls (D-pad, A, B). Keyboard: arrows, Z/Enter = A, X/Esc = B.
+## Playable 3v3 test battle. Laid out in 160x288 "units" and drawn at 2x on the 320x576
+## screen, so text and boxes are chunky while 64px monsters (32 units) show every pixel.
+## Top half is the battle view; bottom half holds touch controls (D-pad, A, B).
+## Keyboard: arrows, Z/Enter = A, X/Esc = B.
 extends Node2D
 
 const T = preload("res://scripts/ui/pixel_text.gd")
@@ -51,8 +53,11 @@ var anim_frame := 0
 var anim_tick := 0.0
 var anim_targets: Array = []
 
+const UNIT := 2   # screen pixels per layout unit
+
 func _ready() -> void:
 	Game.set_mode("pixel")
+	scale = Vector2(UNIT, UNIT)
 	for id in Data.db.species:
 		sprites[id] = Data.texture(Data.db.species[id]["sprite"])
 	if Game.party.is_empty():
@@ -233,7 +238,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_Z, KEY_ENTER, KEY_SPACE: _press("a")
 			KEY_X, KEY_ESCAPE, KEY_BACKSPACE: _press("b")
 	elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
-		var p: Vector2 = get_global_mouse_position()
+		var p: Vector2 = get_local_mouse_position()
 		for bn in BTN:
 			if BTN[bn].grow(4).has_point(p):
 				if ev.pressed:
