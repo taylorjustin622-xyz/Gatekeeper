@@ -3,10 +3,11 @@ extends Control
 
 const UI = preload("res://scripts/ui/ui_kit.gd")
 const MoveCreator = preload("res://scripts/studio/move_creator.gd")
+const MonsterCreator = preload("res://scripts/studio/monster_creator.gd")
 const AnimMaker = preload("res://scripts/studio/anim_maker.gd")
 
 const TOOLS := [
-	["Moves", "move"], ["Anims", "anim"], ["Monsters", ""], ["Breeding", ""], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
+	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", ""], ["Maps", ""], ["Tiles", ""], ["Pixel Forge", ""],
 ]
 
 var body: Control
@@ -64,6 +65,8 @@ func _open(id: String, name_: String) -> Control:
 			"anim":
 				t = AnimMaker.new()
 				t.closed.connect(_on_anim_closed)
+			"monster":
+				t = MonsterCreator.new()
 		t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(t)
 		tools[id] = t

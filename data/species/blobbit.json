@@ -11,14 +11,6 @@
   "agl": 12,
   "int": 20
  },
- "growth": {
-  "hp": 4,
-  "mp": 2,
-  "atk": 3,
-  "def": 3,
-  "agl": 3,
-  "int": 2
- },
  "max_level": 40,
  "crit_type": 1,
  "exp_type": 1,
@@ -42,5 +34,13 @@
   "surround": 0,
   "weaken": 0,
   "death": 0
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_200",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_200"
  }
 }

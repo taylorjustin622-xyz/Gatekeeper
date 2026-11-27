@@ -3,6 +3,9 @@ extends RefCounted
 
 const F = preload("res://scripts/core/formulas.gd")
 
+## Growth curves by id (set by the data loader): {id: {name, data: [100 per-level gains]}}.
+static var curve_table: Dictionary = {}
+
 var species_id := ""
 var name := ""
 var family := ""
@@ -29,7 +32,8 @@ var b_agl := 1
 
 var resist: Dictionary = {}
 var skills: Array = []
-var growth: Dictionary = {}
+var growth: Dictionary = {}     # old format: average gain per level
+var curves: Dictionary = {}     # stat -> curve id
 
 var personality := {"bravery": 128, "prudence": 128, "caring": 128, "motivation": 128}
 var wildness := 0
@@ -58,6 +62,7 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 	b.crit_type = int(sp.get("crit_type", 1))
 	b.wild_level = int(sp.get("wild_level", 3))
 	b.growth = sp.get("growth", {})
+	b.curves = sp.get("curves", {})
 	for k in sp.get("resist", {}):
 		b.resist[k] = int(sp["resist"][k])
 	var base: Dictionary = sp["base"]
@@ -67,8 +72,8 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 	b.def = int(base["def"])
 	b.agl = int(base["agl"])
 	b.intel = int(base["int"])
-	for i in range(1, lvl):
-		b._grow(rng)
+	for i in range(2, lvl + 1):
+		b._grow(rng, i)
 	b.level = lvl
 	b.xp = F.exp_for_level(lvl, b.exp_type)
 	if wild:
@@ -90,11 +95,20 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 static func _roll_pct(v: int, rng) -> int:
 	return maxi(1, v * (80 + rng.rand(21)) / 100)
 
-func _grow(rng) -> Dictionary:
+## Stat gains for reaching `to_level`: the stat's curve value, with a little wobble.
+func _grow(rng, to_level: int) -> Dictionary:
 	var g := {}
 	for k in ["hp", "mp", "atk", "def", "agl", "int"]:
-		var base := int(growth.get(k, 2))
-		g[k] = maxi(0, base - 1 + rng.rand(3))
+		var inc := 0
+		var cid: String = curves.get(k, "")
+		if cid != "" and curve_table.has(cid):
+			var data: Array = curve_table[cid]["data"]
+			inc = int(data[to_level]) if to_level < data.size() else 0
+			if inc >= 2:
+				inc += rng.rand(3) - 1
+		else:
+			inc = maxi(0, int(growth.get(k, 2)) - 1 + rng.rand(3))
+		g[k] = maxi(0, inc)
 	max_hp = mini(999, max_hp + g["hp"])
 	max_mp = mini(999, max_mp + g["mp"])
 	atk = mini(999, atk + g["atk"])
@@ -108,7 +122,7 @@ func gain_exp(amount: int, rng) -> Array:
 	var gained := []
 	xp += amount
 	while level < max_level and xp >= F.exp_for_level(level + 1, exp_type):
-		var g := _grow(rng)
+		var g := _grow(rng, level + 1)
 		level += 1
 		hp = mini(max_hp, hp + g["hp"])
 		mp = mini(max_mp, mp + g["mp"])

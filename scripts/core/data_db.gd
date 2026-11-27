@@ -2,12 +2,15 @@
 extends RefCounted
 
 const E = preload("res://scripts/core/effects.gd")
+const Battler = preload("res://scripts/core/battler.gd")
 const RESERVED := ["attack", "defend", "run", "item"]
 
 var species: Dictionary = {}
 var skills: Dictionary = {}
 var items: Dictionary = {}
 var anims: Dictionary = {}
+var curves: Dictionary = {}       # id -> {id, name, data[100]}
+var breeding: Dictionary = {}     # {recipes: [...], family_table: {...}}
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -20,6 +23,12 @@ func load_all(root: String = "res://data") -> void:
 		skills[sk["id"]] = sk
 	for it in _read(root + "/items.json").get("items", []):
 		items[it["id"]] = it
+	if FileAccess.file_exists(root + "/curves.json"):
+		for c in _read(root + "/curves.json").get("curves", []):
+			curves[c["id"]] = c
+	Battler.curve_table = curves
+	if FileAccess.file_exists(root + "/breeding.json"):
+		breeding = _read(root + "/breeding.json")
 	if FileAccess.file_exists(root + "/anims.json"):
 		for an in _read(root + "/anims.json").get("anims", []):
 			anims[an["id"]] = an
@@ -73,6 +82,9 @@ func validate() -> Array:
 			out.append("Monster %s is missing its sprite." % nm)
 		if not String(sp.get("family", "")) in E.FAMILIES:
 			out.append("Monster %s has an unknown family '%s'." % [nm, sp.get("family", "")])
+		for st in sp.get("curves", {}):
+			if not curves.has(sp["curves"][st]):
+				out.append("Monster %s uses a missing curve '%s' for %s." % [nm, sp["curves"][st], st])
 		var sk_list: Array = sp.get("skills", [])
 		if sk_list.size() > 8:
 			out.append("Monster %s knows more than 8 moves." % nm)
