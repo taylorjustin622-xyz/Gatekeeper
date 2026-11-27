@@ -114,7 +114,7 @@ func _build() -> void:
 	# Tools
 	var tools := HBoxContainer.new()
 	var group := ButtonGroup.new()
-	for t in [["Pen", "pen"], ["Fill", "fill"], ["Erase", "erase"]]:
+	for t in [["Pen", "pen"], ["Fill", "fill"], ["Erase", "erase"], ["Hand", "hand"]]:
 		var b := UI.button(t[0], _set_tool.bind(t[1]), 40)
 		b.toggle_mode = true
 		b.button_group = group
@@ -148,6 +148,16 @@ func _build() -> void:
 	var toggles := HBoxContainer.new()
 	toggles.add_child(onion)
 	toggles.add_child(grid)
+	var zb := Button.new()
+	zb.text = "Zoom 1x"
+	zb.custom_minimum_size = Vector2(0, 36)
+	zb.pressed.connect(func():
+		canvas.set_zoom(canvas.zoom % 3 + 1)
+		if canvas.zoom == 1:
+			canvas.pan = Vector2.ZERO
+		zb.text = "Zoom %dx" % canvas.zoom)
+	zb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	toggles.add_child(zb)
 	v.add_child(toggles)
 
 	# Palette

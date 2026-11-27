@@ -467,8 +467,9 @@ func _build_edit(page: VBoxContainer) -> void:
 		_set_tool("pen"))
 	page.add_child(canvas)
 	var tools := HBoxContainer.new()
-	for spec in [["Pen", "pen"], ["Fill", "fill"], ["Erase", "erase"], ["Pick", "pick"]]:
+	for spec in [["Pen", "pen"], ["Fill", "fill"], ["Erase", "erase"], ["Pick", "pick"], ["Hand", "hand"]]:
 		var b := UI.button(spec[0], _set_tool.bind(spec[1]), 38)
+		b.add_theme_font_size_override("font_size", 14)
 		b.toggle_mode = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tool_btns[spec[1]] = b
@@ -476,7 +477,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	page.add_child(tools)
 	var t2 := HBoxContainer.new()
 	for spec in [["Undo", func(): canvas.undo()], ["Mirror", _toggle_mirror], ["Flip", func(): canvas.flip_h()],
-			["Outline", _auto_outline], ["Grid", func(): canvas.show_grid = not canvas.show_grid; canvas.queue_redraw()]]:
+			["Outline", _auto_outline], ["Zoom", _cycle_zoom]]:
 		var b := UI.button(spec[0], spec[1], 38)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", 14)
@@ -536,6 +537,13 @@ func _set_tool(t: String) -> void:
 	canvas.tool = t
 	for k in tool_btns:
 		tool_btns[k].set_pressed_no_signal(k == t)
+
+func _cycle_zoom() -> void:
+	canvas.set_zoom(canvas.zoom % 3 + 1)
+	if canvas.zoom == 1:
+		canvas.pan = Vector2.ZERO
+	elif canvas.tool != "hand":
+		_say("Zoom %dx - use Hand to move around." % canvas.zoom)
 
 func _toggle_mirror() -> void:
 	canvas.mirror_x = not canvas.mirror_x

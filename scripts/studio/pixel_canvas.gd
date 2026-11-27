@@ -11,7 +11,9 @@ var colors: Array = [Color.TRANSPARENT, Color.WHITE, Color.GRAY, Color.BLACK]
 var onion := PackedByteArray()
 var show_onion := true
 var show_grid := true
-var tool := "pen"            # pen | erase | fill | pick
+var tool := "pen"            # pen | erase | fill | pick | hand
+var zoom := 1                # 1..4; with "hand" to pan
+var pan := Vector2.ZERO
 var color_idx := 1
 var mirror_x := false
 
@@ -62,13 +64,24 @@ func clear_undo() -> void:
 	_undo.clear()
 
 func _cell() -> float:
-	return floorf(minf(size.x, size.y) / grid_size)
+	return floorf(minf(size.x, size.y) / grid_size) * zoom
 
 func _origin() -> Vector2:
 	var side := _cell() * grid_size
-	return ((size - Vector2(side, side)) / 2.0).floor()
+	return ((size - Vector2(side, side)) / 2.0).floor() + pan
+
+func set_zoom(z: int) -> void:
+	zoom = clampi(z, 1, 4)
+	_clamp_pan()
+	queue_redraw()
+
+func _clamp_pan() -> void:
+	var side := _cell() * grid_size
+	var lim := Vector2(maxf(0, (side - size.x) / 2.0 + 20), maxf(0, (side - size.y) / 2.0 + 20))
+	pan = pan.clamp(-lim, lim)
 
 func _draw() -> void:
+	clip_contents = true
 	var c := _cell()
 	var o := _origin()
 	var side := c * grid_size
@@ -97,14 +110,23 @@ func _draw() -> void:
 
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
-		if ev.pressed:
+		if ev.pressed and tool == "hand":
+			_stroking = true
+			_last = Vector2i(int(ev.position.x), int(ev.position.y))
+		elif ev.pressed:
 			push_undo()
 			_stroking = true
 			_last = Vector2i(-1, -1)
 			_apply(ev.position)
 		elif _stroking:
 			_stroking = false
-			painted.emit()
+			if tool != "hand":
+				painted.emit()
+		accept_event()
+	elif ev is InputEventMouseMotion and _stroking and tool == "hand":
+		pan += ev.relative
+		_clamp_pan()
+		queue_redraw()
 		accept_event()
 	elif ev is InputEventMouseMotion and _stroking:
 		_apply(ev.position)
