@@ -12,7 +12,7 @@ const WORK_MAX := 256
 const MAX_COLORS := 6     # monster sprites: 1 outline + 5 shades
 
 static func default_opts() -> Dictionary:
-	return {"size": 64, "colors": 6, "bg_tol": 25, "outline": true, "cleanup": 1,
+	return {"size": 64, "colors": 6, "bg_tol": 25, "outline": true, "cleanup": 1, "source": "pixel",
 		"crop": Rect2(0, 0, 1, 1), "align": "bottom", "contrast": 0}
 
 ## Shrinks and crops the source to a working image (RGBA8).
@@ -187,7 +187,7 @@ static func find_sprites(src: Image, tol: int = -1, min_area: int = 30) -> Array
 	return out
 
 ## Fits the masked monster into the sprite grid. Returns {cells: Array[Color or null], w}.
-static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, align: String) -> Array:
+static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, align: String, mode: bool = true) -> Array:
 	var w := img.get_width()
 	var h := img.get_height()
 	var bb := _bbox(m, w, h)
@@ -210,6 +210,7 @@ static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, 
 			var fg := 0
 			var tot := 0
 			var acc := Vector3()
+			var votes := {}
 			for j in steps:
 				for i in steps:
 					var sx := mini(int(sx0 + (i + 0.5) * span / steps), w - 1)
@@ -219,8 +220,20 @@ static func _downsample(img: Image, m: PackedByteArray, size: int, margin: int, 
 						fg += 1
 						var c := img.get_pixel(sx, sy)
 						acc += Vector3(c.r, c.g, c.b)
+						var q := Color8(int(c.r8 / 20) * 20, int(c.g8 / 20) * 20, int(c.b8 / 20) * 20)
+						if not votes.has(q):
+							votes[q] = [0, Vector3()]
+						votes[q][0] += 1
+						votes[q][1] += Vector3(c.r, c.g, c.b)
 			if fg * 10 >= tot * 4:
 				acc /= fg
+				if mode and not votes.is_empty():
+					# pixel art: keep the most common colour, so outlines don't blur into the fill
+					var best_n := 0
+					for k in votes:
+						if votes[k][0] > best_n:
+							best_n = votes[k][0]
+							acc = votes[k][1] / votes[k][0]
 				cells[(oy + cy) * size + ox + cx] = Color(acc.x, acc.y, acc.z)
 	return cells
 
@@ -237,19 +250,23 @@ static func palette(colors: Array, k: int) -> Array:
 		rep[q] = c
 	var keys := freq.keys()
 	keys.sort_custom(func(a, b): return freq[a] > freq[b])
-	var seeds := []
-	for min_d in [0.18, 0.10, 0.05, 0.0]:
+	var seeds := [rep[keys[0]]]
+	while seeds.size() < k and seeds.size() < keys.size():
+		var best_q = null
+		var best_score := -1.0
 		for q in keys:
-			if seeds.size() >= k:
-				break
-			var ok := true
-			for s in seeds:
-				if _dist(rep[q], s) < min_d or rep[q] == s:
-					ok = false
-			if ok:
-				seeds.append(rep[q])
-		if seeds.size() >= k:
+			if freq[q] * 200 < colors.size():
+				continue          # ignore specks (< 0.5% of the sprite)
+			var dmin := 99.0
+			for sd in seeds:
+				dmin = minf(dmin, _dist(rep[q], sd))
+			var score := dmin * sqrt(float(freq[q]))
+			if score > best_score:
+				best_score = score
+				best_q = q
+		if best_q == null or best_score <= 0.0:
 			break
+		seeds.append(rep[best_q])
 	var cent := seeds.duplicate()
 	for _it in 10:
 		var sums := []
@@ -309,7 +326,7 @@ static func forge(src: Image, o: Dictionary) -> Dictionary:
 		img.adjust_bcs(1.0, 1.0 + int(opts["contrast"]) / 100.0, 1.0)
 	var m := mask(img, int(opts["bg_tol"]))
 	var margin := 1 if opts["outline"] else 0
-	var cells := _downsample(img, m, size, margin, opts["align"])
+	var cells := _downsample(img, m, size, margin, opts["align"], opts.get("source", "pixel") == "pixel")
 	var samples := []
 	for c in cells:
 		if c != null:

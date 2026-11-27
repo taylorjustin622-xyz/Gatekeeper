@@ -486,7 +486,14 @@ func _draw_party_box() -> void:
 		T.draw(self, "H%3d" % disp_hp[0][i], Vector2(x, 14), col)
 		T.draw(self, "M%3d" % disp_mp[0][i], Vector2(x, 23), col)
 
+const ARENA_TOP := Color8(104, 128, 124)
+const ARENA_LOW := Color8(70, 94, 92)
+
 func _draw_enemies() -> void:
+	# muted backdrop so dark monsters (black armour, shadows) stay readable
+	draw_rect(Rect2(0, 34, 160, 60), ARENA_TOP)
+	draw_rect(Rect2(0, 70, 160, 24), ARENA_LOW)
+	draw_rect(Rect2(0, 70, 160, 1), Color(ARENA_TOP, 1).lightened(0.1))
 	var n: int = eng.enemies.size()
 	var shake: int = _anim_fx()["shake"]
 	var jitter := Vector2(shake if anim_frame % 2 == 0 else -shake, 0)

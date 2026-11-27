@@ -411,6 +411,16 @@ func test_forge(_db) -> void:
 			if (a.a >= 0.5) != (b.a >= 0.5) or (a.a >= 0.5 and not a.is_equal_approx(Color(b.r, b.g, b.b, a.a))):
 				same = false
 	check(same, "existing sprite round-trips exactly")
+	# palette keeps a minority hue (green skin next to a big brown shield)
+	var mix := []
+	for i in 300:
+		mix.append(Color8(150, 90, 40) if i % 3 else Color8(140, 70, 30))
+	for i in 40:
+		mix.append(Color8(90, 150, 60))
+	for i in 60:
+		mix.append(Color8(20, 20, 25))
+	var pal3 := Forge.palette(mix, 3)
+	check(pal3.any(func(c): return c.g > c.r + 0.1), "distinct green gets its own palette slot")
 	# cleanup removes a lone speck
 	var idx := PackedByteArray()
 	idx.resize(64)
