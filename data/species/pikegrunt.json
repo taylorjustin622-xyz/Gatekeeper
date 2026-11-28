@@ -24,13 +24,18 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "sonic_thrust",
-  "charge_up",
+  "spear_thrust",
+  "pike_wall",
   "twin_jab"
  ],
  "size": "medium",
  "resist": {
   "surround": 1,
   "confuse": 1
- }
+ },
+ "trait": "long_reach",
+ "signature": [
+  "spear_thrust",
+  "pike_wall"
+ ]
 }

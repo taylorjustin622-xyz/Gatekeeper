@@ -19,6 +19,7 @@ const TIMED := {
 	"curse": "%s's curse lifted.", "mana_leak": "%s stops leaking mana.", "evasion": "",
 	"reflect_magic": "", "reflect_breath": "", "reflect_phys": "", "resist_magic": "", "resist_breath": "",
 	"regen_guard": "", "mana_shield": "", "guardian": "", "taunt": "", "covered": "", "invincible": "",
+	"counter": "",
 }
 
 var db
@@ -49,6 +50,7 @@ func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = 
 			b.side = side
 			b.slot = i
 			b.reset_battle_stats()
+			b.traits = db.traits_for(b.species_id) if db.has_method("traits_for") else []
 			for sid in b.skills:
 				var sk: Dictionary = db.skills.get(sid, {})
 				for e in sk.get("effects", []):
@@ -61,6 +63,7 @@ func start() -> Array:
 		_msg("A wild %s appeared!" % enemies[0].name)
 	else:
 		_msg("%d monsters appeared!" % enemies.size())
+	_start_traits()
 	return events
 
 func living(side: int) -> Array:
@@ -176,12 +179,15 @@ func targets_for(b, sk: Dictionary) -> Array:
 				return [fallen(b.side)[0]]
 	return AI.pick_skill_targets(b, sk, foes, friends, rng)
 
-func _priority(_b, a: Dictionary) -> int:
+func _priority(b, a: Dictionary) -> int:
 	if a["kind"] == "defend":
 		return 1536
+	var p := 0
+	for tr in _tr(b, "quick"):
+		p += int(tr.get("value", 384))
 	if a["kind"] == "skill":
-		return int(db.skills[a["skill"]].get("priority", 0))
-	return 0
+		return p + int(db.skills[a["skill"]].get("priority", 0))
+	return p
 
 func _run_actions(actions: Array) -> void:
 	for pair in actions:
@@ -311,6 +317,10 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 	if t.fx.has("evasion") and rng.rand(2) == 0:
 		_msg("%s nimbly dodged!" % t.name)
 		return 0
+	for tr in _tr(t, "evasive"):
+		if rng.rand(100) < int(tr.get("value", 10)):
+			_msg("%s slips aside! (%s)" % [t.name, tr["name"]])
+			return 0
 	var at: int = a.b_atk * at_num / at_den
 	var df: int = t.b_def
 	var pierce := E.get_effect(sk, "pierce")
@@ -328,7 +338,7 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 	elif rng.chance256(F.dodge_chance(t.b_agl)):
 		_msg("%s dodged the attack!" % t.name)
 		return 0
-	elif F.crit_roll(a.crit_type, rng):
+	elif F.crit_roll(a.crit_type, rng) or _keen_roll(a):
 		_msg("A critical hit!")
 		dmg = F.crit_damage(at, rng)
 	else:
@@ -339,10 +349,15 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 	if not sk.is_empty():
 		dmg = _apply_move_modifiers(a, t, sk, dmg)
 	dmg = dmg * scale_pct / 100
+	dmg = _trait_out(a, t, "physical", dmg)
+	dmg = _trait_in(t, "physical", String(sk.get("element", "none")), dmg)
 	if t.guard == "defend":
 		dmg /= 2
 	dmg = F.slot_scale(dmg, a.side, a.slot)
-	return _damage(t, dmg, a, "physical")
+	var dealt := _damage(t, dmg, a, "physical")
+	if dealt > 0:
+		_after_physical(a, t, dealt)
+	return dealt
 
 func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 	var el: String = sk.get("element", "none")
@@ -386,6 +401,12 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 		dmg -= absorbed
 		_msg("%s's mana shield absorbs %d!" % [t.name, absorbed])
 		_mp(t)
+	if dmg >= t.hp and t.hp > 1 and not t.tflags.has("undying"):
+		for tr in _tr(t, "undying"):
+			t.tflags["undying"] = true
+			dmg = t.hp - 1
+			_msg("%s refuses to fall! (%s)" % [t.name, tr["name"]])
+			break
 	var dealt: int = t.take_damage(dmg)
 	if dealt <= 0:
 		_msg("%s takes no damage." % t.name)
@@ -410,6 +431,11 @@ func _faint(t, source) -> void:
 	events.append({"t": "faint", "side": t.side, "slot": t.slot})
 	var cursed: bool = t.fx.has("final_curse")
 	t.fx.clear()
+	if source != null and source != t and source.alive() and source.side != t.side:
+		for tr in _tr(source, "on_kill"):
+			_msg("%s grows stronger! (%s)" % [source.name, tr["name"]])
+			for eid in tr.get("list", []):
+				_apply_target_effect(source, source, {"id": eid}, {})
 	if cursed and source != null and source != t and source.alive():
 		var pick: String = rng.pick(["debuff_def", "seal_magic", "debuff_agl"])
 		_msg("%s's final curse strikes %s!" % [t.name, source.name])
@@ -550,12 +576,20 @@ func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
 		var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [0, 0]))
 		d = F.skill_roll(int(power[0]), int(power[1]), rng)
 		var el: String = sk.get("element", "none")
+		for tr in _tr(t, "absorb"):
+			if el != "none" and String(tr.get("type", "")) == el:
+				var h: int = t.heal(maxi(1, d / 2))
+				_msg("%s absorbs the %s! (%s) +%d HP" % [t.name, el, tr["name"], h])
+				_hp(t)
+				return 0
 		d = F.resist_scale(d, E.dmg_table_type(sk), t.res(el) if el != "none" else 0)
 		if sk.get("type", "") == "magic" and t.fx.has("resist_magic"):
 			d /= 2
 		if sk.get("type", "") == "breath" and t.fx.has("resist_breath"):
 			d /= 2
 		d = _apply_move_modifiers(b, t, sk, d)
+		d = _trait_out(b, t, String(sk.get("type", "magic")), d)
+		d = _trait_in(t, String(sk.get("type", "magic")), el, d)
 	d = d * scale_pct / 100
 	if t.guard == "defend":
 		d /= 2
@@ -601,6 +635,10 @@ func _hit_riders(b, t, sk: Dictionary, dealt: int) -> void:
 func _apply_self_effect(b, sk: Dictionary, e: Dictionary) -> bool:
 	var v := _num(e, 1)
 	match e.get("id", ""):
+		"hp_cost":
+			var cost := maxi(1, b.max_hp * maxi(1, v) / 100)
+			_msg("%s pays in blood!" % b.name)
+			_damage(b, mini(cost, maxi(0, b.hp - 1)), null, "")
 		"guardian":
 			b.fx["guardian"] = v + 1
 			_msg("%s stands guard over the party!" % b.name)
@@ -686,6 +724,13 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 	var d := E.info(id)
 	var raw = e.get("value", d.get("def_value", 0))
 	var v := int(raw) if typeof(raw) != TYPE_STRING else 0
+	# Traits that ward off ailments.
+	if d.get("group", "") == "Status" and t.side != b.side:
+		for tr in _tr(t, "ward"):
+			var lst: Array = tr.get("list", ["all"])
+			if ("all" in lst or id in lst) and rng.rand(100) < int(tr.get("value", 100)):
+				_msg("%s shrugs it off! (%s)" % [t.name, tr["name"]])
+				return
 	# Hostile ailments roll against resistance.
 	if d.get("group", "") in ["Status", "Debuff"] and d.get("chance", false):
 		var res_key: String = d.get("res", "")
@@ -786,6 +831,9 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 		"buff_agl":
 			t.b_agl = F.agl_up(t.b_agl, t.agl)
 			_msg("%s's agility rose!" % t.name)
+		"counter":
+			t.fx["counter"] = maxi(1, v) + 1
+			_msg("%s braces to strike back!" % t.name)
 		"evasion", "reflect_magic", "reflect_breath", "reflect_phys", "resist_magic", "resist_breath", \
 				"regen_guard", "mana_shield":
 			t.fx[id] = maxi(1, v) + 1
@@ -890,6 +938,19 @@ func _end_of_turn() -> void:
 		if b.poison > 0:
 			_msg("%s is hurt by %s." % [b.name, "deadly poison" if b.poison == 2 else "poison"])
 			_damage(b, F.poison_damage(b.max_hp, b.poison == 2, rng))
+		if not b.alive():
+			continue
+		for tr in _tr(b, "regen"):
+			var h: int = b.heal(maxi(1, b.max_hp * int(tr.get("value", 5)) / 100))
+			if h > 0:
+				_msg("%s recovers %d HP. (%s)" % [b.name, h, tr["name"]])
+				_hp(b)
+		for tr in _tr(b, "mp_regen"):
+			var m := mini(b.max_mp - b.mp, maxi(1, b.max_mp * int(tr.get("value", 5)) / 100))
+			if m > 0:
+				b.mp += m
+				_msg("%s recovers %d MP. (%s)" % [b.name, m, tr["name"]])
+				_mp(b)
 		for k in TIMED:
 			if b.fx.has(k) and typeof(b.fx[k]) == TYPE_INT:
 				b.fx[k] -= 1
@@ -992,6 +1053,103 @@ func _finish(r: String) -> void:
 	over = true
 	result = r
 	events.append({"t": "end", "result": r})
+
+# --- Traits -------------------------------------------------------------------------------
+
+## The battler's traits of one kind.
+func _tr(b, kind: String) -> Array:
+	var out := []
+	for tr in b.traits:
+		if String(tr.get("kind", "")) == kind:
+			out.append(tr)
+	return out
+
+func _type_match(want: String, kind: String, el: String = "") -> bool:
+	return want == "any" or want == kind or (el != "" and el != "none" and want == el)
+
+func _start_traits() -> void:
+	for b in party + enemies:
+		if not b.alive():
+			continue
+		for tr in _tr(b, "rally"):
+			_msg("%s's %s rouses its allies!" % [b.name, tr["name"]])
+			for m in living(b.side):
+				for eid in tr.get("list", []):
+					_apply_target_effect(b, m, {"id": eid}, {})
+		for tr in _tr(b, "opener"):
+			_msg("%s's %s!" % [b.name, tr["name"]])
+			for eid in tr.get("list", []):
+				_apply_target_effect(b, b, {"id": eid}, {})
+		for tr in _tr(b, "intimidate"):
+			_msg("%s's %s unnerves its foes!" % [b.name, tr["name"]])
+			for f in living(1 - b.side):
+				for eid in tr.get("list", []):
+					_apply_target_effect(b, f, {"id": eid, "chance": int(tr.get("value", 70))}, {})
+
+func _keen_roll(a) -> bool:
+	for tr in _tr(a, "keen"):
+		if rng.rand(100) < int(tr.get("value", 10)):
+			return true
+	return false
+
+## Outgoing damage from the attacker's traits.
+func _trait_out(a, t, kind: String, dmg: int) -> int:
+	for tr in a.traits:
+		match String(tr.get("kind", "")):
+			"berserk":
+				if _type_match(String(tr.get("type", "any")), kind) and a.hp * 100 < a.max_hp * int(tr.get("below", 50)):
+					dmg = dmg * (100 + int(tr.get("value", 25))) / 100
+			"pack":
+				var n := 0
+				for m in living(a.side):
+					if m != a and m.family == a.family:
+						n += 1
+				dmg = dmg * (100 + n * int(tr.get("value", 10))) / 100
+			"slayer":
+				if t.family == String(tr.get("type", "")):
+					dmg = dmg * (100 + int(tr.get("value", 50))) / 100
+	return dmg
+
+## Incoming damage after the target's traits.
+func _trait_in(t, kind: String, el: String, dmg: int) -> int:
+	for tr in _tr(t, "hide"):
+		if _type_match(String(tr.get("type", "any")), kind, el):
+			dmg = dmg * (100 - int(tr.get("value", 15))) / 100
+	return dmg
+
+var _countering := false
+
+## After a physical hit lands: thorns, venom, leech and counters.
+func _after_physical(a, t, dealt: int) -> void:
+	if a == t:
+		return
+	for tr in _tr(a, "leech"):
+		var h: int = a.heal(maxi(1, dealt * int(tr.get("value", 20)) / 100))
+		if h > 0:
+			_msg("%s drinks %d HP. (%s)" % [a.name, h, tr["name"]])
+			_hp(a)
+	if a.side == t.side:
+		return
+	for tr in _tr(t, "thorns"):
+		if a.alive():
+			_msg("%s is cut by %s's %s!" % [a.name, t.name, tr["name"]])
+			_damage(a, maxi(1, dealt * int(tr.get("value", 20)) / 100), t, "")
+	for tr in _tr(t, "venom_touch"):
+		if a.alive() and a.poison == 0 and rng.rand(100) < int(tr.get("value", 30)):
+			a.poison = 1
+			_msg("%s is poisoned by %s! (%s)" % [a.name, t.name, tr["name"]])
+	if _countering or not t.alive() or not a.alive():
+		return
+	var chance := 0
+	for tr in _tr(t, "counter"):
+		chance = maxi(chance, int(tr.get("value", 25)))
+	if t.fx.has("counter"):
+		chance = 100
+	if chance > 0 and rng.rand(100) < chance:
+		_countering = true
+		_msg("%s strikes back!" % t.name)
+		_attack(t, a, 1, 1, {})
+		_countering = false
 
 # --- Event helpers ------------------------------------------------------------------------
 

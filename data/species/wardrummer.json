@@ -24,13 +24,18 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "rust_breath",
-  "quicken",
+  "war_beat",
+  "rattle",
   "twin_jab"
  ],
  "resist": {
   "surround": 1,
   "confuse": 1
  },
- "size": "large"
+ "size": "large",
+ "trait": "war_rhythm",
+ "signature": [
+  "war_beat",
+  "rattle"
+ ]
 }

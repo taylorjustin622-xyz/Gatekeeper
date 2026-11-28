@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "graveyard_call",
-  "quicken",
-  "tailspin",
-  "twin_jab",
-  "charge_up",
+  "warcry",
+  "cleave",
+  "rally",
   "can_opener"
  ],
  "resist": {
@@ -36,5 +34,11 @@
   "confuse": 2,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "trait": "warlord",
+ "signature": [
+  "warcry",
+  "cleave",
+  "rally"
+ ]
 }

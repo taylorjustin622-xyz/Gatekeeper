@@ -24,12 +24,16 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "tailspin",
+  "tantrum",
   "flash_step"
  ],
  "resist": {
   "surround": 1,
   "confuse": 1
  },
- "size": "small"
+ "size": "small",
+ "trait": "scrappy",
+ "signature": [
+  "tantrum"
+ ]
 }

@@ -24,13 +24,18 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "bubble_shield",
-  "lure",
-  "flash_step"
+  "shield_wall",
+  "junk_bash",
+  "lure"
  ],
  "resist": {
   "surround": 1,
   "confuse": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "junk_plating",
+ "signature": [
+  "shield_wall",
+  "junk_bash"
+ ]
 }

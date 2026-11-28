@@ -24,13 +24,18 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "ironhide",
-  "sonic_thrust",
-  "twin_jab"
+  "mace_smash",
+  "brace",
+  "can_opener"
  ],
  "size": "large",
  "resist": {
   "surround": 1,
   "confuse": 1
- }
+ },
+ "trait": "thick_skull",
+ "signature": [
+  "mace_smash",
+  "brace"
+ ]
 }

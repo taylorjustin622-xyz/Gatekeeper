@@ -58,6 +58,7 @@ const LIB := {
 	"mana_shield": {"group": "Buff", "label": "Damage drains MP instead", "scope": "target", "chance": false, "value": "turns", "def_value": 3},
 	"echo": {"group": "Buff", "label": "Next spell casts twice", "scope": "target", "chance": false, "value": ""},
 	"charge": {"group": "Buff", "label": "Next hit ~2.5x", "scope": "target", "chance": false, "value": ""},
+	"counter": {"group": "Buff", "label": "Strike back at every physical attacker", "scope": "target", "chance": false, "value": "turns", "def_value": 2},
 	# --- Debuffs ---
 	"debuff_atk": {"group": "Debuff", "label": "Lower ATK", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 85},
 	"debuff_def": {"group": "Debuff", "label": "Lower DEF", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 85},
@@ -89,6 +90,7 @@ const LIB := {
 	"sacrifice_nuke": {"group": "Sacrifice", "label": "User falls; huge damage to foes", "scope": "self", "chance": false, "value": ""},
 	"sacrifice_revive": {"group": "Sacrifice", "label": "User falls; allies fully revived", "scope": "self", "chance": false, "value": ""},
 	"sacrifice_heal": {"group": "Sacrifice", "label": "User falls; party fully healed", "scope": "self", "chance": false, "value": ""},
+	"hp_cost": {"group": "Sacrifice", "label": "User pays % of max HP (never fatal)", "scope": "self", "chance": false, "value": "% max HP", "def_value": 10},
 	"random_move": {"group": "Special", "label": "Uses a random move", "scope": "self", "chance": false, "value": ""},
 	"summon": {"group": "Special", "label": "Calls a fallen ally back (50% HP)", "scope": "self", "chance": true, "value": "", "def_chance": 50},
 	# --- Whole battle ---

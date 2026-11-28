@@ -24,15 +24,17 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "sonic_thrust",
-  "tailspin",
-  "second_wind",
+  "wide_swing",
   "ironhide",
-  "regen_guard"
+  "charge_up"
  ],
  "size": "large",
  "resist": {
   "surround": 1,
   "confuse": 1
- }
+ },
+ "trait": "thick_gut",
+ "signature": [
+  "wide_swing"
+ ]
 }

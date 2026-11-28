@@ -2,7 +2,8 @@
 ## Data: data/breeding.json
 ##   recipes:      [{a, b, child, either}]  a/b = species id OR family name ("warg")
 ##   family_table: {pedigree_family: {mate_family: child species id}}
-##   rules:        {min_level, opposite_gender, stat_divisor, max_skills, plus_cap, max_level_per_plus}
+##   rules:        {min_level, opposite_gender, stat_divisor, max_skills, plus_cap, max_level_per_plus,
+##                  signature_pct}  (% chance a parent's signature move passes to another species)
 ## Priority (first match wins):
 ##   1. species + species recipe     2. species + family / family + species recipe
 ##   3. family + family recipe       4. family_table[ped family][mate family]
@@ -12,7 +13,7 @@ extends RefCounted
 const Battler = preload("res://scripts/core/battler.gd")
 
 const DEFAULT_RULES := {"min_level": 10, "opposite_gender": true, "stat_divisor": 4, "max_skills": 8,
-	"plus_cap": 99, "max_level_per_plus": 0}
+	"plus_cap": 99, "max_level_per_plus": 0, "signature_pct": 10}
 const STATS := ["hp", "mp", "atk", "def", "agl", "int"]
 const RESERVED := ["attack", "defend", "run", "item"]
 
@@ -90,7 +91,8 @@ static func breed(db, ped, mate, rng):
 	child.intel = mini(child.intel, 999)
 	child.hp = child.max_hp
 	child.mp = child.max_mp
-	child.skills = inherit_skills(sp.get("skills", []), ped.skills, mate.skills, int(r["max_skills"]))
+	child.skills = inherit_skills(sp.get("skills", []), ped.skills, mate.skills, int(r["max_skills"]),
+		db, rng, int(r["signature_pct"]), sp["id"])
 	child.gender = "+" if rng.rand(2) == 0 else "-"
 	child.is_egg = true
 	child.parents = [ped.name, mate.name]
@@ -103,14 +105,23 @@ static func parent_bonus(ped, mate, divisor: int) -> Dictionary:
 		"agl": (ped.agl + mate.agl) / d, "int": (ped.intel + mate.intel) / d}
 
 ## Child's own first moves, then pedigree's, then mate's (no duplicates, no basic commands).
-static func inherit_skills(own: Array, a: Array, b: Array, cap: int) -> Array:
+## A parent's signature move (a move marked "signature": <species id>) only passes to a
+## different species on a sig_pct roll; the child always keeps its own species' signatures.
+static func inherit_skills(own: Array, a: Array, b: Array, cap: int, db = null, rng = null,
+		sig_pct: int = 10, child_id: String = "") -> Array:
 	var out := []
 	for src in [own, a, b]:
 		for s in src:
 			if out.size() >= cap:
 				return out
-			if not s in out and not s in RESERVED:
-				out.append(s)
+			if s in out or s in RESERVED:
+				continue
+			if src != own and db != null:
+				var owner := String(db.skills.get(s, {}).get("signature", ""))
+				if owner != "" and owner != child_id:
+					if rng == null or rng.rand(100) >= sig_pct:
+						continue
+			out.append(s)
 	return out
 
 static func hatch(egg) -> void:

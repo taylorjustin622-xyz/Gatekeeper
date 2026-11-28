@@ -24,11 +24,10 @@
  "wild_level": 5,
  "crit_type": 2,
  "skills": [
-  "sonic_thrust",
-  "twin_jab",
-  "charge_up",
-  "tailspin",
-  "can_opener"
+  "crushing_blow",
+  "earthshaker",
+  "war_paint",
+  "twin_jab"
  ],
  "size": "large",
  "resist": {
@@ -36,5 +35,11 @@
   "confuse": 2,
   "earth": 2,
   "death": 2
- }
+ },
+ "trait": "warpath",
+ "signature": [
+  "crushing_blow",
+  "earthshaker",
+  "war_paint"
+ ]
 }

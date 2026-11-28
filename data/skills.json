@@ -890,6 +890,410 @@
     }
    ],
    "anim": "regen_guard_fx"
+  },
+  {
+   "id": "tantrum",
+   "name": "Tantrum",
+   "desc": "Flails wildly: three weak hits on random foes.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 0,
+   "mult": [
+    1,
+    2
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "grubling",
+   "hits": 3
+  },
+  {
+   "id": "shield_wall",
+   "name": "Shield Wall",
+   "desc": "Takes every hit aimed at one ally for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "cover",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "scrapguard"
+  },
+  {
+   "id": "junk_bash",
+   "name": "Junk Bash",
+   "desc": "Clubs a foe with scrap; may slow it down.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "scrapguard"
+  },
+  {
+   "id": "spear_thrust",
+   "name": "Spear Thrust",
+   "desc": "A long thrust that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "pikegrunt"
+  },
+  {
+   "id": "pike_wall",
+   "name": "Pike Wall",
+   "desc": "Sets the spear: strikes back at every physical attacker for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "counter",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "pikegrunt"
+  },
+  {
+   "id": "war_beat",
+   "name": "War Beat",
+   "desc": "Pounds the war drum: raises the whole party's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "wardrummer"
+  },
+  {
+   "id": "rattle",
+   "name": "Rattle",
+   "desc": "A deafening drum roll that lowers every foe's defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 75
+    }
+   ],
+   "anim": "soften_fx",
+   "signature": "wardrummer"
+  },
+  {
+   "id": "mace_smash",
+   "name": "Mace Smash",
+   "desc": "A heavy blow that may stun the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 30
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "bloodhorn"
+  },
+  {
+   "id": "brace",
+   "name": "Brace",
+   "desc": "Digs in behind the shield: raises defense and heals from blows for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "regen_guard",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "bloodhorn"
+  },
+  {
+   "id": "wide_swing",
+   "name": "Wide Swing",
+   "desc": "Swings the spiked mace through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "pallgut"
+  },
+  {
+   "id": "frenzy",
+   "name": "Frenzy",
+   "desc": "A savage flurry for huge damage; the berserker hurts itself too.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    8,
+    5
+   ],
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 20
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "bonegnasher"
+  },
+  {
+   "id": "blood_rage",
+   "name": "Blood Rage",
+   "desc": "Pays 15% of its HP to raise attack and charge its next hit.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "hp_cost",
+     "value": 15
+    },
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "charge"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "signature": "bonegnasher"
+  },
+  {
+   "id": "hex_of_ash",
+   "name": "Hex of Ash",
+   "desc": "Curses a foe with ash: may curse and blind it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 70
+    },
+    {
+     "id": "blind",
+     "chance": 50
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "ashseer"
+  },
+  {
+   "id": "ember_ward",
+   "name": "Ember Ward",
+   "desc": "Wraps the party in embers: halves magic damage for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "resist_magic",
+     "value": 3
+    }
+   ],
+   "anim": "elemental_ward_fx",
+   "signature": "ashseer"
+  },
+  {
+   "id": "ashfall",
+   "name": "Ashfall",
+   "desc": "Rains burning ash on every foe; may blind them.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 30
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "signature": "ashseer",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "crushing_blow",
+   "name": "Crushing Blow",
+   "desc": "A two-handed smash that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "warmonger"
+  },
+  {
+   "id": "earthshaker",
+   "name": "Earthshaker",
+   "desc": "Slams the ground: earth damage to every foe, may stun.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 6,
+   "mult": [
+    2,
+    3
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "warmonger"
+  },
+  {
+   "id": "war_paint",
+   "name": "War Paint",
+   "desc": "Smears fresh war paint: raises its attack and defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "signature": "warmonger"
+  },
+  {
+   "id": "warcry",
+   "name": "Warcry",
+   "desc": "A warlord's roar: raises the whole party's attack and defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "gorehelm"
+  },
+  {
+   "id": "cleave",
+   "name": "Cleave",
+   "desc": "One great sweep of the axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "gorehelm"
+  },
+  {
+   "id": "rally",
+   "name": "Rally",
+   "desc": "Calls a fallen ally back to its feet with half its HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 15,
+   "effects": [
+    {
+     "id": "revive",
+     "value": 50,
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "gorehelm"
   }
  ]
 }

@@ -52,6 +52,8 @@ var charged := false
 var guard := ""        # "", "defend", "dodge"
 var fp := 10           # friendship points toward joining
 var fx: Dictionary = {}  # timed battle effects: ailments, shields, reflects, passives...
+var traits: Array = []   # trait dicts (family + own), filled in by the battle engine
+var tflags: Dictionary = {}  # once-per-battle trait flags (e.g. undying used)
 var hits_taken := 0
 
 static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
@@ -143,6 +145,7 @@ func reset_battle_stats() -> void:
 	guard = ""
 	fp = 10
 	fx = {}
+	tflags = {}
 
 func alive() -> bool:
 	return hp > 0

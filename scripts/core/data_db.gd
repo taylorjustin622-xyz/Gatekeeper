@@ -14,6 +14,9 @@ var breeding: Dictionary = {}     # {recipes: [...], family_table: {...}}
 var tilesets: Dictionary = {}     # id -> tileset (see core/tiles.gd)
 var maps: Dictionary = {}         # id -> map (see core/maps.gd)
 var gates: Dictionary = {}        # id -> gate preset (see core/gates.gd)
+var traits: Dictionary = {}       # id -> trait (data/traits.json; kinds in "trait_kinds")
+var trait_kinds: Dictionary = {}  # kind -> what it does
+var family_traits: Dictionary = {}  # family -> trait id shared by the whole family
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -40,6 +43,24 @@ func load_all(root: String = "res://data") -> void:
 	if FileAccess.file_exists(root + "/gates.json"):
 		for g in _read(root + "/gates.json").get("gates", []):
 			gates[g["id"]] = g
+	if FileAccess.file_exists(root + "/traits.json"):
+		var td = _read(root + "/traits.json")
+		trait_kinds = td.get("kinds", {})
+		family_traits = td.get("family", {})
+		for t in td.get("traits", []):
+			traits[t["id"]] = t
+
+## A species' traits in battle order: its family's shared trait, then its own.
+func traits_for(species_id: String) -> Array:
+	var sp: Dictionary = species.get(species_id, {})
+	var out := []
+	var fam := String(family_traits.get(sp.get("family", ""), ""))
+	if traits.has(fam):
+		out.append(traits[fam])
+	var own := String(sp.get("trait", ""))
+	if traits.has(own) and own != fam:
+		out.append(traits[own])
+	return out
 
 ## A copy that shares every table, for "what if" checks before saving: a tool swaps in its
 ## own unsaved table (e.g. skills) and runs validate() on the whole game's data.
@@ -54,6 +75,9 @@ func clone_refs():
 	d.tilesets = tilesets
 	d.maps = maps
 	d.gates = gates
+	d.traits = traits
+	d.trait_kinds = trait_kinds
+	d.family_traits = family_traits
 	return d
 
 ## Every <id>.json in a folder, keyed by id (file name).
@@ -125,6 +149,13 @@ func validate() -> Array:
 				out.append("Monster %s uses a missing curve '%s' for %s." % [nm, sp["curves"][st], st])
 		if not String(sp.get("size", "medium")) in ["small", "medium", "large"]:
 			out.append("Monster %s has an unknown body size '%s'." % [nm, sp.get("size", "")])
+		if sp.get("trait", "") != "" and not traits.has(String(sp["trait"])):
+			out.append("Monster %s has an unknown trait '%s'." % [nm, sp["trait"]])
+		for sid in sp.get("signature", []):
+			if not skills.has(sid):
+				out.append("Monster %s has a missing signature move '%s'." % [nm, sid])
+			elif not sid in sp.get("skills", []):
+				out.append("Monster %s doesn't know its own signature move '%s'." % [nm, sid])
 		var sk_list: Array = sp.get("skills", [])
 		if sk_list.size() > 8:
 			out.append("Monster %s knows more than 8 moves." % nm)
@@ -133,6 +164,13 @@ func validate() -> Array:
 				out.append("Monster %s lists '%s' as a move; it is built in." % [nm, sid])
 			elif not skills.has(sid):
 				out.append("Monster %s knows a missing move '%s'." % [nm, sid])
+	for tid in traits:
+		var tr: Dictionary = traits[tid]
+		if not trait_kinds.is_empty() and not trait_kinds.has(String(tr.get("kind", ""))):
+			out.append("Trait %s has an unknown kind '%s'." % [tr.get("name", tid), tr.get("kind", "")])
+	for fam in family_traits:
+		if not traits.has(String(family_traits[fam])):
+			out.append("Family %s uses a missing trait '%s'." % [fam, family_traits[fam]])
 	out.append_array(preload("res://scripts/core/breeding.gd").validate(self))
 	for id in tilesets:
 		out.append_array(preload("res://scripts/core/tiles.gd").validate(tilesets[id]))

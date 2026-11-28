@@ -198,6 +198,8 @@ func _row_text(sk: Dictionary) -> String:
 	var t := "%s  [%s]" % [sk.get("name", "?"), sk.get("type", "?")]
 	if int(sk.get("mp", 0)) > 0:
 		t += " %dMP" % int(sk["mp"])
+	if String(sk.get("signature", "")) != "":
+		t += "  SIG: %s" % Data.db.species.get(sk["signature"], {}).get("name", sk["signature"])
 	return t
 
 func _refresh_list() -> void:
@@ -253,6 +255,8 @@ func _changed(layout: bool = false) -> void:
 		return
 	var old: Dictionary = skills[cur]
 	var sk := {"id": old["id"], "name": f["name"].text.strip_edges(), "desc": f["desc"].text.strip_edges()}
+	if String(old.get("signature", "")) != "":
+		sk["signature"] = old["signature"]   # set from the Monster Creator
 	var type: String = f["type"].get_item_text(f["type"].selected)
 	sk["type"] = type
 	sk["element"] = f["element"].get_item_text(f["element"].selected)

@@ -1,0 +1,51 @@
+{
+ "kinds": {
+  "berserk": "Deals more damage while its HP is low (value = % bonus, below = HP % threshold, type = physical/magic/breath/any)",
+  "hide": "Takes less damage of one type (value = % less, type = physical/magic/breath/any or an element)",
+  "ward": "Chance to shrug off ailments (value = % chance, list = ailments or [\"all\"])",
+  "regen": "Heals % of max HP at the end of each turn",
+  "mp_regen": "Restores % of max MP at the end of each turn",
+  "quick": "Acts sooner (value = speed bonus, 512 = about one tier)",
+  "keen": "Extra critical-hit chance (value = %)",
+  "evasive": "Extra chance to dodge physical attacks (value = %)",
+  "rally": "At battle start, buffs its whole party (list = buff effects)",
+  "opener": "At battle start, buffs itself (list = buff effects)",
+  "intimidate": "At battle start, debuffs every foe (list = debuff effects, value = % chance)",
+  "counter": "Chance to strike back when hit by a physical attack (value = %)",
+  "thorns": "Physical attackers take % of the damage they dealt",
+  "venom_touch": "Chance to poison a physical attacker (value = %)",
+  "leech": "Heals % of the physical damage it deals",
+  "undying": "Once per battle, survives a fatal blow with 1 HP",
+  "pack": "Deals % more damage for each living ally of the same family",
+  "absorb": "Heals from spells and breath of one element instead of taking damage (type = element)",
+  "on_kill": "Each foe it defeats raises a stat (list = buff effects)",
+  "slayer": "Deals % more damage to one family (type = family)"
+ },
+ "traits": [
+  {"id": "bloodlust", "name": "Bloodlust", "kind": "berserk", "value": 25, "below": 50, "type": "physical",
+   "desc": "Hits 25% harder while below half HP."},
+  {"id": "scrappy", "name": "Scrappy", "kind": "ward", "value": 25, "list": ["all"],
+   "desc": "25% chance to shrug off any ailment."},
+  {"id": "junk_plating", "name": "Junk Plating", "kind": "hide", "value": 15, "type": "physical",
+   "desc": "Takes 15% less physical damage."},
+  {"id": "long_reach", "name": "Long Reach", "kind": "quick", "value": 384,
+   "desc": "Its long spear lets it strike sooner."},
+  {"id": "war_rhythm", "name": "War Rhythm", "kind": "rally", "list": ["buff_atk"],
+   "desc": "At battle start, drums up the whole party's attack."},
+  {"id": "thick_skull", "name": "Thick Skull", "kind": "ward", "value": 100, "list": ["stun", "confuse", "paralyze"],
+   "desc": "Can't be stunned, confused or paralyzed."},
+  {"id": "thick_gut", "name": "Thick Gut", "kind": "regen", "value": 6,
+   "desc": "Recovers 6% of its HP every turn."},
+  {"id": "frenzied", "name": "Frenzied", "kind": "keen", "value": 15,
+   "desc": "15% extra chance to land a critical hit."},
+  {"id": "ember_soul", "name": "Ember Soul", "kind": "absorb", "type": "fire",
+   "desc": "Fire spells and breath heal it instead of hurting it."},
+  {"id": "warpath", "name": "Warpath", "kind": "on_kill", "list": ["buff_atk"],
+   "desc": "Every foe it fells raises its attack."},
+  {"id": "warlord", "name": "Warlord", "kind": "rally", "list": ["buff_atk", "buff_def"],
+   "desc": "At battle start, raises the whole party's attack and defense."}
+ ],
+ "family": {
+  "orc": "bloodlust"
+ }
+}

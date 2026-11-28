@@ -30,6 +30,7 @@ func _init() -> void:
 	db.load_all()
 	test_data(db)
 	test_effects(db)
+	test_traits(db)
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
@@ -132,6 +133,93 @@ func msgs(ev: Array) -> String:
 		if e["t"] == "msg":
 			out.append(e["text"])
 	return "\n".join(out)
+
+func test_traits(db) -> void:
+	print("-- traits & signature moves")
+	check(db.traits.size() >= 10 and db.family_traits.has("orc"), "traits loaded")
+	var tl: Array = db.traits_for("warmonger")
+	check(tl.size() == 2 and tl[0]["id"] == "bloodlust" and tl[1]["id"] == "warpath", "family trait first, then own")
+	for id in db.species:
+		var sp: Dictionary = db.species[id]
+		for sid in sp.get("signature", []):
+			check(String(db.skills[sid].get("signature", "")) == id, "%s signature %s is marked as its own" % [id, sid])
+	# Bloodlust: +25% physical damage below half HP
+	var eng = duel(db, 31, "warmonger", "pallgut")
+	var a = eng.party[0]
+	var t = eng.enemies[0]
+	check(a.traits.size() == 2, "battler gets its traits in battle")
+	a.hp = a.max_hp
+	var full: int = eng._trait_out(a, t, "physical", 100)
+	a.hp = a.max_hp / 4
+	check(full == 100 and eng._trait_out(a, t, "physical", 100) == 125, "bloodlust only below half HP")
+	check(eng._trait_out(a, t, "magic", 100) == 100, "bloodlust is physical only")
+	# Junk Plating: 15% less physical
+	eng = duel(db, 32, "scrapguard", "pallgut")
+	check(eng._trait_in(eng.party[0], "physical", "none", 100) == 85, "hide trait cuts physical damage")
+	check(eng._trait_in(eng.party[0], "magic", "fire", 100) == 100, "hide doesn't touch magic")
+	# Thick Skull wards off stun
+	eng = duel(db, 33, "bloodhorn", "pallgut")
+	a = eng.party[0]
+	eng._apply_target_effect(eng.enemies[0], a, {"id": "stun", "chance": 100}, {})
+	check(not a.fx.has("stun") and msgs(eng.events).contains("Thick Skull"), "ward blocks stun")
+	# Thick Gut regenerates
+	eng = duel(db, 34, "pallgut", "grubling")
+	a = eng.party[0]
+	a.hp = a.max_hp / 2
+	var before: int = a.hp
+	eng._end_of_turn()
+	check(a.hp > before, "regen heals at end of turn")
+	# Ember Soul absorbs fire
+	eng = duel(db, 35, "ashseer", "ashseer")
+	a = eng.party[0]
+	a.hp = a.max_hp / 2
+	before = a.hp
+	eng.use_move(eng.enemies[0], db.skills["ember"], [a], true)
+	check(a.hp > before, "absorb heals from its element")
+	# War Rhythm rallies the party at battle start
+	eng = duel(db, 36, "wardrummer", "grubling")
+	a = eng.party[0]
+	eng.start()
+	check(a.b_atk > a.atk, "rally trait buffs at battle start")
+	# Warpath: kills raise ATK
+	eng = duel(db, 37, "warmonger", "grubling")
+	a = eng.party[0]
+	t = eng.enemies[0]
+	var atk0: int = a.b_atk
+	eng._damage(t, t.hp + 10, a, "physical")
+	check(not t.alive() and a.b_atk > atk0, "on_kill trait raises attack")
+	# Pike Wall: counter stance strikes back
+	eng = duel(db, 38, "pikegrunt", "bonegnasher")
+	a = eng.party[0]
+	eng.use_move(a, db.skills["pike_wall"], [a], true)
+	check(a.fx.has("counter"), "pike wall sets a counter stance")
+	eng.events = []
+	for i in 6:
+		a.hp = a.max_hp
+		eng._attack(eng.enemies[0], a, 1, 1, {})
+	check(msgs(eng.events).contains("strikes back"), "counter stance strikes back")
+	# Blood Rage costs HP but never kills
+	eng = duel(db, 39, "bonegnasher", "grubling")
+	a = eng.party[0]
+	a.hp = 2
+	eng.use_move(a, db.skills["blood_rage"], [a], true)
+	check(a.alive() and a.charged and a.b_atk > a.atk, "hp_cost move never fatal; buffs apply")
+	# Undying (made-up trait for the test)
+	eng = duel(db, 40, "grubling", "grubling")
+	a = eng.party[0]
+	a.traits = [{"id": "x", "name": "Last Breath", "kind": "undying"}]
+	a.hp = 10
+	eng._damage(a, 500, null, "physical")
+	check(a.alive() and a.hp == 1, "undying survives a fatal blow")
+	eng._damage(a, 500, null, "physical")
+	check(not a.alive(), "undying works once per battle")
+	# Signature inheritance: own species always, other species only on the roll
+	var own: Array = Breeding.inherit_skills(["tantrum"], ["warcry"], [], 8, db, Rng.new(1), 0, "grubling")
+	check("tantrum" in own and not "warcry" in own, "other species' signature blocked at 0%")
+	var all_in: Array = Breeding.inherit_skills(["tantrum"], ["warcry"], [], 8, db, Rng.new(1), 100, "grubling")
+	check("warcry" in all_in, "signature passes at 100%")
+	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
+	check("twin_jab" in plain, "normal moves still inherit")
 
 func test_effects(db) -> void:
 	check(db.validate().is_empty(), "data validates clean: %s" % str(db.validate()))

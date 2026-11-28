@@ -24,11 +24,10 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "ember",
-  "blood_link",
-  "twin_jab",
-  "charge_up",
-  "tailspin"
+  "hex_of_ash",
+  "ember_ward",
+  "ashfall",
+  "ember"
  ],
  "resist": {
   "surround": 2,
@@ -36,5 +35,11 @@
   "fire": 2,
   "death": 2
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "ember_soul",
+ "signature": [
+  "hex_of_ash",
+  "ember_ward",
+  "ashfall"
+ ]
 }

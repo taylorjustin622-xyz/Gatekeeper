@@ -40,6 +40,10 @@ var shown: Array = []
 var sprite_rect: TextureRect
 var sprite_paths: Array = []
 var skills_box: VBoxContainer
+var trait_ids: Array = []
+var fam_trait_lbl: Label
+var trait_desc: Label
+var sigs_dirty := false
 var add_skill: BigOption
 var skill_ids: Array = []
 
@@ -207,6 +211,20 @@ func _build_edit(page: VBoxContainer) -> void:
 	form.add_child(UI.row("Max level", ml[0]))
 	_opt(form, "size", "Body size", ["small (64px)", "medium (96px)", "large (128px)"])
 
+	form.add_child(UI.label("TRAITS  (always on in battle)", 15))
+	fam_trait_lbl = UI.label("", 13, UI.ACCENT)
+	fam_trait_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	form.add_child(fam_trait_lbl)
+	trait_ids = Data.db.traits.keys()
+	trait_ids.sort_custom(func(a, b): return Data.db.traits[a]["name"] < Data.db.traits[b]["name"])
+	var tnames := ["(none)"]
+	for tid in trait_ids:
+		tnames.append(Data.db.traits[tid]["name"])
+	_opt(form, "trait", "Own trait", tnames)
+	trait_desc = UI.label("", 13)
+	trait_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	form.add_child(trait_desc)
+
 	form.add_child(UI.label("STATS  (base at Lv1 + growth curve)", 15))
 	for st in STATS:
 		var row := HBoxContainer.new()
@@ -245,7 +263,7 @@ func _build_edit(page: VBoxContainer) -> void:
 		grid.add_child(h)
 	form.add_child(grid)
 
-	form.add_child(UI.label("MOVES  (max 8)", 15))
+	form.add_child(UI.label("MOVES  (max 8; SIG = signature, rarely passed on by breeding)", 15))
 	skills_box = VBoxContainer.new()
 	form.add_child(skills_box)
 	var ar := HBoxContainer.new()
@@ -321,6 +339,8 @@ func _select(i: int) -> void:
 	f["wild_level"].select(clampi(int(sp.get("wild_level", 3)), 0, 7))
 	f["max_level"][2].call(int(sp.get("max_level", 40)))
 	f["size"].select(maxi(0, ["small", "medium", "large"].find(String(sp.get("size", "medium")))))
+	f["trait"].select(trait_ids.find(String(sp.get("trait", ""))) + 1)
+	_show_traits()
 	for st in STATS:
 		f["base_" + st][2].call(int(sp.get("base", {}).get(st, 10)))
 		f["curve_" + st].select(_curve_index(sp.get("curves", {}).get(st, "")))
@@ -347,6 +367,11 @@ func _changed() -> void:
 	sp["wild_level"] = f["wild_level"].selected
 	sp["max_level"] = f["max_level"][1].call()
 	sp["size"] = ["small", "medium", "large"][maxi(0, f["size"].selected)]
+	if f["trait"].selected > 0:
+		sp["trait"] = trait_ids[f["trait"].selected - 1]
+	else:
+		sp.erase("trait")
+	_show_traits()
 	var base := {}
 	var cv := {}
 	for st in STATS:
@@ -375,9 +400,11 @@ func _rebuild_skills() -> void:
 		var sid: String = sk_list[i]
 		var h := HBoxContainer.new()
 		var nm: String = Data.db.skills[sid]["name"] if Data.db.skills.has(sid) else sid + " (missing!)"
-		var l := UI.label("%d. %s" % [i + 1, nm], 15)
+		var is_sig: bool = sid in species[cur].get("signature", [])
+		var l := UI.label("%d. %s" % [i + 1, nm], 15, UI.ACCENT if is_sig else Color.WHITE)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(l)
+		h.add_child(UI.button("SIG" if is_sig else "sig", _toggle_sig.bind(i), 44))
 		h.add_child(UI.button("^", _move_skill.bind(i, -1), 34))
 		h.add_child(UI.button("X", _remove_skill.bind(i), 34))
 		skills_box.add_child(h)
@@ -399,7 +426,48 @@ func _add_skill() -> void:
 	_rebuild_skills()
 	_mark()
 
+func _show_traits() -> void:
+	if cur < 0:
+		return
+	var sp: Dictionary = species[cur]
+	var ft := String(Data.db.family_traits.get(sp.get("family", ""), ""))
+	if Data.db.traits.has(ft):
+		fam_trait_lbl.text = "Family (%s): %s - %s" % [sp.get("family", ""), Data.db.traits[ft]["name"], Data.db.traits[ft].get("desc", "")]
+	else:
+		fam_trait_lbl.text = "Family (%s): no shared trait yet" % sp.get("family", "")
+	var own := String(sp.get("trait", ""))
+	trait_desc.text = Data.db.traits[own].get("desc", "") if Data.db.traits.has(own) else ""
+
+## Marks a move as this monster's signature (or unmarks it). A move can only belong to one
+## monster; the owner is stored on the move too, so breeding knows whose it is.
+func _toggle_sig(i: int) -> void:
+	var sp: Dictionary = species[cur]
+	var sid: String = sp["skills"][i]
+	var sigs: Array = sp.get("signature", [])
+	var sk: Dictionary = Data.db.skills.get(sid, {})
+	if sid in sigs:
+		sigs.erase(sid)
+		sk.erase("signature")
+	else:
+		var owner := String(sk.get("signature", ""))
+		if owner != "" and owner != sp["id"]:
+			_mark("%s is already %s's signature move." % [sk.get("name", sid), Data.db.species.get(owner, {}).get("name", owner)])
+			return
+		sigs.append(sid)
+		sk["signature"] = sp["id"]
+	if sigs.is_empty():
+		sp.erase("signature")
+	else:
+		sp["signature"] = sigs
+	sigs_dirty = true
+	dirty = true
+	_rebuild_skills()
+	_mark()
+
 func _remove_skill(i: int) -> void:
+	var gone: String = species[cur]["skills"][i]
+	if gone in species[cur].get("signature", []):
+		_toggle_sig(i)
 	species[cur]["skills"].remove_at(i)
 	dirty = true
 	_rebuild_skills()
@@ -500,6 +568,9 @@ func _save_species() -> void:
 	if curves_dirty:
 		Data.save_json("curves.json", {"curves": curves})
 		curves_dirty = false
+	if sigs_dirty:
+		Data.save_json("skills.json", {"skills": Data.db.skills.values()})
+		sigs_dirty = false
 	Data.reload()
 	dirty = false
 	_mark("Saved %d monsters. Data check passed." % species.size())

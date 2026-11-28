@@ -24,14 +24,18 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "tailspin",
-  "charge_up",
-  "twin_jab",
-  "can_opener"
+  "frenzy",
+  "blood_rage",
+  "twin_jab"
  ],
  "resist": {
   "surround": 1,
   "confuse": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "frenzied",
+ "signature": [
+  "frenzy",
+  "blood_rage"
+ ]
 }
