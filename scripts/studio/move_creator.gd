@@ -353,8 +353,8 @@ func _effect_row(i: int, e: Dictionary) -> Control:
 	var vk: String = d.get("value", "")
 	if vk == "family" or vk == "status":
 		var opts: Array = E.FAMILIES if vk == "family" else E.AILMENTS
-		var o := UI.option(opts)
-		UI.select_text(o, String(e.get("value", opts[0])))
+		var o := UI.option(opts.map(func(x): return E.family_name(x)) if vk == "family" else opts)
+		o.select(maxi(0, opts.find(String(e.get("value", opts[0])))))
 		o.item_selected.connect(func(k):
 			e["value"] = opts[k]
 			_mark_dirty()

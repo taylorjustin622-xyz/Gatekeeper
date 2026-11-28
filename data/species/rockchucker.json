@@ -40,5 +40,8 @@
   "boulder_toss",
   "rockfall"
  ],
- "trait": "dim_wit"
+ "traits": [
+  "bloodlust",
+  "dim_wit"
+ ]
 }

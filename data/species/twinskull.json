@@ -39,5 +39,8 @@
   "double_bite",
   "squabble"
  ],
- "trait": "two_minds"
+ "traits": [
+  "troll_blood",
+  "two_minds"
+ ]
 }

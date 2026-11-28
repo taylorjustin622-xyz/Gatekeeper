@@ -92,7 +92,7 @@ func _build_list() -> void:
 	var fr := HBoxContainer.new()
 	var fams := ["All families"]
 	for f in E.FAMILIES:
-		fams.append(String(f).capitalize())
+		fams.append(E.family_name(String(f)))
 	fam_pick = UI.option(fams)
 	fam_pick.picker_title = "Family"
 	fam_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -212,7 +212,7 @@ func _open(i: int) -> void:
 	var sp: Dictionary = Data.db.species[id]
 	var known := seen(id)
 	_head("No.%03d   %s" % [i + 1, sp["name"] if known else "???"], 24)
-	var fam := String(sp.get("family", "")).capitalize()
+	var fam := E.family_name(String(sp.get("family", "")))
 	var tier := clampi(int(sp.get("tier", 1)), 1, 6)
 	_line("%s family  -  Rank %d %s  -  %s" % [fam, tier, RANKS[tier], String(sp.get("size", "medium")).capitalize()], 14, UI.ACCENT)
 	# art panel
@@ -244,13 +244,10 @@ func _open(i: int) -> void:
 	_line("Max level %d   -   grows %s" % [int(sp.get("max_level", 40)), EXP_WORDS[clampi(int(sp.get("exp_type", 2)), 1, 4)]], 13, UI.ACCENT)
 
 	_head("TRAITS", 16)
-	var ft := String(Data.db.family_traits.get(sp.get("family", ""), ""))
-	if Data.db.traits.has(ft):
-		_entry(Data.db.traits[ft]["name"] + "  (family)", Data.db.traits[ft].get("desc", ""))
-	var own := String(sp.get("trait", ""))
-	if Data.db.traits.has(own) and own != ft:
-		_entry(Data.db.traits[own]["name"], Data.db.traits[own].get("desc", ""))
-	if not Data.db.traits.has(ft) and not Data.db.traits.has(own):
+	var tl: Array = Data.db.traits_for(id)
+	for tr in tl:
+		_entry(tr["name"], tr.get("desc", ""))
+	if tl.is_empty():
 		_line("None yet.", 14)
 
 	var sigs: Array = sp.get("signature", [])
@@ -292,7 +289,7 @@ func _open(i: int) -> void:
 func _parent(v: String) -> String:
 	if Data.db.species.has(v):
 		return Data.db.species[v]["name"] if seen(v) else "???"
-	return "any " + v.capitalize()
+	return "any " + E.family_name(v)
 
 func _head(text: String, size: int) -> void:
 	var l := UI.label(text, size)

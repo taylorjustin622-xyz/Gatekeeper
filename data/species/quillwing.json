@@ -35,9 +35,12 @@
  "size": "small",
  "tier": 2,
  "desc": "A small hawk with eyes that miss nothing. It dives faster than an arrow and its feathers are sharp enough to cut.",
- "trait": "hawk_eye",
  "signature": [
   "sharp_peck",
   "feather_dart"
+ ],
+ "traits": [
+  "windborne",
+  "hawk_eye"
  ]
 }

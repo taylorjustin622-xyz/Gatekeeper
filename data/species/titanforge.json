@@ -38,10 +38,13 @@
  "size": "large",
  "tier": 6,
  "desc": "A bronze sentinel the size of a mountain, built to guard a kingdom that no longer exists. A forge still burns in its chest.",
- "trait": "colossus",
  "signature": [
   "earthquake",
   "siege_fist",
   "unbreakable"
+ ],
+ "traits": [
+  "stoneborn",
+  "colossus"
  ]
 }

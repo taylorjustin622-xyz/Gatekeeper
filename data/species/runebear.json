@@ -36,9 +36,12 @@
  "size": "large",
  "tier": 5,
  "desc": "An old shaman bear whose fur glows with ancient markings. Druids say it remembers the first forests.",
- "trait": "ancient_marks",
  "signature": [
   "earth_spirit",
   "stomp"
+ ],
+ "traits": [
+  "thick_fur",
+  "ancient_marks"
  ]
 }

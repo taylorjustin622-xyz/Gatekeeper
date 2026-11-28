@@ -35,9 +35,12 @@
  },
  "tier": 1,
  "desc": "A jelly of starlit flesh that drifted down from the night sky. Its single eye sees things that are not there yet.",
- "trait": "starlit_flesh",
  "signature": [
   "void_glare",
   "star_sip"
+ ],
+ "traits": [
+  "alien_mind",
+  "starlit_flesh"
  ]
 }

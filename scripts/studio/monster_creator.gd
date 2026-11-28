@@ -200,7 +200,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	form.add_child(top)
 	_fill_sprites()
 
-	_opt(form, "family", "Family", E.FAMILIES)
+	_opt(form, "family", "Family", E.FAMILIES.map(func(x): return E.family_name(x)))
 	_opt(form, "exp_type", "EXP speed", EXP_TYPES)
 	_opt(form, "crit_type", "Crits", CRIT_TYPES)
 	_opt(form, "wild_level", "Recruit", WILD_LEVELS)
@@ -219,7 +219,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	f["desc"] = bt
 	form.add_child(bt)
 
-	form.add_child(UI.label("TRAITS  (always on in battle)", 15))
+	form.add_child(UI.label("TRAITS  (1-3, always on in battle)", 15))
 	fam_trait_lbl = UI.label("", 13, UI.ACCENT)
 	fam_trait_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	form.add_child(fam_trait_lbl)
@@ -228,7 +228,8 @@ func _build_edit(page: VBoxContainer) -> void:
 	var tnames := ["(none)"]
 	for tid in trait_ids:
 		tnames.append(Data.db.traits[tid]["name"])
-	_opt(form, "trait", "Own trait", tnames)
+	for k in E.MAX_TRAITS:
+		_opt(form, "trait%d" % k, "Trait %d" % (k + 1), tnames)
 	trait_desc = UI.label("", 13)
 	trait_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	form.add_child(trait_desc)
@@ -344,13 +345,15 @@ func _select(i: int) -> void:
 	f["id"].text = "id: " + sp.get("id", "")
 	f["sprite"].select(maxi(0, sprite_paths.find(sp.get("sprite", ""))))
 	sprite_rect.texture = Data.texture(sp.get("sprite", ""))
-	UI.select_text(f["family"], sp.get("family", "orc"))
+	f["family"].select(maxi(0, E.FAMILIES.find(String(sp.get("family", "orc")))))
 	f["exp_type"].select(clampi(int(sp.get("exp_type", 1)) - 1, 0, 3))
 	f["crit_type"].select(clampi(int(sp.get("crit_type", 1)), 0, 3))
 	f["wild_level"].select(clampi(int(sp.get("wild_level", 3)), 0, 7))
 	f["max_level"][2].call(int(sp.get("max_level", 40)))
 	f["size"].select(maxi(0, ["small", "medium", "large"].find(String(sp.get("size", "medium")))))
-	f["trait"].select(trait_ids.find(String(sp.get("trait", ""))) + 1)
+	var tl: Array = Data.db.trait_ids_for(sp)
+	for k in E.MAX_TRAITS:
+		f["trait%d" % k].select(trait_ids.find(String(tl[k])) + 1 if k < tl.size() else 0)
 	f["tier"].select(clampi(int(sp.get("tier", 1)), 1, 6) - 1)
 	f["desc"].text = String(sp.get("desc", ""))
 	_show_traits()
@@ -374,7 +377,7 @@ func _changed() -> void:
 	if f["sprite"].selected >= 0 and f["sprite"].selected < sprite_paths.size():
 		sp["sprite"] = sprite_paths[f["sprite"].selected]
 		sprite_rect.texture = Data.texture(sp["sprite"])
-	sp["family"] = f["family"].get_item_text(f["family"].selected)
+	sp["family"] = E.FAMILIES[maxi(0, f["family"].selected)]
 	sp["exp_type"] = f["exp_type"].selected + 1
 	sp["crit_type"] = f["crit_type"].selected
 	sp["wild_level"] = f["wild_level"].selected
@@ -382,10 +385,13 @@ func _changed() -> void:
 	sp["size"] = ["small", "medium", "large"][maxi(0, f["size"].selected)]
 	sp["tier"] = f["tier"].selected + 1
 	sp["desc"] = f["desc"].text.strip_edges()
-	if f["trait"].selected > 0:
-		sp["trait"] = trait_ids[f["trait"].selected - 1]
-	else:
-		sp.erase("trait")
+	var tl2 := []
+	for k in E.MAX_TRAITS:
+		var s: int = f["trait%d" % k].selected
+		if s > 0 and not trait_ids[s - 1] in tl2:
+			tl2.append(trait_ids[s - 1])
+	sp["traits"] = tl2
+	sp.erase("trait")
 	_show_traits()
 	var base := {}
 	var cv := {}
@@ -446,12 +452,13 @@ func _show_traits() -> void:
 		return
 	var sp: Dictionary = species[cur]
 	var ft := String(Data.db.family_traits.get(sp.get("family", ""), ""))
-	if Data.db.traits.has(ft):
-		fam_trait_lbl.text = "Family (%s): %s - %s" % [sp.get("family", ""), Data.db.traits[ft]["name"], Data.db.traits[ft].get("desc", "")]
-	else:
-		fam_trait_lbl.text = "Family (%s): no shared trait yet" % sp.get("family", "")
-	var own := String(sp.get("trait", ""))
-	trait_desc.text = Data.db.traits[own].get("desc", "") if Data.db.traits.has(own) else ""
+	var fname := E.family_name(String(sp.get("family", "")))
+	fam_trait_lbl.text = ("%s family's usual trait: %s" % [fname, Data.db.traits[ft]["name"]]) if Data.db.traits.has(ft) else ""
+	var lines := []
+	for tid in Data.db.trait_ids_for(sp):
+		if Data.db.traits.has(tid):
+			lines.append("%s: %s" % [Data.db.traits[tid]["name"], Data.db.traits[tid].get("desc", "")])
+	trait_desc.text = "\n".join(lines) if not lines.is_empty() else "No traits yet."
 
 ## Marks a move as this monster's signature (or unmarks it). A move can only belong to one
 ## monster; the owner is stored on the move too, so breeding knows whose it is.
@@ -517,7 +524,8 @@ func _new() -> void:
 	species.append({"id": _unique_id("new_monster"), "name": "NewMon", "family": "orc",
 		"sprite": sprite_paths[0] if not sprite_paths.is_empty() else "",
 		"base": {"hp": 20, "mp": 5, "atk": 12, "def": 10, "agl": 10, "int": 10}, "curves": cv,
-		"max_level": 40, "crit_type": 1, "exp_type": 2, "wild_level": 3, "skills": [], "resist": {}, "size": "medium"})
+		"max_level": 40, "crit_type": 1, "exp_type": 2, "wild_level": 3, "skills": [], "resist": {}, "size": "medium",
+		"traits": [Data.db.family_traits.get("orc", "")].filter(func(x): return x != "")})
 	cur = species.size() - 1
 	dirty = true
 	search.text = ""

@@ -36,9 +36,12 @@
  "size": "medium",
  "tier": 3,
  "desc": "A naga duelist who coats both blades in its own venom. It fights for sport and never loses twice to the same foe.",
- "trait": "riposte",
  "signature": [
   "twin_fang",
   "toxic_edge"
+ ],
+ "traits": [
+  "venom_blood",
+  "riposte"
  ]
 }

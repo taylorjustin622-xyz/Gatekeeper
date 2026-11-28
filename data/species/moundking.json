@@ -38,10 +38,13 @@
  "size": "large",
  "tier": 6,
  "desc": "A troll so ancient it is mistaken for a hill. Whole villages have been built on its back before it woke up.",
- "trait": "old_as_the_hills",
  "signature": [
   "earth_smash",
   "swallow",
   "great_regrowth"
+ ],
+ "traits": [
+  "troll_blood",
+  "old_as_the_hills"
  ]
 }

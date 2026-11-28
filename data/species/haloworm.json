@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "A pale winged serpent crowned with light. It drifts through ruined temples, healing the wounded it finds there.",
- "trait": "halos_grace",
  "signature": [
   "halo_ring",
   "bless"
+ ],
+ "traits": [
+  "blessed",
+  "halos_grace"
  ]
 }

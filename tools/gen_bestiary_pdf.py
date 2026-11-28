@@ -29,6 +29,12 @@ RES_WORDS = ["", "Resists", "Strong against", "Immune to"]
 RES_NAMES = {"surround": "blinding", "death": "instant death", "weaken": "weakening", "seal": "sealing",
              "bolt": "lightning"}
 EXP_WORDS = ["", "fast", "normal", "slow", "very slow"]
+NAMES = {"orc": "Horde", "troll": "Giant", "wyld": "Beast", "golem": "Construct",
+         "myconid": "Verdant", "roc": "Sky", "deep": "Abyss"}
+
+
+def fname(f):
+    return NAMES.get(f, f.capitalize())
 
 W, H = 360, 640            # points: a phone-shaped page
 M = 22
@@ -192,7 +198,7 @@ def main():
         c.setFont("SansB", 11)
         c.setFillColor(col(TEXT))
         p.y -= 22
-        c.drawString(M, p.y, f.capitalize())
+        c.drawString(M, p.y, fname(f))
         c.setFont("Sans", 9)
         c.setFillColor(col(DIM))
         c.drawString(M + 90, p.y, "No.%03d-%03d" % (first, first + n - 1))
@@ -207,16 +213,16 @@ def main():
         p = Page(c)
         p.bg()
         c.bookmarkPage(f)
-        c.addOutlineEntry(f.capitalize(), f, level=0)
+        c.addOutlineEntry(fname(f), f, level=0)
         p.y = H - 60
-        p.text(f.upper(), 26, "Mono", ACC, 8)
+        p.text(fname(f).upper(), 26, "Mono", ACC, 8)
         p.text(blurbs.get(f, "").capitalize(), 12, "Sans", TEXT, 4)
         ft = traits.get(fam_traits.get(f, ""))
         if ft:
-            p.head("FAMILY TRAIT")
+            p.head("USUAL TRAIT")
             p.text(ft["name"], 12, "SansB", ACC, 2)
             p.text(ft.get("desc", ""), 10, "Sans", TEXT, 3)
-            p.text("Every %s monster has this trait." % f.capitalize(), 9, "Sans", DIM, 3)
+            p.text("Most %s monsters have it; each monster's own page lists its traits." % fname(f), 9, "Sans", DIM, 3)
         p.head("MEMBERS")
         grid_top = p.y - 6
         per_row = 3 if len(members) <= 9 else 4
@@ -255,7 +261,7 @@ def main():
             c.setFont("Mono", 10)
             p.y -= 10
             c.drawString(M, p.y, "No.%03d" % num)
-            c.drawRightString(W - M, p.y, f.upper())
+            c.drawRightString(W - M, p.y, fname(f).upper())
             p.y -= 4
             p.text(s["name"], 22, "SansB", TEXT, 3)
             p.text("Rank %d %s  ·  %s  ·  max level %d, grows %s" % (
@@ -294,14 +300,12 @@ def main():
                 p.y -= 4
                 p.text(s["desc"], 10, "Sans", TEXT, 3)
             p.head("TRAITS")
-            ftid = fam_traits.get(f, "")
-            if ftid in traits:
-                p.text(traits[ftid]["name"] + "  (family)", 10, "SansB", ACC, 1)
-                p.text(traits[ftid].get("desc", ""), 9, "Sans", TEXT, 3)
-            own = s.get("trait", "")
-            if own in traits and own != ftid:
-                p.text(traits[own]["name"], 10, "SansB", ACC, 1)
-                p.text(traits[own].get("desc", ""), 9, "Sans", TEXT, 3)
+            tl = [traits[i] for i in s.get("traits", []) if i in traits]
+            for t in tl:
+                p.text(t["name"], 10, "SansB", ACC, 1)
+                p.text(t.get("desc", ""), 9, "Sans", TEXT, 3)
+            if not tl:
+                p.text("None yet.", 9, "Sans", TEXT, 3)
             sigs = s.get("signature", [])
 
             def move(mid):
@@ -335,7 +339,7 @@ def main():
             ways = ways_to_make(breeding, sid)
 
             def pname(v):
-                return sp[v]["name"] if v in sp else "any " + v.capitalize()
+                return sp[v]["name"] if v in sp else "any " + fname(v)
 
             if not ways:
                 p.text("Can't be bred; found in the wild only.", 9, "Sans", TEXT, 2)

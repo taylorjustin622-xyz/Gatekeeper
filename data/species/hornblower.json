@@ -39,5 +39,8 @@
   "call_to_arms",
   "dread_blast"
  ],
- "trait": "rallying_call"
+ "traits": [
+  "bloodlust",
+  "rallying_call"
+ ]
 }

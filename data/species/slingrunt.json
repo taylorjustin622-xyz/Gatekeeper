@@ -39,5 +39,8 @@
   "sling_stone",
   "pocket_sand"
  ],
- "trait": "sneaky"
+ "traits": [
+  "bloodlust",
+  "sneaky"
+ ]
 }

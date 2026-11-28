@@ -35,11 +35,14 @@
   "sleep": 3
  },
  "size": "medium",
- "trait": "empty_shell",
  "signature": [
   "rust_strike",
   "stand_watch"
  ],
  "tier": 2,
- "desc": "A suit of armour whose knight died inside it long ago. It still walks the same patrol route, and challenges anyone who crosses its path."
+ "desc": "A suit of armour whose knight died inside it long ago. It still walks the same patrol route, and challenges anyone who crosses its path.",
+ "traits": [
+  "unliving",
+  "empty_shell"
+ ]
 }

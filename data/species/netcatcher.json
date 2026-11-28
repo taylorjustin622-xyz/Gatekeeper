@@ -39,5 +39,8 @@
   "harpoon",
   "cast_net"
  ],
- "trait": "riverrunner"
+ "traits": [
+  "troll_blood",
+  "riverrunner"
+ ]
 }

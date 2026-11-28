@@ -35,9 +35,12 @@
  },
  "tier": 1,
  "desc": "A chimera cub still growing into its parts. The lion half wants to pounce, the goat half wants to run, and the snake tail just bites.",
- "trait": "snake_tail",
  "signature": [
   "triple_nip",
   "bleat"
+ ],
+ "traits": [
+  "hybrid_vigor",
+  "snake_tail"
  ]
 }

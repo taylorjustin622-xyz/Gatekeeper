@@ -37,9 +37,12 @@
  },
  "tier": 5,
  "desc": "A sea-witch drowned centuries ago. Her song still lures sailors into the depths, and her curses follow them down.",
- "trait": "drowned_song",
  "signature": [
   "drowning_song",
   "tidal_surge"
+ ],
+ "traits": [
+  "brine_blood",
+  "drowned_song"
  ]
 }

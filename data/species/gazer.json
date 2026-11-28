@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "An orb of many eyes, each one watching something different. Some see the present, some the past, and some the end of things.",
- "trait": "many_eyes",
  "signature": [
   "stare",
   "eye_beam"
+ ],
+ "traits": [
+  "alien_mind",
+  "many_eyes"
  ]
 }

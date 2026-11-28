@@ -36,9 +36,12 @@
  },
  "tier": 5,
  "desc": "A great white owl whose third eye sees the future. It speaks rarely, and its warnings always come true.",
- "trait": "third_eye",
  "signature": [
   "foresight",
   "judgement_ray"
+ ],
+ "traits": [
+  "blessed",
+  "third_eye"
  ]
 }

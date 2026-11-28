@@ -36,12 +36,15 @@
   "sleep": 1
  },
  "size": "medium",
- "trait": "widows_veil",
  "signature": [
   "vow_of_ruin",
   "bitter_kiss",
   "wail"
  ],
  "tier": 5,
- "desc": "Abandoned on her wedding day, she still carries the bouquet, now black. Her kiss drains the warmth from the living, and her vow curses them."
+ "desc": "Abandoned on her wedding day, she still carries the bouquet, now black. Her kiss drains the warmth from the living, and her vow curses them.",
+ "traits": [
+  "unliving",
+  "widows_veil"
+ ]
 }

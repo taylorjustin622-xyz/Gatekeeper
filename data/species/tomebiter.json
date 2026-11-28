@@ -36,9 +36,12 @@
  "size": "small",
  "tier": 3,
  "desc": "A grimoire that grew teeth from reading too many curses. It snaps at anyone who opens it and eats the magic of careless readers.",
- "trait": "spell_eater",
  "signature": [
   "paper_cut",
   "read_aloud"
+ ],
+ "traits": [
+  "arcane_mind",
+  "spell_eater"
  ]
 }

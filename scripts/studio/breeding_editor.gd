@@ -94,7 +94,7 @@ func _resolve(s: String) -> String:
 	return ""
 
 func _label(key: String) -> String:
-	return "%s*" % key.capitalize() if key in E.FAMILIES else _nm(key)
+	return "%s*" % E.family_name(key) if key in E.FAMILIES else _nm(key)
 
 func _show_page(p: String) -> void:
 	for k in pages:
@@ -112,7 +112,7 @@ func _mark(msg: String = "Unsaved changes") -> void:
 func _pick_list() -> Array:
 	var items := ["+ pick..."]
 	for f in E.FAMILIES:
-		items.append(f.capitalize() + "*")
+		items.append(E.family_name(f) + "*")
 	for id in species_ids:
 		items.append(_nm(id))
 	return items
@@ -297,7 +297,7 @@ func _build_table(page: VBoxContainer) -> void:
 	var hint := UI.label("When no recipe matches: pedigree family + mate family = child.", 13, UI.ACCENT)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_child(hint)
-	t_fam = UI.option(E.FAMILIES.map(func(f): return f.capitalize()))
+	t_fam = UI.option(E.FAMILIES.map(func(f): return E.family_name(f)))
 	t_fam.item_selected.connect(func(_i): _refresh_table())
 	page.add_child(UI.row("Pedigree", t_fam))
 	var scroll := ScrollContainer.new()
@@ -320,7 +320,7 @@ func _refresh_table() -> void:
 		var o := UI.option(items)
 		o.select(species_ids.find(row.get(mf, "")) + 1)
 		o.item_selected.connect(_set_table.bind(pf, mf))
-		t_box.add_child(UI.row("+ " + mf.capitalize(), o))
+		t_box.add_child(UI.row("+ " + E.family_name(mf), o))
 
 func _set_table(i: int, pf: String, mf: String) -> void:
 	if not data["family_table"].has(pf):

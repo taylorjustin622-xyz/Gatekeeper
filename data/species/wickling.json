@@ -36,11 +36,14 @@
   "fire": 2
  },
  "size": "small",
- "trait": "flicker",
  "signature": [
   "cold_flame",
   "gutter"
  ],
  "tier": 1,
- "desc": "A candle stub left burning on a grave too long. Its wax drips upward and its flame burns cold, and it hates being snuffed out."
+ "desc": "A candle stub left burning on a grave too long. Its wax drips upward and its flame burns cold, and it hates being snuffed out.",
+ "traits": [
+  "unliving",
+  "flicker"
+ ]
 }

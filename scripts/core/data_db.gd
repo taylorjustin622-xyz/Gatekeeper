@@ -16,7 +16,7 @@ var maps: Dictionary = {}         # id -> map (see core/maps.gd)
 var gates: Dictionary = {}        # id -> gate preset (see core/gates.gd)
 var traits: Dictionary = {}       # id -> trait (data/traits.json; kinds in "trait_kinds")
 var trait_kinds: Dictionary = {}  # kind -> what it does
-var family_traits: Dictionary = {}  # family -> trait id shared by the whole family
+var family_traits: Dictionary = {}  # family -> suggested trait for new monsters of that family
 
 func load_all(root: String = "res://data") -> void:
 	var index = _read(root + "/index.json")
@@ -50,17 +50,27 @@ func load_all(root: String = "res://data") -> void:
 		for t in td.get("traits", []):
 			traits[t["id"]] = t
 
-## A species' traits in battle order: its family's shared trait, then its own.
+## A species' traits in battle order (its "traits" list, up to 3).
+## Old data without a list: the family's suggested trait, then the single "trait".
 func traits_for(species_id: String) -> Array:
 	var sp: Dictionary = species.get(species_id, {})
 	var out := []
-	var fam := String(family_traits.get(sp.get("family", ""), ""))
-	if traits.has(fam):
-		out.append(traits[fam])
-	var own := String(sp.get("trait", ""))
-	if traits.has(own) and own != fam:
-		out.append(traits[own])
+	for tid in trait_ids_for(sp):
+		if traits.has(tid):
+			out.append(traits[tid])
 	return out
+
+static func _dedupe(a: Array) -> Array:
+	var out := []
+	for x in a:
+		if String(x) != "" and not x in out:
+			out.append(String(x))
+	return out
+
+func trait_ids_for(sp: Dictionary) -> Array:
+	if sp.has("traits"):
+		return _dedupe(sp["traits"])
+	return _dedupe([family_traits.get(sp.get("family", ""), ""), sp.get("trait", "")])
 
 ## A copy that shares every table, for "what if" checks before saving: a tool swaps in its
 ## own unsaved table (e.g. skills) and runs validate() on the whole game's data.
@@ -149,8 +159,11 @@ func validate() -> Array:
 				out.append("Monster %s uses a missing curve '%s' for %s." % [nm, sp["curves"][st], st])
 		if not String(sp.get("size", "medium")) in ["small", "medium", "large"]:
 			out.append("Monster %s has an unknown body size '%s'." % [nm, sp.get("size", "")])
-		if sp.get("trait", "") != "" and not traits.has(String(sp["trait"])):
-			out.append("Monster %s has an unknown trait '%s'." % [nm, sp["trait"]])
+		for tid in trait_ids_for(sp):
+			if not traits.has(tid):
+				out.append("Monster %s has an unknown trait '%s'." % [nm, tid])
+		if trait_ids_for(sp).size() > E.MAX_TRAITS:
+			out.append("Monster %s has more than %d traits." % [nm, E.MAX_TRAITS])
 		for sid in sp.get("signature", []):
 			if not skills.has(sid):
 				out.append("Monster %s has a missing signature move '%s'." % [nm, sid])

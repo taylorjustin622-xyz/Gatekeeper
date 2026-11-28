@@ -45,9 +45,13 @@
  "size": "small",
  "tier": 1,
  "desc": "A puffy chick that rides the wind before it can fly. It tumbles through the sky and lands wherever the gusts take it.",
- "trait": "featherweight",
  "signature": [
   "puff_gust",
   "tumble"
- ]
+ ],
+ "traits": [
+  "windborne",
+  "featherweight"
+ ],
+ "wild_level": 3
 }

@@ -44,9 +44,13 @@
  "size": "small",
  "tier": 1,
  "desc": "A drake hatchling whose scales still glow like coals. It sleeps in campfires and bites anyone who tries to put them out.",
- "trait": "smouldering_scales",
  "signature": [
   "spitfire",
   "coal_bite"
- ]
+ ],
+ "traits": [
+  "dragonblood",
+  "smouldering_scales"
+ ],
+ "wild_level": 3
 }

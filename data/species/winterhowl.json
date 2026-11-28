@@ -35,9 +35,12 @@
  "size": "medium",
  "tier": 4,
  "desc": "A white wolf whose breath freezes the air. It only hunts in blizzards, when its prey can't see it coming.",
- "trait": "winter_coat",
  "signature": [
   "blizzard_howl",
   "frost_fang"
+ ],
+ "traits": [
+  "fleet_footed",
+  "winter_coat"
  ]
 }

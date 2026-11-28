@@ -35,11 +35,14 @@
   "poison": 3,
   "sleep": 1
  },
- "trait": "restless_bones",
  "signature": [
   "grave_hammer",
   "bone_wall"
  ],
  "tier": 4,
- "desc": "A champion buried with his hammer, who refused to rest. Its bones knit back together after a blow that should have ended it."
+ "desc": "A champion buried with his hammer, who refused to rest. Its bones knit back together after a blow that should have ended it.",
+ "traits": [
+  "unliving",
+  "restless_bones"
+ ]
 }

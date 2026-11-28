@@ -32,10 +32,13 @@
   "confuse": 1
  },
  "size": "small",
- "trait": "scrappy",
  "signature": [
   "tantrum"
  ],
  "tier": 1,
- "desc": "Too small to fight and too stubborn to know it. It wears a helmet looted from a fallen warrior and swings at anything that laughs at it."
+ "desc": "Too small to fight and too stubborn to know it. It wears a helmet looted from a fallen warrior and swings at anything that laughs at it.",
+ "traits": [
+  "bloodlust",
+  "scrappy"
+ ]
 }

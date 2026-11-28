@@ -36,9 +36,12 @@
  "size": "large",
  "tier": 4,
  "desc": "An iron golem built for war by the old mages. Its runes still glow with the spells they wove into it, and it knows no fear.",
- "trait": "warding_runes",
  "signature": [
   "rune_blast",
   "ironfist"
+ ],
+ "traits": [
+  "stoneborn",
+  "warding_runes"
  ]
 }

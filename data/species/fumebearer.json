@@ -41,5 +41,8 @@
   "choking_fume",
   "bitter_incense"
  ],
- "trait": "plaguebound"
+ "traits": [
+  "bloodlust",
+  "plaguebound"
+ ]
 }

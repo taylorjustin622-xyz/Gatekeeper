@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A six-winged guardian with a burning sword. It stands watch over holy places and lets no evil pass.",
- "trait": "aegis",
  "signature": [
   "holy_guard",
   "smite"
+ ],
+ "traits": [
+  "blessed",
+  "aegis"
  ]
 }

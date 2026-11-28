@@ -38,10 +38,13 @@
  "size": "large",
  "tier": 6,
  "desc": "Queen of the sunken naga cities, with a blade in each of her six hands. Her court worships her as a living goddess.",
- "trait": "six_blades",
  "signature": [
   "maelstrom",
   "venom_crown",
   "shed_skin"
+ ],
+ "traits": [
+  "venom_blood",
+  "six_blades"
  ]
 }

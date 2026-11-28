@@ -35,9 +35,12 @@
  "size": "large",
  "tier": 4,
  "desc": "Its scales harden like hammered iron with every year it lives. Arrows, swords and siege stones alike bounce off its hide.",
- "trait": "iron_scales",
  "signature": [
   "scale_guard",
   "crush"
+ ],
+ "traits": [
+  "dragonblood",
+  "iron_scales"
  ]
 }

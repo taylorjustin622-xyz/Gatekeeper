@@ -43,5 +43,8 @@
   "royal_cleave",
   "bull_rush"
  ],
- "trait": "kings_charge"
+ "traits": [
+  "thick_fur",
+  "kings_charge"
+ ]
 }

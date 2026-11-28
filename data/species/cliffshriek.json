@@ -35,9 +35,12 @@
  "size": "medium",
  "tier": 4,
  "desc": "A vulture-roc that nests on the highest crags. Its shriek can knock climbers off the cliff face, and it waits below.",
- "trait": "carrion_feast",
  "signature": [
   "crag_dive",
   "screech"
+ ],
+ "traits": [
+  "windborne",
+  "carrion_feast"
  ]
 }

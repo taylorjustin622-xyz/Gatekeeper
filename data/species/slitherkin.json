@@ -35,9 +35,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A naga hatchling that already flares its little hood at anything bigger than it. Its bite is weak but its temper is not.",
- "trait": "snake_reflexes",
  "signature": [
   "hiss",
   "fang"
+ ],
+ "traits": [
+  "venom_blood",
+  "snake_reflexes"
  ]
 }

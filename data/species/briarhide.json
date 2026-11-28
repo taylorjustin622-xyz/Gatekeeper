@@ -39,5 +39,8 @@
   "thorn_lash",
   "bristle"
  ],
- "trait": "thornskin"
+ "traits": [
+  "troll_blood",
+  "thornskin"
+ ]
 }

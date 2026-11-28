@@ -37,9 +37,12 @@
  },
  "tier": 5,
  "desc": "A silver ooze that shapes itself into whatever it fights. It copies faces, weapons and even spells.",
- "trait": "liquid_metal",
  "signature": [
   "shapeshift",
   "mirror_strike"
+ ],
+ "traits": [
+  "amorphous",
+  "liquid_metal"
  ]
 }

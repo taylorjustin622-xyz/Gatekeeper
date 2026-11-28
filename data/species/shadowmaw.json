@@ -36,9 +36,12 @@
  "size": "medium",
  "tier": 5,
  "desc": "A black wolf that steps into shadows and out of others. Travellers hear it before they see it, if they see it at all.",
- "trait": "shadowblend",
  "signature": [
   "shadow_step",
   "ambush"
+ ],
+ "traits": [
+  "fleet_footed",
+  "shadowblend"
  ]
 }

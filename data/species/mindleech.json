@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "A parasite that feeds on thoughts. Its victims forget their names, then their families, then how to breathe.",
- "trait": "psychic_feedback",
  "signature": [
   "mind_sip",
   "whisper"
+ ],
+ "traits": [
+  "alien_mind",
+  "psychic_feedback"
  ]
 }

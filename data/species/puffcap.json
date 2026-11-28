@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "A bloated puffball that wanders the cave floors. Step on it and it bursts into a cloud of spores that puts the unwary to sleep.",
- "trait": "spore_sac",
  "signature": [
   "spore_puff",
   "burst"
+ ],
+ "traits": [
+  "spore_cloud",
+  "spore_sac"
  ]
 }

@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "A glowing jelly that eats through armour and steel. Adventurers find only their bones and buckles left behind.",
- "trait": "corrosive_body",
  "signature": [
   "acid_splash",
   "dissolve"
+ ],
+ "traits": [
+  "amorphous",
+  "corrosive_body"
  ]
 }

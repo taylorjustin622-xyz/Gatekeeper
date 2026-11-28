@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "A lizard-folk hunter who stalks prey through the jungle for days. Its blowgun darts carry a poison that slows the heart.",
- "trait": "jungle_stalker",
  "signature": [
   "poison_dart",
   "jungle_ambush"
+ ],
+ "traits": [
+  "primal_hide",
+  "jungle_stalker"
  ]
 }

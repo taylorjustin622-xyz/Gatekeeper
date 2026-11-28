@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A mass of tentacles around a vertical mouth full of teeth. It drags prey into the dark, and nothing comes back out.",
- "trait": "writhing_tendrils",
  "signature": [
   "tendril_grasp",
   "void_maw"
+ ],
+ "traits": [
+  "alien_mind",
+  "writhing_tendrils"
  ]
 }

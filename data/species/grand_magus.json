@@ -40,10 +40,13 @@
  "size": "medium",
  "tier": 6,
  "desc": "An archmage who gave up his body to become pure magic. Only his robe remains, holding a night sky full of stars.",
- "trait": "starlight",
  "signature": [
   "meteor",
   "time_slip",
   "mana_storm"
+ ],
+ "traits": [
+  "arcane_mind",
+  "starlight"
  ]
 }

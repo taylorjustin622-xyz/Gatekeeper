@@ -40,5 +40,8 @@
   "firebomb",
   "torch_swing"
  ],
- "trait": "firebug"
+ "traits": [
+  "bloodlust",
+  "firebug"
+ ]
 }

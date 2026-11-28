@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "A fungal soldier that guards the mushroom groves. It never speaks, never retreats, and spreads spores with every blow.",
- "trait": "shield_drill",
  "signature": [
   "spore_strike",
   "cap_shield"
+ ],
+ "traits": [
+  "spore_cloud",
+  "shield_drill"
  ]
 }

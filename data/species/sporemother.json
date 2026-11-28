@@ -39,10 +39,13 @@
  },
  "tier": 6,
  "desc": "The ancient queen of the fungal deep. Her mycelium stretches for miles underground, and every mushroom in the cave is part of her.",
- "trait": "mycelial_web",
  "signature": [
   "spore_storm",
   "rebirth_bloom",
   "mycelium_web"
+ ],
+ "traits": [
+  "spore_cloud",
+  "mycelial_web"
  ]
 }

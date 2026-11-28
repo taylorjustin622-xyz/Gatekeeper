@@ -37,10 +37,13 @@
  "size": "large",
  "tier": 6,
  "desc": "The oldest dragon anyone knows of. Gold coins are fused to its belly from centuries of sleeping on its hoard, and it remembers every coin ever stolen.",
- "trait": "gilded_hide",
  "signature": [
   "inferno_breath",
   "dragon_fear",
   "hoard_guard"
+ ],
+ "traits": [
+  "dragonblood",
+  "gilded_hide"
  ]
 }

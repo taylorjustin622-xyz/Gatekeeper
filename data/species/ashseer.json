@@ -36,12 +36,15 @@
   "death": 2
  },
  "size": "medium",
- "trait": "ember_soul",
  "signature": [
   "hex_of_ash",
   "ember_ward",
   "ashfall"
  ],
  "tier": 5,
- "desc": "The only orc that reads. It sees omens in the ash of burned villages and can call fire from the skull on its staff."
+ "desc": "The only orc that reads. It sees omens in the ash of burned villages and can call fire from the skull on its staff.",
+ "traits": [
+  "bloodlust",
+  "ember_soul"
+ ]
 }

@@ -39,5 +39,8 @@
   "ladle_bonk",
   "hot_stew"
  ],
- "trait": "full_belly"
+ "traits": [
+  "bloodlust",
+  "full_belly"
+ ]
 }

@@ -38,9 +38,12 @@
  "size": "medium",
  "tier": 5,
  "desc": "A mirror that keeps the reflections of everyone who looked into it. It turns spells back on their casters.",
- "trait": "shattering_glass",
  "signature": [
   "reflect",
   "mirror_image"
+ ],
+ "traits": [
+  "arcane_mind",
+  "shattering_glass"
  ]
 }

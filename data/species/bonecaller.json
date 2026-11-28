@@ -34,11 +34,14 @@
   "death": 2
  },
  "size": "medium",
- "trait": "feast_rite",
  "signature": [
   "bone_hex",
   "spirit_rattle"
  ],
  "tier": 5,
- "desc": "A gnoll witch who reads the future in gnawed bones. When an enemy falls, she leads the feast that makes her pack stronger."
+ "desc": "A gnoll witch who reads the future in gnawed bones. When an enemy falls, she leads the feast that makes her pack stronger.",
+ "traits": [
+  "pack_hunters",
+  "feast_rite"
+ ]
 }

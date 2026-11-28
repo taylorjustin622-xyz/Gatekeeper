@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "medium",
- "trait": "frenzied",
  "signature": [
   "frenzy",
   "blood_rage"
  ],
  "tier": 4,
- "desc": "Wears the bones of everything it has killed and gnaws on the fresh ones. Even other orcs keep their distance when the frenzy takes it."
+ "desc": "Wears the bones of everything it has killed and gnaws on the fresh ones. Even other orcs keep their distance when the frenzy takes it.",
+ "traits": [
+  "bloodlust",
+  "frenzied"
+ ]
 }

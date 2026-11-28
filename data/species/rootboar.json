@@ -35,9 +35,12 @@
  "size": "medium",
  "tier": 4,
  "desc": "Its tusks are living roots that dig into the earth. When it charges, the ground itself seems to rise with it.",
- "trait": "deep_roots",
  "signature": [
   "gore",
   "uproot"
+ ],
+ "traits": [
+  "thick_fur",
+  "deep_roots"
  ]
 }

@@ -35,11 +35,14 @@
   "sleep": 1
  },
  "size": "medium",
- "trait": "barrow_chill",
  "signature": [
   "chill_touch",
   "barrow_call"
  ],
  "tier": 4,
- "desc": "A barrow-king's guard, still dressed in burial gold. Its cold touch stiffens the limbs of grave robbers, and it can call its dead companions back up."
+ "desc": "A barrow-king's guard, still dressed in burial gold. Its cold touch stiffens the limbs of grave robbers, and it can call its dead companions back up.",
+ "traits": [
+  "unliving",
+  "barrow_chill"
+ ]
 }

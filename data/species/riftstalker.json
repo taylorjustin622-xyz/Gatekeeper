@@ -40,5 +40,8 @@
   "rift_step",
   "fold"
  ],
- "trait": "phase"
+ "traits": [
+  "alien_mind",
+  "phase"
+ ]
 }

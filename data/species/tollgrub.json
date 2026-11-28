@@ -35,9 +35,12 @@
  "size": "medium",
  "tier": 2,
  "desc": "Lives under bridges and charges a toll in gold, food or blood. It will happily take all three.",
- "trait": "bridge_hide",
  "signature": [
   "toll",
   "grab"
+ ],
+ "traits": [
+  "troll_blood",
+  "bridge_hide"
  ]
 }

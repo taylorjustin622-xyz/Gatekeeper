@@ -35,11 +35,14 @@
   "sleep": 1
  },
  "size": "medium",
- "trait": "dust_wings",
  "signature": [
   "grief_dust",
   "soul_sip"
  ],
  "tier": 3,
- "desc": "Drawn to lamplight and grief. The faces on its wings are said to belong to those it has watched over as they died."
+ "desc": "Drawn to lamplight and grief. The faces on its wings are said to belong to those it has watched over as they died.",
+ "traits": [
+  "unliving",
+  "dust_wings"
+ ]
 }

@@ -39,5 +39,8 @@
   "trample",
   "gore_charge"
  ],
- "trait": "mounted"
+ "traits": [
+  "bloodlust",
+  "mounted"
+ ]
 }

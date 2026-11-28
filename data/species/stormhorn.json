@@ -43,5 +43,8 @@
   "horn_bolt",
   "thunder_stampede"
  ],
- "trait": "storm_horns"
+ "traits": [
+  "thick_fur",
+  "storm_horns"
+ ]
 }

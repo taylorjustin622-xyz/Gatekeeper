@@ -38,10 +38,13 @@
  },
  "tier": 6,
  "desc": "The king of the old reptiles, scarred from a hundred years of fighting. Its roar freezes prey, and its jaws can swallow a horse.",
- "trait": "apex_predator",
  "signature": [
   "tyrant_bite",
   "earthquake_stomp",
   "primal_roar"
+ ],
+ "traits": [
+  "primal_hide",
+  "apex_predator"
  ]
 }

@@ -36,9 +36,12 @@
  "size": "small",
  "tier": 2,
  "desc": "Living ink that splashed out of a spellbook and ran away. It leaves stains wherever it goes and remembers fragments of spells.",
- "trait": "slippery",
  "signature": [
   "blot",
   "scribble"
+ ],
+ "traits": [
+  "arcane_mind",
+  "slippery"
  ]
 }

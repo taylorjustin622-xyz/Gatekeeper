@@ -38,10 +38,13 @@
  "size": "large",
  "tier": 6,
  "desc": "A roc so vast its shadow turns day into night. Its wingbeats flatten forests, and its nest is a mountaintop.",
- "trait": "king_of_the_sky",
  "signature": [
   "hurricane",
   "talon_seize",
   "eclipse_wings"
+ ],
+ "traits": [
+  "windborne",
+  "king_of_the_sky"
  ]
 }

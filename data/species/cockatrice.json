@@ -37,9 +37,12 @@
  },
  "tier": 2,
  "desc": "A rooster-serpent whose stare turns flesh to stone. Its nests are surrounded by statues of the curious.",
- "trait": "petrifying_stare",
  "signature": [
   "stone_gaze",
   "stone_peck"
+ ],
+ "traits": [
+  "hybrid_vigor",
+  "petrifying_stare"
  ]
 }

@@ -37,9 +37,12 @@
  "size": "medium",
  "tier": 5,
  "desc": "Flares her jewelled hood and sways, and those who watch forget why they came. Few remember meeting her at all.",
- "trait": "hypnotic_hood",
  "signature": [
   "trance_gaze",
   "charm"
+ ],
+ "traits": [
+  "venom_blood",
+  "hypnotic_hood"
  ]
 }

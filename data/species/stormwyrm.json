@@ -39,9 +39,12 @@
  "size": "large",
  "tier": 5,
  "desc": "A wingless dragon that rides the thunderheads. Lightning follows wherever it coils, and the old songs say it was born from a storm.",
- "trait": "stormcaller",
  "signature": [
   "thunder_breath",
   "static_coil"
+ ],
+ "traits": [
+  "dragonblood",
+  "stormcaller"
  ]
 }

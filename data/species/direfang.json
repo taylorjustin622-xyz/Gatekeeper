@@ -35,9 +35,12 @@
  "size": "large",
  "tier": 3,
  "desc": "A massive wolf scarred by a hundred fights. It leads the hunt and always goes for the strongest prey first.",
- "trait": "killer_instinct",
  "signature": [
   "maul",
   "pack_tactics"
+ ],
+ "traits": [
+  "fleet_footed",
+  "killer_instinct"
  ]
 }

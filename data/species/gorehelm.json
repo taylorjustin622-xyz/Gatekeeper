@@ -35,12 +35,15 @@
   "death": 3
  },
  "size": "large",
- "trait": "warlord",
  "signature": [
   "warcry",
   "cleave",
   "rally"
  ],
  "tier": 6,
- "desc": "Warlord of the black banner. When it raises its skull standard, every orc in sight fights twice as hard, and the fallen get back up."
+ "desc": "Warlord of the black banner. When it raises its skull standard, every orc in sight fights twice as hard, and the fallen get back up.",
+ "traits": [
+  "bloodlust",
+  "warlord"
+ ]
 }

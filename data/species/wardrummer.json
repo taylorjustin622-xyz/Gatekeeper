@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "large",
- "trait": "war_rhythm",
  "signature": [
   "war_beat",
   "rattle"
  ],
  "tier": 3,
- "desc": "Beats the war drum strapped to its belly until the whole camp's blood runs hot. Scouts say you hear it a day before you see the warband."
+ "desc": "Beats the war drum strapped to its belly until the whole camp's blood runs hot. Scouts say you hear it a day before you see the warband.",
+ "traits": [
+  "bloodlust",
+  "war_rhythm"
+ ]
 }

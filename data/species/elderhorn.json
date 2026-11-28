@@ -37,10 +37,13 @@
  "size": "large",
  "tier": 6,
  "desc": "A giant elk whose antlers hold a living grove. Birds nest in its branches, and the forest heals wherever it walks.",
- "trait": "living_grove",
  "signature": [
   "wild_growth",
   "stampede",
   "overgrowth"
+ ],
+ "traits": [
+  "thick_fur",
+  "living_grove"
  ]
 }

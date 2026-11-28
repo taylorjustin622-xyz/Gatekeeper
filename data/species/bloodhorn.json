@@ -33,11 +33,14 @@
   "surround": 1,
   "confuse": 1
  },
- "trait": "thick_skull",
  "signature": [
   "mace_smash",
   "brace"
  ],
  "tier": 3,
- "desc": "Paints its skin with the blood of its first kill and never washes it off. It charges head-down, trusting its horned helm and thick skull to do the rest."
+ "desc": "Paints its skin with the blood of its first kill and never washes it off. It charges head-down, trusting its horned helm and thick skull to do the rest.",
+ "traits": [
+  "bloodlust",
+  "thick_skull"
+ ]
 }

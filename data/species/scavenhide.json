@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "medium",
- "trait": "iron_stomach",
  "signature": [
   "gnaw",
   "rummage"
  ],
  "tier": 2,
- "desc": "Follows the bigger hunters and eats what they leave. Its stomach can handle any rot, and its sack is full of bones it is saving for later."
+ "desc": "Follows the bigger hunters and eats what they leave. Its stomach can handle any rot, and its sack is full of bones it is saving for later.",
+ "traits": [
+  "pack_hunters",
+  "iron_stomach"
+ ]
 }

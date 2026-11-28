@@ -37,9 +37,12 @@
  "size": "small",
  "tier": 5,
  "desc": "A sly fox whose tail blooms with flowers. It lures travellers off the path with their sweet scent, and leads them deeper into the wild.",
- "trait": "sweet_scent",
  "signature": [
   "petal_storm",
   "sly_bite"
+ ],
+ "traits": [
+  "glamour",
+  "sweet_scent"
  ]
 }

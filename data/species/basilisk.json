@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "Its gaze turns living things to stone, and its lair is full of statues. Its hide is crusted with the stone of its victims.",
- "trait": "stone_crust",
  "signature": [
   "basilisk_gaze",
   "stone_crunch"
+ ],
+ "traits": [
+  "primal_hide",
+  "stone_crust"
  ]
 }

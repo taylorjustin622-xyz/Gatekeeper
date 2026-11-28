@@ -35,9 +35,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A pebble that woke up one day and started walking. It follows larger golems around and tries to copy them.",
- "trait": "pebble_skin",
  "signature": [
   "pebble_shot",
   "harden"
+ ],
+ "traits": [
+  "stoneborn",
+  "pebble_skin"
  ]
 }

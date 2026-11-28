@@ -38,10 +38,13 @@
  "size": "large",
  "tier": 6,
  "desc": "The silver alpha of all wolves. It grows stronger as the moon rises, and every warg answers its howl.",
- "trait": "full_moon",
  "signature": [
   "moon_howl",
   "feral_rush",
   "crescent_rend"
+ ],
+ "traits": [
+  "fleet_footed",
+  "full_moon"
  ]
 }

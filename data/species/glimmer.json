@@ -37,9 +37,12 @@
  },
  "tier": 1,
  "desc": "A small flame spirit that lives in a floating lantern. It lights the way for lost travellers and burns anything that harms them.",
- "trait": "guiding_light",
  "signature": [
   "flash",
   "kindle"
+ ],
+ "traits": [
+  "blessed",
+  "guiding_light"
  ]
 }

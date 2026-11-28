@@ -7,6 +7,7 @@ extends RefCounted
 const T = preload("res://scripts/ui/pixel_text.gd")
 const Field = preload("res://scripts/core/field.gd")
 const SaveGame = preload("res://scripts/core/save_game.gd")
+const E = preload("res://scripts/core/effects.gd")
 
 const C0 := Color8(15, 26, 32)
 const C1 := Color8(48, 72, 80)
@@ -293,7 +294,7 @@ func _draw_status(ci: CanvasItem) -> void:
 		_sprite(ci, b, Rect2(6, 6, 64, 64))
 		T.draw(ci, b.name.substr(0, 10), Vector2(74, 7), C3)
 		T.draw(ci, "Lv%d" % b.level, Vector2(74, 18), C3)
-		T.draw(ci, String(b.family).to_upper().substr(0, 10), Vector2(74, 29), C2)
+		T.draw(ci, E.family_name(String(b.family)).to_upper().substr(0, 10), Vector2(74, 29), C2)
 		T.draw(ci, RANKS[clampi(int(sp.get("tier", 1)), 1, 6)], Vector2(74, 40), C2)
 		if b.plus > 0:
 			T.draw(ci, "+%d" % b.plus, Vector2(74, 51), C3)
@@ -323,13 +324,7 @@ func _draw_status(ci: CanvasItem) -> void:
 			if mp > 0:
 				T.draw(ci, "%2d" % mp, Vector2(136, y), C2)
 			y += 10
-		var tr: Array = []
-		var ft := String(Data.db.family_traits.get(b.family, ""))
-		if Data.db.traits.has(ft):
-			tr.append(Data.db.traits[ft]["name"])
-		var own := String(sp.get("trait", ""))
-		if Data.db.traits.has(own) and own != ft:
-			tr.append(Data.db.traits[own]["name"])
+		var tr: Array = Data.db.traits_for(b.species_id).map(func(x): return x["name"])
 		if not tr.is_empty():
 			T.draw(ci, "TRAITS", Vector2(7, 104), C2)
 			for i in tr.size():

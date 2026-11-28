@@ -37,9 +37,12 @@
  "size": "large",
  "tier": 5,
  "desc": "An ice troll from the peaks, armoured in frost. Its breath freezes rivers solid, and its wounds seal with ice.",
- "trait": "icy_hide",
  "signature": [
   "frost_club",
   "frostbite_roar"
+ ],
+ "traits": [
+  "troll_blood",
+  "icy_hide"
  ]
 }

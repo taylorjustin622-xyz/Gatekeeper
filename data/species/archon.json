@@ -37,10 +37,13 @@
  },
  "tier": 6,
  "desc": "A radiant judge of the heavens, holding scales and a spear of light. It weighs every soul and punishes the guilty.",
- "trait": "scales_of_justice",
  "signature": [
   "sanctuary",
   "final_verdict",
   "resurrect"
+ ],
+ "traits": [
+  "blessed",
+  "scales_of_justice"
  ]
 }

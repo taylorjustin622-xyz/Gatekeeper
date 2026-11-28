@@ -44,8 +44,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A blob of ooze with a single bloodshot eye. It swallows anything it can and keeps the bones as souvenirs.",
- "trait": "sticky_goo",
  "signature": [
   "gloop"
- ]
+ ],
+ "traits": [
+  "amorphous",
+  "sticky_goo"
+ ],
+ "wild_level": 3
 }

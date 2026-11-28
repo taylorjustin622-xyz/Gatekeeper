@@ -36,12 +36,15 @@
   "earth": 2,
   "death": 2
  },
- "trait": "warpath",
  "signature": [
   "crushing_blow",
   "earthshaker",
   "war_paint"
  ],
  "tier": 5,
- "desc": "Paints a fresh navy stripe for every war it survives, and there is little bare skin left. It grows stronger with each foe it brings down."
+ "desc": "Paints a fresh navy stripe for every war it survives, and there is little bare skin left. It grows stronger with each foe it brings down.",
+ "traits": [
+  "bloodlust",
+  "warpath"
+ ]
 }

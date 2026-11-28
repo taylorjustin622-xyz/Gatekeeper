@@ -35,9 +35,12 @@
  "size": "large",
  "tier": 4,
  "desc": "A grizzly that wears armour made from the shields of hunters it has killed. Bark and scrap metal have grown into its hide.",
- "trait": "hunters_plate",
  "signature": [
   "bear_hug",
   "thick_hide"
+ ],
+ "traits": [
+  "thick_fur",
+  "hunters_plate"
  ]
 }

@@ -385,6 +385,30 @@
    "b": "stormhorn",
    "child": "maze_king",
    "either": true
+  },
+  {
+   "a": "gustling",
+   "b": "blobbit",
+   "child": "burrowbug",
+   "either": true
+  },
+  {
+   "a": "gustling",
+   "b": "arcane",
+   "child": "burrowbug",
+   "either": true
+  },
+  {
+   "a": "roc",
+   "b": "blobbit",
+   "child": "burrowbug",
+   "either": true
+  },
+  {
+   "a": "roc",
+   "b": "arcane",
+   "child": "burrowbug",
+   "either": true
   }
  ],
  "family_table": {

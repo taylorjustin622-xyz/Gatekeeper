@@ -24,6 +24,15 @@ To update later, download the ZIP again and replace the folder.
 | A | Z / Enter / Space | Confirm, or skip a message |
 | B | X / Esc | Back |
 
+## Families and traits
+
+- 20 families. Seven have broader player-facing names (ids unchanged in the data): orc = **Horde**,
+  troll = **Giant**, wyld = **Beast**, golem = **Construct**, myconid = **Verdant**, roc = **Sky**,
+  deep = **Abyss** (`FAMILY_NAMES` in `scripts/core/effects.gd`).
+- Every monster has its own list of 1-3 **traits** (`"traits"` in its species file, edited in the
+  Monster Creator). Each family has a *usual* trait (`"family"` in `data/traits.json`) that new
+  monsters start with; it is no longer forced on the whole family.
+
 ## Saving
 
 - The game **autosaves** whenever you change maps (including gate floors), at the healer, and

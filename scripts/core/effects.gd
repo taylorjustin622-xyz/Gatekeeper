@@ -14,6 +14,13 @@ const TARGETS := ["one_enemy", "all_enemies", "random_enemies", "one_ally", "all
 const ELEMENTS := ["none", "fire", "ice", "bolt", "wind", "blast", "light", "earth"]
 const FAMILIES := ["orc", "accursed", "gnoll", "wyrm", "naga", "golem", "arcane", "troll", "warg", "wyld", "roc",
 	"myconid", "chimera", "deep", "fae", "ooze", "fiend", "celestial", "saurian", "void"]
+## What players see. Ids stay the same so breeding, saves and moves keep working.
+const FAMILY_NAMES := {"orc": "Horde", "troll": "Giant", "wyld": "Beast", "golem": "Construct",
+	"myconid": "Verdant", "roc": "Sky", "deep": "Abyss"}
+const MAX_TRAITS := 3
+
+static func family_name(id: String) -> String:
+	return FAMILY_NAMES.get(id, id.capitalize())
 
 ## scope: target = applied to each target · hit = changes/rides on the damage · self = on the user
 ##        field = whole battle · passive = always on for monsters that know the move

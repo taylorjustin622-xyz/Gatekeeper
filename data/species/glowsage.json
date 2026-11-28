@@ -37,9 +37,12 @@
  },
  "tier": 5,
  "desc": "A fungus shaman whose glowing gills light the deep caves. Its spores heal its kin and fog the minds of intruders.",
- "trait": "glowing_gills",
  "signature": [
   "lumen_spores",
   "mind_haze"
+ ],
+ "traits": [
+  "spore_cloud",
+  "glowing_gills"
  ]
 }

@@ -37,10 +37,13 @@
  },
  "tier": 5,
  "desc": "An elder lizard-folk priest who calls on the old reptile gods. Its swamp fire burns green, and its skin sheds away wounds.",
- "trait": "swamp_rites",
  "signature": [
   "swamp_fire",
   "old_skin",
   "primal_call"
+ ],
+ "traits": [
+  "primal_hide",
+  "swamp_rites"
  ]
 }

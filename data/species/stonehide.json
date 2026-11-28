@@ -37,9 +37,12 @@
  "size": "large",
  "tier": 4,
  "desc": "A cave troll whose skin has turned to rock. It hates daylight, and it slowly turns to stone while it sleeps.",
- "trait": "rock_hide",
  "signature": [
   "boulder_hurl",
   "stone_skin"
+ ],
+ "traits": [
+  "troll_blood",
+  "rock_hide"
  ]
 }

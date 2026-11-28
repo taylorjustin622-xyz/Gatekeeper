@@ -34,8 +34,11 @@
  "size": "small",
  "tier": 1,
  "desc": "A troll toddler that drags a club it can barely lift. It eats anything, including rocks, and its cuts close in minutes.",
- "trait": "bottomless_belly",
  "signature": [
   "club_smash"
+ ],
+ "traits": [
+  "troll_blood",
+  "bottomless_belly"
  ]
 }

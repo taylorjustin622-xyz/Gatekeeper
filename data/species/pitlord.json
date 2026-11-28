@@ -37,10 +37,13 @@
  },
  "tier": 6,
  "desc": "A demon lord of the deepest pit, wreathed in fire and chains. Armies have marched against it and never returned.",
- "trait": "dread_presence",
  "signature": [
   "inferno",
   "brimstone",
   "dominion"
+ ],
+ "traits": [
+  "hellborn",
+  "dread_presence"
  ]
 }

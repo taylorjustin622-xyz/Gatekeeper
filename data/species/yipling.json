@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "small",
- "trait": "yapping",
  "signature": [
   "cackle",
   "nip"
  ],
  "tier": 1,
- "desc": "A gnoll pup all ears and noise. It yaps at every passing traveller from a safe distance, and its pack is never far behind."
+ "desc": "A gnoll pup all ears and noise. It yaps at every passing traveller from a safe distance, and its pack is never far behind.",
+ "traits": [
+  "pack_hunters",
+  "yapping"
+ ]
 }

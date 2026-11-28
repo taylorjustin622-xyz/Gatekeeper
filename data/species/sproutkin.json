@@ -44,8 +44,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A knobbly bulb that pulled itself out of the ground. Its bud is full of poison, and it is not afraid to use it.",
- "trait": "rooted_bulb",
  "signature": [
   "bud_spit"
- ]
+ ],
+ "traits": [
+  "spore_cloud",
+  "rooted_bulb"
+ ],
+ "wild_level": 3
 }

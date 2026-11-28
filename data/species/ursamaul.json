@@ -37,10 +37,13 @@
  "size": "large",
  "tier": 6,
  "desc": "King of the mountain bears, crowned and covered in old arrows. No hunter has ever brought it down, and many have tried.",
- "trait": "unkillable_king",
  "signature": [
   "mountain_crush",
   "rage_roar",
   "royal_maul"
+ ],
+ "traits": [
+  "thick_fur",
+  "unkillable_king"
  ]
 }

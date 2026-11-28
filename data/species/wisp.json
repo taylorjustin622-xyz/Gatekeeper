@@ -36,9 +36,12 @@
  },
  "tier": 1,
  "desc": "A floating flame that leads travellers off the path and into the bog. Its laughter is the last thing many of them hear.",
- "trait": "flitting",
  "signature": [
   "faerie_fire",
   "lead_astray"
+ ],
+ "traits": [
+  "glamour",
+  "flitting"
  ]
 }

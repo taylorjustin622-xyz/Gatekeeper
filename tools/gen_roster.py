@@ -65,6 +65,8 @@ def parse_roster():
                                     "look": cells[3], "leans": cells[4], "moves": cells[5]})
     return [f for f in fams if f["mons"]]
 
+FAM_TRAIT = json.load(open(os.path.join(ROOT, "data", "traits.json"))).get("family", {})
+
 def mid(name):
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
@@ -583,6 +585,8 @@ def main():
                 "size": SIZE_CLASS.get(sid, "medium"),
                 "resist": resist(fam, mon),
                 "tier": tier, "desc": bestiary_text(mon),
+                # starts with the family's usual trait; edit the list in the Monster Creator
+                "traits": [t for t in [FAM_TRAIT.get(fam, "")] if t],
             }
             json.dump(sp, open(os.path.join(ROOT, "data", "species", sid + ".json"), "w"), indent=1)
             png = os.path.join(ART, sid + ".png")

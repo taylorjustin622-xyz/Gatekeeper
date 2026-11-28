@@ -38,10 +38,13 @@
  },
  "tier": 6,
  "desc": "The terror of the deep seas. It has dragged whole fleets beneath the waves, and its ink can blot out the sun.",
- "trait": "many_arms",
  "signature": [
   "crushing_grip",
   "ink_cloud",
   "abyssal_whirl"
+ ],
+ "traits": [
+  "brine_blood",
+  "many_arms"
  ]
 }

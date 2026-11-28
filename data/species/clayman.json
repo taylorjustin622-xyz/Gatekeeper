@@ -36,9 +36,12 @@
  "size": "medium",
  "tier": 2,
  "desc": "Shaped by a long-dead potter and given life by the rune on its brow. It still obeys its maker's last order: guard the door.",
- "trait": "reshaping",
  "signature": [
   "reshape",
   "smother"
+ ],
+ "traits": [
+  "stoneborn",
+  "reshaping"
  ]
 }

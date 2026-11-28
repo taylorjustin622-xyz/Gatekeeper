@@ -34,11 +34,14 @@
   "confuse": 1,
   "fire": 2
  },
- "trait": "savage_retort",
  "signature": [
   "reaving_arc",
   "bone_crunch"
  ],
  "tier": 4,
- "desc": "Its fur was singed black in a burning village and its eyes never cooled. It swings its great axe at whoever gets too close, and strikes back at every hit."
+ "desc": "Its fur was singed black in a burning village and its eyes never cooled. It swings its great axe at whoever gets too close, and strikes back at every hit.",
+ "traits": [
+  "pack_hunters",
+  "savage_retort"
+ ]
 }

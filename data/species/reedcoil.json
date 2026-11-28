@@ -36,9 +36,12 @@
  "size": "medium",
  "tier": 2,
  "desc": "Waits motionless in marsh reeds for days, then strikes. Fishermen check the reeds twice before they wade in.",
- "trait": "reed_cover",
  "signature": [
   "constrict",
   "mud_spit"
+ ],
+ "traits": [
+  "venom_blood",
+  "reed_cover"
  ]
 }

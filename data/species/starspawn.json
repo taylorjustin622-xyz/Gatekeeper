@@ -38,9 +38,12 @@
  },
  "tier": 5,
  "desc": "A figure cut from the night sky, with stars where its face should be. Looking at it too long fills the mind with whispers.",
- "trait": "whispers",
  "signature": [
   "star_fall",
   "madness"
+ ],
+ "traits": [
+  "alien_mind",
+  "whispers"
  ]
 }

@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A clear cube that slides through dungeons, swallowing everything in its path. Adventurers can see the last party inside it.",
- "trait": "engulfing_walls",
  "signature": [
   "absorb_whole",
   "digest"
+ ],
+ "traits": [
+  "amorphous",
+  "engulfing_walls"
  ]
 }

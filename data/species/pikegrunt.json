@@ -33,11 +33,14 @@
   "surround": 1,
   "confuse": 1
  },
- "trait": "long_reach",
  "signature": [
   "spear_thrust",
   "pike_wall"
  ],
  "tier": 2,
- "desc": "Lost an arm holding the line and kept the spear. Orc war-bands put it in the front rank, where its reach keeps charging foes at a distance."
+ "desc": "Lost an arm holding the line and kept the spear. Orc war-bands put it in the front rank, where its reach keeps charging foes at a distance.",
+ "traits": [
+  "bloodlust",
+  "long_reach"
+ ]
 }

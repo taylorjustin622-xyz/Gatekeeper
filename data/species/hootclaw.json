@@ -35,9 +35,12 @@
  "size": "large",
  "tier": 4,
  "desc": "Part bear, part horned owl, all temper. It hunts at night, and its screech freezes prey in place.",
- "trait": "night_hunter",
  "signature": [
   "night_screech",
   "rend"
+ ],
+ "traits": [
+  "thick_fur",
+  "night_hunter"
  ]
 }

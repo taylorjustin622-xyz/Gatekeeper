@@ -37,9 +37,12 @@
  "size": "medium",
  "tier": 5,
  "desc": "A firebird that trails sparks across the sky. Struck down, it bursts into flame and rises from its own ashes.",
- "trait": "phoenix_blood",
  "signature": [
   "flame_feather",
   "rebirth_spark"
+ ],
+ "traits": [
+  "windborne",
+  "phoenix_blood"
  ]
 }

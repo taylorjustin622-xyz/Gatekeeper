@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "Part eagle, part lion, and proud of both. It guards treasure and mountain passes, and it never forgets a thief's face.",
- "trait": "guardians_wrath",
  "signature": [
   "griffin_dive",
   "talon_rend"
+ ],
+ "traits": [
+  "hybrid_vigor",
+  "guardians_wrath"
  ]
 }

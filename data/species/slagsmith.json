@@ -40,5 +40,8 @@
   "slag_hammer",
   "temper"
  ],
- "trait": "forgeheart"
+ "traits": [
+  "bloodlust",
+  "forgeheart"
+ ]
 }

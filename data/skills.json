@@ -611,6 +611,10 @@
      "id": "blind",
      "chance": 60,
      "value": 4
+    },
+    {
+     "id": "confuse",
+     "chance": 70
     }
    ],
    "anim": "solar_flare_fx"

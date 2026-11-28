@@ -35,9 +35,12 @@
  },
  "tier": 1,
  "desc": "A scrawny imp that does a demon's dirty work. It cackles, burns and steals, and runs at the first sign of danger.",
- "trait": "scurry",
  "signature": [
   "pitchfork_jab",
   "imp_fire"
+ ],
+ "traits": [
+  "hellborn",
+  "scurry"
  ]
 }

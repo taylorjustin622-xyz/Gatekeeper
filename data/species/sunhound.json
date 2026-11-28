@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "A golden hound wreathed in sunlight. It chases away the creatures of the night, and its bark rings like a bell.",
- "trait": "sunrise",
  "signature": [
   "sunbite",
   "radiant_howl"
+ ],
+ "traits": [
+  "blessed",
+  "sunrise"
  ]
 }

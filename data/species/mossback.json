@@ -35,9 +35,12 @@
  "size": "large",
  "tier": 3,
  "desc": "A forest troll that has sat still so long that plants grow on its back. Hunters mistake it for a hill until it stands up.",
- "trait": "overgrown",
  "signature": [
   "moss_shield",
   "root_slam"
+ ],
+ "traits": [
+  "troll_blood",
+  "overgrown"
  ]
 }

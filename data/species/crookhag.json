@@ -39,5 +39,8 @@
   "crones_hex",
   "wart_charm"
  ],
- "trait": "old_cunning"
+ "traits": [
+  "troll_blood",
+  "old_cunning"
+ ]
 }

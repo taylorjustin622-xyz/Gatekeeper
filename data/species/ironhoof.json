@@ -41,5 +41,8 @@
   "shield_charge",
   "hold_the_line"
  ],
- "trait": "tower_shield"
+ "traits": [
+  "thick_fur",
+  "tower_shield"
+ ]
 }

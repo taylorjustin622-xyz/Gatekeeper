@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "A black hound with burning eyes that hunts the souls of broken bargains. Its breath smells of brimstone and smoke.",
- "trait": "soul_hunter",
  "signature": [
   "hellfire_breath",
   "brimstone_maul"
+ ],
+ "traits": [
+  "hellborn",
+  "soul_hunter"
  ]
 }

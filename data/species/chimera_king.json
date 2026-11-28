@@ -38,10 +38,13 @@
  },
  "tier": 6,
  "desc": "Lion, goat and dragon in one body, and each head wants to rule. When they agree, nothing can stand against it.",
- "trait": "three_heads",
  "signature": [
   "triple_breath",
   "rending_claws",
   "roar"
+ ],
+ "traits": [
+  "hybrid_vigor",
+  "three_heads"
  ]
 }

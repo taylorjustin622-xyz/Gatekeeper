@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "medium",
- "trait": "junk_plating",
  "signature": [
   "shield_wall",
   "junk_bash"
  ],
  "tier": 2,
- "desc": "Picks over old battlefields for anything that will stop a blade. Its shield is a new patchwork every season, and it is proudest of the dents."
+ "desc": "Picks over old battlefields for anything that will stop a blade. Its shield is a new patchwork every season, and it is proudest of the dents.",
+ "traits": [
+  "bloodlust",
+  "junk_plating"
+ ]
 }

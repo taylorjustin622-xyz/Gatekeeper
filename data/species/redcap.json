@@ -36,9 +36,12 @@
  },
  "tier": 3,
  "desc": "A murderous fae that dyes its cap in the blood of its victims. If the cap dries out, it dies, so it never stops killing.",
- "trait": "fresh_blood",
  "signature": [
   "iron_stomp",
   "red_frenzy"
+ ],
+ "traits": [
+  "glamour",
+  "fresh_blood"
  ]
 }

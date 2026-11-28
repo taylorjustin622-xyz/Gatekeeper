@@ -35,9 +35,12 @@
  "size": "medium",
  "tier": 3,
  "desc": "A stag whose antlers grew into thorny branches. It is the guardian of the old forest paths and lets no one stray from them.",
- "trait": "path_warden",
  "signature": [
   "thorn_charge",
   "entangle"
+ ],
+ "traits": [
+  "thick_fur",
+  "path_warden"
  ]
 }

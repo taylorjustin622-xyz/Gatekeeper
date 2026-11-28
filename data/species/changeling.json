@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A shapeshifter that steals faces and lives. It is never quite right, and those who look too closely see it slip.",
- "trait": "shifting_form",
  "signature": [
   "steal_face",
   "switch"
+ ],
+ "traits": [
+  "glamour",
+  "shifting_form"
  ]
 }

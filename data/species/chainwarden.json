@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A demon jailer that guards the deepest prisons of the pit. Its chains bind souls, and its keys open no door it doesn't choose.",
- "trait": "jailers_chains",
  "signature": [
   "chains",
   "bind"
+ ],
+ "traits": [
+  "hellborn",
+  "jailers_chains"
  ]
 }

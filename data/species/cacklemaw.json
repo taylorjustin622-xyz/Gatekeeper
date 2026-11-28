@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "large",
- "trait": "hyena_laugh",
  "signature": [
   "maddening_laugh",
   "crunch"
  ],
  "tier": 4,
- "desc": "Its laughter carries for miles and makes even soldiers' hands shake. Its jaws can crack an iron helm."
+ "desc": "Its laughter carries for miles and makes even soldiers' hands shake. Its jaws can crack an iron helm.",
+ "traits": [
+  "pack_hunters",
+  "hyena_laugh"
+ ]
 }

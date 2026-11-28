@@ -37,12 +37,15 @@
   "sleep": 1
  },
  "size": "large",
- "trait": "throne_of_chains",
  "signature": [
   "doom_sentence",
   "curse_all",
   "chains_of_rule"
  ],
  "tier": 6,
- "desc": "A king who would not give up his throne, even to death. It passes sentence on its foes, and they drop when the count runs out."
+ "desc": "A king who would not give up his throne, even to death. It passes sentence on its foes, and they drop when the count runs out.",
+ "traits": [
+  "unliving",
+  "throne_of_chains"
+ ]
 }

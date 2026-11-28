@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A giant armoured crab covered in barnacles and old anchor chain. Ships have run aground on it, thinking it was a reef.",
- "trait": "barnacle_plate",
  "signature": [
   "crush_claw",
   "reef_wall"
+ ],
+ "traits": [
+  "brine_blood",
+  "barnacle_plate"
  ]
 }

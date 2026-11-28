@@ -34,9 +34,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A shaggy wolf pup that growls bigger than it is. Its pack keeps it close until its fangs come in.",
- "trait": "underfoot",
  "signature": [
   "snap",
   "little_howl"
+ ],
+ "traits": [
+  "fleet_footed",
+  "underfoot"
  ]
 }

@@ -44,9 +44,13 @@
  "size": "small",
  "tier": 2,
  "desc": "A grub-beetle that tunnels through rot and mulch. It spreads fungus wherever it digs, and myconids follow its trails.",
- "trait": "beetle_shell",
  "signature": [
   "mulch_bite",
   "burrow"
- ]
+ ],
+ "traits": [
+  "spore_cloud",
+  "beetle_shell"
+ ],
+ "wild_level": 3
 }

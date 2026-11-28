@@ -36,9 +36,12 @@
  },
  "tier": 5,
  "desc": "A smiling demon that offers deals in burning ink. Every pact gives you what you asked for, and takes something you didn't notice.",
- "trait": "fine_print",
  "signature": [
   "dark_pact",
   "soul_bargain"
+ ],
+ "traits": [
+  "hellborn",
+  "fine_print"
  ]
 }

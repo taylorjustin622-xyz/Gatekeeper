@@ -33,10 +33,13 @@
   "surround": 1,
   "confuse": 1
  },
- "trait": "thick_gut",
  "signature": [
   "wide_swing"
  ],
  "tier": 3,
- "desc": "Raised in the fighting pits under the mountains, where no sun ever reached its skin. Its scars heal fast and its gut can stop a spear."
+ "desc": "Raised in the fighting pits under the mountains, where no sun ever reached its skin. Its scars heal fast and its gut can stop a spear.",
+ "traits": [
+  "bloodlust",
+  "thick_gut"
+ ]
 }

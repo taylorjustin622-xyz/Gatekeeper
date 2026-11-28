@@ -34,9 +34,12 @@
  "size": "small",
  "tier": 1,
  "desc": "A scrappy bear cub that wrestles anything it meets. Its mother is never far away, which is the real danger.",
- "trait": "mamas_shadow",
  "signature": [
   "swipe",
   "nap"
+ ],
+ "traits": [
+  "thick_fur",
+  "mamas_shadow"
  ]
 }

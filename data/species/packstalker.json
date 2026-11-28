@@ -33,11 +33,14 @@
   "confuse": 1
  },
  "size": "medium",
- "trait": "hunters_eye",
  "signature": [
   "pack_hunt",
   "hamstring"
  ],
  "tier": 3,
- "desc": "Hunts in silence with its bone spear, waiting for the pack to close in. Alone it is a coward; with its pack beside it, it is deadly."
+ "desc": "Hunts in silence with its bone spear, waiting for the pack to close in. Alone it is a coward; with its pack beside it, it is deadly.",
+ "traits": [
+  "pack_hunters",
+  "hunters_eye"
+ ]
 }

@@ -39,5 +39,8 @@
   "knife_fan",
   "gut_stab"
  ],
- "trait": "cutthroat"
+ "traits": [
+  "bloodlust",
+  "cutthroat"
+ ]
 }

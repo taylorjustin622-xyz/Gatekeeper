@@ -41,5 +41,8 @@
   "lost_ways",
   "chain_snare"
  ],
- "trait": "mazeborn"
+ "traits": [
+  "thick_fur",
+  "mazeborn"
+ ]
 }

@@ -39,10 +39,13 @@
  },
  "tier": 6,
  "desc": "A hole in the sky with teeth and orbiting eyes. Those who see it never describe it the same way twice, and many do not come back sane.",
- "trait": "beyond_sight",
  "signature": [
   "event_horizon",
   "unmake",
   "void_gaze"
+ ],
+ "traits": [
+  "alien_mind",
+  "beyond_sight"
  ]
 }

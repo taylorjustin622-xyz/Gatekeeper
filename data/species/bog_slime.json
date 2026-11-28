@@ -36,9 +36,12 @@
  },
  "tier": 2,
  "desc": "A heap of living swamp mud. Bones and lost belongings float inside it, and it slowly digests anything that wades in.",
- "trait": "mud_body",
  "signature": [
   "engulf",
   "ooze"
+ ],
+ "traits": [
+  "amorphous",
+  "mud_body"
  ]
 }

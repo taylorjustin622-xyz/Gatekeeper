@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A lion with a man's face and a tail full of iron spikes. It flings them at prey from a distance, then eats what falls.",
- "trait": "iron_spikes",
  "signature": [
   "spike_volley",
   "venom_sting"
+ ],
+ "traits": [
+  "hybrid_vigor",
+  "iron_spikes"
  ]
 }

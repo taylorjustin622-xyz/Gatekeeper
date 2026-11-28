@@ -13,6 +13,7 @@ const Tiles = preload("res://scripts/core/tiles.gd")
 const Maps = preload("res://scripts/core/maps.gd")
 const Gates = preload("res://scripts/core/gates.gd")
 const SaveGame = preload("res://scripts/core/save_game.gd")
+const E = preload("res://scripts/core/effects.gd")
 const Field = preload("res://scripts/core/field.gd")
 
 var passed := 0
@@ -146,6 +147,24 @@ func test_traits(db) -> void:
 		var sp: Dictionary = db.species[id]
 		for sid in sp.get("signature", []):
 			check(String(db.skills[sid].get("signature", "")) == id, "%s signature %s is marked as its own" % [id, sid])
+	# species trait lists: order kept, family trait can be dropped, limits checked
+	check(E.family_name("orc") == "Horde" and E.family_name("troll") == "Giant" and E.family_name("void") == "Void", "family display names")
+	var spx: Dictionary = db.species["warmonger"].duplicate(true)
+	spx["traits"] = ["warpath"]
+	check(db.trait_ids_for(spx) == ["warpath"], "a monster can drop its family's trait")
+	spx.erase("traits")
+	spx["trait"] = "warpath"
+	check(db.trait_ids_for(spx) == ["bloodlust", "warpath"], "old saves without a list still get family + own")
+	var dbx = db.clone_refs()
+	var spy: Dictionary = db.species["grubling"].duplicate(true)
+	spy["traits"] = ["scrappy", "bloodlust", "warpath", "thick_gut"]
+	dbx.species = db.species.duplicate()
+	dbx.species["grubling"] = spy
+	check(dbx.validate().any(func(m): return "more than 3 traits" in m), "more than 3 traits is refused")
+	spy["traits"] = ["no_such_trait"]
+	check(dbx.validate().any(func(m): return "unknown trait" in m), "unknown trait in a list is refused")
+	for id in db.species:
+		check(db.species[id].has("traits") and not db.species[id].has("trait"), "%s uses a trait list" % id)
 	# Bloodlust: +25% physical damage below half HP
 	var eng = duel(db, 31, "warmonger", "pallgut")
 	var a = eng.party[0]

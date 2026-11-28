@@ -35,12 +35,15 @@
   "death": 3
  },
  "size": "large",
- "trait": "matriarch",
  "signature": [
   "pack_howl",
   "rending_pounce",
   "feast"
  ],
  "tier": 6,
- "desc": "The scarred matriarch of the largest gnoll pack. Her mane is woven with the bones of rivals, and her howl sends the whole pack into a frenzy."
+ "desc": "The scarred matriarch of the largest gnoll pack. Her mane is woven with the bones of rivals, and her howl sends the whole pack into a frenzy.",
+ "traits": [
+  "pack_hunters",
+  "matriarch"
+ ]
 }

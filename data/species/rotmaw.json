@@ -36,9 +36,12 @@
  },
  "tier": 4,
  "desc": "A mound of rot that eats everything in its path, armour included. Whatever it swallows becomes part of it.",
- "trait": "devourer",
  "signature": [
   "rot_bite",
   "devour"
+ ],
+ "traits": [
+  "spore_cloud",
+  "devourer"
  ]
 }

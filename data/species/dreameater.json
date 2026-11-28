@@ -40,5 +40,8 @@
   "lullaby_deep",
   "devour_dream"
  ],
- "trait": "night_terror"
+ "traits": [
+  "alien_mind",
+  "night_terror"
+ ]
 }

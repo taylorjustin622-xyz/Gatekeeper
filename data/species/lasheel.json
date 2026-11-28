@@ -37,9 +37,12 @@
  },
  "tier": 3,
  "desc": "An electric eel that lurks in flooded ruins. Its shocks can stop a heart, and its lash strikes twice before you blink.",
- "trait": "live_wire",
  "signature": [
   "shock",
   "lash"
+ ],
+ "traits": [
+  "brine_blood",
+  "live_wire"
  ]
 }

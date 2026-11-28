@@ -36,10 +36,13 @@
  },
  "tier": 4,
  "desc": "A crocodile-folk soldier in black plate. It fights for the lizard kings and drags its foes down in a death roll.",
- "trait": "soldiers_reflex",
  "signature": [
   "sabre_slash",
   "death_roll",
   "iron_guard"
+ ],
+ "traits": [
+  "primal_hide",
+  "soldiers_reflex"
  ]
 }

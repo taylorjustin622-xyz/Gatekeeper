@@ -37,9 +37,12 @@
  },
  "tier": 1,
  "desc": "A runestone that was chained up for a reason. It drifts free now, leaking magic through its cracks and watching everything with its one eye.",
- "trait": "leaking_runes",
  "signature": [
   "flicker",
   "glyph_bolt"
+ ],
+ "traits": [
+  "arcane_mind",
+  "leaking_runes"
  ]
 }
