@@ -1442,6 +1442,50 @@
     "buff_atk"
    ],
    "desc": "At battle start it paws the ground and charges: raises its attack."
+  },
+  {
+   "id": "one_eye_keen",
+   "name": "Keen Eye",
+   "kind": "keen",
+   "value": 10,
+   "desc": "One eye, but it never misses a weak spot: 10% extra critical-hit chance."
+  },
+  {
+   "id": "herds_watch",
+   "name": "Herd's Watch",
+   "kind": "rally",
+   "list": [
+    "buff_def"
+   ],
+   "desc": "At battle start it gathers its flock: raises the whole party's defense."
+  },
+  {
+   "id": "anvil_hide",
+   "name": "Anvil Hide",
+   "kind": "hide",
+   "value": 25,
+   "type": "fire",
+   "desc": "Seared by a lifetime at the forge: takes 25% less fire damage."
+  },
+  {
+   "id": "mountains_patience",
+   "name": "Mountain's Patience",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "stun",
+    "paralyze",
+    "sleep",
+    "confuse"
+   ],
+   "desc": "As steady as a mountain: can't be stunned, paralyzed, put to sleep or confused."
+  },
+  {
+   "id": "bottomless",
+   "name": "Bottomless",
+   "kind": "feast",
+   "value": 8,
+   "desc": "Always hungry: whenever a foe falls, its whole party heals 8% of its HP."
   }
  ],
  "family": {

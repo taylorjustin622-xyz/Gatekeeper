@@ -1,0 +1,48 @@
+{
+ "id": "worldeye",
+ "name": "Worldeye",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/worldeye.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 26,
+  "def": 26,
+  "agl": 26,
+  "int": 46
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "worldgaze",
+  "avalanche",
+  "mountain_rest"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 2,
+  "weaken": 2,
+  "earth": 2,
+  "death": 3
+ },
+ "tier": 6,
+ "desc": "The first of the giants, chained beneath the mountains when the world was young. It slept so long that forests grew on its shoulders. Now the shackles have broken, and its eye is open.",
+ "traits": [
+  "mountains_patience"
+ ],
+ "signature": [
+  "worldgaze",
+  "avalanche",
+  "mountain_rest"
+ ]
+}

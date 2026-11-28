@@ -1,0 +1,45 @@
+{
+ "id": "flockeye",
+ "name": "Flockeye",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/flockeye.png",
+ "base": {
+  "hp": 18,
+  "mp": 8,
+  "atk": 7,
+  "def": 16,
+  "agl": 10,
+  "int": 10
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_500",
+  "agl": "linear_300",
+  "int": "linear_300"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "crook_hook",
+  "flock_call",
+  "twin_jab"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ },
+ "tier": 2,
+ "desc": "An old cyclops shepherd who has kept the same flock on the same mountain for three hundred years. It knows every sheep by name, and anyone who steals one is found by morning.",
+ "traits": [
+  "herds_watch"
+ ],
+ "signature": [
+  "crook_hook",
+  "flock_call"
+ ]
+}

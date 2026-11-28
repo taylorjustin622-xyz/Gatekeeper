@@ -1,0 +1,46 @@
+{
+ "id": "forgeye",
+ "name": "Forgeye",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/forgeye.png",
+ "base": {
+  "hp": 17,
+  "mp": 10,
+  "atk": 22,
+  "def": 22,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "forge_hammer",
+  "sparkburst",
+  "ironhide"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 1,
+  "weaken": 1,
+  "fire": 2
+ },
+ "tier": 3,
+ "desc": "Cyclops smiths forged the first weapons of the old gods, or so they claim. Its one eye glows from staring into the forge fire, and it can tell good iron from bad by its ring.",
+ "traits": [
+  "anvil_hide"
+ ],
+ "signature": [
+  "forge_hammer",
+  "sparkburst"
+ ]
+}

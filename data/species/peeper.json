@@ -1,0 +1,46 @@
+{
+ "id": "peeper",
+ "name": "Peeper",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/peeper.png",
+ "base": {
+  "hp": 13,
+  "mp": 8,
+  "atk": 10,
+  "def": 10,
+  "agl": 18,
+  "int": 10
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_400",
+  "int": "linear_300"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "stone_sling",
+  "watchful_eye",
+  "flash_step"
+ ],
+ "size": "small",
+ "resist": {
+  "poison": 1,
+  "weaken": 1,
+  "earth": 2
+ },
+ "tier": 1,
+ "desc": "Cyclops children are sent out with a sling as soon as they can walk, to keep the wolves off the flock. A Peeper can hit a wolf's nose from across a valley, and it sees everything with that one great eye.",
+ "traits": [
+  "one_eye_keen"
+ ],
+ "signature": [
+  "stone_sling",
+  "watchful_eye"
+ ]
+}

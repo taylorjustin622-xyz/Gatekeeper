@@ -409,6 +409,36 @@
    "b": "arcane",
    "child": "burrowbug",
    "either": true
+  },
+  {
+   "a": "trollkin",
+   "b": "arcane",
+   "child": "peeper",
+   "either": true
+  },
+  {
+   "a": "peeper",
+   "b": "wyld",
+   "child": "flockeye",
+   "either": true
+  },
+  {
+   "a": "flockeye",
+   "b": "golem",
+   "child": "forgeye",
+   "either": true
+  },
+  {
+   "a": "forgeye",
+   "b": "moundking",
+   "child": "worldeye",
+   "either": true
+  },
+  {
+   "a": "grubling",
+   "b": "troll",
+   "child": "ogrelet",
+   "either": true
   }
  ],
  "family_table": {

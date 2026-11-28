@@ -1,0 +1,46 @@
+{
+ "id": "ogrelet",
+ "name": "Ogrelet",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/ogrelet.png",
+ "base": {
+  "hp": 23,
+  "mp": 8,
+  "atk": 9,
+  "def": 9,
+  "agl": 9,
+  "int": 9
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_300"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "gobble",
+  "bone_bash",
+  "charge_up"
+ ],
+ "size": "small",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 1,
+ "desc": "Ogre children are weaned on bones and eat anything that holds still. An Ogrelet that gets into a camp's stores is gone with a week's food before anyone wakes, and it is still hungry.",
+ "traits": [
+  "bloodlust",
+  "bottomless"
+ ],
+ "signature": [
+  "gobble",
+  "bone_bash"
+ ]
+}

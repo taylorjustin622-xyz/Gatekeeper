@@ -152,5 +152,10 @@
  "mazewarden": "medium",
  "ironhoof": "large",
  "stormhorn": "large",
- "maze_king": "large"
+ "maze_king": "large",
+ "peeper": "small",
+ "flockeye": "large",
+ "forgeye": "large",
+ "worldeye": "large",
+ "ogrelet": "small"
 }

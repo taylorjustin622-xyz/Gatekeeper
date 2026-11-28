@@ -7643,6 +7643,241 @@
    ],
    "anim": "sonic_thrust_fx",
    "signature": "maze_king"
+  },
+  {
+   "id": "stone_sling",
+   "name": "Stone Sling",
+   "desc": "Slings a stone at a foe's face; may blind it.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 20
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "peeper"
+  },
+  {
+   "id": "watchful_eye",
+   "name": "Watchful Eye",
+   "desc": "Its one big eye misses nothing: raises its agility and dodges half the hits this turn.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "evasion",
+     "value": 1
+    }
+   ],
+   "anim": "quicken_fx",
+   "signature": "peeper"
+  },
+  {
+   "id": "crook_hook",
+   "name": "Crook Hook",
+   "desc": "Hooks a foe's legs with the shepherd's crook; may slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 60
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "flockeye"
+  },
+  {
+   "id": "flock_call",
+   "name": "Flock Call",
+   "desc": "Blows the ram's horn to gather the flock: raises the whole party's defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "flockeye"
+  },
+  {
+   "id": "forge_hammer",
+   "name": "Forge Hammer",
+   "desc": "Brings the glowing smithing hammer down on one foe.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [],
+   "anim": "can_opener_fx",
+   "signature": "forgeye"
+  },
+  {
+   "id": "sparkburst",
+   "name": "Sparkburst",
+   "desc": "Strikes the anvil: a shower of sparks over every foe; may blind.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    8,
+    4
+   ],
+   "enemy_power": [
+    6,
+    3
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 20
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "signature": "forgeye"
+  },
+  {
+   "id": "worldgaze",
+   "name": "Worldgaze",
+   "desc": "Opens its great eye fully on one foe: crushing damage that may paralyze.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 12,
+   "power": [
+    32,
+    10
+   ],
+   "enemy_power": [
+    24,
+    8
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 30
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "worldeye"
+  },
+  {
+   "id": "avalanche",
+   "name": "Avalanche",
+   "desc": "Shrugs its shoulders and the mountain comes down on every foe; may stun.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 8,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "worldeye"
+  },
+  {
+   "id": "mountain_rest",
+   "name": "Mountain Rest",
+   "desc": "Sits as still as a mountain and lets the moss knit its wounds.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 8,
+   "power": [
+    60,
+    20
+   ],
+   "enemy_power": [
+    45,
+    15
+   ],
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "worldeye"
+  },
+  {
+   "id": "gobble",
+   "name": "Gobble",
+   "desc": "Takes a big bite out of a foe and swallows half the damage as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "ogrelet"
+  },
+  {
+   "id": "bone_bash",
+   "name": "Bone Bash",
+   "desc": "Clubs a foe with its giant meat bone; may stun it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    },
+    {
+     "id": "recoil",
+     "value": 10
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ogrelet"
   }
  ]
 }
