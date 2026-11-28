@@ -1,0 +1,40 @@
+{
+ "id": "scaleshaman",
+ "name": "Scaleshaman",
+ "family": "saurian",
+ "sprite": "res://assets/art/monsters/scaleshaman.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "ember",
+  "mend",
+  "twin_jab",
+  "venom_spore",
+  "sonic_thrust"
+ ],
+ "size": "medium",
+ "resist": {
+  "poison": 3,
+  "earth": 2,
+  "fire": 2,
+  "death": 2
+ }
+}

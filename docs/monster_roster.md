@@ -1,6 +1,6 @@
 # Monster roster (approved designs)
 
-Seventeen families of six or more, ordered weakest to strongest (the # column is the tier). Moves listed are design
+Twenty families of six or more, ordered weakest to strongest (the # column is the tier). Moves listed are design
 intent; they get built in the Move Creator.
 
 ## Orc — brutish war-bands, strong and tough, little magic (APPROVED)
@@ -198,19 +198,54 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 5 | Pactmaker | mid-high | smiling demon broker with a burning contract | INT, MP | Dark Pact (ATK up, costs HP), Soul Bargain (drain) |
 | 6 | Pitlord | elite / boss | towering winged demon lord of the pit | high all, ATK best | Inferno (all), Brimstone, Dominion (foes freeze) |
 
+## Celestial — beings of light: guardians, heralds and judges
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Glimmer | rookie | a little flame spirit inside a floating brass lantern | INT, MP | Mend, Flash (blind) |
+| 2 | Haloworm | common | pale winged serpent-worm with a ring of light above it | AGL, INT | Halo Ring (paralyze), Bless (DEF up) |
+| 3 | Sunhound | common | golden-maned hound wreathed in sunlight | ATK, AGL | Sunbite, Radiant Howl (party ATK up) |
+| 4 | Seraphel | mid | six-winged armoured guardian with a burning sword | DEF, ATK | Holy Guard (guard all), Smite |
+| 5 | Oracle Owl | mid-high | great white owl with a glowing third eye | INT | Foresight (dodge), Judgement Ray (light) |
+| 6 | Archon | elite / boss | radiant armoured judge holding scales and a spear of light | high all, INT best | Sanctuary (heal party), Final Verdict (all), Resurrect (revive) |
+
+## Saurian — primeval reptiles and lizard-folk of the jungle and swamp
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Raptling | rookie | scrappy raptor hatchling with a sickle claw | AGL | Nip, Pounce (two hits) |
+| 2 | Scalescout | common | lizard-folk hunter with a blowgun and bone spear | AGL, ATK | Dart (poison), Ambush (crit) |
+| 3 | Spinetail | common | squat armoured reptile with a spiked club tail | DEF | Tail Club, Spike Guard (counter) |
+| 4 | Basilisk | mid | eight-legged reptile with a petrifying gaze | ATK, DEF | Stone Gaze (paralyze), Crunch |
+| 5 | Scaleshaman | mid-high | elder lizard-folk priest with a skull totem and swamp fire | INT, MP | Swamp Fire, Shed Skin (cure + heal), Primal Call |
+| 6 | Tyrantmaw | elite / boss | colossal scarred tyrant lizard with cave-sized jaws | HP, ATK | Tyrant Bite, Earthquake Stomp (all), Primal Roar (foes freeze) |
+
+## Void — horrors from beyond the stars: tentacles, eyes and madness
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Driftspawn | rookie | floating jelly of starlit flesh with one eye | INT | Glare (paralyze), Sip (drain MP) |
+| 2 | Gazer | common | floating orb of many eyes on stalks | INT, AGL | Stare (confuse), Eye Beam |
+| 3 | Mindleech | common | slug-like parasite with a pulsing brain sac | INT | Mind Sip (drain MP), Whisper (confuse) |
+| 4 | Tendrilmaw | mid | mass of tentacles around a toothed vertical mouth | HP, ATK | Grasp (hold), Devour (drain) |
+| 5 | Starspawn | mid-high | figure cut from the night sky with a cosmic face | INT, MP | Gravity Well, Star Fall (all), Madness (confuse all) |
+| 6 | The Unseen | elite / boss | a hole in the sky with teeth and orbiting eyes | INT, HP | Event Horizon (all), Unmake (DEF down), Void Gaze (foes freeze) |
+
 ## Body sizes (sprite size)
 
 By how big the creature is, not how strong. Sprites are saved at this size and drawn 1:1.
 
-- **Small (64x64):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Chimkit, Cinderling, Cubbin, Frostwhelp, Glyphling, Grubling, Gustling, Impling, Inkling, Pebblet, Pinchling, Pixie Thief, Puffcap, Quillwing, Redcap, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Wisp, Yipling
-- **Medium (96x96):** Acid Jelly, Ashpelt, Ashseer, Barbwing, Bog Hag, Bog Slime, Bonecaller, Bonegnasher, Bramblestag, Capknight, Changeling, Clayman, Cliffshriek, Cockatrice, Emberwing, Fae Queen, Glowsage, Grand Magus, Gravewight, Gulper, Hellhound, Hexbride, Hollowhelm, Honeymaw, Lasheel, Mesmeress, Mimic Ooze, Mirrorshade, Mournmoth, Packstalker, Pactmaker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Siren Hag, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
-- **Large (128x128):** Aurumdrake, Brickhulk, Cacklemaw, Chainwarden, Chimera King, Cinderfiend, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gel Cube, Gorehelm, Griffin, Hootclaw, Ironpelt, Ironscale, Kraken, Lunarch, Manticore, Mossback, Moundking, Pitlord, Rimefang, Rotmaw, Runebear, Runeforged, Shellbrute, Skyrender, Slimecrown, Sphinx, Sporemother, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
+- **Small (64x64):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Chimkit, Cinderling, Cubbin, Driftspawn, Frostwhelp, Glimmer, Glyphling, Grubling, Gustling, Haloworm, Impling, Inkling, Mindleech, Pebblet, Pinchling, Pixie Thief, Puffcap, Quillwing, Raptling, Redcap, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Wisp, Yipling
+- **Medium (96x96):** Acid Jelly, Ashpelt, Ashseer, Barbwing, Bog Hag, Bog Slime, Bonecaller, Bonegnasher, Bramblestag, Capknight, Changeling, Clayman, Cliffshriek, Cockatrice, Emberwing, Fae Queen, Gazer, Glowsage, Grand Magus, Gravewight, Gulper, Hellhound, Hexbride, Hollowhelm, Honeymaw, Lasheel, Mesmeress, Mimic Ooze, Mirrorshade, Mournmoth, Oracle Owl, Packstalker, Pactmaker, Reedcoil, Rootboar, Scalescout, Scaleshaman, Scavenhide, Scrapguard, Shadowmaw, Siren Hag, Spinetail, Starspawn, Sunhound, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
+- **Large (128x128):** Archon, Aurumdrake, Basilisk, Brickhulk, Cacklemaw, Chainwarden, Chimera King, Cinderfiend, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gel Cube, Gorehelm, Griffin, Hootclaw, Ironpelt, Ironscale, Kraken, Lunarch, Manticore, Mossback, Moundking, Pitlord, Rimefang, Rotmaw, Runebear, Runeforged, Seraphel, Shellbrute, Skyrender, Slimecrown, Sphinx, Sporemother, Stonehide, Stormwyrm, Tendrilmaw, The Unseen, Titanforge, Tyrantmaw, Ursamaul, Wardrummer
 
 ## Notes
 
 - **Ursine** was merged into **Wyld** (too similar); its bears and Rootboar are Wyld members.
 - **Bloomtail** moved to **Fae**; **Burrowbug** joined **Myconid**.
 - **Blobbit** moved from Arcane to **Ooze**; **Sproutkin** moved from Wyld to **Myconid**.
-- Keep overlapping families distinct: Fiend = fire and pacts (Accursed = death and curses);
+- Keep overlapping families distinct: Fiend = fire and pacts (Accursed = death and curses;
+  Celestial = light, its opposite); Void = wrong, alien magic (Arcane = tidy spellcraft);
+  Saurian = primal reptiles (Wyrm = dragons);
   Fae = tricks and charms (Arcane = raw spellcraft); Myconid = spores and rot (Wyld = the forest).
 - Cross-family breeding specials to design later: Orc + Warg = **Wolfrider**.

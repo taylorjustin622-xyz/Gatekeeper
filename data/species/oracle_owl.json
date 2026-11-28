@@ -1,0 +1,39 @@
+{
+ "id": "oracle_owl",
+ "name": "Oracle Owl",
+ "family": "celestial",
+ "sprite": "res://assets/art/monsters/oracle_owl.png",
+ "base": {
+  "hp": 29,
+  "mp": 17,
+  "atk": 22,
+  "def": 22,
+  "agl": 22,
+  "int": 39
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "sidestep",
+  "mend",
+  "solar_flare",
+  "mend_all",
+  "mirror_shield"
+ ],
+ "size": "medium",
+ "resist": {
+  "light": 3,
+  "curse": 3,
+  "death": 2
+ }
+}

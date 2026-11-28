@@ -13,7 +13,7 @@ const TYPES := ["physical", "magic", "breath", "support", "special", "passive", 
 const TARGETS := ["one_enemy", "all_enemies", "random_enemies", "one_ally", "all_allies", "self", "anyone", "none"]
 const ELEMENTS := ["none", "fire", "ice", "bolt", "wind", "blast", "light", "earth"]
 const FAMILIES := ["orc", "accursed", "gnoll", "wyrm", "naga", "golem", "arcane", "troll", "warg", "wyld", "roc",
-	"myconid", "chimera", "deep", "fae", "ooze", "fiend"]
+	"myconid", "chimera", "deep", "fae", "ooze", "fiend", "celestial", "saurian", "void"]
 
 ## scope: target = applied to each target · hit = changes/rides on the damage · self = on the user
 ##        field = whole battle · passive = always on for monsters that know the move

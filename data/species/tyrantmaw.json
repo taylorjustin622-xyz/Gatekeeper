@@ -1,0 +1,41 @@
+{
+ "id": "tyrantmaw",
+ "name": "Tyrantmaw",
+ "family": "saurian",
+ "sprite": "res://assets/art/monsters/tyrantmaw.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 46,
+  "def": 26,
+  "agl": 26,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "tailspin",
+  "twin_jab",
+  "venom_spore",
+  "sonic_thrust",
+  "charge_up",
+  "ironhide"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 3,
+  "earth": 3,
+  "fire": 1,
+  "death": 3
+ }
+}

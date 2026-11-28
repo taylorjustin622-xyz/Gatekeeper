@@ -229,6 +229,42 @@
    "b": "golem",
    "child": "ironpelt",
    "either": true
+  },
+  {
+   "a": "seraphel",
+   "b": "sunhound",
+   "child": "oracle_owl",
+   "either": true
+  },
+  {
+   "a": "oracle_owl",
+   "b": "pactmaker",
+   "child": "archon",
+   "either": true
+  },
+  {
+   "a": "basilisk",
+   "b": "spinetail",
+   "child": "scaleshaman",
+   "either": true
+  },
+  {
+   "a": "scaleshaman",
+   "b": "stormwyrm",
+   "child": "tyrantmaw",
+   "either": true
+  },
+  {
+   "a": "tendrilmaw",
+   "b": "mindleech",
+   "child": "starspawn",
+   "either": true
+  },
+  {
+   "a": "starspawn",
+   "b": "mirrorshade",
+   "child": "the_unseen",
+   "either": true
   }
  ],
  "family_table": {
@@ -248,7 +284,10 @@
    "deep": "venomtongue",
    "fae": "tidecaller",
    "ooze": "reedcoil",
-   "fiend": "venomtongue"
+   "fiend": "venomtongue",
+   "celestial": "tidecaller",
+   "saurian": "reedcoil",
+   "void": "venomtongue"
   },
   "orc": {
    "accursed": "wardrummer",
@@ -266,7 +305,10 @@
    "deep": "wardrummer",
    "fae": "bonegnasher",
    "ooze": "scrapguard",
-   "fiend": "wardrummer"
+   "fiend": "wardrummer",
+   "celestial": "bonegnasher",
+   "saurian": "scrapguard",
+   "void": "wardrummer"
   },
   "accursed": {
    "orc": "hollowhelm",
@@ -284,7 +326,10 @@
    "deep": "mournmoth",
    "fae": "gravewight",
    "ooze": "hollowhelm",
-   "fiend": "mournmoth"
+   "fiend": "mournmoth",
+   "celestial": "gravewight",
+   "saurian": "hollowhelm",
+   "void": "mournmoth"
   },
   "gnoll": {
    "orc": "scavenhide",
@@ -302,7 +347,10 @@
    "deep": "packstalker",
    "fae": "cacklemaw",
    "ooze": "scavenhide",
-   "fiend": "packstalker"
+   "fiend": "packstalker",
+   "celestial": "cacklemaw",
+   "saurian": "scavenhide",
+   "void": "packstalker"
   },
   "wyrm": {
    "orc": "frostwhelp",
@@ -320,7 +368,10 @@
    "deep": "barbwing",
    "fae": "ironscale",
    "ooze": "frostwhelp",
-   "fiend": "barbwing"
+   "fiend": "barbwing",
+   "celestial": "ironscale",
+   "saurian": "frostwhelp",
+   "void": "barbwing"
   },
   "golem": {
    "orc": "clayman",
@@ -338,7 +389,10 @@
    "deep": "brickhulk",
    "fae": "runeforged",
    "ooze": "clayman",
-   "fiend": "brickhulk"
+   "fiend": "brickhulk",
+   "celestial": "runeforged",
+   "saurian": "clayman",
+   "void": "brickhulk"
   },
   "troll": {
    "orc": "tollgrub",
@@ -356,7 +410,10 @@
    "deep": "mossback",
    "fae": "stonehide",
    "ooze": "tollgrub",
-   "fiend": "mossback"
+   "fiend": "mossback",
+   "celestial": "stonehide",
+   "saurian": "tollgrub",
+   "void": "mossback"
   },
   "warg": {
    "orc": "ashpelt",
@@ -374,7 +431,10 @@
    "deep": "direfang",
    "fae": "winterhowl",
    "ooze": "ashpelt",
-   "fiend": "direfang"
+   "fiend": "direfang",
+   "celestial": "winterhowl",
+   "saurian": "ashpelt",
+   "void": "direfang"
   },
   "roc": {
    "orc": "quillwing",
@@ -392,7 +452,10 @@
    "deep": "stormbeak",
    "fae": "cliffshriek",
    "ooze": "quillwing",
-   "fiend": "stormbeak"
+   "fiend": "stormbeak",
+   "celestial": "cliffshriek",
+   "saurian": "quillwing",
+   "void": "stormbeak"
   },
   "arcane": {
    "orc": "inkling",
@@ -410,7 +473,10 @@
    "deep": "tomebiter",
    "fae": "watcheye",
    "ooze": "inkling",
-   "fiend": "tomebiter"
+   "fiend": "tomebiter",
+   "celestial": "watcheye",
+   "saurian": "inkling",
+   "void": "tomebiter"
   },
   "chimera": {
    "orc": "cockatrice",
@@ -428,7 +494,10 @@
    "deep": "griffin",
    "fae": "manticore",
    "ooze": "cockatrice",
-   "fiend": "griffin"
+   "fiend": "griffin",
+   "celestial": "manticore",
+   "saurian": "cockatrice",
+   "void": "griffin"
   },
   "deep": {
    "orc": "gulper",
@@ -446,7 +515,10 @@
    "chimera": "gulper",
    "fae": "shellbrute",
    "ooze": "gulper",
-   "fiend": "lasheel"
+   "fiend": "lasheel",
+   "celestial": "shellbrute",
+   "saurian": "gulper",
+   "void": "lasheel"
   },
   "fae": {
    "orc": "pixie_thief",
@@ -464,7 +536,10 @@
    "chimera": "pixie_thief",
    "deep": "redcap",
    "ooze": "pixie_thief",
-   "fiend": "redcap"
+   "fiend": "redcap",
+   "celestial": "changeling",
+   "saurian": "pixie_thief",
+   "void": "redcap"
   },
   "ooze": {
    "orc": "bog_slime",
@@ -482,7 +557,10 @@
    "chimera": "bog_slime",
    "deep": "acid_jelly",
    "fae": "gel_cube",
-   "fiend": "acid_jelly"
+   "fiend": "acid_jelly",
+   "celestial": "gel_cube",
+   "saurian": "bog_slime",
+   "void": "acid_jelly"
   },
   "fiend": {
    "orc": "hellhound",
@@ -500,7 +578,10 @@
    "chimera": "hellhound",
    "deep": "cinderfiend",
    "fae": "chainwarden",
-   "ooze": "hellhound"
+   "ooze": "hellhound",
+   "celestial": "chainwarden",
+   "saurian": "hellhound",
+   "void": "cinderfiend"
   },
   "wyld": {
    "orc": "bristlehog",
@@ -518,7 +599,10 @@
    "deep": "honeymaw",
    "fae": "bramblestag",
    "ooze": "hootclaw",
-   "fiend": "rootboar"
+   "fiend": "rootboar",
+   "celestial": "ironpelt",
+   "saurian": "bristlehog",
+   "void": "honeymaw"
   },
   "myconid": {
    "orc": "burrowbug",
@@ -536,7 +620,73 @@
    "deep": "puffcap",
    "fae": "capknight",
    "ooze": "rotmaw",
-   "fiend": "burrowbug"
+   "fiend": "burrowbug",
+   "celestial": "puffcap",
+   "saurian": "capknight",
+   "void": "rotmaw"
+  },
+  "celestial": {
+   "orc": "haloworm",
+   "accursed": "sunhound",
+   "gnoll": "seraphel",
+   "wyrm": "haloworm",
+   "naga": "sunhound",
+   "golem": "seraphel",
+   "arcane": "haloworm",
+   "troll": "sunhound",
+   "warg": "seraphel",
+   "wyld": "haloworm",
+   "roc": "sunhound",
+   "myconid": "seraphel",
+   "chimera": "haloworm",
+   "deep": "sunhound",
+   "fae": "seraphel",
+   "ooze": "haloworm",
+   "fiend": "sunhound",
+   "saurian": "haloworm",
+   "void": "sunhound"
+  },
+  "saurian": {
+   "orc": "scalescout",
+   "accursed": "spinetail",
+   "gnoll": "basilisk",
+   "wyrm": "scalescout",
+   "naga": "spinetail",
+   "golem": "basilisk",
+   "arcane": "scalescout",
+   "troll": "spinetail",
+   "warg": "basilisk",
+   "wyld": "scalescout",
+   "roc": "spinetail",
+   "myconid": "basilisk",
+   "chimera": "scalescout",
+   "deep": "spinetail",
+   "fae": "basilisk",
+   "ooze": "scalescout",
+   "fiend": "spinetail",
+   "celestial": "basilisk",
+   "void": "spinetail"
+  },
+  "void": {
+   "orc": "gazer",
+   "accursed": "mindleech",
+   "gnoll": "tendrilmaw",
+   "wyrm": "gazer",
+   "naga": "mindleech",
+   "golem": "tendrilmaw",
+   "arcane": "gazer",
+   "troll": "mindleech",
+   "warg": "tendrilmaw",
+   "wyld": "gazer",
+   "roc": "mindleech",
+   "myconid": "tendrilmaw",
+   "chimera": "gazer",
+   "deep": "mindleech",
+   "fae": "tendrilmaw",
+   "ooze": "gazer",
+   "fiend": "mindleech",
+   "celestial": "tendrilmaw",
+   "saurian": "gazer"
   }
  }
 }

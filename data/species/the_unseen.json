@@ -1,0 +1,42 @@
+{
+ "id": "the_unseen",
+ "name": "The Unseen",
+ "family": "void",
+ "sprite": "res://assets/art/monsters/the_unseen.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 26,
+  "def": 26,
+  "agl": 26,
+  "int": 46
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "rust_breath",
+  "void_wave",
+  "gravity_well",
+  "mana_leak",
+  "muddle",
+  "life_tap"
+ ],
+ "size": "large",
+ "resist": {
+  "confuse": 3,
+  "sleep": 3,
+  "seal": 1,
+  "wind": 2,
+  "death": 3
+ }
+}

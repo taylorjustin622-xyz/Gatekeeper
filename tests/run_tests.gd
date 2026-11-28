@@ -109,7 +109,7 @@ func test_data(db) -> void:
 			px_ok = false
 			print("  sprite size mismatch: ", sid)
 	check(px_ok, "every sprite saved at its body size (48/64/96)")
-	check(per_fam.size() == 17 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 17 families %s" % [per_fam])
+	check(per_fam.size() == 20 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 20 families %s" % [per_fam])
 	check(db.skills.size() >= 16, "16+ skills loaded")
 	for id in db.species:
 		for sid in db.species[id]["skills"]:

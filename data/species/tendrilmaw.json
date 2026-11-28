@@ -1,0 +1,38 @@
+{
+ "id": "tendrilmaw",
+ "name": "Tendrilmaw",
+ "family": "void",
+ "sprite": "res://assets/art/monsters/tendrilmaw.png",
+ "base": {
+  "hp": 36,
+  "mp": 12,
+  "atk": 27,
+  "def": 15,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "life_tap",
+  "pressure_point",
+  "void_wave",
+  "gravity_well"
+ ],
+ "size": "large",
+ "resist": {
+  "confuse": 3,
+  "sleep": 2,
+  "seal": 1
+ }
+}

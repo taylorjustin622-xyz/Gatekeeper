@@ -1,0 +1,37 @@
+{
+ "id": "mindleech",
+ "name": "Mindleech",
+ "family": "void",
+ "sprite": "res://assets/art/monsters/mindleech.png",
+ "base": {
+  "hp": 19,
+  "mp": 11,
+  "atk": 14,
+  "def": 14,
+  "agl": 14,
+  "int": 25
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_500"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "muddle",
+  "life_tap",
+  "void_wave"
+ ],
+ "size": "small",
+ "resist": {
+  "confuse": 3,
+  "sleep": 2,
+  "seal": 1
+ }
+}
