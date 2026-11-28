@@ -380,6 +380,10 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 		if n > 0:
 			_msg("The pack closes in! (+%d)" % n)
 			dmg = dmg * (100 + n * int(pa.get("value", 25))) / 100
+	var vs := E.get_effect(sk, "vs_sleep")
+	if not vs.is_empty() and t.sleep_turns > 0:
+		_msg("It feeds on %s's dreams!" % t.name)
+		dmg = dmg * (100 + int(vs.get("value", 100))) / 100
 	if E.has_effect(sk, "punish_buffs") and _is_buffed(t):
 		_msg("It shatters %s's defenses!" % t.name)
 		dmg *= 2
@@ -656,6 +660,9 @@ func _hit_riders(b, t, sk: Dictionary, dealt: int) -> void:
 func _apply_self_effect(b, sk: Dictionary, e: Dictionary) -> bool:
 	var v := _num(e, 1)
 	match e.get("id", ""):
+		"slip_away":
+			b.fx["evasion"] = maxi(int(b.fx.get("evasion", 0)), maxi(1, v))
+			_msg("%s slips half out of the world!" % b.name)
 		"hp_cost":
 			var cost := maxi(1, b.max_hp * maxi(1, v) / 100)
 			_msg("%s pays in blood!" % b.name)
@@ -975,6 +982,14 @@ func _end_of_turn() -> void:
 					continue
 			else:
 				_msg("%s's doom draws near... (%d)" % [b.name, b.fx["doom"]])
+		if b.sleep_turns > 0:
+			for f in living(1 - b.side):
+				for tr in _tr(f, "nightmare"):
+					var nd := maxi(1, b.max_hp * int(tr.get("value", 5)) / 100)
+					_msg("%s writhes in a nightmare! (%s)" % [b.name, tr["name"]])
+					_damage(b, mini(nd, b.hp), null, "")
+			if not b.alive():
+				continue
 		for tr in _tr(b, "regen"):
 			var h: int = b.heal(maxi(1, b.max_hp * int(tr.get("value", 5)) / 100))
 			if h > 0:

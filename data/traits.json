@@ -21,7 +21,8 @@
   "on_kill": "Each foe it defeats raises a stat (list = buff effects)",
   "slayer": "Deals % more damage to one family (type = family)",
   "feast": "Whenever a foe falls, heals its whole party (value = % of max HP)",
-  "empower": "Always deals more damage of one type (value = %, type = physical/magic/breath/any)"
+  "empower": "Always deals more damage of one type (value = %, type = physical/magic/breath/any)",
+  "nightmare": "Every sleeping foe loses % of its max HP at the end of each turn while this monster is standing"
  },
  "traits": [
   {
@@ -1353,6 +1354,20 @@
     "sleep"
    ],
    "desc": "Too dim to be confused, too stubborn to fall asleep."
+  },
+  {
+   "id": "phase",
+   "name": "Phase",
+   "kind": "evasive",
+   "value": 15,
+   "desc": "Only half here: 15% of physical hits pass straight through it."
+  },
+  {
+   "id": "night_terror",
+   "name": "Night Terror",
+   "kind": "nightmare",
+   "value": 6,
+   "desc": "Sleeping foes suffer its nightmares: they lose 6% of their HP each turn they sleep."
   }
  ],
  "family": {

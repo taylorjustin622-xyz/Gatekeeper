@@ -1,0 +1,44 @@
+{
+ "id": "dreameater",
+ "name": "Dreameater",
+ "family": "void",
+ "sprite": "res://assets/art/monsters/dreameater.png",
+ "base": {
+  "hp": 25,
+  "mp": 23,
+  "atk": 16,
+  "def": 16,
+  "agl": 16,
+  "int": 31
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_600",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_600"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "lullaby_deep",
+  "devour_dream",
+  "drowse"
+ ],
+ "size": "large",
+ "resist": {
+  "confuse": 3,
+  "sleep": 2,
+  "seal": 1
+ },
+ "tier": 4,
+ "desc": "It drifts down from the dark between the stars, drawn to sleeping minds the way moths are drawn to flame. Those it feeds on wake with no memory of their dreams, and some never dream again.",
+ "signature": [
+  "lullaby_deep",
+  "devour_dream"
+ ],
+ "trait": "night_terror"
+}

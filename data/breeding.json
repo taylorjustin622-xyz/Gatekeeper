@@ -319,6 +319,18 @@
    "b": "troll",
    "child": "rockchucker",
    "either": true
+  },
+  {
+   "a": "gazer",
+   "b": "warg",
+   "child": "riftstalker",
+   "either": true
+  },
+  {
+   "a": "mindleech",
+   "b": "accursed",
+   "child": "dreameater",
+   "either": true
   }
  ],
  "family_table": {

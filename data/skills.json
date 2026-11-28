@@ -7161,6 +7161,95 @@
    ],
    "anim": "gravity_well_fx",
    "signature": "rockchucker"
+  },
+  {
+   "id": "rift_step",
+   "name": "Rift Step",
+   "desc": "Steps through a tear in space and strikes before anyone can move, ignoring half the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "riftstalker"
+  },
+  {
+   "id": "fold",
+   "name": "Fold",
+   "desc": "A heavy rake of the claws, then it folds half out of the world: half the hits aimed at it miss until the end of next turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "slip_away",
+     "value": 2
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "riftstalker"
+  },
+  {
+   "id": "lullaby_deep",
+   "name": "Lullaby of the Deep",
+   "desc": "Its wings beat a song from between the stars: may put every foe to sleep.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 70
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "dreameater"
+  },
+  {
+   "id": "devour_dream",
+   "name": "Devour Dream",
+   "desc": "Drinks a foe's dreams: damages it and steals MP. Double damage against a sleeping foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    16,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ],
+   "effects": [
+    {
+     "id": "vs_sleep",
+     "value": 100
+    },
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "dreameater"
   }
  ]
 }

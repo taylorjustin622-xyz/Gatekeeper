@@ -245,6 +245,8 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 2 | Gazer | common | floating orb of many eyes on stalks | INT, AGL | Stare (confuse), Eye Beam |
 | 3 | Mindleech | common | slug-like parasite with a pulsing brain sac | INT | Mind Sip (drain MP), Whisper (confuse) |
 | 4 | Tendrilmaw | mid | mass of tentacles around a toothed vertical mouth | HP, ATK | Grasp (hold), Devour (drain) |
+| 4 | Riftstalker | mid | tall eyeless hunter with long jointed claws, a glowing rift in its chest, body flickering at the edges | AGL, ATK | Rift Step (strikes first, pierces), Fold (hit, then dodges) |
+| 4 | Dreameater | mid | huge moth with wings of starless void, pale fur, curled proboscis, four violet eyes | INT, MP | Lullaby of the Deep (sleep all), Devour Dream (x2 vs sleeping, drains MP) |
 | 5 | Starspawn | mid-high | figure cut from the night sky with a cosmic face | INT, MP | Gravity Well, Star Fall (all), Madness (confuse all) |
 | 6 | The Unseen | elite / boss | a hole in the sky with teeth and orbiting eyes | INT, HP | Event Horizon (all), Unmake (DEF down), Void Gaze (foes freeze) |
 

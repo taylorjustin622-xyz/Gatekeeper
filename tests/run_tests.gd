@@ -172,6 +172,32 @@ func test_traits(db) -> void:
 	var before: int = a.hp
 	eng._end_of_turn()
 	check(a.hp > before, "regen heals at end of turn")
+	# Devour Dream: double damage on a sleeping foe
+	eng = duel(db, 61, "dreameater", "grubling")
+	a = eng.party[0]
+	t = eng.enemies[0]
+	var dd: Dictionary = db.skills["devour_dream"]
+	check(eng._apply_move_modifiers(a, t, dd, 100) == 100, "devour dream: normal damage on a waking foe")
+	t.sleep_turns = 1
+	check(eng._apply_move_modifiers(a, t, dd, 100) == 200, "devour dream: double damage on a sleeping foe")
+	# Night Terror: sleeping foes lose HP each turn; waking ones don't
+	t.hp = t.max_hp
+	t.sleep_turns = 0
+	eng._end_of_turn()
+	check(t.hp == t.max_hp or t.poison > 0, "night terror ignores waking foes")
+	t.hp = t.max_hp
+	t.sleep_turns = 1
+	eng._end_of_turn()
+	check(t.hp < t.max_hp and msgs(eng.events).contains("nightmare"), "night terror hurts sleeping foes")
+	# Fold: hit, then the user dodges
+	eng = duel(db, 62, "riftstalker", "pallgut")
+	a = eng.party[0]
+	eng.use_move(a, db.skills["fold"], [eng.enemies[0]], true)
+	check(a.fx.has("evasion") and int(a.fx["evasion"]) >= 2, "fold: user slips away")
+	eng._end_of_turn()
+	check(a.fx.has("evasion"), "fold: still slipping next turn")
+	eng._end_of_turn()
+	check(not a.fx.has("evasion"), "fold: wears off")
 	# Ember Soul absorbs fire
 	eng = duel(db, 35, "ashseer", "ashseer")
 	a = eng.party[0]
