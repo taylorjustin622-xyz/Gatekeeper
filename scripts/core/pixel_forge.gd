@@ -534,11 +534,27 @@ static func remove_gaps(img: Image, m: PackedByteArray, tol: int) -> PackedByteA
 					if m[j] == 1 and seen[j] == 0 and _dist(img.get_pixel(n.x, n.y), key) <= t:
 						seen[j] = 1
 						stack.append(n)
-			# tiny specks are highlights (eye glints); bigger patches are background
-			if comp.size() >= 4:
+			# tiny specks are highlights (eye glints). A real gap is ringed by outline or body colour;
+			# a pale patch that fades into other pale shades is part of the monster (white fur, armour).
+			if comp.size() >= 4 and _ringed_by_colour(img, comp, seen, w, h):
 				for q in comp:
 					out[q.y * w + q.x] = 0
 	return out
+
+static func _ringed_by_colour(img: Image, comp: Array, inside: PackedByteArray, w: int, h: int) -> bool:
+	var dark := 0
+	var total := 0
+	var done := {}
+	for q in comp:
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = q + d
+			if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h or inside[n.y * w + n.x] == 1 or done.has(n):
+				continue
+			done[n] = true
+			total += 1
+			if img.get_pixel(n.x, n.y).get_luminance() < 0.45:
+				dark += 1
+	return total > 0 and dark * 2 >= total
 
 ## Soft edge pixels outside the outline (the art tool's blend between a dark outline and the
 ## white background): pale pixels touching the background with a dark outline pixel beside them.
