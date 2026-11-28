@@ -36,5 +36,7 @@
   "sleep": 3,
   "earth": 1,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Glowing fungus shaman in a cloak of gills."
 }

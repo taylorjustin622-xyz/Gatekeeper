@@ -37,5 +37,7 @@
  "signature": [
   "war_beat",
   "rattle"
- ]
+ ],
+ "tier": 3,
+ "desc": "Hulking orc with a belly war drum."
 }

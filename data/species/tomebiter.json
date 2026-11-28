@@ -33,5 +33,7 @@
   "seal": 1,
   "sleep": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 3,
+ "desc": "Grimoire with fangs."
 }

@@ -38,5 +38,7 @@
   "bolt": 2,
   "death": 3
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 6,
+ "desc": "Empty robe full of stars."
 }

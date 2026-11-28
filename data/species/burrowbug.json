@@ -43,5 +43,7 @@
   "agl": "linear_300",
   "int": "linear_100"
  },
- "size": "small"
+ "size": "small",
+ "tier": 2,
+ "desc": "Grub-beetle that tunnels through rot and mulch."
 }

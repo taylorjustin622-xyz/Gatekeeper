@@ -32,5 +32,7 @@
   "earth": 2,
   "poison": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 3,
+ "desc": "Stag with antlers of thorny branches."
 }

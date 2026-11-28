@@ -32,5 +32,7 @@
   "weaken": 1,
   "earth": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 2,
+ "desc": "Dark bear matted with dripping honey, bees about."
 }

@@ -37,5 +37,7 @@
  "signature": [
   "pack_hunt",
   "hamstring"
- ]
+ ],
+ "tier": 3,
+ "desc": "Lean hunter with a bone spear."
 }

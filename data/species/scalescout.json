@@ -33,5 +33,7 @@
   "poison": 2,
   "earth": 1,
   "fire": 1
- }
+ },
+ "tier": 2,
+ "desc": "Lizard-folk hunter with a blowgun and bone spear."
 }

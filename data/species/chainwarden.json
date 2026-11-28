@@ -34,5 +34,7 @@
   "fire": 3,
   "curse": 1,
   "death": 1
- }
+ },
+ "tier": 4,
+ "desc": "Armoured jailer demon wrapped in chains."
 }

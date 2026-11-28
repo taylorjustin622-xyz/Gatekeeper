@@ -32,5 +32,7 @@
   "ice": 1,
   "paralyze": 1
  },
- "size": "large"
+ "size": "large",
+ "tier": 3,
+ "desc": "Huge scarred wolf."
 }

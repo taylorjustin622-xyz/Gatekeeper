@@ -33,5 +33,7 @@
   "earth": 2,
   "poison": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 4,
+ "desc": "Boar with roots for tusks."
 }

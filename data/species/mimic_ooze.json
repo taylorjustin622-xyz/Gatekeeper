@@ -36,5 +36,7 @@
   "poison": 3,
   "paralyze": 1,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Silvery ooze that shapes itself into its foes."
 }

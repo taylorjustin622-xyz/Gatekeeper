@@ -36,5 +36,7 @@
   "bolt": 2,
   "poison": 1,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Drowned sea-witch with kelp hair and a fish tail."
 }

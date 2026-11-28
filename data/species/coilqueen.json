@@ -37,5 +37,7 @@
   "sleep": 1,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "tier": 6,
+ "desc": "Vast six-armed jewelled naga queen."
 }

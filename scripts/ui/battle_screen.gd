@@ -91,6 +91,7 @@ func new_battle() -> void:
 	var seen := {}
 	for f in foes:
 		seen[f.species_id] = int(seen.get(f.species_id, 0)) + 1
+		Game.seen_species[f.species_id] = true
 	var used := {}
 	for f in foes:
 		if seen[f.species_id] > 1:

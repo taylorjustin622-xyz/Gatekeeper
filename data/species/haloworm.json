@@ -33,5 +33,7 @@
   "light": 3,
   "curse": 2,
   "death": 1
- }
+ },
+ "tier": 2,
+ "desc": "Pale winged serpent-worm with a ring of light above it."
 }

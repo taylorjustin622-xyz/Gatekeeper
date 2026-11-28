@@ -28,6 +28,7 @@ func _ready() -> void:
 		Game.walk = {"map": "rootvale"}
 		Game.goto("res://scenes/walk.tscn"), 56))
 	v.add_child(UI.button("PLAY TEST BATTLE", func(): Game.pending_foes = []; Game.goto("res://scenes/battle_test.tscn"), 56))
+	v.add_child(UI.button("BESTIARY", func(): Game.goto("res://scenes/bestiary.tscn"), 56))
 	v.add_child(UI.button("STUDIO", func(): Game.goto("res://scenes/studio.tscn"), 56))
 	var note := UI.label("M1 build", 13, UI.ACCENT)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -36,5 +36,7 @@
   "blast": 2,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "tier": 6,
+ "desc": "Ancient gold-hoard dragon."
 }

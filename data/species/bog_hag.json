@@ -36,5 +36,7 @@
   "sleep": 3,
   "light": 1,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Crooked swamp witch with a bubbling cauldron."
 }

@@ -36,5 +36,7 @@
   "earth": 2,
   "fire": 2,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Elder lizard-folk priest with a skull totem and swamp fire."
 }

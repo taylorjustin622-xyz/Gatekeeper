@@ -33,5 +33,7 @@
   "blast": 2,
   "poison": 2,
   "paralyze": 1
- }
+ },
+ "tier": 2,
+ "desc": "Murky swamp slime with bones floating inside."
 }

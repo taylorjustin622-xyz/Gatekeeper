@@ -43,5 +43,7 @@
   "agl": "linear_200",
   "int": "linear_200"
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Knobbly bulb sprout with a poison bud (moved from Wyld)."
 }

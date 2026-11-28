@@ -36,5 +36,7 @@
   "sleep": 1,
   "death": 2
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 5,
+ "desc": "Living mirror in a silver frame."
 }

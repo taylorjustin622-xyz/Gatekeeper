@@ -35,5 +35,7 @@
   "fire": 3,
   "curse": 2,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Smiling demon broker with a burning contract."
 }

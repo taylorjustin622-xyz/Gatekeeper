@@ -32,5 +32,7 @@
   "sleep": 2,
   "earth": 2
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Fist-sized rock with stubby legs."
 }

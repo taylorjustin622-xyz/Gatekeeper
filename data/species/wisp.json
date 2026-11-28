@@ -33,5 +33,7 @@
   "sleep": 2,
   "light": 1,
   "fire": 2
- }
+ },
+ "tier": 1,
+ "desc": "Will-o'-the-wisp flame with a sly face."
 }

@@ -33,5 +33,7 @@
   "blast": 2,
   "poison": 2,
   "paralyze": 1
- }
+ },
+ "tier": 3,
+ "desc": "Translucent green jelly that eats through metal."
 }

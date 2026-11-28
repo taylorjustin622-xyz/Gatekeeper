@@ -33,5 +33,7 @@
   "ice": 2,
   "paralyze": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 4,
+ "desc": "White wolf with frost breath."
 }

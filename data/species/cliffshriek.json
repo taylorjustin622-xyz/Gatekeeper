@@ -33,5 +33,7 @@
   "wind": 3,
   "surround": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 4,
+ "desc": "Vulture-roc from the crags."
 }

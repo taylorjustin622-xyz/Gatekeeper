@@ -31,5 +31,7 @@
   "ice": 1,
   "paralyze": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Shaggy wolf pup."
 }

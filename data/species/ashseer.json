@@ -41,5 +41,7 @@
   "hex_of_ash",
   "ember_ward",
   "ashfall"
- ]
+ ],
+ "tier": 5,
+ "desc": "Shaman with an ember skull staff."
 }

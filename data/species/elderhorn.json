@@ -36,5 +36,7 @@
   "poison": 2,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "tier": 6,
+ "desc": "Giant elk whose antlers hold a living grove."
 }

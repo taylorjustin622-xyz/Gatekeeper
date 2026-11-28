@@ -33,5 +33,7 @@
   "poison": 3,
   "sleep": 2,
   "earth": 1
- }
+ },
+ "tier": 2,
+ "desc": "Squat puffball mushroom that bursts into spore clouds."
 }

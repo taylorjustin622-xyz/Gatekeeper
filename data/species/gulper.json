@@ -33,5 +33,7 @@
   "ice": 2,
   "bolt": 1,
   "poison": 1
- }
+ },
+ "tier": 2,
+ "desc": "Anglerfish with a glowing lure and a huge mouth."
 }

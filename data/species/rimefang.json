@@ -36,5 +36,7 @@
   "ice": 2,
   "death": 2
  },
- "size": "large"
+ "size": "large",
+ "tier": 5,
+ "desc": "Ice troll from the peaks."
 }

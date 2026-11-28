@@ -37,5 +37,7 @@
   "light": 2,
   "death": 2
  },
- "size": "large"
+ "size": "large",
+ "tier": 5,
+ "desc": "Long serpentine lightning dragon."
 }

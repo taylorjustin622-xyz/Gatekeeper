@@ -32,5 +32,7 @@
   "fire": 1,
   "wind": 1,
   "paralyze": 1
- }
+ },
+ "tier": 1,
+ "desc": "Lion cub with a goat horn and a snake tail."
 }

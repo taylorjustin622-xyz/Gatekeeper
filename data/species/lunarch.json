@@ -37,5 +37,7 @@
   "light": 2,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "tier": 6,
+ "desc": "Silver alpha that grows stronger by moonlight."
 }

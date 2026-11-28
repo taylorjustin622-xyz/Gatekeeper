@@ -36,5 +36,7 @@
   "fire": 2,
   "death": 2
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 5,
+ "desc": "Firebird trailing sparks."
 }

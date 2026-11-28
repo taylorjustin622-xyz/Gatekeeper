@@ -34,5 +34,7 @@
   "ice": 1,
   "sleep": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 4,
+ "desc": "Naga priestess with a coral staff."
 }

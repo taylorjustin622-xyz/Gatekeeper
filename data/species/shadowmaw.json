@@ -35,5 +35,7 @@
   "paralyze": 2,
   "death": 2
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 5,
+ "desc": "Black wolf that melts into shadow."
 }

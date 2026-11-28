@@ -40,5 +40,7 @@
   "pack_howl",
   "rending_pounce",
   "feast"
- ]
+ ],
+ "tier": 6,
+ "desc": "Towering scarred matriarch, mane of bones."
 }

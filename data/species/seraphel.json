@@ -34,5 +34,7 @@
   "light": 3,
   "curse": 2,
   "death": 1
- }
+ },
+ "tier": 4,
+ "desc": "Six-winged armoured guardian with a burning sword."
 }

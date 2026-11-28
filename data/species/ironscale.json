@@ -33,5 +33,7 @@
   "fire": 2,
   "blast": 1
  },
- "size": "large"
+ "size": "large",
+ "tier": 4,
+ "desc": "Armour-plated drake."
 }

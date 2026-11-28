@@ -37,5 +37,7 @@
   "bolt": 2,
   "poison": 1,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "Colossal squid rising from the depths."
 }

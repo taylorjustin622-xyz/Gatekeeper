@@ -35,5 +35,7 @@
   "earth": 3,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "tier": 6,
+ "desc": "Crowned mountain bear king, arrows in its hide."
 }

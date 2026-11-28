@@ -210,6 +210,14 @@ func _build_edit(page: VBoxContainer) -> void:
 	f["max_level"] = ml
 	form.add_child(UI.row("Max level", ml[0]))
 	_opt(form, "size", "Body size", ["small (64px)", "medium (96px)", "large (128px)"])
+	_opt(form, "tier", "Rank", ["1 Rookie", "2 Common", "3 Uncommon", "4 Rare", "5 Elite", "6 Legendary"])
+	form.add_child(UI.label("BESTIARY TEXT", 15))
+	var bt := TextEdit.new()
+	bt.custom_minimum_size = Vector2(0, 70)
+	bt.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	bt.text_changed.connect(func(): _changed())
+	f["desc"] = bt
+	form.add_child(bt)
 
 	form.add_child(UI.label("TRAITS  (always on in battle)", 15))
 	fam_trait_lbl = UI.label("", 13, UI.ACCENT)
@@ -343,6 +351,8 @@ func _select(i: int) -> void:
 	f["max_level"][2].call(int(sp.get("max_level", 40)))
 	f["size"].select(maxi(0, ["small", "medium", "large"].find(String(sp.get("size", "medium")))))
 	f["trait"].select(trait_ids.find(String(sp.get("trait", ""))) + 1)
+	f["tier"].select(clampi(int(sp.get("tier", 1)), 1, 6) - 1)
+	f["desc"].text = String(sp.get("desc", ""))
 	_show_traits()
 	for st in STATS:
 		f["base_" + st][2].call(int(sp.get("base", {}).get(st, 10)))
@@ -370,6 +380,8 @@ func _changed() -> void:
 	sp["wild_level"] = f["wild_level"].selected
 	sp["max_level"] = f["max_level"][1].call()
 	sp["size"] = ["small", "medium", "large"][maxi(0, f["size"].selected)]
+	sp["tier"] = f["tier"].selected + 1
+	sp["desc"] = f["desc"].text.strip_edges()
 	if f["trait"].selected > 0:
 		sp["trait"] = trait_ids[f["trait"].selected - 1]
 	else:

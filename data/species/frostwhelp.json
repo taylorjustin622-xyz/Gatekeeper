@@ -33,5 +33,7 @@
   "blast": 1,
   "ice": 2
  },
- "size": "small"
+ "size": "small",
+ "tier": 2,
+ "desc": "Pale icy hatchling."
 }

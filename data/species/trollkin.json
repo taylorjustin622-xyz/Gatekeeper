@@ -31,5 +31,7 @@
   "poison": 1,
   "weaken": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Lumpy troll toddler dragging a club."
 }

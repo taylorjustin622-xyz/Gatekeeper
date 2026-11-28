@@ -33,5 +33,7 @@
   "fire": 1,
   "wind": 1,
   "paralyze": 1
- }
+ },
+ "tier": 3,
+ "desc": "Eagle-headed winged lion."
 }

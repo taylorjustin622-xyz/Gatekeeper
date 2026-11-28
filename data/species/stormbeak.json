@@ -33,5 +33,7 @@
   "surround": 1,
   "bolt": 2
  },
- "size": "small"
+ "size": "small",
+ "tier": 3,
+ "desc": "Crow with crackling feathers."
 }

@@ -33,5 +33,7 @@
   "paralyze": 1,
   "fire": 2
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 2,
+ "desc": "Grey scout wolf."
 }

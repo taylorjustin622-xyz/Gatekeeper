@@ -38,5 +38,7 @@
   "earth": 1,
   "bolt": 2,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "Towering ancient fungus queen trailing mycelium."
 }

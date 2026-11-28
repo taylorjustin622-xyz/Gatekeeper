@@ -33,5 +33,7 @@
   "weaken": 1,
   "earth": 1
  },
- "size": "large"
+ "size": "large",
+ "tier": 4,
+ "desc": "Grizzly in bark-and-scrap armour."
 }

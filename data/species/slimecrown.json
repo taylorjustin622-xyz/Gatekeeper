@@ -37,5 +37,7 @@
   "paralyze": 1,
   "light": 2,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "Vast slime king with a crown sunk in its body."
 }

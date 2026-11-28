@@ -39,5 +39,7 @@
  "signature": [
   "grave_hammer",
   "bone_wall"
- ]
+ ],
+ "tier": 4,
+ "desc": "Skeleton warrior in heavy black plate with a great hammer."
 }

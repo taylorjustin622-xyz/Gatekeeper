@@ -33,5 +33,7 @@
   "confuse": 3,
   "sleep": 2,
   "seal": 1
- }
+ },
+ "tier": 3,
+ "desc": "Slug-like parasite with a pulsing brain sac."
 }

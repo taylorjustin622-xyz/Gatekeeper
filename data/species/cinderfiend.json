@@ -33,5 +33,7 @@
   "fire": 3,
   "curse": 1,
   "death": 1
- }
+ },
+ "tier": 3,
+ "desc": "Hulking demon of cracked coal and fire."
 }

@@ -32,5 +32,7 @@
   "fire": 2,
   "blast": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 3,
+ "desc": "Small wyvern with a venom tail."
 }

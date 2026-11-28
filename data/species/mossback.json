@@ -32,5 +32,7 @@
   "poison": 1,
   "weaken": 1
  },
- "size": "large"
+ "size": "large",
+ "tier": 3,
+ "desc": "Forest troll with plants on its back."
 }

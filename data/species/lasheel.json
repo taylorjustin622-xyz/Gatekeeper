@@ -34,5 +34,7 @@
   "bolt": 2,
   "poison": 1,
   "fire": 2
- }
+ },
+ "tier": 3,
+ "desc": "Long electric eel crackling with sparks."
 }

@@ -33,5 +33,7 @@
   "ice": 1,
   "sleep": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 3,
+ "desc": "Naga duelist with twin curved blades."
 }

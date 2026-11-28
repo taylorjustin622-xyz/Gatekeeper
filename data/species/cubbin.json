@@ -31,5 +31,7 @@
   "weaken": 1,
   "earth": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Scrappy bear cub."
 }

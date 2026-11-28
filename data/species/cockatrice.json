@@ -34,5 +34,7 @@
   "wind": 1,
   "paralyze": 1,
   "earth": 2
- }
+ },
+ "tier": 2,
+ "desc": "Rooster-serpent with a petrifying gaze."
 }

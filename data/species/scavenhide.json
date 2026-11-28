@@ -37,5 +37,7 @@
  "signature": [
   "gnaw",
   "rummage"
- ]
+ ],
+ "tier": 2,
+ "desc": "Hunched carrion-picker with a sack of bones."
 }

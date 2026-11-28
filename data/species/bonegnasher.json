@@ -37,5 +37,7 @@
  "signature": [
   "frenzy",
   "blood_rage"
- ]
+ ],
+ "tier": 4,
+ "desc": "Bone-trophy berserker."
 }

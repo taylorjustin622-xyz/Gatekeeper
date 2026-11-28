@@ -33,5 +33,7 @@
   "seal": 1,
   "sleep": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 2,
+ "desc": "Living ink splash escaped from a spellbook."
 }

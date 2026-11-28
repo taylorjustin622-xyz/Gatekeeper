@@ -35,5 +35,7 @@
   "poison": 2,
   "death": 2
  },
- "size": "small"
+ "size": "small",
+ "tier": 5,
+ "desc": "Sly fox whose tail ends in a cluster of flowers."
 }

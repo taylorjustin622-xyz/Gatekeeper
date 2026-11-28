@@ -32,5 +32,7 @@
   "ice": 2,
   "bolt": 1,
   "poison": 1
- }
+ },
+ "tier": 1,
+ "desc": "Small crab living in a skull for a shell."
 }

@@ -39,5 +39,7 @@
  "signature": [
   "rust_strike",
   "stand_watch"
- ]
+ ],
+ "tier": 2,
+ "desc": "Empty rusted armour still walking its patrol."
 }

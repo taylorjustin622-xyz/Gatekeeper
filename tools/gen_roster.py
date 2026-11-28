@@ -552,6 +552,13 @@ def main():
             if sid in have:
                 if redo_art and sid not in REAL_ART and sid not in LEGACY:
                     _redo_art(fam, mon, sid)
+                # bestiary fields: filled once from the roster, then edited in the Monster Creator
+                sp_p = os.path.join(ROOT, "data", "species", sid + ".json")
+                old = json.load(open(sp_p))
+                if "tier" not in old or "desc" not in old:
+                    old.setdefault("tier", mon["tier"])
+                    old.setdefault("desc", bestiary_text(mon))
+                    json.dump(old, open(sp_p, "w"), indent=1)
                 continue
             tier = mon["tier"]
             w = weights(mon["leans"])
@@ -565,6 +572,7 @@ def main():
                 "skills": skills_for(fam, mon, known),
                 "size": SIZE_CLASS.get(sid, "medium"),
                 "resist": resist(fam, mon),
+                "tier": tier, "desc": bestiary_text(mon),
             }
             json.dump(sp, open(os.path.join(ROOT, "data", "species", sid + ".json"), "w"), indent=1)
             png = os.path.join(ART, sid + ".png")
@@ -586,6 +594,11 @@ def main():
 
     build_breeding(fams, roster)
     print("new species:", made, "total:", len(index["species"]))
+
+def bestiary_text(mon):
+    """Bestiary line from the roster's Look column: 'empty rusted armour...' -> 'Empty rusted armour...'."""
+    t = mon["look"].strip().rstrip(".")
+    return (t[:1].upper() + t[1:] + ".") if t else ""
 
 def _redo_art(fam, mon, sid):
     png = os.path.join(ART, sid + ".png")

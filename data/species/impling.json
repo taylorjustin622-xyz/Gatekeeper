@@ -32,5 +32,7 @@
   "fire": 3,
   "curse": 1,
   "death": 1
- }
+ },
+ "tier": 1,
+ "desc": "Small horned imp with a barbed tail."
 }

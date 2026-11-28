@@ -35,5 +35,7 @@
   "light": 3,
   "curse": 3,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Great white owl with a glowing third eye."
 }

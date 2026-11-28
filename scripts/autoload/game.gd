@@ -8,6 +8,7 @@ var party: Array = []
 var farm: Array = []
 var inventory := {"herb": 5, "jerky": 3, "antidote": 2}
 var owned_species: Dictionary = {}
+var seen_species: Dictionary = {}   # met in battle (for the Bestiary)
 var gold := 0
 ## Walk-test / overworld state: {map, pos, face, from_studio, opened: {}, beaten: {}}
 var walk: Dictionary = {}

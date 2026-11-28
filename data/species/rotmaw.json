@@ -34,5 +34,7 @@
   "poison": 3,
   "sleep": 2,
   "earth": 2
- }
+ },
+ "tier": 4,
+ "desc": "Hulking rotten fungus mound with a gaping mouth."
 }

@@ -36,5 +36,7 @@
   "sleep": 3,
   "light": 1,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "Thorn-crowned queen of the wild court."
 }

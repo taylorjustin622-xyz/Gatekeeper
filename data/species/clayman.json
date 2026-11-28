@@ -33,5 +33,7 @@
   "sleep": 2,
   "earth": 2
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 2,
+ "desc": "Lumpy clay golem, rune on the brow."
 }

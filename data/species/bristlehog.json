@@ -43,5 +43,7 @@
   "agl": "linear_200",
   "int": "linear_100"
  },
- "size": "small"
+ "size": "small",
+ "tier": 2,
+ "desc": "Bristly thorn-hog."
 }

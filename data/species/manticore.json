@@ -34,5 +34,7 @@
   "fire": 1,
   "wind": 1,
   "paralyze": 1
- }
+ },
+ "tier": 4,
+ "desc": "Maned lion with a tail of iron spikes."
 }

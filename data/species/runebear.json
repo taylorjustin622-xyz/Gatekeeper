@@ -35,5 +35,7 @@
   "earth": 3,
   "death": 2
  },
- "size": "large"
+ "size": "large",
+ "tier": 5,
+ "desc": "Old shaman bear with glowing markings."
 }

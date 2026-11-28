@@ -38,5 +38,7 @@
  "signature": [
   "bone_hex",
   "spirit_rattle"
- ]
+ ],
+ "tier": 5,
+ "desc": "Gnoll witch shaking a fetish rattle."
 }

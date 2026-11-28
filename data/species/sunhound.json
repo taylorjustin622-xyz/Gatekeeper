@@ -33,5 +33,7 @@
   "light": 3,
   "curse": 2,
   "death": 1
- }
+ },
+ "tier": 3,
+ "desc": "Golden-maned hound wreathed in sunlight."
 }

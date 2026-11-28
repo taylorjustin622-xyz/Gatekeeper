@@ -34,5 +34,7 @@
   "ice": 2,
   "bolt": 1,
   "poison": 1
- }
+ },
+ "tier": 4,
+ "desc": "Giant barnacled armoured crab."
 }

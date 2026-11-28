@@ -34,5 +34,7 @@
   "blast": 2,
   "poison": 2,
   "paralyze": 1
- }
+ },
+ "tier": 4,
+ "desc": "Wobbling clear cube full of swallowed junk."
 }

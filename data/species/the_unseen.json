@@ -38,5 +38,7 @@
   "seal": 1,
   "wind": 2,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "A hole in the sky with teeth and orbiting eyes."
 }

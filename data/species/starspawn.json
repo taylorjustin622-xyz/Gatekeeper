@@ -37,5 +37,7 @@
   "seal": 1,
   "wind": 2,
   "death": 2
- }
+ },
+ "tier": 5,
+ "desc": "Figure cut from the night sky with a cosmic face."
 }

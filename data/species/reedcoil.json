@@ -33,5 +33,7 @@
   "ice": 1,
   "sleep": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 2,
+ "desc": "Marsh serpent hiding in reeds."
 }

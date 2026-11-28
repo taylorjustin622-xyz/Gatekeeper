@@ -32,5 +32,7 @@
   "ice": 1,
   "sleep": 1
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Snake hatchling with a little hood."
 }

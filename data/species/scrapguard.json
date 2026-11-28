@@ -37,5 +37,7 @@
  "signature": [
   "shield_wall",
   "junk_bash"
- ]
+ ],
+ "tier": 2,
+ "desc": "Scavenger with a junk shield."
 }

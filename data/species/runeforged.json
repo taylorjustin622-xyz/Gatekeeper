@@ -34,5 +34,7 @@
   "sleep": 3,
   "earth": 2
  },
- "size": "large"
+ "size": "large",
+ "tier": 4,
+ "desc": "Iron golem with glowing runes."
 }

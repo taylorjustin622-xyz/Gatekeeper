@@ -33,5 +33,7 @@
   "curse": 2,
   "death": 1,
   "fire": 2
- }
+ },
+ "tier": 1,
+ "desc": "A little flame spirit inside a floating brass lantern."
 }

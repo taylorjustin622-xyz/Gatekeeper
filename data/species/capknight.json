@@ -33,5 +33,7 @@
   "poison": 3,
   "sleep": 2,
   "earth": 1
- }
+ },
+ "tier": 3,
+ "desc": "Fungal soldier with a mushroom-cap helm and bark shield."
 }

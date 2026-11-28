@@ -32,5 +32,7 @@
   "poison": 1,
   "weaken": 1
  },
- "size": "medium"
+ "size": "medium",
+ "tier": 2,
+ "desc": "Under-bridge troll demanding a toll."
 }

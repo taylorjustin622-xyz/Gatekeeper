@@ -32,5 +32,7 @@
   "poison": 2,
   "earth": 1,
   "fire": 1
- }
+ },
+ "tier": 1,
+ "desc": "Scrappy raptor hatchling with a sickle claw."
 }

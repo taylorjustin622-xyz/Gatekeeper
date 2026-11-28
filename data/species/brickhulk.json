@@ -33,5 +33,7 @@
   "sleep": 2,
   "earth": 2
  },
- "size": "large"
+ "size": "large",
+ "tier": 3,
+ "desc": "A walking wall."
 }

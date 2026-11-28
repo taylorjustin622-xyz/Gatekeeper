@@ -36,5 +36,7 @@
   "wind": 2,
   "paralyze": 1,
   "death": 3
- }
+ },
+ "tier": 6,
+ "desc": "Three-headed lion, goat and dragon."
 }

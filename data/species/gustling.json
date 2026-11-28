@@ -43,5 +43,7 @@
   "agl": "linear_500",
   "int": "linear_200"
  },
- "size": "small"
+ "size": "small",
+ "tier": 1,
+ "desc": "Puffy wind chick (existing)."
 }

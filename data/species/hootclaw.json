@@ -32,5 +32,7 @@
   "weaken": 1,
   "earth": 1
  },
- "size": "large"
+ "size": "large",
+ "tier": 4,
+ "desc": "Owlbear: bear body, horned-owl head."
 }
