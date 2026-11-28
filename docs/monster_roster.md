@@ -12,6 +12,7 @@ intent; they get built in the Move Creator.
 | 2 | Pikegrunt | common | one-armed orc grunt in a riveted helm with a long war-spear | ATK, AGL | Spear Thrust (ignores DEF), Pike Wall (counter), Charge |
 | 3 | Wardrummer | common support | hulking orc with a belly war drum | balanced | War Beat (party ATK up), Rattle (foe DEF down) |
 | 3 | Bloodhorn | common | red-skinned bull-nosed brute in a horned helm, spiked mace and round shield | DEF, HP | Shield Bash, Mace Smash, Brace (guard self) |
+| 3 | Pallgut | common tank | pale, scar-slashed pit orc with a big gut, rusted riveted helm, bandaged limbs, rope-wrapped spiked mace | HP, DEF; slow | Mace Smash, Wide Swing (all foes), Thick Gut (heal over time), Brace |
 | 4 | Bonegnasher | mid | bone-trophy berserker | very high ATK, low DEF/INT | Frenzy (may hit self), Blood Rage (stronger when hurt) |
 | 5 | Ashseer | mid-high | shaman with an ember skull staff | INT, MP | fire spells, Hex of Ash (curse), Ember Ward |
 | 5 | Warmonger | mid-high | huge red orc striped with navy war paint, scarred, spiked iron club | HP, ATK; low INT | Crushing Blow (ignores DEF), Earthshaker (all foes), War Paint (ATK up) |
