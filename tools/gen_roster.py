@@ -22,7 +22,8 @@ LEGACY = {"blobbit", "cinderling", "sproutkin", "bristlehog", "gustling", "burro
 # sprites that are real art (made in Pixel Forge): never overwritten by --art
 REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "gorehelm",
             "wickling", "hollowhelm", "mournmoth", "gravewight", "hexbride", "dreadmonarch",
-            "yipling", "scavenhide", "packstalker", "cacklemaw", "bonecaller", "fangmother"}
+            "yipling", "scavenhide", "packstalker", "cacklemaw", "bonecaller", "fangmother",
+            "cinderling", "frostwhelp", "barbwing", "ironscale", "stormwyrm", "aurumdrake"}
 
 # --- parse the roster ---------------------------------------------------------------------
 def parse_roster():
