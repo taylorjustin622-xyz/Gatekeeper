@@ -12,6 +12,8 @@ const Forge = preload("res://scripts/core/pixel_forge.gd")
 const Tiles = preload("res://scripts/core/tiles.gd")
 const Maps = preload("res://scripts/core/maps.gd")
 const Gates = preload("res://scripts/core/gates.gd")
+const SaveGame = preload("res://scripts/core/save_game.gd")
+const Field = preload("res://scripts/core/field.gd")
 
 var passed := 0
 var failed := 0
@@ -36,6 +38,7 @@ func _init() -> void:
 	test_tiles(db)
 	test_maps(db)
 	test_gates(db)
+	test_save(db)
 	test_battles(db)
 	print("\n%d passed, %d failed" % [passed, failed])
 	quit(1 if failed > 0 else 0)
@@ -770,6 +773,134 @@ func test_maps(db) -> void:
 	bad["entities"] = [{"type": "spawn", "x": 0, "y": 0}, {"type": "spawn", "x": 1, "y": 0},
 		{"type": "warp", "x": 2, "y": 2, "to": "nowhere"}, {"type": "monster", "x": 1, "y": 1, "species": "x"}]
 	check(Maps.validate(bad, db).size() == 4, "validator catches 4 problems: %s" % [Maps.validate(bad, db)])
+
+class FakeGame:
+	var party: Array = []
+	var farm: Array = []
+	var inventory: Dictionary = {}
+	var owned_species: Dictionary = {}
+	var seen_species: Dictionary = {}
+	var gold := 0
+	var walk: Dictionary = {}
+	var flags: Dictionary = {}
+	var play_time := 0.0
+
+func test_save(db) -> void:
+	SaveGame.dir_override = "user://test_saves"
+	for i in SaveGame.SLOTS:
+		SaveGame.delete_slot(i)
+	check(not SaveGame.has_any() and SaveGame.latest() == -1, "no saves to start with")
+	check(SaveGame.describe(2) == "- empty -", "empty slot described")
+	var rng = Rng.new(77)
+	var g := FakeGame.new()
+	var a = Battler.from_species(db.species["cinderling"], 12, rng)
+	a.hp = 5
+	a.poison = 1
+	a.plus = 3
+	a.skills.append("mend")
+	a.personality["bravery"] = 200
+	var b = Battler.from_species(db.species["blobbit"], 7, rng)
+	b.name = "Gloop"
+	g.party = [a, b]
+	g.farm = [Battler.from_species(db.species["archon"], 30, rng)]
+	g.inventory = {"herb": 4, "antidote": 0, "no_such_item": 2}
+	g.owned_species = {"cinderling": true, "blobbit": true, "archon": true}
+	g.seen_species = {"gazer": true}
+	g.gold = 321
+	g.play_time = 3725.0
+	g.flags = {"arena_rank": "E"}
+	var mid: String = db.maps.keys()[0]
+	g.walk = {"map": mid, "pos": Vector2i(4, 6), "face": "left", "opened": {"x:1,1": true}, "beaten": {}, "from_studio": false}
+	check(SaveGame.write_slot(1, g, db), "save written")
+	check(SaveGame.has_any() and SaveGame.latest() == 1, "latest slot found")
+	check(SaveGame.describe(1).contains("1:02"), "slot line shows play time (%s)" % SaveGame.describe(1))
+	var raw := SaveGame.read_slot(1)
+	check(raw.get("version", 0) == SaveGame.VERSION and int(raw["walk"]["pos"][0]) == 4 and int(raw["walk"]["pos"][1]) == 6, "positions stored as plain lists")
+	check(not raw["walk"].has("from_studio"), "walk-test marker not saved")
+	var h := FakeGame.new()
+	var warn: Array = SaveGame.load_slot(1, h, db)
+	check(warn.is_empty(), "clean load has no warnings (%s)" % [warn])
+	check(h.party.size() == 2 and h.farm.size() == 1, "party and farm restored")
+	var a2 = h.party[0]
+	check(a2.species_id == "cinderling" and a2.level == 12 and a2.hp == 5 and a2.max_hp == a.max_hp
+		and a2.atk == a.atk and a2.intel == a.intel and a2.xp == a.xp, "monster stats restored")
+	check(a2.poison == 1 and a2.plus == 3 and a2.personality["bravery"] == 200, "poison, plus and personality restored")
+	check(a2.skills == a.skills and a2.skills.has("mend"), "moves restored")
+	check(a2.family == a.family and a2.sprite == a.sprite and a2.resist == a.resist and a2.curves == a.curves,
+		"species data re-read on load")
+	check(h.party[1].name == "Gloop", "nickname kept")
+	check(h.inventory == {"herb": 4}, "bag restored; empty and unknown items dropped (%s)" % [h.inventory])
+	check(h.gold == 321 and int(h.play_time) == 3725 and h.flags.get("arena_rank") == "E", "gold, time and flags restored")
+	check(h.seen_species.has("gazer") and h.owned_species.has("archon"), "seen and owned restored")
+	check(h.walk["pos"] == Vector2i(4, 6) and h.walk["face"] == "left" and h.walk["opened"].has("x:1,1"),
+		"position and opened chests restored")
+	# a monster removed from the game, and a deleted move, don't break the save
+	var d2 := raw.duplicate(true)
+	d2["party"][1]["species"] = "deleted_mon"
+	d2["party"][0]["skills"].append("deleted_move")
+	var k := FakeGame.new()
+	warn = SaveGame.apply(k, d2, db)
+	check(k.party.size() == 1 and warn.size() == 1, "missing species dropped with a warning")
+	check(not k.party[0].skills.has("deleted_move"), "missing move dropped")
+	# map gone -> first map
+	var d3 := raw.duplicate(true)
+	d3["walk"]["map"] = "no_such_map"
+	k = FakeGame.new()
+	warn = SaveGame.apply(k, d3, db)
+	check(k.walk["map"] == mid and not k.walk.has("pos") and warn.size() == 1, "missing map falls back to the first map")
+	# saved inside a gate: the floor is generated again from the seed
+	if not db.gates.is_empty():
+		var gid: String = db.gates.keys()[0]
+		var fm := Gates.generate(db.gates[gid], 2, 4242)
+		var d4 := raw.duplicate(true)
+		d4["walk"]["map"] = fm["id"]
+		d4["walk"]["gate"] = {"id": gid, "seed": 4242, "return": {"map": mid, "pos": [3, 3]}}
+		db.maps.erase(fm["id"])
+		k = FakeGame.new()
+		warn = SaveGame.apply(k, d4, db)
+		check(db.maps.has(fm["id"]) and warn.is_empty(), "gate floor rebuilt on load")
+		check(db.maps[fm["id"]]["ground"] == fm["ground"], "rebuilt floor matches the original layout")
+		check(k.walk["gate"]["return"]["pos"] == Vector2i(3, 3), "gate return point restored")
+		db.maps.erase(fm["id"])
+	# party over 3 moves the extras to the farm
+	var d5 := raw.duplicate(true)
+	d5["party"] = [raw["party"][0], raw["party"][0], raw["party"][1], raw["party"][1]]
+	k = FakeGame.new()
+	SaveGame.apply(k, d5, db)
+	check(k.party.size() == 3 and k.farm.size() == 2, "party capped at 3")
+	# corrupt file
+	var f := FileAccess.open(SaveGame.slot_path(3), FileAccess.WRITE)
+	f.store_string("{not json")
+	f.close()
+	check(SaveGame.read_slot(3).is_empty() and SaveGame.describe(3) == "- empty -", "corrupt save ignored")
+	check(not SaveGame.load_slot(3, FakeGame.new(), db).is_empty(), "loading a corrupt save reports it")
+	check(SaveGame.write_slot(1, g, db) and SaveGame.read_slot(1).get("gold") == 321, "overwriting a slot works")
+	for i in SaveGame.SLOTS:
+		SaveGame.delete_slot(i)
+	SaveGame.dir_override = ""
+	# field menu actions
+	var inv := {"herb": 1, "antidote": 1, "jerky": 2}
+	var m = Battler.from_species(db.species["cinderling"], 10, rng)
+	var r := Field.use_item(inv, "herb", m, db, rng)
+	check(not r["ok"] and inv["herb"] == 1, "herb refused at full HP")
+	m.hp = 3
+	r = Field.use_item(inv, "herb", m, db, rng)
+	check(r["ok"] and m.hp > 3 and not inv.has("herb"), "herb heals and is used up")
+	r = Field.use_item(inv, "antidote", m, db, rng)
+	check(not r["ok"] and inv["antidote"] == 1, "antidote refused when not poisoned")
+	m.poison = 2
+	r = Field.use_item(inv, "antidote", m, db, rng)
+	check(r["ok"] and m.poison == 0, "antidote cures poison")
+	r = Field.use_item(inv, "jerky", m, db, rng)
+	check(not r["ok"] and inv["jerky"] == 2, "jerky kept for taming")
+	m.hp = 0
+	inv["herb"] = 1
+	check(not Field.use_item(inv, "herb", m, db, rng)["ok"], "no herb on a fallen monster")
+	var pt := ["a", "b", "c"]
+	Field.make_lead(pt, 2)
+	check(pt == ["c", "a", "b"], "make lead moves to the front")
+	m.level = m.max_level
+	check(Field.exp_to_next(m) == 0, "no EXP needed at max level")
 
 func test_gates(db) -> void:
 	check(db.gates.has("mossy_cave"), "starter gates load")

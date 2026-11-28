@@ -10,7 +10,8 @@ All names, art and music are original. Only the game mechanics are modelled on t
 1. Install **Godot Engine 4.4** for Android: Google Play, search "Godot Engine".
 2. On this GitHub page, tap **Code → Download ZIP**. Extract it, for example to `Documents/Gatekeeper`.
 3. Open Godot. Tap **Import**, pick the folder's `project.godot` and open it.
-4. Tap ▶ (Run Project). The launcher offers **Play Test Battle** and **Studio**.
+4. Tap ▶ (Run Project). The title screen offers **Continue**, **New Game**, **Load Game**, the
+   **Bestiary**, the **Studio** and a **Test Battle**.
    In battle, the top half is the game screen and the bottom half has the D-pad, A/B and MENU.
 
 To update later, download the ZIP again and replace the folder.
@@ -22,6 +23,22 @@ To update later, download the ZIP again and replace the folder.
 | D-pad | Arrow keys | Move the cursor |
 | A | Z / Enter / Space | Confirm, or skip a message |
 | B | X / Esc | Back |
+
+## Saving
+
+- The game **autosaves** whenever you change maps (including gate floors), at the healer, and
+  when you go back to the title. There are also **3 save slots** in the map menu (MENU > SAVE).
+- Saves live in Godot's user folder (`user://saves/slot_N.json`, slot 0 = autosave). They keep
+  the party, farm, bag, gold, seen/owned monsters, position, opened chests, the gate you're in
+  (its floors are rebuilt from the saved seed), play time and progress flags.
+- Species data is looked up again on load, so Studio edits reach old saves. Monsters, moves,
+  items or maps that were deleted are dropped with a warning instead of breaking the save.
+
+## Map menu
+
+MENU on the map opens **Party** (status pages, moves, traits, set the lead), **Bag** (use
+Herbs and Antidotes on the map), **Monsters** (the Bestiary), **Save** and **Title**.
+In a Studio walk-test, MENU still returns to the Studio.
 
 ## Current state (M1, in progress)
 
@@ -112,6 +129,17 @@ python3 tools/gen_tilesets.py                        # regenerate the starter ti
 python3 tools/gen_maps.py                            # regenerate the starter maps
 python3 tools/gen_roster.py                          # add new roster monsters (skips existing)
 ```
+
+## Bestiary PDF
+
+`python3 tools/gen_bestiary_pdf.py` prints every monster to `docs/Gatekeeper_Bestiary.pdf`
+(phone-shaped pages: cover, contents, a page per family and per monster).
+
+## Art clean-up
+
+`tools/clean_art.py <src> <dst.png>` removes the background (keeping white parts inside the
+monster), ground shadows, watermarks and specks before `tools/import_art.gd`; `tools/despeck.py`
+tidies finished sprites.
 
 ## Balance tools
 

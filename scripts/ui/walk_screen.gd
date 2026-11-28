@@ -9,6 +9,7 @@ const M = preload("res://scripts/core/maps.gd")
 const Tiles = preload("res://scripts/core/tiles.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const Gates = preload("res://scripts/core/gates.gd")
+const FieldMenu = preload("res://scripts/ui/field_menu.gd")
 
 const UNIT := 2
 const TILE := 16                 # units per tile (32 screen px)
@@ -46,9 +47,12 @@ var steps := 0
 var anim_step := 0
 var flash := 0.0
 var pending_battle: Array = []
+var menu = FieldMenu.new()
+var menu_open := false
 
 func _ready() -> void:
 	Game.set_mode("pixel")
+	Game.counting = not Game.walk.get("from_studio", false)
 	scale = Vector2(UNIT, UNIT)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if Game.party.is_empty():
@@ -91,6 +95,7 @@ func _load_map(id: String, at: Vector2i, f: String) -> void:
 	moving = false
 	Game.walk["map"] = id
 	_save_pos()
+	Game.autosave()
 	queue_redraw()
 
 func _save_pos() -> void:
@@ -156,7 +161,7 @@ func _process(delta: float) -> void:
 			_arrived()
 		queue_redraw()
 		return
-	if text_lines.is_empty():
+	if text_lines.is_empty() and not menu_open:
 		for d in ["up", "down", "left", "right"]:
 			if held.has(d):
 				_try_move(d)
@@ -279,10 +284,24 @@ func _button(bn: String, down: bool) -> void:
 		return
 	held[bn] = true
 	queue_redraw()
+	if menu_open and bn != "menu":
+		held.erase(bn)
+		_menu_action(menu.press(bn))
+		return
 	match bn:
 		"menu":
-			_save_pos()
-			Game.goto("res://scenes/studio.tscn" if Game.walk.get("from_studio", false) else "res://scenes/launcher.tscn")
+			held.erase("menu")
+			if Game.walk.get("from_studio", false):
+				_save_pos()
+				Game.goto("res://scenes/studio.tscn")
+			elif menu_open:
+				menu_open = false
+			elif text_lines.is_empty() and not moving and flash <= 0:
+				for o in held.keys():
+					held.erase(o)
+				_save_pos()
+				menu.open()
+				menu_open = true
 		"a":
 			held.erase("a")
 			if not text_lines.is_empty():
@@ -294,6 +313,21 @@ func _button(bn: String, down: bool) -> void:
 			if not text_lines.is_empty():
 				text_lines = []
 				queue_redraw()
+
+func _menu_action(act: String) -> void:
+	match act:
+		"close":
+			menu_open = false
+		"bestiary":
+			_save_pos()
+			Game.return_scene = "res://scenes/walk.tscn"
+			Game.goto("res://scenes/bestiary.tscn")
+		"title":
+			_save_pos()
+			Game.autosave()
+			Game.counting = false
+			Game.goto("res://scenes/launcher.tscn")
+	queue_redraw()
 
 func _interact() -> void:
 	var i := M.facing_entity(map, ts, pos, face)
@@ -313,6 +347,7 @@ func _interact() -> void:
 					b.hp = b.max_hp
 					b.mp = b.max_mp
 					b.poison = 0
+				Game.autosave()
 			_say(("%s: " % nm if nm != "" else "") + msg)
 		"chest":
 			var k := _ekey(e)
@@ -435,6 +470,8 @@ func _draw() -> void:
 			T.draw(self, page[i], Vector2(7, 106 + i * 11), C3)
 		if text_page < text_lines.size() - 1 or after_text.is_valid():
 			T.draw(self, "v", Vector2(146, 134), C2)
+	if menu_open:
+		menu.draw(self)
 	_draw_controls()
 
 func _draw_controls() -> void:

@@ -34,6 +34,7 @@ var _sil_cache := {}
 
 func _ready() -> void:
 	Game.set_mode("ui")
+	Game.counting = false
 	theme = UI.make_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	UI.bg(self)
@@ -79,7 +80,7 @@ func _page() -> VBoxContainer:
 func _build_list() -> void:
 	list_page = _page()
 	var top := HBoxContainer.new()
-	top.add_child(UI.button("< Back", func(): Game.goto("res://scenes/launcher.tscn"), 40))
+	top.add_child(UI.button("< Back", _leave, 40))
 	var t := UI.label("BESTIARY", 22)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -183,6 +184,11 @@ func _build_detail() -> void:
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	detail.add_theme_constant_override("separation", 6)
 	detail_scroll.add_child(detail)
+
+func _leave() -> void:
+	var back := Game.return_scene if Game.return_scene != "" else "res://scenes/launcher.tscn"
+	Game.return_scene = ""
+	Game.goto(back)
 
 func _close() -> void:
 	detail_page.visible = false

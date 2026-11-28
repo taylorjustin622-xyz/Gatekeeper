@@ -57,6 +57,7 @@ const UNIT := 2   # screen pixels per layout unit
 
 func _ready() -> void:
 	Game.set_mode("pixel")
+	Game.counting = true
 	scale = Vector2(UNIT, UNIT)
 	for id in Data.db.species:
 		sprites[id] = Data.texture(Data.db.species[id]["sprite"])
