@@ -1,0 +1,36 @@
+{
+ "id": "bloodhorn",
+ "name": "Bloodhorn",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/bloodhorn.png",
+ "base": {
+  "hp": 29,
+  "mp": 10,
+  "atk": 12,
+  "def": 22,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_500",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "ironhide",
+  "sonic_thrust",
+  "twin_jab"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ }
+}

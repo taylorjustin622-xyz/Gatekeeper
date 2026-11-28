@@ -10,6 +10,7 @@ intent; they get built in the Move Creator.
 | 1 | Grubling | rookie | runt orc kid, bent stick, oversized helmet | HP; grows fast early | Tantrum (random foes), Scrap Toss |
 | 2 | Scrapguard | common | scavenger with a junk shield | DEF, HP; slow | Shield Wall (guard ally), Junk Bash, taunt |
 | 3 | Wardrummer | common support | hulking orc with a belly war drum | balanced | War Beat (party ATK up), Rattle (foe DEF down) |
+| 3 | Bloodhorn | common | red-skinned bull-nosed brute in a horned helm, spiked mace and round shield | DEF, HP | Shield Bash, Mace Smash, Brace (guard self) |
 | 4 | Bonegnasher | mid | bone-trophy berserker | very high ATK, low DEF/INT | Frenzy (may hit self), Blood Rage (stronger when hurt) |
 | 5 | Ashseer | mid-high | shaman with an ember skull staff | INT, MP | fire spells, Hex of Ash (curse), Ember Ward |
 | 6 | Gorehelm | elite / boss | warlord in black spiked plate, skull banner | high all, ATK best | Warcry (party ATK+DEF up), Cleave (all foes), Rally (revive an orc) |
