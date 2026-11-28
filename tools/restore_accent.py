@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Win back a bright accent colour (glowing eyes, fire, a beak) that the 8-colour palette dropped.
 
-    python3 tools/restore_accent.py <monster_id> <source_image> [hue_lo hue_hi [min_brightness]]
+    python3 tools/restore_accent.py <monster_id> <source_image> [hue_lo hue_hi [min_bright [max_bright [min_sat]]]]
 
 Finds the vivid pixels in the source picture (optionally only within a hue range, 0-360),
 maps the converted sprite back onto the source, and repaints matching sprite pixels in one
@@ -15,11 +15,11 @@ from PIL import Image
 MAX = 8
 
 
-def vivid(rgb, lo, hi, vmin=0.55):
+def vivid(rgb, lo, hi, vmin=0.55, vmax=1.0, smin=0.55):
     h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in rgb))
     hd = h * 360
     in_hue = (lo <= hd <= hi) if lo <= hi else (hd >= lo or hd <= hi)
-    return s > 0.55 and v > vmin and in_hue
+    return s > smin and vmin < v <= vmax and in_hue
 
 
 def bbox_src(im):
@@ -38,6 +38,8 @@ def main():
     mid, src_path = sys.argv[1], sys.argv[2]
     lo, hi = (float(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) > 4 else (0, 360)
     vmin = float(sys.argv[5]) if len(sys.argv) > 5 else 0.55
+    vmax = float(sys.argv[6]) if len(sys.argv) > 6 else 1.0
+    smin = float(sys.argv[7]) if len(sys.argv) > 7 else 0.55
     path = f"assets/art/monsters/{mid}.png"
     out = Image.open(path).convert("RGBA")
     src = Image.open(src_path).convert("RGB")
@@ -52,7 +54,7 @@ def main():
             sx = sb[0] + (x - ob[0] + 0.5) / (ob[2] - ob[0]) * (sb[2] - sb[0])
             sy = sb[1] + (y - ob[1] + 0.5) / (ob[3] - ob[1]) * (sb[3] - sb[1])
             c = sp[int(sx), int(sy)]
-            if vivid(c, lo, hi, vmin):
+            if vivid(c, lo, hi, vmin, vmax, smin):
                 hits.append((x, y))
                 samples.append(c)
     if not hits:
