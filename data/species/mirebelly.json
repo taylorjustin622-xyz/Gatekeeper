@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "venom_spore",
-  "mend",
-  "twin_jab"
+  "swamp_bite",
+  "belly_flop",
+  "mud_wallow"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,11 @@
   "fire": 1
  },
  "tier": 3,
- "desc": "A fat swamp gator that lies in the mud with only its eyes above water. It swallows its prey whole and rolls in the mire to heal."
+ "desc": "A fat swamp gator that lies in the mud with only its eyes above water. It swallows its prey whole and rolls in the mire to heal.",
+ "trait": "wallower",
+ "signature": [
+  "swamp_bite",
+  "belly_flop",
+  "mud_wallow"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "life_tap",
-  "void_wave"
+  "mind_sip",
+  "whisper",
+  "life_tap"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +35,10 @@
   "seal": 1
  },
  "tier": 3,
- "desc": "A parasite that feeds on thoughts. Its victims forget their names, then their families, then how to breathe."
+ "desc": "A parasite that feeds on thoughts. Its victims forget their names, then their families, then how to breathe.",
+ "trait": "psychic_feedback",
+ "signature": [
+  "mind_sip",
+  "whisper"
+ ]
 }

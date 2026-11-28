@@ -24,8 +24,8 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "venom_spore",
-  "gamble_slash",
+  "poison_dart",
+  "jungle_ambush",
   "flash_step"
  ],
  "size": "medium",
@@ -35,5 +35,10 @@
   "fire": 1
  },
  "tier": 2,
- "desc": "A lizard-folk hunter who stalks prey through the jungle for days. Its blowgun darts carry a poison that slows the heart."
+ "desc": "A lizard-folk hunter who stalks prey through the jungle for days. Its blowgun darts carry a poison that slows the heart.",
+ "trait": "jungle_stalker",
+ "signature": [
+  "poison_dart",
+  "jungle_ambush"
+ ]
 }

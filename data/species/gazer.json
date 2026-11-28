@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "void_wave",
-  "gravity_well"
+  "stare",
+  "eye_beam",
+  "spark"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,10 @@
   "seal": 1
  },
  "tier": 2,
- "desc": "An orb of many eyes, each one watching something different. Some see the present, some the past, and some the end of things."
+ "desc": "An orb of many eyes, each one watching something different. Some see the present, some the past, and some the end of things.",
+ "trait": "many_eyes",
+ "signature": [
+  "stare",
+  "eye_beam"
+ ]
 }

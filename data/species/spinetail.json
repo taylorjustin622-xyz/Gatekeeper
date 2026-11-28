@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "flash_step",
-  "twin_jab",
-  "venom_spore"
+  "tail_club",
+  "spike_guard",
+  "twin_jab"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,10 @@
   "fire": 1
  },
  "tier": 3,
- "desc": "A squat armoured reptile with a spiked club for a tail. Predators that try to flip it over rarely get a second try."
+ "desc": "A squat armoured reptile with a spiked club for a tail. Predators that try to flip it over rarely get a second try.",
+ "trait": "armoured_back",
+ "signature": [
+  "tail_club",
+  "spike_guard"
+ ]
 }

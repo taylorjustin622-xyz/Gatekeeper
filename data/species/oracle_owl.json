@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "sidestep",
-  "mend",
-  "solar_flare",
-  "mend_all",
-  "mirror_shield"
+  "foresight",
+  "judgement_ray",
+  "mend_all"
  ],
  "size": "medium",
  "resist": {
@@ -37,5 +35,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A great white owl whose third eye sees the future. It speaks rarely, and its warnings always come true."
+ "desc": "A great white owl whose third eye sees the future. It speaks rarely, and its warnings always come true.",
+ "trait": "third_eye",
+ "signature": [
+  "foresight",
+  "judgement_ray"
+ ]
 }

@@ -5515,6 +5515,1204 @@
     5,
     4
    ]
+  },
+  {
+   "id": "pitchfork_jab",
+   "name": "Pitchfork Jab",
+   "desc": "Jabs with a tiny pitchfork, ignoring some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "impling",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "imp_fire",
+   "name": "Imp Fire",
+   "desc": "Throws a ball of hellfire at a foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "ember_fx",
+   "signature": "impling",
+   "power": [
+    10,
+    4
+   ],
+   "enemy_power": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "hellfire_breath",
+   "name": "Hellfire Breath",
+   "desc": "Breathes brimstone over every foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [],
+   "anim": "scorch_breath_fx",
+   "signature": "hellhound",
+   "power": [
+    14,
+    5
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "brimstone_maul",
+   "name": "Brimstone Maul",
+   "desc": "A smoking bite that may leave the foe choking and blind.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 20
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "hellhound",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "flame_fist",
+   "name": "Flame Fist",
+   "desc": "A punch of burning coal.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "ember_fx",
+   "signature": "cinderfiend",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "ash_cloud",
+   "name": "Ash Cloud",
+   "desc": "Shakes off a cloud of ash: may blind every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 60
+    }
+   ],
+   "anim": "rust_breath_fx",
+   "signature": "cinderfiend"
+  },
+  {
+   "id": "chains",
+   "name": "Chains",
+   "desc": "Binds a foe in chains: may seal its spells and breath.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "seal_magic",
+     "chance": 75
+    },
+    {
+     "id": "seal_breath",
+     "chance": 75
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "chainwarden"
+  },
+  {
+   "id": "bind",
+   "name": "Bind",
+   "desc": "Wraps a chain around a foe: may paralyze it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "chainwarden",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "dark_pact",
+   "name": "Dark Pact",
+   "desc": "Signs a pact for an ally: sharply raises its attack; the Pactmaker pays 10% of its HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "hp_cost",
+     "value": 10
+    },
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "pactmaker"
+  },
+  {
+   "id": "soul_bargain",
+   "name": "Soul Bargain",
+   "desc": "Takes 15% of a foe's HP as payment, and keeps it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "hp_percent",
+     "value": 15
+    },
+    {
+     "id": "drain_hp",
+     "value": 100
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "pactmaker"
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "desc": "Opens the pit under every foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "emberstorm_fx",
+   "signature": "pitlord",
+   "power": [
+    26,
+    8
+   ],
+   "enemy_power": [
+    20,
+    6
+   ]
+  },
+  {
+   "id": "brimstone",
+   "name": "Brimstone",
+   "desc": "A burning greatsword blow that ignores half of defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "pitlord",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "dominion",
+   "name": "Dominion",
+   "desc": "Commands every foe to kneel: they may freeze and lose heart.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 45
+    },
+    {
+     "id": "debuff_atk",
+     "chance": 40
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "pitlord"
+  },
+  {
+   "id": "flash",
+   "name": "Flash",
+   "desc": "A blinding flash from the lantern.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 75
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "glimmer"
+  },
+  {
+   "id": "kindle",
+   "name": "Kindle",
+   "desc": "A small bolt of holy light.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "glimmer",
+   "power": [
+    9,
+    4
+   ],
+   "enemy_power": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "halo_ring",
+   "name": "Halo Ring",
+   "desc": "Drops its halo over a foe: may paralyze it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 60
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "haloworm"
+  },
+  {
+   "id": "bless",
+   "name": "Bless",
+   "desc": "Blesses an ally: raises its defense and it heals from blows for two turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "regen_guard",
+     "value": 2
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "haloworm"
+  },
+  {
+   "id": "sunbite",
+   "name": "Sunbite",
+   "desc": "A bite full of sunlight: may blind the foe.",
+   "type": "physical",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 20
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "sunhound",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "radiant_howl",
+   "name": "Radiant Howl",
+   "desc": "A ringing howl that raises the whole party's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "sunhound"
+  },
+  {
+   "id": "holy_guard",
+   "name": "Holy Guard",
+   "desc": "Spreads its six wings over the party, taking every hit for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "guardian",
+     "value": 2
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "seraphel"
+  },
+  {
+   "id": "smite",
+   "name": "Smite",
+   "desc": "A burning sword stroke of light; deals 1.5x to fiends.",
+   "type": "physical",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "slayer",
+     "value": "fiend"
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "seraphel",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "foresight",
+   "name": "Foresight",
+   "desc": "Sees what is coming: dodges half of all hits for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 3
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "oracle_owl"
+  },
+  {
+   "id": "judgement_ray",
+   "name": "Judgement Ray",
+   "desc": "A ray of light from its third eye.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "oracle_owl",
+   "power": [
+    22,
+    7
+   ],
+   "enemy_power": [
+    17,
+    5
+   ]
+  },
+  {
+   "id": "sanctuary",
+   "name": "Sanctuary",
+   "desc": "Makes the ground holy: heals the party and cures every ailment.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "archon",
+   "power": [
+    30,
+    8
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "final_verdict",
+   "name": "Final Verdict",
+   "desc": "Passes judgement on every foe in a storm of light.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "archon",
+   "power": [
+    24,
+    8
+   ],
+   "enemy_power": [
+    19,
+    6
+   ]
+  },
+  {
+   "id": "resurrect",
+   "name": "Resurrect",
+   "desc": "Raises a fallen ally at full HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 20,
+   "effects": [
+    {
+     "id": "revive",
+     "value": 100,
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "archon"
+  },
+  {
+   "id": "pounce",
+   "name": "Pounce",
+   "desc": "Leaps on a foe and rakes it twice.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "raptling",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "id": "raptor_claw",
+   "name": "Raptor Claw",
+   "desc": "A slash of the sickle claw that ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "raptling",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "poison_dart",
+   "name": "Poison Dart",
+   "desc": "A blowgun dart from the trees: may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 70
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "scalescout",
+   "mult": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "jungle_ambush",
+   "name": "Jungle Ambush",
+   "desc": "Strikes from cover before anyone moves: usually a critical hit.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 60
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "scalescout",
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "tail_club",
+   "name": "Tail Club",
+   "desc": "Swings its club tail: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "tailspin_fx",
+   "signature": "spinetail",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "spike_guard",
+   "name": "Spike Guard",
+   "desc": "Raises its spikes: raises defense and strikes back at attackers for three turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "counter",
+     "value": 3
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "spinetail"
+  },
+  {
+   "id": "swamp_bite",
+   "name": "Swamp Bite",
+   "desc": "A muddy bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "mirebelly",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "belly_flop",
+   "name": "Belly Flop",
+   "desc": "Flops onto every foe: may make them lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 15
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "mirebelly",
+   "mult": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mud_wallow",
+   "name": "Mud Wallow",
+   "desc": "Wallows in mud: heals and cures its ailments.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "mirebelly",
+   "power": [
+    30,
+    8
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "basilisk_gaze",
+   "name": "Basilisk Gaze",
+   "desc": "A petrifying stare: may paralyze and slow a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 70
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "basilisk"
+  },
+  {
+   "id": "stone_crunch",
+   "name": "Stone Crunch",
+   "desc": "Jaws that crush stone: ignores most defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "basilisk",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "sabre_slash",
+   "name": "Sabre Slash",
+   "desc": "A curved scimitar slash: a critical hit or a miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 60
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "ironjaw",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "death_roll",
+   "name": "Death Roll",
+   "desc": "Clamps on and rolls: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "tailspin_fx",
+   "signature": "ironjaw",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "iron_guard",
+   "name": "Iron Guard",
+   "desc": "Braces in black plate: sharply raises defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "ironjaw"
+  },
+  {
+   "id": "swamp_fire",
+   "name": "Swamp Fire",
+   "desc": "Green swamp fire over every foe: may poison.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 25
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "signature": "scaleshaman",
+   "power": [
+    16,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "old_skin",
+   "name": "Old Skin",
+   "desc": "Peels away an ally's wounds: heals it and cures its ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "scaleshaman",
+   "power": [
+    30,
+    8
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "primal_call",
+   "name": "Primal Call",
+   "desc": "Calls on the old reptile gods: raises the party's attack and agility.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "scaleshaman"
+  },
+  {
+   "id": "tyrant_bite",
+   "name": "Tyrant Bite",
+   "desc": "Jaws like a cave: double damage, ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "tyrantmaw",
+   "mult": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "earthquake_stomp",
+   "name": "Earthquake Stomp",
+   "desc": "A stomp that shakes the world: earth damage to every foe, may stun.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "tyrantmaw",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "primal_roar",
+   "name": "Primal Roar",
+   "desc": "An ancient roar: foes may freeze in place and drop their guard.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    },
+    {
+     "id": "debuff_def",
+     "chance": 40
+    }
+   ],
+   "anim": "chaos_breath_fx",
+   "signature": "tyrantmaw"
+  },
+  {
+   "id": "void_glare",
+   "name": "Void Glare",
+   "desc": "Its one eye stares through a foe: may paralyze it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 50
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "driftspawn"
+  },
+  {
+   "id": "star_sip",
+   "name": "Star Sip",
+   "desc": "Sips the light out of a foe, stealing MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "value": 8,
+     "chance": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "driftspawn"
+  },
+  {
+   "id": "stare",
+   "name": "Stare",
+   "desc": "Too many eyes, all looking: may confuse a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 65
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "gazer"
+  },
+  {
+   "id": "eye_beam",
+   "name": "Eye Beam",
+   "desc": "A beam from one of its eyes; who knows what it does.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 20
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "gazer",
+   "power": [
+    16,
+    5
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "mind_sip",
+   "name": "Mind Sip",
+   "desc": "Sips thoughts from a foe, stealing MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "value": 12,
+     "chance": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "mindleech"
+  },
+  {
+   "id": "whisper",
+   "name": "Whisper",
+   "desc": "Whispers something unbearable: may confuse a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 75
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "mindleech"
+  },
+  {
+   "id": "tendril_grasp",
+   "name": "Tendril Grasp",
+   "desc": "Tentacles wrap a foe: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "tendrilmaw",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "void_maw",
+   "name": "Void Maw",
+   "desc": "Pulls a foe into its vertical mouth and feeds.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 75
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "tendrilmaw",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "star_fall",
+   "name": "Star Fall",
+   "desc": "Drops stars on every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 10,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "starspawn",
+   "power": [
+    22,
+    7
+   ],
+   "enemy_power": [
+    17,
+    5
+   ]
+  },
+  {
+   "id": "madness",
+   "name": "Madness",
+   "desc": "Shows every foe its face: may confuse them all.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 45
+    }
+   ],
+   "anim": "chaos_breath_fx",
+   "signature": "starspawn"
+  },
+  {
+   "id": "event_horizon",
+   "name": "Event Horizon",
+   "desc": "Drags every foe toward the hole in the sky; may slow them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "the_unseen",
+   "power": [
+    26,
+    8
+   ],
+   "enemy_power": [
+    20,
+    6
+   ]
+  },
+  {
+   "id": "unmake",
+   "name": "Unmake",
+   "desc": "Picks a foe apart: strips its buffs and weakens everything about it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "dispel"
+    },
+    {
+     "id": "debuff_all",
+     "chance": 80
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "the_unseen"
+  },
+  {
+   "id": "void_gaze",
+   "name": "Void Gaze",
+   "desc": "Every orbiting eye turns at once: foes may freeze in place.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 45
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "the_unseen"
   }
  ]
 }

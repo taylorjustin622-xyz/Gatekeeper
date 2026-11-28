@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "void_wave",
-  "gravity_well",
-  "mana_leak",
-  "life_tap"
+  "star_fall",
+  "madness",
+  "gravity_well"
  ],
  "size": "medium",
  "resist": {
@@ -39,5 +37,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A figure cut from the night sky, with stars where its face should be. Looking at it too long fills the mind with whispers."
+ "desc": "A figure cut from the night sky, with stars where its face should be. Looking at it too long fills the mind with whispers.",
+ "trait": "whispers",
+ "signature": [
+  "star_fall",
+  "madness"
+ ]
 }

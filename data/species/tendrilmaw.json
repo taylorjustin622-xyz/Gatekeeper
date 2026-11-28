@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "life_tap",
-  "pressure_point",
-  "void_wave",
-  "gravity_well"
+  "tendril_grasp",
+  "void_maw",
+  "twin_jab"
  ],
  "size": "large",
  "resist": {
@@ -36,5 +35,10 @@
   "seal": 1
  },
  "tier": 4,
- "desc": "A mass of tentacles around a vertical mouth full of teeth. It drags prey into the dark, and nothing comes back out."
+ "desc": "A mass of tentacles around a vertical mouth full of teeth. It drags prey into the dark, and nothing comes back out.",
+ "trait": "writhing_tendrils",
+ "signature": [
+  "tendril_grasp",
+  "void_maw"
+ ]
 }

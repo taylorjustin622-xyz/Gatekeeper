@@ -24,11 +24,10 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "emberstorm",
-  "ember",
-  "scorch_breath",
-  "sacrifice_play",
-  "blood_whip"
+  "inferno",
+  "brimstone",
+  "dominion",
+  "twin_jab"
  ],
  "size": "large",
  "resist": {
@@ -37,5 +36,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "A demon lord of the deepest pit, wreathed in fire and chains. Armies have marched against it and never returned."
+ "desc": "A demon lord of the deepest pit, wreathed in fire and chains. Armies have marched against it and never returned.",
+ "trait": "dread_presence",
+ "signature": [
+  "inferno",
+  "brimstone",
+  "dominion"
+ ]
 }

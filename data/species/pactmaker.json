@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "life_tap",
-  "ember",
-  "scorch_breath",
-  "sacrifice_play",
-  "blood_whip"
+  "dark_pact",
+  "soul_bargain",
+  "muddle"
  ],
  "size": "medium",
  "resist": {
@@ -37,5 +35,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A smiling demon that offers deals in burning ink. Every pact gives you what you asked for, and takes something you didn't notice."
+ "desc": "A smiling demon that offers deals in burning ink. Every pact gives you what you asked for, and takes something you didn't notice.",
+ "trait": "fine_print",
+ "signature": [
+  "dark_pact",
+  "soul_bargain"
+ ]
 }

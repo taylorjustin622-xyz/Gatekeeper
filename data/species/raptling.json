@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "twin_jab",
-  "flash_step"
+  "pounce",
+  "raptor_claw"
  ],
  "size": "small",
  "resist": {
@@ -34,5 +34,10 @@
   "fire": 1
  },
  "tier": 1,
- "desc": "A raptor hatchling with a sickle claw already sharp enough to kill. It hunts in packs and attacks anything that moves."
+ "desc": "A raptor hatchling with a sickle claw already sharp enough to kill. It hunts in packs and attacks anything that moves.",
+ "trait": "sickle_rush",
+ "signature": [
+  "pounce",
+  "raptor_claw"
+ ]
 }

@@ -24,8 +24,9 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "mend",
-  "solar_flare"
+  "flash",
+  "kindle",
+  "mend"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +36,10 @@
   "fire": 2
  },
  "tier": 1,
- "desc": "A small flame spirit that lives in a floating lantern. It lights the way for lost travellers and burns anything that harms them."
+ "desc": "A small flame spirit that lives in a floating lantern. It lights the way for lost travellers and burns anything that harms them.",
+ "trait": "guiding_light",
+ "signature": [
+  "flash",
+  "kindle"
+ ]
 }

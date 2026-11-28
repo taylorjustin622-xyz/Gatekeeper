@@ -1036,6 +1036,252 @@
    "kind": "regen",
    "desc": "Pulls itself back together: recovers 6% of its HP every turn.",
    "value": 6
+  },
+  {
+   "id": "hellborn",
+   "name": "Hellborn",
+   "kind": "absorb",
+   "desc": "Born in the pit: fire heals it instead of hurting it.",
+   "type": "fire"
+  },
+  {
+   "id": "blessed",
+   "name": "Blessed",
+   "kind": "ward",
+   "desc": "Holy light protects it: can't be cursed, doomed or struck down outright.",
+   "value": 100,
+   "list": [
+    "curse",
+    "doom",
+    "instant_death"
+   ]
+  },
+  {
+   "id": "primal_hide",
+   "name": "Primal Hide",
+   "kind": "hide",
+   "desc": "Thick reptile scales: takes 12% less physical damage.",
+   "value": 12,
+   "type": "physical"
+  },
+  {
+   "id": "alien_mind",
+   "name": "Alien Mind",
+   "kind": "ward",
+   "desc": "Its mind works nothing like ours: can't be confused, put to sleep or paralyzed.",
+   "value": 100,
+   "list": [
+    "confuse",
+    "sleep",
+    "paralyze"
+   ]
+  },
+  {
+   "id": "scurry",
+   "name": "Scurry",
+   "kind": "evasive",
+   "desc": "Runs at the first sign of danger: 20% harder to hit.",
+   "value": 20
+  },
+  {
+   "id": "soul_hunter",
+   "name": "Soul Hunter",
+   "kind": "on_kill",
+   "desc": "Every soul it claims makes it faster.",
+   "list": [
+    "buff_agl"
+   ]
+  },
+  {
+   "id": "molten_core",
+   "name": "Molten Core",
+   "kind": "thorns",
+   "desc": "Cracking open with heat: physical attackers are burned for 20% of the damage they deal.",
+   "value": 20
+  },
+  {
+   "id": "jailers_chains",
+   "name": "Jailer's Chains",
+   "kind": "intimidate",
+   "desc": "At battle start, its chains may seal each foe's spells (30%).",
+   "value": 30,
+   "list": [
+    "seal_magic"
+   ]
+  },
+  {
+   "id": "fine_print",
+   "name": "Fine Print",
+   "kind": "venom_touch",
+   "desc": "Everything it touches is bound by contract: physical attackers may be cursed (20%).",
+   "value": 20,
+   "status": "curse"
+  },
+  {
+   "id": "dread_presence",
+   "name": "Dread Presence",
+   "kind": "intimidate",
+   "desc": "At battle start, may lower every foe's attack and defense (50%).",
+   "value": 50,
+   "list": [
+    "debuff_atk",
+    "debuff_def"
+   ]
+  },
+  {
+   "id": "guiding_light",
+   "name": "Guiding Light",
+   "kind": "rally",
+   "desc": "At battle start, its lantern raises the whole party's defense.",
+   "list": [
+    "buff_def"
+   ]
+  },
+  {
+   "id": "halos_grace",
+   "name": "Halo's Grace",
+   "kind": "regen",
+   "desc": "Its halo mends it: recovers 5% of its HP every turn.",
+   "value": 5
+  },
+  {
+   "id": "sunrise",
+   "name": "Sunrise",
+   "kind": "opener",
+   "desc": "At battle start, the sun rises in it: raises its attack.",
+   "list": [
+    "buff_atk"
+   ]
+  },
+  {
+   "id": "aegis",
+   "name": "Aegis",
+   "kind": "hide",
+   "desc": "Holy armour turns spells aside: 20% less magic damage.",
+   "value": 20,
+   "type": "magic"
+  },
+  {
+   "id": "third_eye",
+   "name": "Third Eye",
+   "kind": "evasive",
+   "desc": "Sees every blow coming: 20% harder to hit.",
+   "value": 20
+  },
+  {
+   "id": "scales_of_justice",
+   "name": "Scales of Justice",
+   "kind": "thorns",
+   "desc": "Every blow is weighed: physical attackers take 25% of the damage they deal.",
+   "value": 25
+  },
+  {
+   "id": "sickle_rush",
+   "name": "Sickle Rush",
+   "kind": "quick",
+   "desc": "Hatched hunting: acts sooner.",
+   "value": 384
+  },
+  {
+   "id": "jungle_stalker",
+   "name": "Jungle Stalker",
+   "kind": "evasive",
+   "desc": "Hides in every shadow: 15% harder to hit.",
+   "value": 15
+  },
+  {
+   "id": "armoured_back",
+   "name": "Armoured Back",
+   "kind": "hide",
+   "desc": "Bone plates down its back: 20% less physical damage.",
+   "value": 20,
+   "type": "physical"
+  },
+  {
+   "id": "wallower",
+   "name": "Wallower",
+   "kind": "regen",
+   "desc": "Rolls in the mire to heal: recovers 5% of its HP every turn.",
+   "value": 5
+  },
+  {
+   "id": "stone_crust",
+   "name": "Stone Crust",
+   "kind": "hide",
+   "desc": "Crusted with the stone of its victims: 20% less physical damage.",
+   "value": 20,
+   "type": "physical"
+  },
+  {
+   "id": "soldiers_reflex",
+   "name": "Soldier's Reflex",
+   "kind": "counter",
+   "desc": "Drilled for war: 25% chance to strike back when hit.",
+   "value": 25
+  },
+  {
+   "id": "swamp_rites",
+   "name": "Swamp Rites",
+   "kind": "mp_regen",
+   "desc": "The old gods answer: recovers 6% of its MP every turn.",
+   "value": 6
+  },
+  {
+   "id": "apex_predator",
+   "name": "Apex Predator",
+   "kind": "intimidate",
+   "desc": "At battle start, may lower every foe's attack and agility (50%).",
+   "value": 50,
+   "list": [
+    "debuff_atk",
+    "debuff_agl"
+   ]
+  },
+  {
+   "id": "starlit_flesh",
+   "name": "Starlit Flesh",
+   "kind": "absorb",
+   "desc": "Light feeds it instead of hurting it.",
+   "type": "light"
+  },
+  {
+   "id": "many_eyes",
+   "name": "Many Eyes",
+   "kind": "keen",
+   "desc": "Always watching a weak spot: 15% extra critical-hit chance.",
+   "value": 15
+  },
+  {
+   "id": "psychic_feedback",
+   "name": "Psychic Feedback",
+   "kind": "venom_touch",
+   "desc": "Touching its mind hurts yours: physical attackers may be confused (25%).",
+   "value": 25,
+   "status": "confuse"
+  },
+  {
+   "id": "writhing_tendrils",
+   "name": "Writhing Tendrils",
+   "kind": "counter",
+   "desc": "Tentacles lash out at anything close: 30% chance to strike back when hit.",
+   "value": 30
+  },
+  {
+   "id": "whispers",
+   "name": "Whispers",
+   "kind": "intimidate",
+   "desc": "At battle start, its whispers may confuse each foe (25%).",
+   "value": 25,
+   "list": [
+    "confuse"
+   ]
+  },
+  {
+   "id": "beyond_sight",
+   "name": "Beyond Sight",
+   "kind": "evasive",
+   "desc": "Hard to look at, harder to hit: 25% harder to hit.",
+   "value": 25
   }
  ],
  "family": {
@@ -1054,6 +1300,10 @@
   "chimera": "hybrid_vigor",
   "deep": "brine_blood",
   "fae": "glamour",
-  "ooze": "amorphous"
+  "ooze": "amorphous",
+  "fiend": "hellborn",
+  "celestial": "blessed",
+  "saurian": "primal_hide",
+  "void": "alien_mind"
  }
 }

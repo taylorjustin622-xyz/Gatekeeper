@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "ember",
-  "mend",
-  "twin_jab",
-  "venom_spore",
-  "sonic_thrust"
+  "swamp_fire",
+  "old_skin",
+  "primal_call"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +36,11 @@
   "death": 2
  },
  "tier": 5,
- "desc": "An elder lizard-folk priest who calls on the old reptile gods. Its swamp fire burns green, and its skin sheds away wounds."
+ "desc": "An elder lizard-folk priest who calls on the old reptile gods. Its swamp fire burns green, and its skin sheds away wounds.",
+ "trait": "swamp_rites",
+ "signature": [
+  "swamp_fire",
+  "old_skin",
+  "primal_call"
+ ]
 }

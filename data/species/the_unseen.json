@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "rust_breath",
-  "void_wave",
-  "gravity_well",
-  "mana_leak",
-  "muddle",
+  "event_horizon",
+  "unmake",
+  "void_gaze",
   "life_tap"
  ],
  "size": "large",
@@ -40,5 +38,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "A hole in the sky with teeth and orbiting eyes. Those who see it never describe it the same way twice, and many do not come back sane."
+ "desc": "A hole in the sky with teeth and orbiting eyes. Those who see it never describe it the same way twice, and many do not come back sane.",
+ "trait": "beyond_sight",
+ "signature": [
+  "event_horizon",
+  "unmake",
+  "void_gaze"
+ ]
 }

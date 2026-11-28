@@ -24,12 +24,10 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "mend_all",
-  "mend",
-  "graveyard_call",
-  "solar_flare",
-  "mirror_shield",
-  "elemental_ward"
+  "sanctuary",
+  "final_verdict",
+  "resurrect",
+  "mend"
  ],
  "size": "large",
  "resist": {
@@ -38,5 +36,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "A radiant judge of the heavens, holding scales and a spear of light. It weighs every soul and punishes the guilty."
+ "desc": "A radiant judge of the heavens, holding scales and a spear of light. It weighs every soul and punishes the guilty.",
+ "trait": "scales_of_justice",
+ "signature": [
+  "sanctuary",
+  "final_verdict",
+  "resurrect"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "pressure_point",
-  "mend",
-  "solar_flare"
+  "halo_ring",
+  "bless",
+  "mend"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +35,10 @@
   "death": 1
  },
  "tier": 2,
- "desc": "A pale winged serpent crowned with light. It drifts through ruined temples, healing the wounded it finds there."
+ "desc": "A pale winged serpent crowned with light. It drifts through ruined temples, healing the wounded it finds there.",
+ "trait": "halos_grace",
+ "signature": [
+  "halo_ring",
+  "bless"
+ ]
 }

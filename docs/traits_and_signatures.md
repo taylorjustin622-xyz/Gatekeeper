@@ -191,3 +191,49 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Gel Cube | **Engulfing Walls**: Fists sink in and stick: physical attackers may lose a turn (15%). | **Absorb Whole** (4 MP): Swallows a foe into its body: may make it lose a turn, and drains it.<br>**Digest** (4 MP): Slowly digests a foe: takes a tenth of its HP and heals from it. |
 | Mimic Ooze | **Liquid Metal**: Spells slide off its silver skin: 25% less magic damage. | **Shapeshift** (4 MP): Reshapes into a deadlier form: raises attack and dodges half of all hits.<br>**Mirror Strike** (3 MP): Copies the foe's own weapon and steals its strength. |
 | Slimecrown | **Reform**: Pulls itself back together: recovers 6% of its HP every turn. | **Split** (10 MP): Splits off a piece that becomes a fallen ally again.<br>**Acid Rain** (10 MP): Rains acid on every foe: may eat away their defense.<br>**Royal Engulf** (6 MP): Swallows a foe into the royal bulk: may make it lose a turn. |
+
+## Fiend: family trait **Hellborn** - Born in the pit: fire heals it instead of hurting it.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Impling | **Scurry**: Runs at the first sign of danger: 20% harder to hit. | **Pitchfork Jab** (0 MP): Jabs with a tiny pitchfork, ignoring some defense.<br>**Imp Fire** (2 MP): Throws a ball of hellfire at a foe. |
+| Hellhound | **Soul Hunter**: Every soul it claims makes it faster. | **Hellfire Breath** (6 MP): Breathes brimstone over every foe.<br>**Brimstone Maul** (3 MP): A smoking bite that may leave the foe choking and blind. |
+| Cinderfiend | **Molten Core**: Cracking open with heat: physical attackers are burned for 20% of the damage they deal. | **Flame Fist** (4 MP): A punch of burning coal.<br>**Ash Cloud** (5 MP): Shakes off a cloud of ash: may blind every foe. |
+| Chainwarden | **Jailer's Chains**: At battle start, its chains may seal each foe's spells (30%). | **Chains** (5 MP): Binds a foe in chains: may seal its spells and breath.<br>**Bind** (4 MP): Wraps a chain around a foe: may paralyze it. |
+| Pactmaker | **Fine Print**: Everything it touches is bound by contract: physical attackers may be cursed (20%). | **Dark Pact** (4 MP): Signs a pact for an ally: sharply raises its attack; the Pactmaker pays 10% of its HP.<br>**Soul Bargain** (6 MP): Takes 15% of a foe's HP as payment, and keeps it. |
+| Pitlord | **Dread Presence**: At battle start, may lower every foe's attack and defense (50%). | **Inferno** (12 MP): Opens the pit under every foe.<br>**Brimstone** (6 MP): A burning greatsword blow that ignores half of defense.<br>**Dominion** (8 MP): Commands every foe to kneel: they may freeze and lose heart. |
+
+## Celestial: family trait **Blessed** - Holy light protects it: can't be cursed, doomed or struck down outright.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Glimmer | **Guiding Light**: At battle start, its lantern raises the whole party's defense. | **Flash** (2 MP): A blinding flash from the lantern.<br>**Kindle** (2 MP): A small bolt of holy light. |
+| Haloworm | **Halo's Grace**: Its halo mends it: recovers 5% of its HP every turn. | **Halo Ring** (4 MP): Drops its halo over a foe: may paralyze it.<br>**Bless** (3 MP): Blesses an ally: raises its defense and it heals from blows for two turns. |
+| Sunhound | **Sunrise**: At battle start, the sun rises in it: raises its attack. | **Sunbite** (2 MP): A bite full of sunlight: may blind the foe.<br>**Radiant Howl** (5 MP): A ringing howl that raises the whole party's attack. |
+| Seraphel | **Aegis**: Holy armour turns spells aside: 20% less magic damage. | **Holy Guard** (5 MP): Spreads its six wings over the party, taking every hit for two turns.<br>**Smite** (4 MP): A burning sword stroke of light; deals 1.5x to fiends. |
+| Oracle Owl | **Third Eye**: Sees every blow coming: 20% harder to hit. | **Foresight** (3 MP): Sees what is coming: dodges half of all hits for three turns.<br>**Judgement Ray** (6 MP): A ray of light from its third eye. |
+| Archon | **Scales of Justice**: Every blow is weighed: physical attackers take 25% of the damage they deal. | **Sanctuary** (10 MP): Makes the ground holy: heals the party and cures every ailment.<br>**Final Verdict** (12 MP): Passes judgement on every foe in a storm of light.<br>**Resurrect** (20 MP): Raises a fallen ally at full HP. |
+
+## Saurian: family trait **Primal Hide** - Thick reptile scales: takes 12% less physical damage.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Raptling | **Sickle Rush**: Hatched hunting: acts sooner. | **Pounce** (2 MP): Leaps on a foe and rakes it twice.<br>**Raptor Claw** (0 MP): A slash of the sickle claw that ignores some defense. |
+| Scalescout | **Jungle Stalker**: Hides in every shadow: 15% harder to hit. | **Poison Dart** (2 MP): A blowgun dart from the trees: may poison.<br>**Jungle Ambush** (4 MP): Strikes from cover before anyone moves: usually a critical hit. |
+| Spinetail | **Armoured Back**: Bone plates down its back: 20% less physical damage. | **Tail Club** (3 MP): Swings its club tail: may make the foe lose a turn.<br>**Spike Guard** (3 MP): Raises its spikes: raises defense and strikes back at attackers for three turns. |
+| Mirebelly | **Wallower**: Rolls in the mire to heal: recovers 5% of its HP every turn. | **Swamp Bite** (2 MP): A muddy bite that may poison.<br>**Belly Flop** (4 MP): Flops onto every foe: may make them lose a turn.<br>**Mud Wallow** (4 MP): Wallows in mud: heals and cures its ailments. |
+| Basilisk | **Stone Crust**: Crusted with the stone of its victims: 20% less physical damage. | **Basilisk Gaze** (5 MP): A petrifying stare: may paralyze and slow a foe.<br>**Stone Crunch** (3 MP): Jaws that crush stone: ignores most defense. |
+| Ironjaw | **Soldier's Reflex**: Drilled for war: 25% chance to strike back when hit. | **Sabre Slash** (3 MP): A curved scimitar slash: a critical hit or a miss.<br>**Death Roll** (5 MP): Clamps on and rolls: may make the foe lose a turn.<br>**Iron Guard** (3 MP): Braces in black plate: sharply raises defense. |
+| Scaleshaman | **Swamp Rites**: The old gods answer: recovers 6% of its MP every turn. | **Swamp Fire** (7 MP): Green swamp fire over every foe: may poison.<br>**Old Skin** (5 MP): Peels away an ally's wounds: heals it and cures its ailments.<br>**Primal Call** (8 MP): Calls on the old reptile gods: raises the party's attack and agility. |
+| Tyrantmaw | **Apex Predator**: At battle start, may lower every foe's attack and agility (50%). | **Tyrant Bite** (6 MP): Jaws like a cave: double damage, ignores some defense.<br>**Earthquake Stomp** (8 MP): A stomp that shakes the world: earth damage to every foe, may stun.<br>**Primal Roar** (7 MP): An ancient roar: foes may freeze in place and drop their guard. |
+
+## Void: family trait **Alien Mind** - Its mind works nothing like ours: can't be confused, put to sleep or paralyzed.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Driftspawn | **Starlit Flesh**: Light feeds it instead of hurting it. | **Void Glare** (3 MP): Its one eye stares through a foe: may paralyze it.<br>**Star Sip** (0 MP): Sips the light out of a foe, stealing MP. |
+| Gazer | **Many Eyes**: Always watching a weak spot: 15% extra critical-hit chance. | **Stare** (3 MP): Too many eyes, all looking: may confuse a foe.<br>**Eye Beam** (4 MP): A beam from one of its eyes; who knows what it does. |
+| Mindleech | **Psychic Feedback**: Touching its mind hurts yours: physical attackers may be confused (25%). | **Mind Sip** (0 MP): Sips thoughts from a foe, stealing MP.<br>**Whisper** (3 MP): Whispers something unbearable: may confuse a foe. |
+| Tendrilmaw | **Writhing Tendrils**: Tentacles lash out at anything close: 30% chance to strike back when hit. | **Tendril Grasp** (3 MP): Tentacles wrap a foe: may make it lose a turn.<br>**Void Maw** (6 MP): Pulls a foe into its vertical mouth and feeds. |
+| Starspawn | **Whispers**: At battle start, its whispers may confuse each foe (25%). | **Star Fall** (10 MP): Drops stars on every foe.<br>**Madness** (8 MP): Shows every foe its face: may confuse them all. |
+| The Unseen | **Beyond Sight**: Hard to look at, harder to hit: 25% harder to hit. | **Event Horizon** (12 MP): Drags every foe toward the hole in the sky; may slow them.<br>**Unmake** (7 MP): Picks a foe apart: strips its buffs and weakens everything about it.<br>**Void Gaze** (8 MP): Every orbiting eye turns at once: foes may freeze in place. |

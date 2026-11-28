@@ -24,12 +24,10 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "tailspin",
-  "twin_jab",
-  "venom_spore",
-  "sonic_thrust",
-  "charge_up",
-  "ironhide"
+  "tyrant_bite",
+  "earthquake_stomp",
+  "primal_roar",
+  "charge_up"
  ],
  "size": "large",
  "resist": {
@@ -39,5 +37,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "The king of the old reptiles, scarred from a hundred years of fighting. Its roar freezes prey, and its jaws can swallow a horse."
+ "desc": "The king of the old reptiles, scarred from a hundred years of fighting. Its roar freezes prey, and its jaws can swallow a horse.",
+ "trait": "apex_predator",
+ "signature": [
+  "tyrant_bite",
+  "earthquake_stomp",
+  "primal_roar"
+ ]
 }

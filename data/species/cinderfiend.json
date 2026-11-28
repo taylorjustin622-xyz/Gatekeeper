@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "ember",
-  "solar_flare",
-  "scorch_breath"
+  "flame_fist",
+  "ash_cloud",
+  "charge_up"
  ],
  "size": "large",
  "resist": {
@@ -35,5 +35,10 @@
   "death": 1
  },
  "tier": 3,
- "desc": "A demon made of coal and fire, cracking open as it moves. Everything it touches catches fire."
+ "desc": "A demon made of coal and fire, cracking open as it moves. Everything it touches catches fire.",
+ "trait": "molten_core",
+ "signature": [
+  "flame_fist",
+  "ash_cloud"
+ ]
 }

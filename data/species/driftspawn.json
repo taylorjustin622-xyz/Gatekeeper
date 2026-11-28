@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "life_tap",
-  "pressure_point"
+  "void_glare",
+  "star_sip"
  ],
  "size": "small",
  "resist": {
@@ -34,5 +34,10 @@
   "seal": 1
  },
  "tier": 1,
- "desc": "A jelly of starlit flesh that drifted down from the night sky. Its single eye sees things that are not there yet."
+ "desc": "A jelly of starlit flesh that drifted down from the night sky. Its single eye sees things that are not there yet.",
+ "trait": "starlit_flesh",
+ "signature": [
+  "void_glare",
+  "star_sip"
+ ]
 }
