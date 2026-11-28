@@ -15,11 +15,10 @@
  "crit_type": 2,
  "exp_type": 2,
  "skills": [
+  "quill_charge",
+  "bristle_up",
   "twin_jab",
-  "ironhide",
-  "charge_up",
-  "can_opener",
-  "pressure_point"
+  "ironhide"
  ],
  "resist": {
   "fire": 0,
@@ -45,5 +44,10 @@
  },
  "size": "small",
  "tier": 2,
- "desc": "A hog covered in thorny bristles. Anything that bites it regrets it, and it knows it."
+ "desc": "A hog covered in thorny bristles. Anything that bites it regrets it, and it knows it.",
+ "trait": "thorny_bristles",
+ "signature": [
+  "quill_charge",
+  "bristle_up"
+ ]
 }

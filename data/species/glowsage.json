@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "venom_spore",
-  "mend_all",
-  "mend",
-  "drowse"
+  "lumen_spores",
+  "mind_haze",
+  "mend"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +36,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A fungus shaman whose glowing gills light the deep caves. Its spores heal its kin and fog the minds of intruders."
+ "desc": "A fungus shaman whose glowing gills light the deep caves. Its spores heal its kin and fog the minds of intruders.",
+ "trait": "glowing_gills",
+ "signature": [
+  "lumen_spores",
+  "mind_haze"
+ ]
 }

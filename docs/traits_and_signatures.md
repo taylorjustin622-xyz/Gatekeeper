@@ -97,3 +97,52 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Stonehide | **Rock Hide**: Skin turned to stone: takes 25% less physical damage. | **Boulder Hurl** (4 MP): Rips up a boulder and throws it.<br>**Stone Skin** (4 MP): Turns its skin to stone: sharply raises defense and heals from blows. |
 | Rimefang | **Icy Hide**: Frost heals it instead of hurting it. | **Frost Club** (3 MP): A club caked in ice: may slow the foe.<br>**Frostbite Roar** (6 MP): A freezing roar over every foe. |
 | Moundking | **Old as the Hills**: Once per battle, survives a fatal blow with 1 HP. | **Earth Smash** (8 MP): Pounds the earth: earth damage to every foe.<br>**Swallow** (8 MP): Opens a mouth like a cave: may swallow a foe whole.<br>**Great Regrowth** (12 MP): Its whole body regrows: heals a lot and cures every ailment. |
+
+## Warg: family trait **Fleet-Footed** - Wolves strike before most foes can move.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Snarlpup | **Underfoot**: Small and quick: 12% harder to hit. | **Snap** (0 MP): A quick snap of the jaws that strikes first.<br>**Little Howl** (2 MP): A squeaky howl that still rallies the pack: raises the party's agility. |
+| Ashpelt | **Keen Nose**: Hunts by scent: can't be blinded. | **Hit and Run** (2 MP): Darts in first, bites, and is gone.<br>**Track** (2 MP): Picks up a foe's scent and harries it: may lower its agility. |
+| Direfang | **Killer Instinct**: Goes for the throat: 15% extra critical-hit chance. | **Maul** (3 MP): Bowls a foe over and mauls it.<br>**Pack Tactics** (6 MP): Directs the pack: your side's next attack hits 1.5x and the party moves faster. |
+| Winterhowl | **Winter Coat**: Ice heals it instead of hurting it. | **Blizzard Howl** (6 MP): Howls up a blizzard over every foe; may slow them.<br>**Frost Fang** (2 MP): An ice-cold bite that may paralyze. |
+| Shadowmaw | **Shadowblend**: Melts into the shadows: 20% harder to hit. | **Shadow Step** (3 MP): Steps into the shadows: dodges half of all hits for three turns.<br>**Ambush** (4 MP): Strikes from the dark before anyone moves: usually a critical hit. |
+| Lunarch | **Full Moon**: At battle start, the moon fills it: raises its attack and agility. | **Moon Howl** (8 MP): Howls at the moon: raises the whole party's attack and agility.<br>**Feral Rush** (5 MP): Tears through the enemy line: four hits on random foes.<br>**Crescent Rend** (6 MP): A curved slash like the new moon that ignores half of defense. |
+
+## Wyld: family trait **Thick Fur** - Shaggy hide blunts every blow: takes 10% less damage of every kind.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Cubbin | **Mama's Shadow**: At battle start, foes watching for its mother may lose some attack (40%). | **Swipe** (0 MP): A clumsy but heavy paw swipe.<br>**Nap** (2 MP): Curls up for a nap: heals a lot, but falls asleep. |
+| Bristlehog | **Thorny Bristles**: Physical attackers take 20% of the damage they deal. | **Quill Charge** (2 MP): Charges bristles-first.<br>**Bristle Up** (3 MP): Raises every bristle: raises defense and strikes back at attackers for two turns. |
+| Honeymaw | **Bee Guard**: Its bees defend it: physical attackers may be stung and poisoned (25%). | **Honey Toss** (2 MP): Flings sticky honey at a foe: may slow it down.<br>**Bee Swarm** (5 MP): Sends its bees after every foe; they may poison. |
+| Bramblestag | **Path Warden**: Guards the forest paths: 25% chance to strike back when hit. | **Thorn Charge** (3 MP): Charges antlers-first; the thorns may poison.<br>**Entangle** (4 MP): Thorny vines snare a foe: may make it lose a turn and slow it. |
+| Hootclaw | **Night Hunter**: Strikes from the dark: 15% extra critical-hit chance. | **Night Screech** (5 MP): A blood-curdling screech: may confuse every foe.<br>**Rend** (3 MP): Rakes a foe twice with bear claws. |
+| Rootboar | **Deep Roots**: Rooted to the earth: can't be stunned or paralyzed. | **Gore** (4 MP): Drives its root-tusks deep, ignoring some defense.<br>**Uproot** (5 MP): Tears up the ground under every foe; may slow them. |
+| Ironpelt | **Hunter's Plate**: Wears the shields of hunters it killed: takes 20% less physical damage. | **Bear Hug** (4 MP): Crushes a foe in a hug: may make it lose a turn.<br>**Thick Hide** (4 MP): Hunkers down: sharply raises defense and heals from blows. |
+| Runebear | **Ancient Marks**: Its markings glow with old magic: recovers 6% of its MP every turn. | **Earth Spirit** (7 MP): Calls the earth spirit: heals the party and cures their ailments.<br>**Stomp** (4 MP): Stomps the ground: earth damage to every foe. |
+| Elderhorn | **Living Grove**: The grove on its antlers heals it: recovers 6% of its HP every turn. | **Wild Growth** (8 MP): The grove spreads over the party: heals them and they heal from blows for 3 turns.<br>**Stampede** (7 MP): Leads the herd through every foe.<br>**Overgrowth** (8 MP): The forest swallows the enemy: may make foes lose a turn and slows them. |
+| Ursamaul | **Unkillable King**: No hunter has ever brought it down: survives one fatal blow per battle. | **Mountain Crush** (8 MP): Brings both paws down: earth damage to every foe.<br>**Rage Roar** (5 MP): A king's roar: sharply raises attack and charges the next hit.<br>**Royal Maul** (6 MP): A crushing royal blow that ignores some defense. |
+
+## Roc: family trait **Windborne** - Rides the wind: 12% harder to hit.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Gustling | **Featherweight**: Blown ahead by every gust: acts sooner. | **Puff Gust** (2 MP): Puffs up and blows a gust at a foe.<br>**Tumble** (2 MP): Tumbles away on the wind: dodges half of all hits for two turns. |
+| Quillwing | **Hawk Eye**: Sees every weak spot: 15% extra critical-hit chance. | **Sharp Peck** (0 MP): A precise peck that ignores half of defense.<br>**Feather Dart** (3 MP): Flings razor feathers at random foes, three times. |
+| Stormbeak | **Static Feathers**: Crackling feathers: physical attackers may be paralyzed (15%). | **Bolt Peck** (2 MP): A crackling peck that may paralyze.<br>**Tailwind** (4 MP): Whips up a tailwind: raises the party's agility. |
+| Cliffshriek | **Carrion Feast**: Whenever a foe falls, its whole party heals 8% of its HP. | **Crag Dive** (4 MP): Drops from the cliffs onto a foe.<br>**Screech** (4 MP): A shriek that shakes every foe's guard: may lower their defense. |
+| Emberwing | **Phoenix Blood**: Once per battle, rises from a fatal blow with 1 HP. | **Flame Feather** (4 MP): Flings a burning feather at a foe.<br>**Rebirth Spark** (12 MP): A spark of phoenix fire brings a fallen ally back at half HP. |
+| Skyrender | **King of the Sky**: Nothing in the sky is faster: acts much sooner. | **Hurricane** (10 MP): Beats up a hurricane over every foe.<br>**Talon Seize** (6 MP): Snatches a foe in its talons: may make it lose a turn.<br>**Eclipse Wings** (6 MP): Spreads its wings across the sun: may blind every foe. |
+
+## Myconid: family trait **Spore Cloud** - Puffs spores when struck: physical attackers may be confused (12%).
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Sproutkin | **Rooted Bulb**: Draws on the soil: recovers 5% of its HP every turn. | **Bud Spit** (2 MP): Spits its poison bud at a foe. |
+| Burrowbug | **Beetle Shell**: Takes 15% less physical damage. | **Mulch Bite** (0 MP): A rotten bite that may poison.<br>**Burrow** (3 MP): Digs into the ground: dodges half of all hits and raises defense. |
+| Puffcap | **Spore Sac**: Bursts when struck: physical attackers may fall asleep (25%). | **Spore Puff** (4 MP): Puffs sleepy spores over every foe.<br>**Burst** (3 MP): Bursts open over every foe; it hurts itself too. |
+| Capknight | **Shield Drill**: Trained to hit back: 20% chance to strike back when hit. | **Spore Strike** (2 MP): A spear thrust thick with spores: may poison.<br>**Cap Shield** (2 MP): Raises its bark shield over an ally, taking its hits for two turns. |
+| Rotmaw | **Devourer**: Eats what it hits: heals 20% of the physical damage it deals. | **Rot Bite** (3 MP): A bite full of rot: may badly poison.<br>**Devour** (6 MP): Swallows part of a foe and grows from it. |
+| Glowsage | **Glowing Gills**: Its gills glow with stored light: recovers 6% of its MP every turn. | **Lumen Spores** (7 MP): Glowing spores settle on the party and heal them.<br>**Mind Haze** (6 MP): A haze of spores clouds every foe's mind: may confuse them. |
+| Sporemother | **Mycelial Web**: At battle start, her mycelium links the party: they heal from physical blows for 3 turns. | **Spore Storm** (8 MP): A storm of poison spores over every foe.<br>**Rebirth Bloom** (15 MP): A fallen ally sprouts back up with three quarters of its HP.<br>**Mycelium Web** (8 MP): Threads burst from the ground and bind every foe: may hold them and slows them. |

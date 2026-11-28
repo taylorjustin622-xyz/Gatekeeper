@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "quicken",
-  "flash_step"
+  "snap",
+  "little_howl"
  ],
  "resist": {
   "ice": 1,
@@ -33,5 +33,10 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A shaggy wolf pup that growls bigger than it is. Its pack keeps it close until its fangs come in."
+ "desc": "A shaggy wolf pup that growls bigger than it is. Its pack keeps it close until its fangs come in.",
+ "trait": "underfoot",
+ "signature": [
+  "snap",
+  "little_howl"
+ ]
 }

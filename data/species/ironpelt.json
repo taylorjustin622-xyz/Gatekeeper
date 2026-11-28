@@ -24,9 +24,8 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "ironhide",
-  "pressure_point",
-  "twin_jab",
+  "bear_hug",
+  "thick_hide",
   "charge_up"
  ],
  "resist": {
@@ -35,5 +34,10 @@
  },
  "size": "large",
  "tier": 4,
- "desc": "A grizzly that wears armour made from the shields of hunters it has killed. Bark and scrap metal have grown into its hide."
+ "desc": "A grizzly that wears armour made from the shields of hunters it has killed. Bark and scrap metal have grown into its hide.",
+ "trait": "hunters_plate",
+ "signature": [
+  "bear_hug",
+  "thick_hide"
+ ]
 }

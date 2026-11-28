@@ -24,8 +24,8 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "muddle",
-  "rust_breath",
+  "night_screech",
+  "rend",
   "sonic_thrust"
  ],
  "resist": {
@@ -34,5 +34,10 @@
  },
  "size": "large",
  "tier": 4,
- "desc": "Part bear, part horned owl, all temper. It hunts at night, and its screech freezes prey in place."
+ "desc": "Part bear, part horned owl, all temper. It hunts at night, and its screech freezes prey in place.",
+ "trait": "night_hunter",
+ "signature": [
+  "night_screech",
+  "rend"
+ ]
 }

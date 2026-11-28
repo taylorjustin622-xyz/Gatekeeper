@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "mend_all",
-  "mend",
-  "twin_jab",
-  "charge_up",
-  "ironhide"
+  "earth_spirit",
+  "stomp",
+  "mend"
  ],
  "resist": {
   "weaken": 2,
@@ -37,5 +35,10 @@
  },
  "size": "large",
  "tier": 5,
- "desc": "An old shaman bear whose fur glows with ancient markings. Druids say it remembers the first forests."
+ "desc": "An old shaman bear whose fur glows with ancient markings. Druids say it remembers the first forests.",
+ "trait": "ancient_marks",
+ "signature": [
+  "earth_spirit",
+  "stomp"
+ ]
 }

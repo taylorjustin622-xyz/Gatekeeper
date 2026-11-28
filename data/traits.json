@@ -543,6 +543,257 @@
    "name": "Old as the Hills",
    "kind": "undying",
    "desc": "Once per battle, survives a fatal blow with 1 HP."
+  },
+  {
+   "id": "fleet_footed",
+   "name": "Fleet-Footed",
+   "kind": "quick",
+   "desc": "Wolves strike before most foes can move.",
+   "value": 256
+  },
+  {
+   "id": "thick_fur",
+   "name": "Thick Fur",
+   "kind": "hide",
+   "desc": "Shaggy hide blunts every blow: takes 10% less damage of every kind.",
+   "value": 10,
+   "type": "any"
+  },
+  {
+   "id": "windborne",
+   "name": "Windborne",
+   "kind": "evasive",
+   "desc": "Rides the wind: 12% harder to hit.",
+   "value": 12
+  },
+  {
+   "id": "spore_cloud",
+   "name": "Spore Cloud",
+   "kind": "venom_touch",
+   "desc": "Puffs spores when struck: physical attackers may be confused (12%).",
+   "value": 12,
+   "status": "confuse"
+  },
+  {
+   "id": "underfoot",
+   "name": "Underfoot",
+   "kind": "evasive",
+   "desc": "Small and quick: 12% harder to hit.",
+   "value": 12
+  },
+  {
+   "id": "keen_nose",
+   "name": "Keen Nose",
+   "kind": "ward",
+   "desc": "Hunts by scent: can't be blinded.",
+   "value": 100,
+   "list": [
+    "blind"
+   ]
+  },
+  {
+   "id": "killer_instinct",
+   "name": "Killer Instinct",
+   "kind": "keen",
+   "desc": "Goes for the throat: 15% extra critical-hit chance.",
+   "value": 15
+  },
+  {
+   "id": "winter_coat",
+   "name": "Winter Coat",
+   "kind": "absorb",
+   "desc": "Ice heals it instead of hurting it.",
+   "type": "ice"
+  },
+  {
+   "id": "shadowblend",
+   "name": "Shadowblend",
+   "kind": "evasive",
+   "desc": "Melts into the shadows: 20% harder to hit.",
+   "value": 20
+  },
+  {
+   "id": "full_moon",
+   "name": "Full Moon",
+   "kind": "opener",
+   "desc": "At battle start, the moon fills it: raises its attack and agility.",
+   "list": [
+    "buff_atk",
+    "buff_agl"
+   ]
+  },
+  {
+   "id": "mamas_shadow",
+   "name": "Mama's Shadow",
+   "kind": "intimidate",
+   "desc": "At battle start, foes watching for its mother may lose some attack (40%).",
+   "value": 40,
+   "list": [
+    "debuff_atk"
+   ]
+  },
+  {
+   "id": "thorny_bristles",
+   "name": "Thorny Bristles",
+   "kind": "thorns",
+   "desc": "Physical attackers take 20% of the damage they deal.",
+   "value": 20
+  },
+  {
+   "id": "bee_guard",
+   "name": "Bee Guard",
+   "kind": "venom_touch",
+   "desc": "Its bees defend it: physical attackers may be stung and poisoned (25%).",
+   "value": 25,
+   "status": "poison"
+  },
+  {
+   "id": "path_warden",
+   "name": "Path Warden",
+   "kind": "counter",
+   "desc": "Guards the forest paths: 25% chance to strike back when hit.",
+   "value": 25
+  },
+  {
+   "id": "night_hunter",
+   "name": "Night Hunter",
+   "kind": "keen",
+   "desc": "Strikes from the dark: 15% extra critical-hit chance.",
+   "value": 15
+  },
+  {
+   "id": "deep_roots",
+   "name": "Deep Roots",
+   "kind": "ward",
+   "desc": "Rooted to the earth: can't be stunned or paralyzed.",
+   "value": 100,
+   "list": [
+    "stun",
+    "paralyze"
+   ]
+  },
+  {
+   "id": "hunters_plate",
+   "name": "Hunter's Plate",
+   "kind": "hide",
+   "desc": "Wears the shields of hunters it killed: takes 20% less physical damage.",
+   "value": 20,
+   "type": "physical"
+  },
+  {
+   "id": "ancient_marks",
+   "name": "Ancient Marks",
+   "kind": "mp_regen",
+   "desc": "Its markings glow with old magic: recovers 6% of its MP every turn.",
+   "value": 6
+  },
+  {
+   "id": "living_grove",
+   "name": "Living Grove",
+   "kind": "regen",
+   "desc": "The grove on its antlers heals it: recovers 6% of its HP every turn.",
+   "value": 6
+  },
+  {
+   "id": "unkillable_king",
+   "name": "Unkillable King",
+   "kind": "undying",
+   "desc": "No hunter has ever brought it down: survives one fatal blow per battle."
+  },
+  {
+   "id": "featherweight",
+   "name": "Featherweight",
+   "kind": "quick",
+   "desc": "Blown ahead by every gust: acts sooner.",
+   "value": 384
+  },
+  {
+   "id": "hawk_eye",
+   "name": "Hawk Eye",
+   "kind": "keen",
+   "desc": "Sees every weak spot: 15% extra critical-hit chance.",
+   "value": 15
+  },
+  {
+   "id": "static_feathers",
+   "name": "Static Feathers",
+   "kind": "venom_touch",
+   "desc": "Crackling feathers: physical attackers may be paralyzed (15%).",
+   "value": 15,
+   "status": "paralyze"
+  },
+  {
+   "id": "carrion_feast",
+   "name": "Carrion Feast",
+   "kind": "feast",
+   "desc": "Whenever a foe falls, its whole party heals 8% of its HP.",
+   "value": 8
+  },
+  {
+   "id": "phoenix_blood",
+   "name": "Phoenix Blood",
+   "kind": "undying",
+   "desc": "Once per battle, rises from a fatal blow with 1 HP."
+  },
+  {
+   "id": "king_of_the_sky",
+   "name": "King of the Sky",
+   "kind": "quick",
+   "desc": "Nothing in the sky is faster: acts much sooner.",
+   "value": 512
+  },
+  {
+   "id": "rooted_bulb",
+   "name": "Rooted Bulb",
+   "kind": "regen",
+   "desc": "Draws on the soil: recovers 5% of its HP every turn.",
+   "value": 5
+  },
+  {
+   "id": "beetle_shell",
+   "name": "Beetle Shell",
+   "kind": "hide",
+   "desc": "Takes 15% less physical damage.",
+   "value": 15,
+   "type": "physical"
+  },
+  {
+   "id": "spore_sac",
+   "name": "Spore Sac",
+   "kind": "venom_touch",
+   "desc": "Bursts when struck: physical attackers may fall asleep (25%).",
+   "value": 25,
+   "status": "sleep"
+  },
+  {
+   "id": "shield_drill",
+   "name": "Shield Drill",
+   "kind": "counter",
+   "desc": "Trained to hit back: 20% chance to strike back when hit.",
+   "value": 20
+  },
+  {
+   "id": "devourer",
+   "name": "Devourer",
+   "kind": "leech",
+   "desc": "Eats what it hits: heals 20% of the physical damage it deals.",
+   "value": 20
+  },
+  {
+   "id": "glowing_gills",
+   "name": "Glowing Gills",
+   "kind": "mp_regen",
+   "desc": "Its gills glow with stored light: recovers 6% of its MP every turn.",
+   "value": 6
+  },
+  {
+   "id": "mycelial_web",
+   "name": "Mycelial Web",
+   "kind": "rally",
+   "desc": "At battle start, her mycelium links the party: they heal from physical blows for 3 turns.",
+   "list": [
+    "regen_guard"
+   ]
   }
  ],
  "family": {
@@ -553,6 +804,10 @@
   "naga": "venom_blood",
   "golem": "stoneborn",
   "arcane": "arcane_mind",
-  "troll": "troll_blood"
+  "troll": "troll_blood",
+  "warg": "fleet_footed",
+  "wyld": "thick_fur",
+  "roc": "windborne",
+  "myconid": "spore_cloud"
  }
 }

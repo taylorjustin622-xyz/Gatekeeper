@@ -24,8 +24,8 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "flash_step",
-  "gale",
+  "sharp_peck",
+  "feather_dart",
   "quicken"
  ],
  "resist": {
@@ -34,5 +34,10 @@
  },
  "size": "small",
  "tier": 2,
- "desc": "A small hawk with eyes that miss nothing. It dives faster than an arrow and its feathers are sharp enough to cut."
+ "desc": "A small hawk with eyes that miss nothing. It dives faster than an arrow and its feathers are sharp enough to cut.",
+ "trait": "hawk_eye",
+ "signature": [
+  "sharp_peck",
+  "feather_dart"
+ ]
 }

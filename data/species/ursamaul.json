@@ -24,11 +24,10 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "twin_jab",
-  "charge_up",
-  "ironhide",
-  "mend",
-  "tailspin"
+  "mountain_crush",
+  "rage_roar",
+  "royal_maul",
+  "twin_jab"
  ],
  "resist": {
   "weaken": 2,
@@ -37,5 +36,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "King of the mountain bears, crowned and covered in old arrows. No hunter has ever brought it down, and many have tried."
+ "desc": "King of the mountain bears, crowned and covered in old arrows. No hunter has ever brought it down, and many have tried.",
+ "trait": "unkillable_king",
+ "signature": [
+  "mountain_crush",
+  "rage_roar",
+  "royal_maul"
+ ]
 }

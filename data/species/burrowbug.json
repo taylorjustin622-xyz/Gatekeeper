@@ -15,10 +15,8 @@
  "crit_type": 1,
  "exp_type": 1,
  "skills": [
-  "spark",
-  "frost_breath",
-  "sidestep",
-  "mirror_shield",
+  "mulch_bite",
+  "burrow",
   "second_wind"
  ],
  "resist": {
@@ -45,5 +43,10 @@
  },
  "size": "small",
  "tier": 2,
- "desc": "A grub-beetle that tunnels through rot and mulch. It spreads fungus wherever it digs, and myconids follow its trails."
+ "desc": "A grub-beetle that tunnels through rot and mulch. It spreads fungus wherever it digs, and myconids follow its trails.",
+ "trait": "beetle_shell",
+ "signature": [
+  "mulch_bite",
+  "burrow"
+ ]
 }

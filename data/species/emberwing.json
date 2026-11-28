@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "ember",
-  "graveyard_call",
-  "flash_step",
-  "gale",
-  "quicken"
+  "flame_feather",
+  "rebirth_spark",
+  "ember"
  ],
  "resist": {
   "wind": 3,
@@ -38,5 +36,10 @@
  },
  "size": "medium",
  "tier": 5,
- "desc": "A firebird that trails sparks across the sky. Where it nests, the forest burns, and then grows back stronger."
+ "desc": "A firebird that trails sparks across the sky. Where it nests, the forest burns, and then grows back stronger.",
+ "trait": "phoenix_blood",
+ "signature": [
+  "flame_feather",
+  "rebirth_spark"
+ ]
 }

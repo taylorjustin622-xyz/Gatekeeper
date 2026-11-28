@@ -24,12 +24,10 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "gale",
-  "pressure_point",
-  "solar_flare",
-  "quicken",
-  "raven_beak",
-  "flash_step"
+  "hurricane",
+  "talon_seize",
+  "eclipse_wings",
+  "raven_beak"
  ],
  "resist": {
   "wind": 3,
@@ -39,5 +37,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "A roc so vast its shadow turns day into night. Its wingbeats flatten forests, and its nest is a mountaintop."
+ "desc": "A roc so vast its shadow turns day into night. Its wingbeats flatten forests, and its nest is a mountaintop.",
+ "trait": "king_of_the_sky",
+ "signature": [
+  "hurricane",
+  "talon_seize",
+  "eclipse_wings"
+ ]
 }

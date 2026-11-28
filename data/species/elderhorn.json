@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "mend_all",
-  "mend",
-  "tailspin",
-  "venom_spore",
-  "sidestep",
+  "wild_growth",
+  "stampede",
+  "overgrowth",
   "soul_link"
  ],
  "resist": {
@@ -38,5 +36,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "A giant elk whose antlers hold a living grove. Birds nest in its branches, and the forest heals wherever it walks."
+ "desc": "A giant elk whose antlers hold a living grove. Birds nest in its branches, and the forest heals wherever it walks.",
+ "trait": "living_grove",
+ "signature": [
+  "wild_growth",
+  "stampede",
+  "overgrowth"
+ ]
 }

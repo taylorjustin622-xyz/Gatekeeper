@@ -24,8 +24,8 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "tailspin",
-  "flash_step",
+  "honey_toss",
+  "bee_swarm",
   "twin_jab"
  ],
  "resist": {
@@ -34,5 +34,10 @@
  },
  "size": "medium",
  "tier": 2,
- "desc": "A bear that raids hives so often its fur is matted with honey. The bees follow it everywhere and defend it like their queen."
+ "desc": "A bear that raids hives so often its fur is matted with honey. The bees follow it everywhere and defend it like their queen.",
+ "trait": "bee_guard",
+ "signature": [
+  "honey_toss",
+  "bee_swarm"
+ ]
 }

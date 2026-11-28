@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "scorch_breath",
-  "frost_breath",
-  "quicken",
-  "flash_step"
+  "blizzard_howl",
+  "frost_fang",
+  "frost_breath"
  ],
  "resist": {
   "ice": 2,
@@ -35,5 +34,10 @@
  },
  "size": "medium",
  "tier": 4,
- "desc": "A white wolf whose breath freezes the air. It only hunts in blizzards, when its prey can't see it coming."
+ "desc": "A white wolf whose breath freezes the air. It only hunts in blizzards, when its prey can't see it coming.",
+ "trait": "winter_coat",
+ "signature": [
+  "blizzard_howl",
+  "frost_fang"
+ ]
 }

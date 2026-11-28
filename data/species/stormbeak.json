@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "spark",
-  "gale",
-  "flash_step"
+  "bolt_peck",
+  "tailwind",
+  "spark"
  ],
  "resist": {
   "wind": 3,
@@ -35,5 +35,10 @@
  },
  "size": "small",
  "tier": 3,
- "desc": "A crow whose feathers crackle with static. Storms follow its flock, and lightning strikes wherever it lands."
+ "desc": "A crow whose feathers crackle with static. Storms follow its flock, and lightning strikes wherever it lands.",
+ "trait": "static_feathers",
+ "signature": [
+  "bolt_peck",
+  "tailwind"
+ ]
 }

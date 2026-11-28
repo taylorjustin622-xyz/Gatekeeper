@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "venom_spore",
-  "bubble_shield",
-  "flash_step"
+  "spore_strike",
+  "cap_shield",
+  "bubble_shield"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,10 @@
   "earth": 1
  },
  "tier": 3,
- "desc": "A fungal soldier that guards the mushroom groves. It never speaks, never retreats, and spreads spores with every blow."
+ "desc": "A fungal soldier that guards the mushroom groves. It never speaks, never retreats, and spreads spores with every blow.",
+ "trait": "shield_drill",
+ "signature": [
+  "spore_strike",
+  "cap_shield"
+ ]
 }

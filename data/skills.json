@@ -3198,6 +3198,1232 @@
     64,
     16
    ]
+  },
+  {
+   "id": "snap",
+   "name": "Snap",
+   "desc": "A quick snap of the jaws that strikes first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "snarlpup",
+   "mult": [
+    3,
+    4
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "little_howl",
+   "name": "Little Howl",
+   "desc": "A squeaky howl that still rallies the pack: raises the party's agility.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "quicken_fx",
+   "signature": "snarlpup"
+  },
+  {
+   "id": "hit_and_run",
+   "name": "Hit and Run",
+   "desc": "Darts in first, bites, and is gone.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "ashpelt",
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "track",
+   "name": "Track",
+   "desc": "Picks up a foe's scent and harries it: may lower its agility.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 80
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "ashpelt"
+  },
+  {
+   "id": "maul",
+   "name": "Maul",
+   "desc": "Bowls a foe over and mauls it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "direfang",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "pack_tactics",
+   "name": "Pack Tactics",
+   "desc": "Directs the pack: your side's next attack hits 1.5x and the party moves faster.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "synergy"
+    },
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "direfang"
+  },
+  {
+   "id": "blizzard_howl",
+   "name": "Blizzard Howl",
+   "desc": "Howls up a blizzard over every foe; may slow them.",
+   "type": "breath",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 30
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "signature": "winterhowl",
+   "power": [
+    14,
+    5
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "frost_fang",
+   "name": "Frost Fang",
+   "desc": "An ice-cold bite that may paralyze.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 20
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "winterhowl",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shadow_step",
+   "name": "Shadow Step",
+   "desc": "Steps into the shadows: dodges half of all hits for three turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 3
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "shadowmaw"
+  },
+  {
+   "id": "ambush",
+   "name": "Ambush",
+   "desc": "Strikes from the dark before anyone moves: usually a critical hit.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 70
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "shadowmaw",
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "moon_howl",
+   "name": "Moon Howl",
+   "desc": "Howls at the moon: raises the whole party's attack and agility.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "lunarch"
+  },
+  {
+   "id": "feral_rush",
+   "name": "Feral Rush",
+   "desc": "Tears through the enemy line: four hits on random foes.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 5,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "lunarch",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 4
+  },
+  {
+   "id": "crescent_rend",
+   "name": "Crescent Rend",
+   "desc": "A curved slash like the new moon that ignores half of defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "lunarch",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "swipe",
+   "name": "Swipe",
+   "desc": "A clumsy but heavy paw swipe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "cubbin",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "nap",
+   "name": "Nap",
+   "desc": "Curls up for a nap: heals a lot, but falls asleep.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "sleep",
+     "chance": 100
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "cubbin",
+   "power": [
+    40,
+    10
+   ],
+   "enemy_power": [
+    32,
+    8
+   ]
+  },
+  {
+   "id": "quill_charge",
+   "name": "Quill Charge",
+   "desc": "Charges bristles-first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "bristlehog",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "bristle_up",
+   "name": "Bristle Up",
+   "desc": "Raises every bristle: raises defense and strikes back at attackers for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "counter",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "bristlehog"
+  },
+  {
+   "id": "honey_toss",
+   "name": "Honey Toss",
+   "desc": "Flings sticky honey at a foe: may slow it down.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 80
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "honeymaw"
+  },
+  {
+   "id": "bee_swarm",
+   "name": "Bee Swarm",
+   "desc": "Sends its bees after every foe; they may poison.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 50
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "honeymaw",
+   "power": [
+    8,
+    4
+   ],
+   "enemy_power": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "thorn_charge",
+   "name": "Thorn Charge",
+   "desc": "Charges antlers-first; the thorns may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 30
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "bramblestag",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "entangle",
+   "name": "Entangle",
+   "desc": "Thorny vines snare a foe: may make it lose a turn and slow it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 50
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "bramblestag"
+  },
+  {
+   "id": "night_screech",
+   "name": "Night Screech",
+   "desc": "A blood-curdling screech: may confuse every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 40
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "hootclaw"
+  },
+  {
+   "id": "rend",
+   "name": "Rend",
+   "desc": "Rakes a foe twice with bear claws.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "hootclaw",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "id": "gore",
+   "name": "Gore",
+   "desc": "Drives its root-tusks deep, ignoring some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "rootboar",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "uproot",
+   "name": "Uproot",
+   "desc": "Tears up the ground under every foe; may slow them.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 30
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "rootboar",
+   "mult": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "bear_hug",
+   "name": "Bear Hug",
+   "desc": "Crushes a foe in a hug: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "ironpelt",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "thick_hide",
+   "name": "Thick Hide",
+   "desc": "Hunkers down: sharply raises defense and heals from blows.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "regen_guard",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "ironpelt"
+  },
+  {
+   "id": "earth_spirit",
+   "name": "Earth Spirit",
+   "desc": "Calls the earth spirit: heals the party and cures their ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "runebear",
+   "power": [
+    22,
+    8
+   ],
+   "enemy_power": [
+    17,
+    6
+   ]
+  },
+  {
+   "id": "stomp",
+   "name": "Stomp",
+   "desc": "Stomps the ground: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "runebear",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "wild_growth",
+   "name": "Wild Growth",
+   "desc": "The grove spreads over the party: heals them and they heal from blows for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "regen_guard",
+     "value": 3
+    }
+   ],
+   "anim": "regen_guard_fx",
+   "signature": "elderhorn",
+   "power": [
+    12,
+    4
+   ],
+   "enemy_power": [
+    9,
+    3
+   ]
+  },
+  {
+   "id": "stampede",
+   "name": "Stampede",
+   "desc": "Leads the herd through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "elderhorn",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "overgrowth",
+   "name": "Overgrowth",
+   "desc": "The forest swallows the enemy: may make foes lose a turn and slows them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 30
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 60
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "elderhorn"
+  },
+  {
+   "id": "mountain_crush",
+   "name": "Mountain Crush",
+   "desc": "Brings both paws down: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "ursamaul",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rage_roar",
+   "name": "Rage Roar",
+   "desc": "A king's roar: sharply raises attack and charges the next hit.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "charge"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "signature": "ursamaul"
+  },
+  {
+   "id": "royal_maul",
+   "name": "Royal Maul",
+   "desc": "A crushing royal blow that ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "ursamaul",
+   "mult": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "puff_gust",
+   "name": "Puff Gust",
+   "desc": "Puffs up and blows a gust at a foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "gale_fx",
+   "signature": "gustling",
+   "power": [
+    8,
+    4
+   ],
+   "enemy_power": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "tumble",
+   "name": "Tumble",
+   "desc": "Tumbles away on the wind: dodges half of all hits for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 2
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "gustling"
+  },
+  {
+   "id": "sharp_peck",
+   "name": "Sharp Peck",
+   "desc": "A precise peck that ignores half of defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "quillwing",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "feather_dart",
+   "name": "Feather Dart",
+   "desc": "Flings razor feathers at random foes, three times.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 3,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "quillwing",
+   "mult": [
+    2,
+    3
+   ],
+   "hits": 3
+  },
+  {
+   "id": "bolt_peck",
+   "name": "Bolt Peck",
+   "desc": "A crackling peck that may paralyze.",
+   "type": "physical",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 25
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "stormbeak",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "tailwind",
+   "name": "Tailwind",
+   "desc": "Whips up a tailwind: raises the party's agility.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "gale_fx",
+   "signature": "stormbeak"
+  },
+  {
+   "id": "crag_dive",
+   "name": "Crag Dive",
+   "desc": "Drops from the cliffs onto a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "cliffshriek",
+   "mult": [
+    3,
+    2
+   ],
+   "airborne": true
+  },
+  {
+   "id": "screech",
+   "name": "Screech",
+   "desc": "A shriek that shakes every foe's guard: may lower their defense.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 60
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "cliffshriek"
+  },
+  {
+   "id": "flame_feather",
+   "name": "Flame Feather",
+   "desc": "Flings a burning feather at a foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "ember_fx",
+   "signature": "emberwing",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "rebirth_spark",
+   "name": "Rebirth Spark",
+   "desc": "A spark of phoenix fire brings a fallen ally back at half HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "revive",
+     "value": 50,
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "emberwing"
+  },
+  {
+   "id": "hurricane",
+   "name": "Hurricane",
+   "desc": "Beats up a hurricane over every foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "all_enemies",
+   "mp": 10,
+   "effects": [],
+   "anim": "gale_fx",
+   "signature": "skyrender",
+   "power": [
+    22,
+    8
+   ],
+   "enemy_power": [
+    17,
+    6
+   ]
+  },
+  {
+   "id": "talon_seize",
+   "name": "Talon Seize",
+   "desc": "Snatches a foe in its talons: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "skyrender",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "eclipse_wings",
+   "name": "Eclipse Wings",
+   "desc": "Spreads its wings across the sun: may blind every foe.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 70
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "skyrender"
+  },
+  {
+   "id": "bud_spit",
+   "name": "Bud Spit",
+   "desc": "Spits its poison bud at a foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 70
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "sproutkin",
+   "power": [
+    6,
+    3
+   ],
+   "enemy_power": [
+    4,
+    2
+   ]
+  },
+  {
+   "id": "mulch_bite",
+   "name": "Mulch Bite",
+   "desc": "A rotten bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 30
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "burrowbug",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "burrow",
+   "name": "Burrow",
+   "desc": "Digs into the ground: dodges half of all hits and raises defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 2
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "burrowbug"
+  },
+  {
+   "id": "spore_puff",
+   "name": "Spore Puff",
+   "desc": "Puffs sleepy spores over every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 45
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "puffcap"
+  },
+  {
+   "id": "burst",
+   "name": "Burst",
+   "desc": "Bursts open over every foe; it hurts itself too.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 30
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "puffcap",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "spore_strike",
+   "name": "Spore Strike",
+   "desc": "A spear thrust thick with spores: may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 50
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "capknight",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "cap_shield",
+   "name": "Cap Shield",
+   "desc": "Raises its bark shield over an ally, taking its hits for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "cover",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "capknight"
+  },
+  {
+   "id": "rot_bite",
+   "name": "Rot Bite",
+   "desc": "A bite full of rot: may badly poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 40
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "rotmaw",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "devour",
+   "name": "Devour",
+   "desc": "Swallows part of a foe and grows from it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 75
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "rotmaw",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "lumen_spores",
+   "name": "Lumen Spores",
+   "desc": "Glowing spores settle on the party and heal them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "glowsage",
+   "power": [
+    20,
+    6
+   ],
+   "enemy_power": [
+    16,
+    4
+   ]
+  },
+  {
+   "id": "mind_haze",
+   "name": "Mind Haze",
+   "desc": "A haze of spores clouds every foe's mind: may confuse them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 45
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "glowsage"
+  },
+  {
+   "id": "spore_storm",
+   "name": "Spore Storm",
+   "desc": "A storm of poison spores over every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 70
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "sporemother",
+   "power": [
+    10,
+    4
+   ],
+   "enemy_power": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "rebirth_bloom",
+   "name": "Rebirth Bloom",
+   "desc": "A fallen ally sprouts back up with three quarters of its HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 15,
+   "effects": [
+    {
+     "id": "revive",
+     "value": 75,
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "sporemother"
+  },
+  {
+   "id": "mycelium_web",
+   "name": "Mycelium Web",
+   "desc": "Threads burst from the ground and bind every foe: may hold them and slows them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 35
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 50
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "sporemother"
   }
  ]
 }

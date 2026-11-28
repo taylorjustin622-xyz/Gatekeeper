@@ -24,12 +24,10 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "spark",
-  "venom_mist",
-  "venom_spore",
-  "mend",
-  "graveyard_call",
-  "pressure_point"
+  "spore_storm",
+  "rebirth_bloom",
+  "mycelium_web",
+  "venom_mist"
  ],
  "size": "large",
  "resist": {
@@ -40,5 +38,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "The ancient queen of the fungal deep. Her mycelium stretches for miles underground, and every mushroom in the cave is part of her."
+ "desc": "The ancient queen of the fungal deep. Her mycelium stretches for miles underground, and every mushroom in the cave is part of her.",
+ "trait": "mycelial_web",
+ "signature": [
+  "spore_storm",
+  "rebirth_bloom",
+  "mycelium_web"
+ ]
 }

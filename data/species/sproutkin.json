@@ -15,11 +15,9 @@
  "crit_type": 0,
  "exp_type": 1,
  "skills": [
+  "bud_spit",
   "venom_spore",
-  "mend_all",
-  "soften",
-  "venom_mist",
-  "life_tap"
+  "mend_all"
  ],
  "resist": {
   "fire": 0,
@@ -45,5 +43,9 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A knobbly bulb that pulled itself out of the ground. Its bud is full of poison, and it is not afraid to use it."
+ "desc": "A knobbly bulb that pulled itself out of the ground. Its bud is full of poison, and it is not afraid to use it.",
+ "trait": "rooted_bulb",
+ "signature": [
+  "bud_spit"
+ ]
 }

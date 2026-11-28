@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "twin_jab",
-  "synergy",
-  "flash_step"
+  "maul",
+  "pack_tactics",
+  "twin_jab"
  ],
  "resist": {
   "ice": 1,
@@ -34,5 +34,10 @@
  },
  "size": "large",
  "tier": 3,
- "desc": "A massive wolf scarred by a hundred fights. It leads the hunt and always goes for the strongest prey first."
+ "desc": "A massive wolf scarred by a hundred fights. It leads the hunt and always goes for the strongest prey first.",
+ "trait": "killer_instinct",
+ "signature": [
+  "maul",
+  "pack_tactics"
+ ]
 }

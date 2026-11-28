@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "rust_breath",
-  "flash_step",
-  "gale",
-  "quicken"
+  "crag_dive",
+  "screech",
+  "rust_breath"
  ],
  "resist": {
   "wind": 3,
@@ -35,5 +34,10 @@
  },
  "size": "medium",
  "tier": 4,
- "desc": "A vulture-roc that nests on the highest crags. Its shriek can knock climbers off the cliff face, and it waits below."
+ "desc": "A vulture-roc that nests on the highest crags. Its shriek can knock climbers off the cliff face, and it waits below.",
+ "trait": "carrion_feast",
+ "signature": [
+  "crag_dive",
+  "screech"
+ ]
 }

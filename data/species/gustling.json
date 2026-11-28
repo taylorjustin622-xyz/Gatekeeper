@@ -15,11 +15,10 @@
  "crit_type": 1,
  "exp_type": 2,
  "skills": [
+  "puff_gust",
+  "tumble",
   "gale",
-  "quicken",
-  "muddle",
-  "flash_step",
-  "gravity_well"
+  "quicken"
  ],
  "resist": {
   "fire": 0,
@@ -45,5 +44,10 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A puffy chick that rides the wind before it can fly. It tumbles through the sky and lands wherever the gusts take it."
+ "desc": "A puffy chick that rides the wind before it can fly. It tumbles through the sky and lands wherever the gusts take it.",
+ "trait": "featherweight",
+ "signature": [
+  "puff_gust",
+  "tumble"
+ ]
 }

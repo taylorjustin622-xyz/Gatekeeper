@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "drowse",
-  "mend"
+  "swipe",
+  "nap"
  ],
  "resist": {
   "weaken": 1,
@@ -33,5 +33,10 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A scrappy bear cub that wrestles anything it meets. Its mother is never far away, which is the real danger."
+ "desc": "A scrappy bear cub that wrestles anything it meets. Its mother is never far away, which is the real danger.",
+ "trait": "mamas_shadow",
+ "signature": [
+  "swipe",
+  "nap"
+ ]
 }
