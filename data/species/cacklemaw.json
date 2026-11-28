@@ -24,14 +24,18 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "muddle",
-  "sonic_thrust",
-  "twin_jab",
-  "raven_beak"
+  "maddening_laugh",
+  "crunch",
+  "twin_jab"
  ],
  "resist": {
   "poison": 2,
   "confuse": 1
  },
- "size": "large"
+ "size": "large",
+ "trait": "hyena_laugh",
+ "signature": [
+  "maddening_laugh",
+  "crunch"
+ ]
 }

@@ -30,3 +30,15 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Cryptbreaker | **Restless Bones**: Once per battle, survives a fatal blow with 1 HP. | **Grave Hammer** (4 MP): A crushing hammer blow that ignores most of the foe's defense.<br>**Bone Wall** (2 MP): Plants itself in front of an ally and takes its hits for two turns. |
 | Hexbride | **Widow's Veil**: Takes 25% less magic damage. | **Vow of Ruin** (6 MP): A wedding vow turned curse: may curse a foe and weaken it.<br>**Bitter Kiss** (5 MP): A cold kiss that drains the foe's life into her.<br>**Wail** (7 MP): A grieving wail that may confuse every foe. |
 | Dreadmonarch | **Throne of Chains**: At battle start, its chains slow every foe. | **Doom Sentence** (10 MP): Passes judgement: the foe falls in three turns unless cured.<br>**Curse All** (9 MP): A royal curse on every foe.<br>**Chains of Rule** (8 MP): Binds every foe's tongue: may seal their spells. |
+
+## Gnoll: family trait **Pack Hunters** - Deals 10% more damage for each other gnoll fighting beside it.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Yipling | **Yapping**: At battle start, its yapping may lower every foe's attack. | **Cackle** (1 MP): A shrill, mocking cackle that may lower a foe's attack.<br>**Nip** (0 MP): A quick nip that strikes first. |
+| Scavenhide | **Iron Stomach**: Eats rot for breakfast: can't be poisoned. | **Gnaw** (2 MP): Gnaws on a foe and swallows some of its strength as HP.<br>**Rummage** (4 MP): Digs through its bone sack for scraps: heals itself and cures its ailments. |
+| Packstalker | **Hunter's Eye**: 12% extra chance to land a critical hit. | **Pack Hunt** (2 MP): Strikes with the pack: 25% stronger for each gnoll ally standing.<br>**Hamstring** (0 MP): Slashes at the legs: may lower the foe's agility. |
+| Cacklemaw | **Hyena Laugh**: At battle start, its laugh may lower every foe's defense. | **Maddening Laugh** (6 MP): A laugh no one can bear: may confuse every foe.<br>**Crunch** (3 MP): Huge jaws bite through armour, ignoring most defense. |
+| Ravager | **Savage Retort**: 25% chance to strike back when hit. | **Reaving Arc** (6 MP): A wide swing of the great axe through every foe.<br>**Bone Crunch** (3 MP): A bone-breaking chop that may lower the foe's defense. |
+| Bonecaller | **Feast Rite**: Whenever a foe falls, her whole party heals 10% of its HP. | **Bone Hex** (4 MP): Shakes the fetish rattle at a foe: may curse it and sap its attack.<br>**Spirit Rattle** (7 MP): Rattles the bones over the party: heals a little and cures all ailments. |
+| Fangmother | **Matriarch**: At battle start, raises the whole party's agility. | **Pack Howl** (6 MP): The matriarch howls: raises the whole party's attack.<br>**Rending Pounce** (4 MP): Pounces and rakes twice.<br>**Feast** (5 MP): Tears into a foe and devours half the damage as HP. |

@@ -24,16 +24,19 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "blood_link",
-  "mend_all",
-  "mend",
-  "twin_jab",
-  "raven_beak"
+  "bone_hex",
+  "spirit_rattle",
+  "mend"
  ],
  "resist": {
   "poison": 3,
   "confuse": 2,
   "death": 2
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "feast_rite",
+ "signature": [
+  "bone_hex",
+  "spirit_rattle"
+ ]
 }

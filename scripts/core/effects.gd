@@ -81,6 +81,7 @@ const LIB := {
 	"hp_percent": {"group": "Damage", "label": "Damage = % of target HP", "scope": "hit", "chance": false, "value": "%", "def_value": 10},
 	"steal_mp_hit": {"group": "Damage", "label": "Steal MP = % of damage", "scope": "hit", "chance": false, "value": "%", "def_value": 50},
 	"party_heal": {"group": "Damage", "label": "Damage heals your party", "scope": "hit", "chance": false, "value": "%", "def_value": 100},
+	"per_ally": {"group": "Damage", "label": "+% damage per living ally of the same family", "scope": "hit", "chance": false, "value": "% per ally", "def_value": 25},
 	"recoil": {"group": "Damage", "label": "User takes % recoil", "scope": "hit", "chance": false, "value": "%", "def_value": 25},
 	"decay": {"group": "Damage", "label": "Each next target takes less", "scope": "hit", "chance": false, "value": "% kept", "def_value": 70},
 	"stun_if_faster": {"group": "Damage", "label": "Stun if user is faster", "scope": "hit", "chance": true, "value": "", "def_chance": 70},

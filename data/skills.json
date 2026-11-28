@@ -1596,6 +1596,307 @@
    ],
    "anim": "soul_link_fx",
    "signature": "dreadmonarch"
+  },
+  {
+   "id": "cackle",
+   "name": "Cackle",
+   "desc": "A shrill, mocking cackle that may lower a foe's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 1,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 80
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "yipling"
+  },
+  {
+   "id": "nip",
+   "name": "Nip",
+   "desc": "A quick nip that strikes first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "yipling",
+   "mult": [
+    3,
+    4
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "gnaw",
+   "name": "Gnaw",
+   "desc": "Gnaws on a foe and swallows some of its strength as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "scavenhide",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "rummage",
+   "name": "Rummage",
+   "desc": "Digs through its bone sack for scraps: heals itself and cures its ailments.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "scavenhide",
+   "power": [
+    22,
+    8
+   ],
+   "enemy_power": [
+    17,
+    6
+   ]
+  },
+  {
+   "id": "pack_hunt",
+   "name": "Pack Hunt",
+   "desc": "Strikes with the pack: 25% stronger for each gnoll ally standing.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "per_ally",
+     "value": 25
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "packstalker",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "hamstring",
+   "name": "Hamstring",
+   "desc": "Slashes at the legs: may lower the foe's agility.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 80
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "packstalker",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "maddening_laugh",
+   "name": "Maddening Laugh",
+   "desc": "A laugh no one can bear: may confuse every foe.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 45
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "cacklemaw"
+  },
+  {
+   "id": "crunch",
+   "name": "Crunch",
+   "desc": "Huge jaws bite through armour, ignoring most defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "cacklemaw",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "reaving_arc",
+   "name": "Reaving Arc",
+   "desc": "A wide swing of the great axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "ravager",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bone_crunch",
+   "name": "Bone Crunch",
+   "desc": "A bone-breaking chop that may lower the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 60
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ravager",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "bone_hex",
+   "name": "Bone Hex",
+   "desc": "Shakes the fetish rattle at a foe: may curse it and sap its attack.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 80
+    },
+    {
+     "id": "debuff_atk",
+     "chance": 50
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "bonecaller"
+  },
+  {
+   "id": "spirit_rattle",
+   "name": "Spirit Rattle",
+   "desc": "Rattles the bones over the party: heals a little and cures all ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "bonecaller",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "pack_howl",
+   "name": "Pack Howl",
+   "desc": "The matriarch howls: raises the whole party's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "fangmother"
+  },
+  {
+   "id": "rending_pounce",
+   "name": "Rending Pounce",
+   "desc": "Pounces and rakes twice.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "fangmother",
+   "mult": [
+    1,
+    1
+   ],
+   "hits": 2
+  },
+  {
+   "id": "feast",
+   "name": "Feast",
+   "desc": "Tears into a foe and devours half the damage as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "fangmother",
+   "mult": [
+    5,
+    4
+   ]
   }
  ]
 }

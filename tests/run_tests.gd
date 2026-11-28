@@ -255,6 +255,19 @@ func test_traits(db) -> void:
 	before = a.hp
 	eng._after_physical(a, eng.enemies[0], 40)
 	check(a.hp > before, "leech family trait heals the attacker")
+	# Pack Hunt: +25% per gnoll ally; Feast Rite heals the party when a foe falls
+	var r9 = Rng.new(45)
+	var g1 = Battler.from_species(db.species["packstalker"], 10, r9)
+	var g2 = Battler.from_species(db.species["bonecaller"], 10, r9)
+	var foe2 = Battler.from_species(db.species["grubling"], 10, r9, true)
+	eng = BattleEngine.new()
+	eng.setup(db, r9, [g1, g2], [foe2])
+	check(eng._apply_move_modifiers(g1, foe2, db.skills["pack_hunt"], 100) == 125, "pack hunt: +25% per gnoll ally")
+	check(eng._trait_out(g1, foe2, "physical", 100) == 110, "pack hunters family trait: +10% per gnoll ally")
+	g1.hp = g1.max_hp / 2
+	var hp0: int = g1.hp
+	eng._damage(foe2, foe2.hp + 5, g1, "physical")
+	check(g1.hp > hp0, "feast rite heals the party when a foe falls")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
 

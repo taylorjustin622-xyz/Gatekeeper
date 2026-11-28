@@ -366,6 +366,15 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 	var sl := E.get_effect(sk, "slayer")
 	if not sl.is_empty() and t.family == String(sl.get("value", "")):
 		dmg = dmg * 3 / 2
+	var pa := E.get_effect(sk, "per_ally")
+	if not pa.is_empty():
+		var n := 0
+		for m in living(a.side):
+			if m != a and m.family == a.family:
+				n += 1
+		if n > 0:
+			_msg("The pack closes in! (+%d)" % n)
+			dmg = dmg * (100 + n * int(pa.get("value", 25))) / 100
 	if E.has_effect(sk, "punish_buffs") and _is_buffed(t):
 		_msg("It shatters %s's defenses!" % t.name)
 		dmg *= 2
@@ -431,6 +440,12 @@ func _faint(t, source) -> void:
 	events.append({"t": "faint", "side": t.side, "slot": t.slot})
 	var cursed: bool = t.fx.has("final_curse")
 	t.fx.clear()
+	for f in living(1 - t.side):
+		for tr in _tr(f, "feast"):
+			_msg("%s's %s: the party feeds!" % [f.name, tr["name"]])
+			for m in living(f.side):
+				m.heal(maxi(1, m.max_hp * int(tr.get("value", 10)) / 100))
+				_hp(m)
 	if source != null and source != t and source.alive() and source.side != t.side:
 		for tr in _tr(source, "on_kill"):
 			_msg("%s grows stronger! (%s)" % [source.name, tr["name"]])

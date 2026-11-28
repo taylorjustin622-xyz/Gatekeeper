@@ -19,7 +19,8 @@
   "pack": "Deals % more damage for each living ally of the same family",
   "absorb": "Heals from spells and breath of one element instead of taking damage (type = element)",
   "on_kill": "Each foe it defeats raises a stat (list = buff effects)",
-  "slayer": "Deals % more damage to one family (type = family)"
+  "slayer": "Deals % more damage to one family (type = family)",
+  "feast": "Whenever a foe falls, heals its whole party (value = % of max HP)"
  },
  "traits": [
   {
@@ -195,10 +196,79 @@
     "instant_death"
    ],
    "desc": "Already dead: can't be poisoned or struck down outright."
+  },
+  {
+   "id": "pack_hunters",
+   "name": "Pack Hunters",
+   "kind": "pack",
+   "value": 10,
+   "desc": "Deals 10% more damage for each other gnoll fighting beside it."
+  },
+  {
+   "id": "yapping",
+   "name": "Yapping",
+   "kind": "intimidate",
+   "value": 50,
+   "list": [
+    "debuff_atk"
+   ],
+   "desc": "At battle start, its yapping may lower every foe's attack."
+  },
+  {
+   "id": "iron_stomach",
+   "name": "Iron Stomach",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "poison",
+    "deadly_poison"
+   ],
+   "desc": "Eats rot for breakfast: can't be poisoned."
+  },
+  {
+   "id": "hunters_eye",
+   "name": "Hunter's Eye",
+   "kind": "keen",
+   "value": 12,
+   "desc": "12% extra chance to land a critical hit."
+  },
+  {
+   "id": "hyena_laugh",
+   "name": "Hyena Laugh",
+   "kind": "intimidate",
+   "value": 60,
+   "list": [
+    "debuff_def"
+   ],
+   "desc": "At battle start, its laugh may lower every foe's defense."
+  },
+  {
+   "id": "savage_retort",
+   "name": "Savage Retort",
+   "kind": "counter",
+   "value": 25,
+   "desc": "25% chance to strike back when hit."
+  },
+  {
+   "id": "feast_rite",
+   "name": "Feast Rite",
+   "kind": "feast",
+   "value": 10,
+   "desc": "Whenever a foe falls, her whole party heals 10% of its HP."
+  },
+  {
+   "id": "matriarch",
+   "name": "Matriarch",
+   "kind": "rally",
+   "list": [
+    "buff_agl"
+   ],
+   "desc": "At battle start, raises the whole party's agility."
   }
  ],
  "family": {
   "orc": "bloodlust",
-  "accursed": "unliving"
+  "accursed": "unliving",
+  "gnoll": "pack_hunters"
  }
 }

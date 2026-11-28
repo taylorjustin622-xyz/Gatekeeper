@@ -24,15 +24,19 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "tailspin",
-  "charge_up",
-  "sonic_thrust",
-  "twin_jab"
+  "reaving_arc",
+  "bone_crunch",
+  "charge_up"
  ],
  "size": "large",
  "resist": {
   "poison": 2,
   "confuse": 1,
   "fire": 2
- }
+ },
+ "trait": "savage_retort",
+ "signature": [
+  "reaving_arc",
+  "bone_crunch"
+ ]
 }

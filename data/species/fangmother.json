@@ -24,17 +24,21 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "quicken",
-  "twin_jab",
-  "raven_beak",
-  "muddle",
-  "gamble_slash",
-  "contagion"
+  "pack_howl",
+  "rending_pounce",
+  "feast",
+  "gamble_slash"
  ],
  "resist": {
   "poison": 3,
   "confuse": 2,
   "death": 3
  },
- "size": "large"
+ "size": "large",
+ "trait": "matriarch",
+ "signature": [
+  "pack_howl",
+  "rending_pounce",
+  "feast"
+ ]
 }

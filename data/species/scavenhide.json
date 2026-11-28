@@ -24,13 +24,18 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "spirit_sap",
-  "flash_step",
+  "gnaw",
+  "rummage",
   "twin_jab"
  ],
  "resist": {
   "poison": 2,
   "confuse": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "iron_stomach",
+ "signature": [
+  "gnaw",
+  "rummage"
+ ]
 }

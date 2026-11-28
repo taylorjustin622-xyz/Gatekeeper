@@ -24,13 +24,18 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "synergy",
-  "twin_jab",
-  "raven_beak"
+  "pack_hunt",
+  "hamstring",
+  "synergy"
  ],
  "resist": {
   "poison": 2,
   "confuse": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "hunters_eye",
+ "signature": [
+  "pack_hunt",
+  "hamstring"
+ ]
 }

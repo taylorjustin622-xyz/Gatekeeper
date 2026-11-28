@@ -24,12 +24,18 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "flash_step",
-  "twin_jab"
+  "cackle",
+  "nip",
+  "flash_step"
  ],
  "resist": {
   "poison": 2,
   "confuse": 1
  },
- "size": "small"
+ "size": "small",
+ "trait": "yapping",
+ "signature": [
+  "cackle",
+  "nip"
+ ]
 }
