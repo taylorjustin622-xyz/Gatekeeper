@@ -1,0 +1,46 @@
+{
+ "id": "bonebreaker",
+ "name": "Bonebreaker",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/bonebreaker.png",
+ "base": {
+  "hp": 26,
+  "mp": 10,
+  "atk": 17,
+  "def": 12,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "pin_down",
+  "suplex",
+  "charge_up"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 3,
+ "desc": "The champion of a hundred pit fights, it has never needed a weapon. It wins by grabbing whatever is in front of it and not letting go until something breaks, and it collects the bones.",
+ "traits": [
+  "bloodlust",
+  "reversal"
+ ],
+ "signature": [
+  "pin_down",
+  "suplex"
+ ]
+}

@@ -1486,6 +1486,22 @@
    "kind": "feast",
    "value": 8,
    "desc": "Always hungry: whenever a foe falls, its whole party heals 8% of its HP."
+  },
+  {
+   "id": "reversal",
+   "name": "Reversal",
+   "kind": "counter",
+   "value": 25,
+   "desc": "A pit fighter's instinct: 25% chance to throw an attacker right back."
+  },
+  {
+   "id": "trophy_taker",
+   "name": "Trophy Taker",
+   "kind": "on_kill",
+   "list": [
+    "buff_atk"
+   ],
+   "desc": "Every foe it fells goes on its chain: raises its attack."
   }
  ],
  "family": {

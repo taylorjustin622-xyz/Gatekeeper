@@ -1,0 +1,48 @@
+{
+ "id": "ogre_tyrant",
+ "name": "Ogre Tyrant",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/ogre_tyrant.png",
+ "base": {
+  "hp": 42,
+  "mp": 15,
+  "atk": 29,
+  "def": 19,
+  "agl": 19,
+  "int": 19
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_500",
+  "atk": "linear_600",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_500"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 2,
+ "skills": [
+  "tyrant_club",
+  "chain_sweep",
+  "tyrant_roar"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 2,
+  "confuse": 2,
+  "death": 2
+ },
+ "tier": 5,
+ "desc": "A warlord whose jaw was smashed in battle and rebuilt in iron. It can no longer eat, only roar, and the war-bands that follow it say it rules by hunger alone. Every skull on its chain was a rival.",
+ "traits": [
+  "bloodlust",
+  "trophy_taker"
+ ],
+ "signature": [
+  "tyrant_club",
+  "chain_sweep",
+  "tyrant_roar"
+ ]
+}

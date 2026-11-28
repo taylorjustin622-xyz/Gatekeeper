@@ -439,6 +439,18 @@
    "b": "troll",
    "child": "ogrelet",
    "either": true
+  },
+  {
+   "a": "ogrelet",
+   "b": "pallgut",
+   "child": "bonebreaker",
+   "either": true
+  },
+  {
+   "a": "bonebreaker",
+   "b": "warmonger",
+   "child": "ogre_tyrant",
+   "either": true
   }
  ],
  "family_table": {

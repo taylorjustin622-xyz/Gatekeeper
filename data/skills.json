@@ -7878,6 +7878,110 @@
    ],
    "anim": "can_opener_fx",
    "signature": "ogrelet"
+  },
+  {
+   "id": "pin_down",
+   "name": "Pin Down",
+   "desc": "Grabs a foe and pins it to the ground: may paralyze it and lower its agility.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 25
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 50
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "bonebreaker"
+  },
+  {
+   "id": "suplex",
+   "name": "Suplex",
+   "desc": "Hoists a foe overhead and slams it down; may stun it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "bonebreaker"
+  },
+  {
+   "id": "tyrant_club",
+   "name": "Tyrant's Club",
+   "desc": "A crushing blow of the chained club, through half the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ogre_tyrant"
+  },
+  {
+   "id": "chain_sweep",
+   "name": "Chain Sweep",
+   "desc": "Whirls the club on its chain through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "ogre_tyrant"
+  },
+  {
+   "id": "tyrant_roar",
+   "name": "Tyrant's Roar",
+   "desc": "A roar through the iron jaw: may lower every foe's attack and defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 60
+    },
+    {
+     "id": "debuff_def",
+     "chance": 50
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "ogre_tyrant"
   }
  ]
 }
