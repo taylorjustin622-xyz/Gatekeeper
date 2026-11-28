@@ -20,7 +20,9 @@ SIZE_CLASS = json.load(open(os.path.join(ROOT, "tools", "size_classes.json")))
 # hand-drawn 32px placeholders from the first prototype: kept as they are
 LEGACY = {"blobbit", "cinderling", "sproutkin", "bristlehog", "gustling", "burrowbug"}
 # sprites that are real art (made in Pixel Forge): never overwritten by --art
-REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "gorehelm"}
+REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "gorehelm",
+            "wickling", "hollowhelm", "mournmoth", "gravewight", "hexbride", "dreadmonarch",
+            "yipling", "scavenhide", "packstalker", "cacklemaw", "bonecaller", "fangmother"}
 
 # --- parse the roster ---------------------------------------------------------------------
 def parse_roster():
