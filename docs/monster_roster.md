@@ -1,6 +1,6 @@
 # Monster roster (approved designs)
 
-Twelve families, six monsters each, ordered weakest to strongest. Moves listed are design
+Seventeen families, six monsters each, ordered weakest to strongest. Moves listed are design
 intent; they get built in the Move Creator.
 
 ## Orc — brutish war-bands, strong and tough, little magic (APPROVED)
@@ -71,11 +71,11 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 5 | Crystalloid | mid-high | crystal golem that bends light | DEF, INT | Prism (reflect spells), Shard Storm |
 | 6 | Titanforge | elite / boss | mountain-sized bronze sentinel | HP, DEF, ATK | Earthquake (all), Siege Fist, Unbreakable (halve damage) |
 
-## Arcane — living magic: blobs of mana, books, eyes, mirrors
+## Arcane — living magic: runes, books, eyes, mirrors
 
 | # | Name | Tier | Look | Leans | Moves |
 |---|------|------|------|-------|-------|
-| 1 | Blobbit | rookie | one-eyed mana blob (existing) | MP, INT | Mend, Drowse |
+| 1 | Glyphling | rookie | a living rune of glowing ink that drifts and flickers | MP, INT | Mend, Drowse, Flicker (dodge) |
 | 2 | Inkling | common | living ink splash escaped from a spellbook | AGL | Blot (blind), Scribble |
 | 3 | Tomebiter | common | grimoire with fangs | INT, ATK | Paper Cut, Read Aloud (random spell) |
 | 4 | Watcheye | mid | floating eye ringed with runes | INT | Glare (paralyze), Mana Beam |
@@ -104,27 +104,19 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 5 | Shadowmaw | mid-high | black wolf that melts into shadow | AGL | Shadow Step (dodge), Ambush (first-strike crit) |
 | 6 | Lunarch | elite / boss | silver alpha that grows stronger by moonlight | ATK, AGL | Moon Howl (party buff), Feral Rush (multi-hit), Crescent Rend |
 
-## Ursine — bears: tanky bruisers
+## Wyld — forest beasts with nature magic: bears, boars, stags (Ursine merged in)
 
 | # | Name | Tier | Look | Leans | Moves |
 |---|------|------|------|-------|-------|
-| 1 | Cubbin | rookie | round bear cub | HP | Swipe, Nap (sleep to heal) |
-| 2 | Honeymaw | common | honey-sticky bear | HP | Honey Toss (slow), Bee Swarm |
-| 3 | Hootclaw | common | bear with an owl face and feathered mane | ATK, AGL | Night Screech (confuse), Rend |
-| 4 | Ironpelt | mid | bear in bark-and-scrap armour | DEF | Bear Hug (hold), Thick Hide |
-| 5 | Runebear | mid-high | shaman bear with glowing runes | INT, HP | Earth Spirit (heal party), Stomp |
-| 6 | Ursamaul | elite / boss | mountain bear king | HP, ATK | Earthshaker (all), Rage Roar, Maul |
-
-## Wyld — nature beasts with plant and earth magic
-
-| # | Name | Tier | Look | Leans | Moves |
-|---|------|------|------|-------|-------|
-| 1 | Sproutkin | rookie | leafy sprout creature (existing) | INT | Venom Spore, Mend All |
-| 2 | Bristlehog | common | bristly thorn-hog (existing, moved from Ursine) | DEF, ATK | Twin Jab, Ironhide |
+| 1 | Cubbin | rookie | scrappy bear cub | HP | Swipe, Nap (sleep to heal) |
+| 2 | Bristlehog | common | bristly thorn-hog | DEF, ATK | Twin Jab, Ironhide |
 | 3 | Bramblestag | common | stag with antlers of thorny branches | AGL | Thorn Charge, Entangle |
-| 4 | Rootboar | mid | boar with roots for tusks | ATK | Gore, Uproot |
-| 5 | Bloomtail | mid-high | fox with a flowering tail | INT | Pollen (sleep), Bloom Heal |
+| 4 | Hootclaw | mid | owlbear: bear body, horned-owl head | ATK, AGL | Night Screech (confuse), Rend |
+| 5 | Runebear | mid-high | old shaman bear with glowing markings | INT, HP | Earth Spirit (heal party), Stomp |
 | 6 | Elderhorn | elite / boss | giant elk whose antlers hold a living grove | HP, INT | Wild Growth (party regen), Stampede (all), Overgrowth |
+
+Extras (kept in the game as breeding-only rares and gate bosses, not part of the six):
+Honeymaw, Ironpelt, Rootboar, Bloomtail, and **Ursamaul** (mountain bear king, gate-boss material).
 
 ## Roc — great birds of the high winds
 
@@ -137,16 +129,86 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 5 | Emberwing | mid-high | firebird trailing sparks | INT | Flame Feather, Rebirth Spark (revive) |
 | 6 | Skyrender | elite / boss | colossal roc that blots out the sun | AGL, ATK | Hurricane (all), Talon Seize, Eclipse Wings |
 
+## Myconid — fungus folk: spores, rot and regrowth
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Sproutkin | rookie | knobbly bulb sprout with a poison bud (moved from Wyld) | INT | Venom Spore, Mend All |
+| 2 | Puffcap | common | squat puffball mushroom that bursts into spore clouds | HP, DEF | Spore Puff (sleep), Burst |
+| 3 | Capknight | common | fungal soldier with a mushroom-cap helm and bark shield | DEF, ATK | Spore Strike (poison), Shield Wall |
+| 4 | Rotmaw | mid | hulking rotten fungus mound with a gaping mouth | HP, ATK | Rot Bite (poison), Devour (drain) |
+| 5 | Glowsage | mid-high | glowing fungus shaman in a cloak of gills | INT, MP | Lumen Spores (heal party), Mind Haze (confuse) |
+| 6 | Sporemother | elite / boss | towering ancient fungus queen trailing mycelium | HP, INT | Spore Storm (poison all), Rebirth Bloom (revive), Mycelium Web (hold) |
+
+## Chimera — legendary hybrid beasts
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Chimkit | rookie | lion cub with a goat horn and a snake tail | AGL | Triple Nip (two hits), Bleat |
+| 2 | Cockatrice | common | rooster-serpent with a petrifying gaze | AGL, INT | Stone Gaze (paralyze), Peck |
+| 3 | Griffin | common | eagle-headed winged lion | ATK, AGL | Dive, Talon Rend |
+| 4 | Manticore | mid | maned lion with a tail of iron spikes | ATK | Spike Volley (all), Venom Sting (poison) |
+| 5 | Sphinx | mid-high | winged lioness with a stone mask and ancient gold | INT, MP | Riddle (confuse), Ancient Light, Judgement |
+| 6 | Chimera King | elite / boss | three-headed lion, goat and dragon | high all | Triple Breath (all), Rending Claws, Roar (foes freeze) |
+
+## Deep — sea monsters from the dark water
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Pinchling | rookie | small crab living in a skull for a shell | DEF | Pinch, Shell Up (harden) |
+| 2 | Gulper | common | anglerfish with a glowing lure and a huge mouth | HP, INT | Lure (taunt), Gulp (drain) |
+| 3 | Lasheel | common | long electric eel crackling with sparks | AGL | Shock (bolt), Lash (two hits) |
+| 4 | Shellbrute | mid | giant barnacled armoured crab | DEF, ATK | Crush, Shell Wall (guard all) |
+| 5 | Siren Hag | mid-high | drowned sea-witch with kelp hair and a fish tail | INT, MP | Drowning Song (sleep all), Tidal Surge |
+| 6 | Kraken | elite / boss | colossal squid rising from the depths | HP, ATK | Crushing Grip (hold), Ink Cloud (blind all), Maelstrom (all) |
+
+## Fae — the wild folk: tricks, charms and thefts
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Wisp | rookie | will-o'-the-wisp flame with a sly face | INT | Faerie Fire (blind), Lure (taunt) |
+| 2 | Pixie Thief | common | sharp-toothed pixie with moth wings and a stolen sack | AGL | Steal, Pixie Dust (sleep) |
+| 3 | Redcap | common | murderous goblin in iron boots and a blood-red cap | ATK, AGL | Iron Stomp, Bloodlust (stronger when hurt) |
+| 4 | Changeling | mid | half-formed shapeshifter, face melting into others | AGL, INT | Copycat (copy), Switch (confuse) |
+| 5 | Bog Hag | mid-high | crooked swamp witch with a bubbling cauldron | INT, MP | Hex Brew (random ailment), Bog Grasp (hold), Brew (heal) |
+| 6 | Fae Queen | elite / boss | thorn-crowned queen of the wild court | INT, AGL | Glamour (confuse all), Thorn Court (all), Wild Hunt (extra turn) |
+
+## Ooze — slimes, jellies and living goo
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Blobbit | rookie | one-eyed ooze blob (moved from Arcane) | MP, INT | Mend, Drowse |
+| 2 | Bog Slime | common | murky swamp slime with bones floating inside | HP | Engulf (hold), Ooze (slow) |
+| 3 | Acid Jelly | common | translucent green jelly that eats through metal | ATK | Acid Splash (DEF down), Dissolve |
+| 4 | Gel Cube | mid | wobbling clear cube full of swallowed junk | DEF, HP | Engulf (hold), Absorb (drain) |
+| 5 | Mimic Ooze | mid-high | silvery ooze that shapes itself into its foes | INT, AGL | Copycat (copy), Shapeshift |
+| 6 | Slimecrown | elite / boss | vast slime king with a crown sunk in its body | HP, INT | Split (summon), Acid Rain (all), Reform (heal self) |
+
+## Fiend — lesser demons of fire and pacts
+
+| # | Name | Tier | Look | Leans | Moves |
+|---|------|------|------|-------|-------|
+| 1 | Impling | rookie | small horned imp with a barbed tail | AGL | Ember, Jab |
+| 2 | Hellhound | common | black dog with burning eyes and a smoking mouth | ATK, AGL | Fire Breath, Maul |
+| 3 | Cinderfiend | common | hulking demon of cracked coal and fire | ATK, HP | Flame Fist, Ash Cloud (blind) |
+| 4 | Chainwarden | mid | armoured jailer demon wrapped in chains | DEF, ATK | Chains (seal), Bind (paralyze) |
+| 5 | Pactmaker | mid-high | smiling demon broker with a burning contract | INT, MP | Dark Pact (ATK up, costs HP), Soul Bargain (drain) |
+| 6 | Pitlord | elite / boss | towering winged demon lord of the pit | high all, ATK best | Inferno (all), Brimstone, Dominion (foes freeze) |
+
 ## Body sizes (sprite size)
 
 By how big the creature is, not how strong. Sprites are saved at this size and drawn 1:1.
 
-- **Small (64x64):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Cinderling, Cubbin, Frostwhelp, Grubling, Gustling, Inkling, Pebblet, Quillwing, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Yipling
-- **Medium (96x96):** Ashpelt, Ashseer, Barbwing, Bonecaller, Bonegnasher, Bramblestag, Clayman, Cliffshriek, Emberwing, Grand Magus, Gravewight, Hexbride, Hollowhelm, Honeymaw, Mesmeress, Mirrorshade, Mournmoth, Packstalker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
-- **Large (128x128):** Aurumdrake, Brickhulk, Cacklemaw, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gorehelm, Hootclaw, Ironpelt, Ironscale, Lunarch, Mossback, Moundking, Rimefang, Runebear, Runeforged, Skyrender, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
+- **Small (64x64):** Blobbit, Bloomtail, Bristlehog, Burrowbug, Chimkit, Cinderling, Cubbin, Frostwhelp, Glyphling, Grubling, Gustling, Impling, Inkling, Pebblet, Pinchling, Pixie Thief, Puffcap, Quillwing, Redcap, Slitherkin, Snarlpup, Sproutkin, Stormbeak, Tomebiter, Trollkin, Wickling, Wisp, Yipling
+- **Medium (96x96):** Acid Jelly, Ashpelt, Ashseer, Barbwing, Bog Hag, Bog Slime, Bonecaller, Bonegnasher, Bramblestag, Capknight, Changeling, Clayman, Cliffshriek, Cockatrice, Emberwing, Fae Queen, Glowsage, Grand Magus, Gravewight, Gulper, Hellhound, Hexbride, Hollowhelm, Honeymaw, Lasheel, Mesmeress, Mimic Ooze, Mirrorshade, Mournmoth, Packstalker, Pactmaker, Reedcoil, Rootboar, Scavenhide, Scrapguard, Shadowmaw, Siren Hag, Tidecaller, Tollgrub, Venomtongue, Watcheye, Winterhowl
+- **Large (128x128):** Aurumdrake, Brickhulk, Cacklemaw, Chainwarden, Chimera King, Cinderfiend, Coilqueen, Crystalloid, Direfang, Dreadmonarch, Elderhorn, Fangmother, Gel Cube, Gorehelm, Griffin, Hootclaw, Ironpelt, Ironscale, Kraken, Lunarch, Manticore, Mossback, Moundking, Pitlord, Rimefang, Rotmaw, Runebear, Runeforged, Shellbrute, Skyrender, Slimecrown, Sphinx, Sporemother, Stonehide, Stormwyrm, Titanforge, Ursamaul, Wardrummer
 
 ## Notes
 
-- **Burrowbug** (existing placeholder) doesn't fit any family: retire it, or rework it later.
-- **Bristlehog** moves from Ursine to Wyld.
+- **Burrowbug** (existing placeholder) doesn't fit any family: it stays as a breeding-only extra.
+- **Ursine** was merged into **Wyld** (too similar). Honeymaw, Ironpelt, Rootboar, Bloomtail and
+  Ursamaul stay as Wyld extras: breeding-only rares and gate bosses.
+- **Blobbit** moved from Arcane to **Ooze**; **Sproutkin** moved from Wyld to **Myconid**.
+- Keep overlapping families distinct: Fiend = fire and pacts (Accursed = death and curses);
+  Fae = tricks and charms (Arcane = raw spellcraft); Myconid = spores and rot (Wyld = the forest).
 - Cross-family breeding specials to design later: Orc + Warg = **Wolfrider**.

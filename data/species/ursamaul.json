@@ -1,7 +1,7 @@
 {
  "id": "ursamaul",
  "name": "Ursamaul",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/ursamaul.png",
  "base": {
   "hp": 62,

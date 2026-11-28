@@ -1,7 +1,7 @@
 {
  "id": "runebear",
  "name": "Runebear",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/runebear.png",
  "base": {
   "hp": 45,

@@ -1,0 +1,36 @@
+{
+ "id": "pinchling",
+ "name": "Pinchling",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/pinchling.png",
+ "base": {
+  "hp": 13,
+  "mp": 8,
+  "atk": 10,
+  "def": 18,
+  "agl": 10,
+  "int": 10
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_bloom_500",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "ironhide",
+  "pressure_point"
+ ],
+ "size": "small",
+ "resist": {
+  "ice": 2,
+  "bolt": 1,
+  "poison": 1
+ }
+}

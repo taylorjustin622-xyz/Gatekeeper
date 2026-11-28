@@ -1,0 +1,37 @@
+{
+ "id": "cinderfiend",
+ "name": "Cinderfiend",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/cinderfiend.png",
+ "base": {
+  "hp": 29,
+  "mp": 10,
+  "atk": 22,
+  "def": 12,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "ember",
+  "solar_flare",
+  "scorch_breath"
+ ],
+ "size": "large",
+ "resist": {
+  "fire": 3,
+  "curse": 1,
+  "death": 1
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "cockatrice",
+ "name": "Cockatrice",
+ "family": "chimera",
+ "sprite": "res://assets/art/monsters/cockatrice.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 11,
+  "def": 11,
+  "agl": 20,
+  "int": 20
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_bloom_500",
+  "int": "early_bloom_500"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "pressure_point",
+  "flash_step",
+  "twin_jab"
+ ],
+ "size": "medium",
+ "resist": {
+  "fire": 1,
+  "wind": 1,
+  "paralyze": 1,
+  "earth": 2
+ }
+}

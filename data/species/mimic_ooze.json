@@ -1,0 +1,40 @@
+{
+ "id": "mimic_ooze",
+ "name": "Mimic Ooze",
+ "family": "ooze",
+ "sprite": "res://assets/art/monsters/mimic_ooze.png",
+ "base": {
+  "hp": 26,
+  "mp": 15,
+  "atk": 19,
+  "def": 19,
+  "agl": 35,
+  "int": 35
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_700",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "mimicry",
+  "life_tap",
+  "soften",
+  "regen_guard",
+  "mend"
+ ],
+ "size": "medium",
+ "resist": {
+  "blast": 3,
+  "poison": 3,
+  "paralyze": 1,
+  "death": 2
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "kraken",
+ "name": "Kraken",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/kraken.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 46,
+  "def": 26,
+  "agl": 26,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "pressure_point",
+  "solar_flare",
+  "life_tap",
+  "spark",
+  "bubble_shield",
+  "frost_breath"
+ ],
+ "size": "large",
+ "resist": {
+  "ice": 3,
+  "bolt": 2,
+  "poison": 1,
+  "death": 3
+ }
+}

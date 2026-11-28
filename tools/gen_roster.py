@@ -132,9 +132,14 @@ FAMILY_RES = {
     "arcane": {"confuse": 2, "seal": 1, "sleep": 1},
     "troll": {"poison": 1, "weaken": 1},
     "warg": {"ice": 1, "paralyze": 1},
-    "ursine": {"weaken": 1, "earth": 1},
-    "wyld": {"earth": 2, "poison": 1},
+    "wyld": {"earth": 2, "poison": 1, "weaken": 1},
     "roc": {"wind": 3, "surround": 1},
+    "myconid": {"poison": 3, "sleep": 2, "earth": 1},
+    "chimera": {"fire": 1, "wind": 1, "paralyze": 1},
+    "deep": {"ice": 2, "bolt": 1, "poison": 1},
+    "fae": {"confuse": 3, "sleep": 2, "light": 1},
+    "ooze": {"blast": 2, "poison": 2, "paralyze": 1},
+    "fiend": {"fire": 3, "curse": 1, "death": 1},
 }
 ELEMENT_HINTS = [
     (r"fire|ember|flame|inferno|ash|cinder|spark(?!le)", "fire"),
@@ -210,9 +215,14 @@ FAMILY_SKILLS = {
     "arcane": ["spark", "mend", "mana_shield", "mp_gift", "echo_chant"],
     "troll": ["regen_guard", "twin_jab", "ironhide", "tailspin", "charge_up"],
     "warg": ["flash_step", "quicken", "twin_jab", "pressure_point", "gamble_slash"],
-    "ursine": ["twin_jab", "charge_up", "ironhide", "mend", "tailspin"],
-    "wyld": ["venom_spore", "mend_all", "sidestep", "soul_link", "regen_guard"],
+    "wyld": ["twin_jab", "regen_guard", "mend_all", "charge_up", "sidestep"],
     "roc": ["gale", "quicken", "raven_beak", "flash_step", "sidestep"],
+    "myconid": ["venom_spore", "drowse", "mend", "contagion", "venom_mist"],
+    "chimera": ["twin_jab", "scorch_breath", "pressure_point", "raven_beak", "chaos_breath"],
+    "deep": ["pressure_point", "life_tap", "spark", "bubble_shield", "frost_breath"],
+    "fae": ["muddle", "spirit_sap", "drowse", "sidestep", "echo_chant"],
+    "ooze": ["life_tap", "soften", "mimicry", "regen_guard", "mend"],
+    "fiend": ["ember", "scorch_breath", "sacrifice_play", "blood_whip", "emberstorm"],
 }
 N_SKILLS = [2, 3, 3, 4, 5, 6]
 
@@ -229,8 +239,9 @@ def skills_for(fam, mon, known):
 
 # --- placeholder art ----------------------------------------------------------------------
 FAMILY_HUE = {"orc": 0.27, "accursed": 0.72, "gnoll": 0.09, "wyrm": 0.0, "naga": 0.45, "golem": 0.08,
-              "arcane": 0.78, "troll": 0.33, "warg": 0.6, "ursine": 0.06, "wyld": 0.25, "roc": 0.55}
-FAMILY_SAT = {"golem": 0.15, "accursed": 0.25, "warg": 0.12, "ursine": 0.45}
+              "arcane": 0.78, "troll": 0.33, "warg": 0.6, "wyld": 0.25, "roc": 0.55,
+              "myconid": 0.07, "chimera": 0.11, "deep": 0.52, "fae": 0.86, "ooze": 0.38, "fiend": 0.98}
+FAMILY_SAT = {"golem": 0.15, "accursed": 0.25, "warg": 0.12, "myconid": 0.35, "deep": 0.5}
 
 def palette(fam, idx, tier):
     h = (FAMILY_HUE[fam] + (idx - 2.5) * 0.035) % 1.0
@@ -418,6 +429,55 @@ def draw(fam, idx, tier, seed, n=96):
                 a.poly([(42 + k * 4, 18), (38 + k * 6, 2 + k * 2), (46 + k * 4, 14)], 2)
         for k in range(4): a.ell(12 + k * 8, 26, 18 + k * 8, 32, 2)     # leaves on the back
         if tier == 6: a.ell(30, 0, 54, 14, 2)
+    elif fam == "myconid":
+        a.rect(26, 34, 38, 61)                                          # stalk
+        a.ell(8, 8, 56, 40)                                             # cap
+        for k in range(5): a.ell(12 + k * 9, 14 + (k % 2) * 6, 17 + k * 9, 19 + (k % 2) * 6, 2)  # spots
+        a.eye(28, 44, 2.2); a.eye(36, 44, 2.2)
+        if idx >= 2: a.rect(16, 44, 24, 58, 2)                          # shield / arm
+        if tier == 6: a.ell(2, 2, 62, 30, 2); a.ell(10, 6, 54, 38)
+    elif fam == "chimera":
+        a.ell(10, 26, 48, 50)                                           # lion body
+        a.rect(14, 44, 19, 61); a.rect(22, 44, 27, 61); a.rect(32, 44, 37, 61); a.rect(40, 44, 45, 61)
+        a.ell(34, 10, 58, 34, 2)                                        # mane
+        a.ell(40, 14, 56, 30)
+        a.eye(49, 21, 2.2)
+        a.poly([(12, 32), (2, 14 + j), (6, 12), (16, 28)])              # snake tail
+        if idx >= 1: a.poly([(26, 28), (14, 8), (34, 26)], 2)           # wing
+        if tier == 6: a.ell(26, 4, 40, 18); a.eye(33, 11, 1.8)          # extra head
+    elif fam == "deep":
+        a.ell(10, 30, 54, 56)                                           # shell / body
+        a.poly([(10, 40), (0, 26 + j), (6, 22), (16, 36)], 2)           # claw / fin
+        a.poly([(54, 40), (64, 26 - j), (58, 22), (48, 36)], 2)
+        for k in range(4): a.rect(16 + k * 9, 52, 19 + k * 9, 61)      # legs / tentacles
+        a.eye(26, 36, 2.6); a.eye(38, 36, 2.6)
+        if idx >= 3: a.ell(14, 18, 50, 40)                              # bigger mantle
+        if tier == 6: a.ell(16, 4, 48, 36); a.eye(32, 22, 3.4)
+    elif fam == "fae":
+        a.rect(26, 46, 30, 61); a.rect(34, 46, 38, 61)
+        a.ell(22, 26, 42, 50)
+        a.ell(22, 10, 42, 30)
+        a.poly([(22, 18), (12, 10), (24, 14)]); a.poly([(42, 18), (52, 10), (40, 14)])   # pointed ears
+        a.poly([(24, 30), (2, 14 + j), (6, 40)], 2); a.poly([(40, 30), (62, 14 - j), (58, 40)], 2)  # wings
+        a.eye(28, 19, 2); a.eye(36, 19, 2)
+        if idx == 2: a.ell(20, 6, 44, 16, 2)                            # red cap
+        if tier == 6: a.poly([(22, 10), (25, 2), (28, 8), (32, 0), (36, 8), (39, 2), (42, 10)], 2)
+    elif fam == "ooze":
+        a.ell(6, 22, 58, 62)                                            # puddle body
+        a.ell(16, 10, 48, 44)
+        for k in range(3): a.rect(12 + k * 18, 50, 16 + k * 18, 62)    # drips
+        if idx == 3: a.rect(14, 14, 50, 56, 2)                          # cube
+        a.eye(32, 30, 5 if idx != 3 else 3)
+        if tier == 6: a.poly([(20, 12), (24, 2), (28, 10), (32, 0), (36, 10), (40, 2), (44, 12)], 2)
+    elif fam == "fiend":
+        a.rect(22, 46, 28, 61); a.rect(36, 46, 42, 61)
+        a.ell(14, 24, 50, 52)
+        a.ell(22, 8, 42, 28)
+        a.poly([(24, 12), (18, 0), (28, 10)], 2); a.poly([(40, 12), (46, 0), (36, 10)], 2)  # horns
+        a.eye(28, 17, 2.2); a.eye(36, 17, 2.2)
+        a.poly([(46, 44), (60, 50 + j), (56, 56), (44, 50)])            # tail
+        if idx >= 3: a.poly([(16, 28), (0, 10), (4, 40)], 2); a.poly([(48, 28), (64, 10), (60, 40)], 2)
+        if tier == 6: a.poly([(22, 10), (26, 0), (30, 8), (32, -2), (34, 8), (38, 0), (42, 10)], 2)
     elif fam == "roc":
         a.ell(14, 22, 50, 54)
         a.ell(30, 6, 50, 26)
@@ -500,7 +560,8 @@ def _is_doubled(img):
 
 PARTNER = {"orc": "troll", "troll": "orc", "accursed": "naga", "naga": "accursed", "gnoll": "warg",
            "warg": "gnoll", "wyrm": "roc", "roc": "wyrm", "golem": "arcane", "arcane": "golem",
-           "ursine": "wyld", "wyld": "ursine"}
+           "wyld": "myconid", "myconid": "wyld", "chimera": "fiend", "fiend": "chimera",
+           "fae": "ooze", "ooze": "fae", "deep": "naga"}
 
 def build_breeding(fams, roster):
     p = os.path.join(ROOT, "data", "breeding.json")

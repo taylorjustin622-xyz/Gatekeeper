@@ -1,0 +1,36 @@
+{
+ "id": "chimkit",
+ "name": "Chimkit",
+ "family": "chimera",
+ "sprite": "res://assets/art/monsters/chimkit.png",
+ "base": {
+  "hp": 13,
+  "mp": 8,
+  "atk": 10,
+  "def": 10,
+  "agl": 18,
+  "int": 10
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_bloom_500",
+  "int": "early_peak_325"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "twin_jab",
+  "flash_step"
+ ],
+ "size": "small",
+ "resist": {
+  "fire": 1,
+  "wind": 1,
+  "paralyze": 1
+ }
+}

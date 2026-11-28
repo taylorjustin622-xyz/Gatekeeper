@@ -1,7 +1,7 @@
 {
  "id": "ironpelt",
  "name": "Ironpelt",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/ironpelt.png",
  "base": {
   "hp": 23,

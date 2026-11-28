@@ -1,0 +1,40 @@
+{
+ "id": "glowsage",
+ "name": "Glowsage",
+ "family": "myconid",
+ "sprite": "res://assets/art/monsters/glowsage.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "muddle",
+  "venom_spore",
+  "mend_all",
+  "mend",
+  "drowse"
+ ],
+ "size": "medium",
+ "resist": {
+  "poison": 3,
+  "sleep": 3,
+  "earth": 1,
+  "death": 2
+ }
+}

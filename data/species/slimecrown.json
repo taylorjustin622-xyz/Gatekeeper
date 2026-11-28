@@ -1,0 +1,41 @@
+{
+ "id": "slimecrown",
+ "name": "Slimecrown",
+ "family": "ooze",
+ "sprite": "res://assets/art/monsters/slimecrown.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 26,
+  "def": 26,
+  "agl": 26,
+  "int": 46
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "mend",
+  "life_tap",
+  "soften",
+  "mimicry",
+  "regen_guard"
+ ],
+ "size": "large",
+ "resist": {
+  "blast": 3,
+  "poison": 3,
+  "paralyze": 1,
+  "light": 2,
+  "death": 3
+ }
+}

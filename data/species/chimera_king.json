@@ -1,0 +1,40 @@
+{
+ "id": "chimera_king",
+ "name": "Chimera King",
+ "family": "chimera",
+ "sprite": "res://assets/art/monsters/chimera_king.png",
+ "base": {
+  "hp": 45,
+  "mp": 27,
+  "atk": 33,
+  "def": 33,
+  "agl": 33,
+  "int": 33
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "scorch_breath",
+  "twin_jab",
+  "pressure_point",
+  "raven_beak",
+  "chaos_breath"
+ ],
+ "size": "large",
+ "resist": {
+  "fire": 2,
+  "wind": 2,
+  "paralyze": 1,
+  "death": 3
+ }
+}

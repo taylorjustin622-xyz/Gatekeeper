@@ -1,7 +1,7 @@
 {
  "id": "hootclaw",
  "name": "Hootclaw",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/hootclaw.png",
  "base": {
   "hp": 17,

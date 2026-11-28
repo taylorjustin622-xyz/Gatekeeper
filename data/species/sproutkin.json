@@ -1,7 +1,7 @@
 {
  "id": "sproutkin",
  "name": "Sproutkin",
- "family": "wyld",
+ "family": "myconid",
  "sprite": "res://assets/art/monsters/sproutkin.png",
  "base": {
   "hp": 20,

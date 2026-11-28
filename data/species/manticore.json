@@ -1,0 +1,38 @@
+{
+ "id": "manticore",
+ "name": "Manticore",
+ "family": "chimera",
+ "sprite": "res://assets/art/monsters/manticore.png",
+ "base": {
+  "hp": 23,
+  "mp": 14,
+  "atk": 31,
+  "def": 17,
+  "agl": 17,
+  "int": 17
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "venom_spore",
+  "twin_jab",
+  "scorch_breath",
+  "pressure_point"
+ ],
+ "size": "large",
+ "resist": {
+  "fire": 1,
+  "wind": 1,
+  "paralyze": 1
+ }
+}

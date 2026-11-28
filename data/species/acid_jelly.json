@@ -1,0 +1,37 @@
+{
+ "id": "acid_jelly",
+ "name": "Acid Jelly",
+ "family": "ooze",
+ "sprite": "res://assets/art/monsters/acid_jelly.png",
+ "base": {
+  "hp": 19,
+  "mp": 11,
+  "atk": 25,
+  "def": 14,
+  "agl": 14,
+  "int": 14
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "rust_breath",
+  "life_tap",
+  "soften"
+ ],
+ "size": "medium",
+ "resist": {
+  "blast": 2,
+  "poison": 2,
+  "paralyze": 1
+ }
+}

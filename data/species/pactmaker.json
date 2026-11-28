@@ -1,0 +1,39 @@
+{
+ "id": "pactmaker",
+ "name": "Pactmaker",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/pactmaker.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "life_tap",
+  "ember",
+  "scorch_breath",
+  "sacrifice_play",
+  "blood_whip"
+ ],
+ "size": "medium",
+ "resist": {
+  "fire": 3,
+  "curse": 2,
+  "death": 2
+ }
+}

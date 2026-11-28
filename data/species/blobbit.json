@@ -1,7 +1,7 @@
 {
  "id": "blobbit",
  "name": "Blobbit",
- "family": "arcane",
+ "family": "ooze",
  "sprite": "res://assets/art/monsters/blobbit.png",
  "base": {
   "hp": 18,

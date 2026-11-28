@@ -1,0 +1,38 @@
+{
+ "id": "gel_cube",
+ "name": "Gel Cube",
+ "family": "ooze",
+ "sprite": "res://assets/art/monsters/gel_cube.png",
+ "base": {
+  "hp": 36,
+  "mp": 12,
+  "atk": 15,
+  "def": 27,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_600",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "life_tap",
+  "pressure_point",
+  "soften",
+  "mimicry"
+ ],
+ "size": "large",
+ "resist": {
+  "blast": 2,
+  "poison": 2,
+  "paralyze": 1
+ }
+}

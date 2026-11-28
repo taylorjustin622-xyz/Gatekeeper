@@ -1,7 +1,7 @@
 {
  "id": "honeymaw",
  "name": "Honeymaw",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/honeymaw.png",
  "base": {
   "hp": 28,

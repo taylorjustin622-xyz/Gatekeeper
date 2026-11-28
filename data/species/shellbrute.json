@@ -1,0 +1,38 @@
+{
+ "id": "shellbrute",
+ "name": "Shellbrute",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/shellbrute.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 28,
+  "def": 28,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "bubble_shield",
+  "pressure_point",
+  "life_tap",
+  "spark"
+ ],
+ "size": "large",
+ "resist": {
+  "ice": 2,
+  "bolt": 1,
+  "poison": 1
+ }
+}

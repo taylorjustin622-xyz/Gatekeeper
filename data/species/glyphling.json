@@ -1,0 +1,36 @@
+{
+ "id": "glyphling",
+ "name": "Glyphling",
+ "family": "arcane",
+ "sprite": "res://assets/art/monsters/glyphling.png",
+ "base": {
+  "hp": 12,
+  "mp": 13,
+  "atk": 9,
+  "def": 9,
+  "agl": 9,
+  "int": 16
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_bloom_500",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_peak_325",
+  "int": "early_bloom_500"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "mend",
+  "sidestep"
+ ],
+ "size": "small",
+ "resist": {
+  "confuse": 2,
+  "seal": 1,
+  "sleep": 1
+ }
+}

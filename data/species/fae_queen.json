@@ -1,0 +1,40 @@
+{
+ "id": "fae_queen",
+ "name": "Fae Queen",
+ "family": "fae",
+ "sprite": "res://assets/art/monsters/fae_queen.png",
+ "base": {
+  "hp": 36,
+  "mp": 21,
+  "atk": 26,
+  "def": 26,
+  "agl": 48,
+  "int": 48
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_850",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "muddle",
+  "echo_chant",
+  "spirit_sap",
+  "drowse",
+  "sidestep"
+ ],
+ "size": "medium",
+ "resist": {
+  "confuse": 3,
+  "sleep": 3,
+  "light": 1,
+  "death": 3
+ }
+}

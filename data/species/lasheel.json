@@ -1,0 +1,38 @@
+{
+ "id": "lasheel",
+ "name": "Lasheel",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/lasheel.png",
+ "base": {
+  "hp": 19,
+  "mp": 11,
+  "atk": 14,
+  "def": 14,
+  "agl": 25,
+  "int": 14
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_500",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "spark",
+  "twin_jab",
+  "pressure_point"
+ ],
+ "size": "medium",
+ "resist": {
+  "ice": 2,
+  "bolt": 2,
+  "poison": 1,
+  "fire": 2
+ }
+}

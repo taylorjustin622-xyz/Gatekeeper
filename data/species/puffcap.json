@@ -1,0 +1,37 @@
+{
+ "id": "puffcap",
+ "name": "Puffcap",
+ "family": "myconid",
+ "sprite": "res://assets/art/monsters/puffcap.png",
+ "base": {
+  "hp": 25,
+  "mp": 8,
+  "atk": 10,
+  "def": 19,
+  "agl": 10,
+  "int": 10
+ },
+ "curves": {
+  "hp": "early_bloom_500",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_bloom_500",
+  "agl": "early_peak_325",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "drowse",
+  "venom_spore",
+  "mend"
+ ],
+ "size": "small",
+ "resist": {
+  "poison": 3,
+  "sleep": 2,
+  "earth": 1
+ }
+}

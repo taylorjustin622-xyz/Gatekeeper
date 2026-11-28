@@ -1,0 +1,39 @@
+{
+ "id": "pitlord",
+ "name": "Pitlord",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/pitlord.png",
+ "base": {
+  "hp": 41,
+  "mp": 25,
+  "atk": 47,
+  "def": 31,
+  "agl": 31,
+  "int": 31
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_850",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "emberstorm",
+  "ember",
+  "scorch_breath",
+  "sacrifice_play",
+  "blood_whip"
+ ],
+ "size": "large",
+ "resist": {
+  "fire": 3,
+  "curse": 2,
+  "death": 3
+ }
+}

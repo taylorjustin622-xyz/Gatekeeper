@@ -1,7 +1,7 @@
 {
  "id": "cubbin",
  "name": "Cubbin",
- "family": "ursine",
+ "family": "wyld",
  "sprite": "res://assets/art/monsters/cubbin.png",
  "base": {
   "hp": 23,

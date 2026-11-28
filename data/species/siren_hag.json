@@ -1,0 +1,40 @@
+{
+ "id": "siren_hag",
+ "name": "Siren Hag",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/siren_hag.png",
+ "base": {
+  "hp": 27,
+  "mp": 28,
+  "atk": 20,
+  "def": 20,
+  "agl": 20,
+  "int": 36
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_700",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_700"
+ },
+ "max_level": 70,
+ "exp_type": 3,
+ "wild_level": 5,
+ "crit_type": 1,
+ "skills": [
+  "drowse",
+  "pressure_point",
+  "life_tap",
+  "spark",
+  "bubble_shield"
+ ],
+ "size": "medium",
+ "resist": {
+  "ice": 3,
+  "bolt": 2,
+  "poison": 1,
+  "death": 2
+ }
+}

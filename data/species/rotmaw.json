@@ -1,0 +1,38 @@
+{
+ "id": "rotmaw",
+ "name": "Rotmaw",
+ "family": "myconid",
+ "sprite": "res://assets/art/monsters/rotmaw.png",
+ "base": {
+  "hp": 36,
+  "mp": 12,
+  "atk": 27,
+  "def": 15,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_600",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "venom_spore",
+  "life_tap",
+  "drowse",
+  "mend"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 3,
+  "sleep": 2,
+  "earth": 2
+ }
+}

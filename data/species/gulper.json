@@ -1,0 +1,37 @@
+{
+ "id": "gulper",
+ "name": "Gulper",
+ "family": "deep",
+ "sprite": "res://assets/art/monsters/gulper.png",
+ "base": {
+  "hp": 25,
+  "mp": 8,
+  "atk": 10,
+  "def": 10,
+  "agl": 10,
+  "int": 19
+ },
+ "curves": {
+  "hp": "early_bloom_500",
+  "mp": "early_peak_325",
+  "atk": "early_peak_325",
+  "def": "early_peak_325",
+  "agl": "early_peak_325",
+  "int": "early_bloom_500"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "life_tap",
+  "lure",
+  "pressure_point"
+ ],
+ "size": "medium",
+ "resist": {
+  "ice": 2,
+  "bolt": 1,
+  "poison": 1
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "hellhound",
+ "name": "Hellhound",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/hellhound.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 20,
+  "def": 11,
+  "agl": 20,
+  "int": 11
+ },
+ "curves": {
+  "hp": "early_peak_325",
+  "mp": "early_peak_325",
+  "atk": "early_bloom_500",
+  "def": "early_peak_325",
+  "agl": "early_bloom_500",
+  "int": "early_peak_325"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 2,
+ "skills": [
+  "scorch_breath",
+  "ember",
+  "twin_jab"
+ ],
+ "size": "medium",
+ "resist": {
+  "fire": 3,
+  "curse": 1,
+  "death": 1
+ }
+}

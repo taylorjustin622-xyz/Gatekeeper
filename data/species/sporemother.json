@@ -1,0 +1,42 @@
+{
+ "id": "sporemother",
+ "name": "Sporemother",
+ "family": "myconid",
+ "sprite": "res://assets/art/monsters/sporemother.png",
+ "base": {
+  "hp": 62,
+  "mp": 20,
+  "atk": 26,
+  "def": 26,
+  "agl": 26,
+  "int": 46
+ },
+ "curves": {
+  "hp": "linear_850",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 1,
+ "skills": [
+  "spark",
+  "venom_mist",
+  "venom_spore",
+  "mend",
+  "graveyard_call",
+  "pressure_point"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 3,
+  "sleep": 3,
+  "earth": 1,
+  "bolt": 2,
+  "death": 3
+ }
+}

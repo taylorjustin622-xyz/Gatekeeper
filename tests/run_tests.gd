@@ -109,7 +109,7 @@ func test_data(db) -> void:
 			px_ok = false
 			print("  sprite size mismatch: ", sid)
 	check(px_ok, "every sprite saved at its body size (48/64/96)")
-	check(per_fam.size() == 12 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 12 families %s" % [per_fam])
+	check(per_fam.size() == 17 and per_fam.values().all(func(n): return n >= 6), "6+ monsters in each of 17 families %s" % [per_fam])
 	check(db.skills.size() >= 16, "16+ skills loaded")
 	for id in db.species:
 		for sid in db.species[id]["skills"]:
@@ -290,7 +290,8 @@ func test_breeding(db) -> void:
 	check(Breeding.find_child(db, "bristlehog", "sproutkin")["rule"] == "mixed", "species+family recipe")
 	check(Breeding.find_child(db, "cinderling", "blobbit")["child"] == "cinderling", "family+family recipe")
 	check(Breeding.find_child(db, "blobbit", "cinderling")["rule"] != "family", "one-way recipe not reversed")
-	check(Breeding.find_child(db, "blobbit", "bristlehog")["child"] == "bristlehog" and Breeding.find_child(db, "blobbit", "bristlehog")["rule"] == "table", "family table")
+	var ft_child: String = db.breeding["family_table"]["ooze"]["wyld"]
+	check(Breeding.find_child(db, "blobbit", "bristlehog")["child"] == ft_child and Breeding.find_child(db, "blobbit", "bristlehog")["rule"] == "table", "family table")
 	check(Breeding.find_child(db, "gustling", "cinderling")["rule"] == "special", "special beats table")
 	check(Breeding.find_child(db, "cinderling", "frostwhelp")["child"] == "cinderling", "same family, no recipe: pedigree")
 	check(Breeding.find_child(db, "ironscale", "barbwing")["child"] == "stormwyrm", "tier 4 + tier 3 -> tier 5")
@@ -322,7 +323,7 @@ func test_breeding(db) -> void:
 	check(Breeding.check_pair(db, egg, b) != "", "eggs can't breed")
 	Breeding.hatch(egg)
 	check(not egg.is_egg, "hatched")
-	check(Breeding.ways_to_make(db, "cinderling").size() >= 2, "ways_to_make finds recipe + table")
+	check(Breeding.ways_to_make(db, "bristlehog").size() >= 2, "ways_to_make finds recipe + table")
 	var bad = DB.new()
 	bad.species = db.species
 	bad.breeding = {"recipes": [{"a": "blobit", "b": "arcane", "child": "nope"}], "family_table": {"arcan": {}}}
