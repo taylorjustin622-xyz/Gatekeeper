@@ -265,6 +265,24 @@
    "b": "mirrorshade",
    "child": "the_unseen",
    "either": true
+  },
+  {
+   "a": "pikegrunt",
+   "b": "wyld",
+   "child": "tuskrider",
+   "either": true
+  },
+  {
+   "a": "bloodhorn",
+   "b": "golem",
+   "child": "slagsmith",
+   "either": true
+  },
+  {
+   "a": "wardrummer",
+   "b": "myconid",
+   "child": "fumebearer",
+   "either": true
   }
  ],
  "family_table": {

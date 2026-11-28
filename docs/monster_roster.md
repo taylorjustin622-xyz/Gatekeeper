@@ -14,6 +14,9 @@ intent; they get built in the Move Creator.
 | 3 | Bloodhorn | common | red-skinned bull-nosed brute in a horned helm, spiked mace and round shield | DEF, HP | Shield Bash, Mace Smash, Brace (guard self) |
 | 3 | Pallgut | common tank | pale, scar-slashed pit orc with a big gut, rusted riveted helm, bandaged limbs, rope-wrapped spiked mace | HP, DEF; slow | Mace Smash, Wide Swing (all foes), Thick Gut (heal over time), Brace |
 | 4 | Bonegnasher | mid | bone-trophy berserker | very high ATK, low DEF/INT | Frenzy (may hit self), Blood Rage (stronger when hurt) |
+| 4 | Tuskrider | mid | orc outrider in spiked leather riding an armoured war boar, banner spear | AGL, ATK | Trample (all foes, strikes first), Gore Charge (may stun) |
+| 4 | Slagsmith | mid | forge-master orc with one arm fused into molten iron, forge hammer, leather apron | DEF, ATK | Slag Hammer (fire, DEF down), Temper (party DEF up) |
+| 4 | Fumebearer | mid | hooded plague-priest orc swinging a censer of sickly green smoke, bone charms | INT, MP | Choking Fume (poison all), Bitter Incense (cure party, ATK up) |
 | 5 | Ashseer | mid-high | shaman with an ember skull staff | INT, MP | fire spells, Hex of Ash (curse), Ember Ward |
 | 5 | Warmonger | mid-high | huge red orc striped with navy war paint, scarred, spiked iron club | HP, ATK; low INT | Crushing Blow (ignores DEF), Earthshaker (all foes), War Paint (ATK up) |
 | 6 | Gorehelm | elite / boss | warlord in black spiked plate, skull banner | high all, ATK best | Warcry (party ATK+DEF up), Cleave (all foes), Rally (revive an orc) |

@@ -1,0 +1,43 @@
+{
+ "id": "tuskrider",
+ "name": "Tuskrider",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/tuskrider.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 28,
+  "def": 15,
+  "agl": 28,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "trample",
+  "gore_charge",
+  "flash_step"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 4,
+ "desc": "Orc outriders raise their war boars from piglets and share their meat and their bedrolls. Rider and boar fight as one beast; kill the rider and the boar will hunt you for the rest of its days.",
+ "signature": [
+  "trample",
+  "gore_charge"
+ ],
+ "trait": "mounted"
+}

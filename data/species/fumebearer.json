@@ -1,0 +1,45 @@
+{
+ "id": "fumebearer",
+ "name": "Fumebearer",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/fumebearer.png",
+ "base": {
+  "hp": 26,
+  "mp": 23,
+  "atk": 16,
+  "def": 19,
+  "agl": 16,
+  "int": 31
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_600",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_700"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "choking_fume",
+  "bitter_incense",
+  "mend",
+  "venom_mist"
+ ],
+ "size": "medium",
+ "resist": {
+  "surround": 1,
+  "confuse": 1,
+  "poison": 3
+ },
+ "tier": 4,
+ "desc": "A plague-priest who breathes the sickness he spreads. Tribes keep him at the edge of camp and send him first into every siege: walls stop spears, not smoke.",
+ "signature": [
+  "choking_fume",
+  "bitter_incense"
+ ],
+ "trait": "plaguebound"
+}

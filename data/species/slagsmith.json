@@ -1,0 +1,44 @@
+{
+ "id": "slagsmith",
+ "name": "Slagsmith",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/slagsmith.png",
+ "base": {
+  "hp": 21,
+  "mp": 12,
+  "atk": 28,
+  "def": 28,
+  "agl": 15,
+  "int": 15
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 2,
+ "skills": [
+  "slag_hammer",
+  "temper",
+  "charge_up"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 1,
+  "confuse": 1,
+  "fire": 2
+ },
+ "tier": 4,
+ "desc": "The war-band's forge-master, who thrust his arm into the crucible to prove his worth and pulled it out as iron. Between battles he mends the band's blades. During them he breaks the enemy's.",
+ "signature": [
+  "slag_hammer",
+  "temper"
+ ],
+ "trait": "forgeheart"
+}

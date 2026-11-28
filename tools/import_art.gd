@@ -1,7 +1,7 @@
 ## Batch art import: converts pictures with Pixel Forge and saves them as monster sprites,
 ## at each monster's body size (small 64 / medium 96 / large 128).
 ##   godot --headless --path . -s tools/import_art.gd -- wickling=/path/a.jpg hollowhelm=/path/b.jpg
-## Options (before the pairs): colors=8 outline=0 tol=auto fill=100 cleanup=1 preview=/tmp/sheet.png
+## Options (before the pairs): colors=8 outline=0 tol=auto fill=100 cleanup=1 squeeze=1.35 preview=/tmp/sheet.png
 extends SceneTree
 
 const Forge = preload("res://scripts/core/pixel_forge.gd")
@@ -31,6 +31,8 @@ func _init() -> void:
 				opts["fill"] = int(kv[1])      # % of the box the monster may fill (painted art: ~75)
 			"cleanup":
 				opts["cleanup"] = int(kv[1])
+			"squeeze":
+				opts["squeeze"] = float(kv[1])   # pixel art: allow shrinking by up to this much in one step
 			_:
 				var id: String = kv[0]
 				if not db.species.has(id):

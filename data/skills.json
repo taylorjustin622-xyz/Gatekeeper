@@ -6798,6 +6798,133 @@
    ],
    "anim": "void_wave_fx",
    "signature": "the_unseen"
+  },
+  {
+   "id": "trample",
+   "name": "Trample",
+   "desc": "The war boar charges through every foe before they can move.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "mult": [
+    2,
+    3
+   ],
+   "priority": 1024,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "tuskrider"
+  },
+  {
+   "id": "gore_charge",
+   "name": "Gore Charge",
+   "desc": "A headlong tusk charge that may stun; the rider takes a jolt too.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 25
+    },
+    {
+     "id": "recoil",
+     "value": 10
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "tuskrider"
+  },
+  {
+   "id": "slag_hammer",
+   "name": "Slag Hammer",
+   "desc": "A white-hot hammer blow that may melt the foe's armour.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 50
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "slagsmith"
+  },
+  {
+   "id": "temper",
+   "name": "Temper",
+   "desc": "Quenches the party's armour in the forge: raises their defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "slagsmith"
+  },
+  {
+   "id": "choking_fume",
+   "name": "Choking Fume",
+   "desc": "Swings the censer: sickly smoke damages every foe and may poison or blind them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "power": [
+    8,
+    4
+   ],
+   "enemy_power": [
+    6,
+    3
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 60
+    },
+    {
+     "id": "blind",
+     "chance": 25
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "fumebearer"
+  },
+  {
+   "id": "bitter_incense",
+   "name": "Bitter Incense",
+   "desc": "Burns bitter herbs over the party: cures their ailments and raises their attack.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "cure_all"
+    },
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "fumebearer"
   }
  ]
 }

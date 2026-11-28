@@ -1282,6 +1282,28 @@
    "kind": "evasive",
    "desc": "Hard to look at, harder to hit: 25% harder to hit.",
    "value": 25
+  },
+  {
+   "id": "mounted",
+   "name": "Mounted",
+   "kind": "evasive",
+   "value": 15,
+   "desc": "Its boar jinks and swerves: 15% harder to hit."
+  },
+  {
+   "id": "forgeheart",
+   "name": "Forgeheart",
+   "kind": "thorns",
+   "value": 20,
+   "desc": "Hitting its molten arm burns: physical attackers take 20% of the damage they deal."
+  },
+  {
+   "id": "plaguebound",
+   "name": "Plaguebound",
+   "kind": "venom_touch",
+   "value": 25,
+   "status": "poison",
+   "desc": "Wrapped in its own sickness: physical attackers may be poisoned (25%)."
   }
  ],
  "family": {
