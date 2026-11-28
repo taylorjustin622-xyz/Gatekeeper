@@ -24,6 +24,7 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 2 | Hollowhelm | common | empty rusted armour still walking its patrol | DEF; immune to curse/sleep | Rust Strike (DEF down), Stand Watch (counter) |
 | 3 | Mournmoth | common | dog-sized grey moth, weeping-face wings | AGL | Grief Dust (sleep), Soul Sip (drain MP) |
 | 4 | Gravewight | mid | barrow corpse in burial gold, cold blue eyes | ATK, HP | Chill Touch (paralyze), Barrow Call (revive ally), Undying |
+| 4 | Cryptbreaker | mid | skeleton warrior in heavy black plate with a great hammer | ATK, DEF; immune poison | Grave Hammer (ignores DEF), Bone Wall (guard ally), Undying |
 | 5 | Hexbride | mid-high | veiled ghost in a rotting gown, black bouquet | INT, MP | Vow of Ruin (curse), Bitter Kiss (drain HP), Wail (confuse all) |
 | 6 | Dreadmonarch | elite / boss | skeletal king on a throne of chains | INT, HP | Doom Sentence (falls in 3 turns), Curse All, Chains of Rule (seal spells) |
 
