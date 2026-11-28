@@ -1,0 +1,43 @@
+{
+ "id": "gutshiv",
+ "name": "Gutshiv",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/gutshiv.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 17,
+  "def": 11,
+  "agl": 16,
+  "int": 11
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_400",
+  "def": "linear_300",
+  "agl": "linear_500",
+  "int": "linear_300"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 2,
+ "skills": [
+  "knife_fan",
+  "gut_stab",
+  "flash_step"
+ ],
+ "size": "medium",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 2,
+ "desc": "A war-band scout who travels ahead of the horde and leaves no one to warn the villages. It keeps one knife for every throat it has cut and has had to start a second belt.",
+ "signature": [
+  "knife_fan",
+  "gut_stab"
+ ],
+ "trait": "cutthroat"
+}

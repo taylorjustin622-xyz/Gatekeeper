@@ -1304,6 +1304,55 @@
    "value": 25,
    "status": "poison",
    "desc": "Wrapped in its own sickness: physical attackers may be poisoned (25%)."
+  },
+  {
+   "id": "sneaky",
+   "name": "Sneaky",
+   "kind": "evasive",
+   "value": 10,
+   "desc": "Small and slippery: 10% harder to hit."
+  },
+  {
+   "id": "full_belly",
+   "name": "Full Belly",
+   "kind": "regen",
+   "value": 3,
+   "desc": "Always snacking: recovers 3% of its HP every turn."
+  },
+  {
+   "id": "cutthroat",
+   "name": "Cutthroat",
+   "kind": "keen",
+   "value": 10,
+   "desc": "Knows where to stick the knife: 10% extra critical-hit chance."
+  },
+  {
+   "id": "firebug",
+   "name": "Firebug",
+   "kind": "hide",
+   "value": 30,
+   "type": "fire",
+   "desc": "Burns itself so often it barely notices: takes 30% less fire damage."
+  },
+  {
+   "id": "rallying_call",
+   "name": "Rallying Call",
+   "kind": "rally",
+   "list": [
+    "buff_agl"
+   ],
+   "desc": "At battle start, its horn raises the whole party's agility."
+  },
+  {
+   "id": "dim_wit",
+   "name": "Dim Wit",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "confuse",
+    "sleep"
+   ],
+   "desc": "Too dim to be confused, too stubborn to fall asleep."
   }
  ],
  "family": {

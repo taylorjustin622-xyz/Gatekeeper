@@ -1,0 +1,44 @@
+{
+ "id": "torchgob",
+ "name": "Torchgob",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/torchgob.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 20,
+  "def": 11,
+  "agl": 11,
+  "int": 20
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_500",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_500"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 2,
+ "skills": [
+  "firebomb",
+  "torch_swing",
+  "ember"
+ ],
+ "size": "medium",
+ "resist": {
+  "surround": 1,
+  "confuse": 1,
+  "fire": 2
+ },
+ "tier": 2,
+ "desc": "Orcs give their firebug the torch because nobody else wants to stand near it. It sets the thatch alight before every raid and laughs as it burns, even when it burns itself.",
+ "signature": [
+  "firebomb",
+  "torch_swing"
+ ],
+ "trait": "firebug"
+}

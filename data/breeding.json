@@ -283,6 +283,42 @@
    "b": "myconid",
    "child": "fumebearer",
    "either": true
+  },
+  {
+   "a": "grubling",
+   "b": "gnoll",
+   "child": "slingrunt",
+   "either": true
+  },
+  {
+   "a": "grubling",
+   "b": "myconid",
+   "child": "kettlebrat",
+   "either": true
+  },
+  {
+   "a": "slingrunt",
+   "b": "pikegrunt",
+   "child": "gutshiv",
+   "either": true
+  },
+  {
+   "a": "scrapguard",
+   "b": "wyrm",
+   "child": "torchgob",
+   "either": true
+  },
+  {
+   "a": "wardrummer",
+   "b": "roc",
+   "child": "hornblower",
+   "either": true
+  },
+  {
+   "a": "pallgut",
+   "b": "troll",
+   "child": "rockchucker",
+   "either": true
   }
  ],
  "family_table": {

@@ -1,0 +1,44 @@
+{
+ "id": "rockchucker",
+ "name": "Rockchucker",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/rockchucker.png",
+ "base": {
+  "hp": 31,
+  "mp": 10,
+  "atk": 21,
+  "def": 13,
+  "agl": 6,
+  "int": 13
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_200",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "boulder_toss",
+  "rockfall",
+  "charge_up"
+ ],
+ "size": "large",
+ "resist": {
+  "surround": 1,
+  "confuse": 1,
+  "earth": 2
+ },
+ "tier": 3,
+ "desc": "Too slow for the charge and too dim for orders, it is given one job: throw the big rock. It has never once asked where the rock should go, but it always finds someone to land on.",
+ "signature": [
+  "boulder_toss",
+  "rockfall"
+ ],
+ "trait": "dim_wit"
+}

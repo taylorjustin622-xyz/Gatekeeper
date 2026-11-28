@@ -8,11 +8,17 @@ intent; they get built in the Move Creator.
 | # | Name | Tier | Look | Leans | Moves |
 |---|------|------|------|-------|-------|
 | 1 | Grubling | rookie | runt orc kid, bent stick, oversized helmet | HP; grows fast early | Tantrum (random foes), Scrap Toss |
+| 1 | Slingrunt | rookie | scrawny big-eared orc runt with a slingshot and a pebble pouch | AGL | Pebble Shot (strikes first), Pocket Sand (blind) |
+| 1 | Kettlebrat | rookie | round orc kid with a cooking-pot helmet, big ladle and a bowl of stew | HP, INT | Ladle Bonk, Hot Stew (heal + cure) |
 | 2 | Scrapguard | common | scavenger with a junk shield | DEF, HP; slow | Shield Wall (guard ally), Junk Bash, taunt |
 | 2 | Pikegrunt | common | one-armed orc grunt in a riveted helm with a long war-spear | ATK, AGL | Spear Thrust (ignores DEF), Pike Wall (counter), Charge |
+| 2 | Gutshiv | common | lean hooded orc scout with two jagged curved daggers and a belt of throwing knives | AGL, ATK | Knife Fan (random foes), Gut Stab (crit) |
+| 2 | Torchgob | common | grinning orc firebug with a torch and a cracked oil jug, flames on its shoulders | ATK, INT | Firebomb (fire, all foes), Torch Swing (fire, blind) |
 | 3 | Wardrummer | common support | hulking orc with a belly war drum | balanced | War Beat (party ATK up), Rattle (foe DEF down) |
 | 3 | Bloodhorn | common | red-skinned bull-nosed brute in a horned helm, spiked mace and round shield | DEF, HP | Shield Bash, Mace Smash, Brace (guard self) |
 | 3 | Pallgut | common tank | pale, scar-slashed pit orc with a big gut, rusted riveted helm, bandaged limbs, rope-wrapped spiked mace | HP, DEF; slow | Mace Smash, Wide Swing (all foes), Thick Gut (heal over time), Brace |
+| 3 | Hornblower | common support | stocky orc in a cheek-guard helm and fur cloak blowing a huge tusk war horn | balanced, AGL | Call to Arms (party AGL up), Dread Blast (foes ATK down) |
+| 3 | Rockchucker | common | huge dim orc lifting a boulder over its head | HP, ATK; slow | Boulder Toss (earth), Rockfall (earth, all foes, stun) |
 | 4 | Bonegnasher | mid | bone-trophy berserker | very high ATK, low DEF/INT | Frenzy (may hit self), Blood Rage (stronger when hurt) |
 | 4 | Tuskrider | mid | orc outrider in spiked leather riding an armoured war boar, banner spear | AGL, ATK | Trample (all foes, strikes first), Gore Charge (may stun) |
 | 4 | Slagsmith | mid | forge-master orc with one arm fused into molten iron, forge hammer, leather apron | DEF, ATK | Slag Hammer (fire, DEF down), Temper (party DEF up) |

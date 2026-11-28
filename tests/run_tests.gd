@@ -475,7 +475,8 @@ func test_breeding(db) -> void:
 	check(Breeding.find_child(db, "cinderling", "frostwhelp")["child"] == "cinderling", "same family, no recipe: pedigree")
 	check(Breeding.find_child(db, "ironscale", "barbwing")["child"] == "stormwyrm", "tier 4 + tier 3 -> tier 5")
 	check(Breeding.find_child(db, "stormwyrm", "emberwing")["child"] == "aurumdrake", "boss recipe with partner family")
-	check(Breeding.find_child(db, "grubling", "yipling")["rule"] == "table", "cross-family table filled")
+	check(Breeding.find_child(db, "scrapguard", "yipling")["rule"] == "table", "cross-family table filled")
+	check(Breeding.find_child(db, "grubling", "yipling")["child"] == "slingrunt", "orc runt + gnoll makes a Slingrunt")
 	# the pair rules
 	var a = Battler.from_species(db.species["blobbit"], 12, rng)
 	var b = Battler.from_species(db.species["sproutkin"], 12, rng)

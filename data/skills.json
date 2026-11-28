@@ -6925,6 +6925,242 @@
    ],
    "anim": "mend_all_fx",
    "signature": "fumebearer"
+  },
+  {
+   "id": "sling_stone",
+   "name": "Sling Stone",
+   "desc": "A stone from the sling before anyone can move; may slow the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    3,
+    4
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 30
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "slingrunt"
+  },
+  {
+   "id": "pocket_sand",
+   "name": "Pocket Sand",
+   "desc": "Flings a fistful of grit in a foe's eyes: may blind it.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 75
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "slingrunt"
+  },
+  {
+   "id": "ladle_bonk",
+   "name": "Ladle Bonk",
+   "desc": "Whacks a foe with the big ladle; may leave it dazed.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 15
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "kettlebrat"
+  },
+  {
+   "id": "hot_stew",
+   "name": "Hot Stew",
+   "desc": "A bowl of camp stew: heals one ally and cures its ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "power": [
+    22,
+    8
+   ],
+   "enemy_power": [
+    17,
+    6
+   ],
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "kettlebrat"
+  },
+  {
+   "id": "knife_fan",
+   "name": "Knife Fan",
+   "desc": "Throws a fan of knives: three light hits on random foes.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 3,
+   "mult": [
+    2,
+    5
+   ],
+   "hits": 3,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "gutshiv"
+  },
+  {
+   "id": "gut_stab",
+   "name": "Gut Stab",
+   "desc": "Slips a dagger between the ribs: a critical hit or a miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "gutshiv"
+  },
+  {
+   "id": "firebomb",
+   "name": "Firebomb",
+   "desc": "Hurls the burning oil jug: fire on every foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    9,
+    4
+   ],
+   "enemy_power": [
+    7,
+    3
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx",
+   "signature": "torchgob"
+  },
+  {
+   "id": "torch_swing",
+   "name": "Torch Swing",
+   "desc": "Swings the torch into a foe's face; may blind it.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 25
+    }
+   ],
+   "anim": "scorch_breath_fx",
+   "signature": "torchgob"
+  },
+  {
+   "id": "call_to_arms",
+   "name": "Call to Arms",
+   "desc": "A rousing horn call: raises the whole party's agility.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_agl"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "hornblower"
+  },
+  {
+   "id": "dread_blast",
+   "name": "Dread Blast",
+   "desc": "A blast that shakes the bones: may lower every foe's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 60
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "hornblower"
+  },
+  {
+   "id": "boulder_toss",
+   "name": "Boulder Toss",
+   "desc": "Heaves its boulder at one foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "rockchucker"
+  },
+  {
+   "id": "rockfall",
+   "name": "Rockfall",
+   "desc": "Smashes the boulder to pieces over every foe; may stun.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 5,
+   "mult": [
+    2,
+    3
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 15
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "rockchucker"
   }
  ]
 }

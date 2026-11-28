@@ -1,0 +1,43 @@
+{
+ "id": "slingrunt",
+ "name": "Slingrunt",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/slingrunt.png",
+ "base": {
+  "hp": 17,
+  "mp": 8,
+  "atk": 15,
+  "def": 10,
+  "agl": 18,
+  "int": 10
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_400",
+  "int": "linear_300"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "sling_stone",
+  "pocket_sand",
+  "flash_step"
+ ],
+ "size": "small",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 1,
+ "desc": "The smallest runts can't lift an axe, so they learn the sling. A Slingrunt pelts sentries from the bushes and is gone before they turn around; it counts each bruise it gives like treasure.",
+ "signature": [
+  "sling_stone",
+  "pocket_sand"
+ ],
+ "trait": "sneaky"
+}

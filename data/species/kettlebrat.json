@@ -1,0 +1,43 @@
+{
+ "id": "kettlebrat",
+ "name": "Kettlebrat",
+ "family": "orc",
+ "sprite": "res://assets/art/monsters/kettlebrat.png",
+ "base": {
+  "hp": 18,
+  "mp": 14,
+  "atk": 8,
+  "def": 8,
+  "agl": 8,
+  "int": 13
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_400"
+ },
+ "max_level": 30,
+ "exp_type": 1,
+ "wild_level": 1,
+ "crit_type": 0,
+ "skills": [
+  "ladle_bonk",
+  "hot_stew",
+  "mend"
+ ],
+ "size": "small",
+ "resist": {
+  "surround": 1,
+  "confuse": 1
+ },
+ "tier": 1,
+ "desc": "The camp cook's apprentice, who wears the stew pot because it's the only helmet that fits. Warriors who mock it go hungry, and those who are kind to it somehow always get the meat.",
+ "signature": [
+  "ladle_bonk",
+  "hot_stew"
+ ],
+ "trait": "full_belly"
+}
