@@ -14,6 +14,7 @@ intent; they get built in the Move Creator.
 | 3 | Bloodhorn | common | red-skinned bull-nosed brute in a horned helm, spiked mace and round shield | DEF, HP | Shield Bash, Mace Smash, Brace (guard self) |
 | 4 | Bonegnasher | mid | bone-trophy berserker | very high ATK, low DEF/INT | Frenzy (may hit self), Blood Rage (stronger when hurt) |
 | 5 | Ashseer | mid-high | shaman with an ember skull staff | INT, MP | fire spells, Hex of Ash (curse), Ember Ward |
+| 5 | Warmonger | mid-high | huge red orc striped with navy war paint, scarred, spiked iron club | HP, ATK; low INT | Crushing Blow (ignores DEF), Earthshaker (all foes), War Paint (ATK up) |
 | 6 | Gorehelm | elite / boss | warlord in black spiked plate, skull banner | high all, ATK best | Warcry (party ATK+DEF up), Cleave (all foes), Rally (revive an orc) |
 
 Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
