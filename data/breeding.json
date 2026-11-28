@@ -451,6 +451,30 @@
    "b": "warmonger",
    "child": "ogre_tyrant",
    "either": true
+  },
+  {
+   "a": "impling",
+   "b": "orc",
+   "child": "tormentor",
+   "either": true
+  },
+  {
+   "a": "impling",
+   "b": "fae",
+   "child": "whisperer",
+   "either": true
+  },
+  {
+   "a": "hellhound",
+   "b": "ooze",
+   "child": "gorgemaw",
+   "either": true
+  },
+  {
+   "a": "cinderfiend",
+   "b": "chainwarden",
+   "child": "hellknight",
+   "either": true
   }
  ],
  "family_table": {

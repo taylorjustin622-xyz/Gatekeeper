@@ -159,5 +159,9 @@
  "worldeye": "large",
  "ogrelet": "small",
  "bonebreaker": "large",
- "ogre_tyrant": "large"
+ "ogre_tyrant": "large",
+ "tormentor": "medium",
+ "whisperer": "medium",
+ "gorgemaw": "large",
+ "hellknight": "large"
 }

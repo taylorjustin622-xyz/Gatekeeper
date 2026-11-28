@@ -7982,6 +7982,182 @@
    ],
    "anim": "lure_fx",
    "signature": "ogre_tyrant"
+  },
+  {
+   "id": "branding_iron",
+   "name": "Branding Iron",
+   "desc": "Presses the glowing iron into a foe; may weaken its defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 50
+    }
+   ],
+   "anim": "scorch_breath_fx",
+   "signature": "tormentor"
+  },
+  {
+   "id": "hook_rake",
+   "name": "Hook Rake",
+   "desc": "Rakes a foe with rusted meat hooks; the wounds may fester (poison).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 40
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "tormentor"
+  },
+  {
+   "id": "temptation",
+   "name": "Temptation",
+   "desc": "Whispers each foe's deepest want: may confuse every foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 60
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "whisperer"
+  },
+  {
+   "id": "hollow_promise",
+   "name": "Hollow Promise",
+   "desc": "Promises a foe everything and takes its MP in payment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    13,
+    5
+   ],
+   "enemy_power": [
+    10,
+    4
+   ],
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 60
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "whisperer"
+  },
+  {
+   "id": "gorge",
+   "name": "Gorge",
+   "desc": "The belly-mouth takes a huge bite and swallows half the damage as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "gorgemaw"
+  },
+  {
+   "id": "bile_flood",
+   "name": "Bile Flood",
+   "desc": "Vomits burning bile over every foe; may poison them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    8,
+    3
+   ],
+   "enemy_power": [
+    6,
+    2
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 60
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "gorgemaw"
+  },
+  {
+   "id": "hellblade",
+   "name": "Hellblade",
+   "desc": "A sweep of the burning greatsword through a third of the foe's defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 33
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "hellknight"
+  },
+  {
+   "id": "brand_of_ruin",
+   "name": "Brand of Ruin",
+   "desc": "Burns a mark of ruin onto a foe: damages it and may curse it.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    12,
+    5
+   ],
+   "enemy_power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 65
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "hellknight"
   }
  ]
 }

@@ -1,0 +1,47 @@
+{
+ "id": "gorgemaw",
+ "name": "Gorgemaw",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/gorgemaw.png",
+ "base": {
+  "hp": 26,
+  "mp": 10,
+  "atk": 22,
+  "def": 12,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "gorge",
+  "bile_flood",
+  "ironhide"
+ ],
+ "size": "large",
+ "resist": {
+  "fire": 3,
+  "curse": 1,
+  "death": 1
+ },
+ "tier": 3,
+ "desc": "A demon of gluttony that was chained around the middle to stop it eating the pit itself. It never stopped trying. The mouth in its belly has eaten three of its own jailers.",
+ "traits": [
+  "hellborn",
+  "gorging"
+ ],
+ "signature": [
+  "gorge",
+  "bile_flood"
+ ]
+}

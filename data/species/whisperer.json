@@ -1,0 +1,47 @@
+{
+ "id": "whisperer",
+ "name": "Whisperer",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/whisperer.png",
+ "base": {
+  "hp": 21,
+  "mp": 18,
+  "atk": 13,
+  "def": 13,
+  "agl": 13,
+  "int": 27
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_500",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_500"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "temptation",
+  "hollow_promise",
+  "drowse"
+ ],
+ "size": "medium",
+ "resist": {
+  "fire": 3,
+  "curse": 1,
+  "death": 1
+ },
+ "tier": 3,
+ "desc": "It never raises its voice and never lies outright. It simply tells people what they most want to hear, and waits for them to turn on each other. No one has seen its face, only the smile.",
+ "traits": [
+  "hellborn",
+  "dark_murmur"
+ ],
+ "signature": [
+  "temptation",
+  "hollow_promise"
+ ]
+}

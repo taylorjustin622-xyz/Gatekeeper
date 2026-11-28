@@ -1502,6 +1502,38 @@
     "buff_atk"
    ],
    "desc": "Every foe it fells goes on its chain: raises its attack."
+  },
+  {
+   "id": "cruelty",
+   "name": "Cruelty",
+   "kind": "keen",
+   "value": 10,
+   "desc": "Knows exactly where it hurts most: 10% extra critical-hit chance."
+  },
+  {
+   "id": "dark_murmur",
+   "name": "Dark Murmur",
+   "kind": "intimidate",
+   "value": 60,
+   "list": [
+    "debuff_agl"
+   ],
+   "desc": "At battle start, its murmuring may unnerve every foe and lower their agility."
+  },
+  {
+   "id": "gorging",
+   "name": "Gorging",
+   "kind": "regen",
+   "value": 4,
+   "desc": "Never stops digesting: recovers 4% of its HP every turn."
+  },
+  {
+   "id": "infernal_plate",
+   "name": "Infernal Plate",
+   "kind": "hide",
+   "value": 15,
+   "type": "physical",
+   "desc": "Plate forged in the pit: takes 15% less physical damage."
   }
  ],
  "family": {

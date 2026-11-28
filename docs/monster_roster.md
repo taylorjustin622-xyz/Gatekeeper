@@ -224,8 +224,12 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 |---|------|------|------|-------|-------|
 | 1 | Impling | rookie | small horned imp with a barbed tail | AGL | Ember, Jab |
 | 2 | Hellhound | common | black dog with burning eyes and a smoking mouth | ATK, AGL | Fire Breath, Maul |
+| 2 | Tormentor | common | gaunt red-grey demon torturer with a branding iron, hooks and a whip | ATK, AGL | Branding Iron (fire, DEF down), Hook Rake (bleed) |
 | 3 | Cinderfiend | common | hulking demon of cracked coal and fire | ATK, HP | Flame Fist, Ash Cloud (blind) |
+| 3 | Whisperer | common | hooded demon in black rags, a pale grin, whispering mouths along its sleeves | INT, MP | Temptation (confuse all), Hollow Promise (MP drain) |
+| 3 | Gorgemaw | common | bloated red gluttony demon with a huge toothed mouth across its belly, chained gut | HP, ATK | Gorge (drain), Bile Flood (poison all) |
 | 4 | Chainwarden | mid | armoured jailer demon wrapped in chains | DEF, ATK | Chains (seal), Bind (paralyze) |
+| 4 | Hellknight | mid | demon knight in black plate with molten cracks and a burning greatsword | ATK, DEF | Hellblade (fire, pierce), Brand of Ruin (curse) |
 | 5 | Pactmaker | mid-high | smiling demon broker with a burning contract | INT, MP | Dark Pact (ATK up, costs HP), Soul Bargain (drain) |
 | 6 | Pitlord | elite / boss | towering winged demon lord of the pit | high all, ATK best | Inferno (all), Brimstone, Dominion (foes freeze) |
 

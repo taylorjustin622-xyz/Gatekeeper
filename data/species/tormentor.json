@@ -1,0 +1,47 @@
+{
+ "id": "tormentor",
+ "name": "Tormentor",
+ "family": "fiend",
+ "sprite": "res://assets/art/monsters/tormentor.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 17,
+  "def": 11,
+  "agl": 20,
+  "int": 11
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_400",
+  "def": "linear_300",
+  "agl": "linear_500",
+  "int": "linear_300"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 2,
+ "skills": [
+  "branding_iron",
+  "hook_rake",
+  "flash_step"
+ ],
+ "size": "medium",
+ "resist": {
+  "fire": 3,
+  "curse": 1,
+  "death": 1
+ },
+ "tier": 2,
+ "desc": "The pit's torturers are its lowest servants and its happiest. A Tormentor hums while it works, and it brands every victim with the same mark so it can find them again.",
+ "traits": [
+  "hellborn",
+  "cruelty"
+ ],
+ "signature": [
+  "branding_iron",
+  "hook_rake"
+ ]
+}
