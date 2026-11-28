@@ -428,7 +428,7 @@ func test_general_moves(db) -> void:
 	var g = Battler.from_species(db.species["bristlehog"], 10, rng2)
 	g.skills = ["ember", "rush", "firebolt"]
 	check(g.upgrade_moves(db.skills).is_empty(), "no upgrades below the level")
-	g.level = 18
+	g.level = 24
 	var ch: Array = g.upgrade_moves(db.skills)
 	check(ch.size() == 1 and g.skills == ["firebolt", "rush"], "ember grows into firebolt; duplicate dropped (%s)" % str(g.skills))
 	g.level = 30
