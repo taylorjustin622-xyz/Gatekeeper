@@ -23,7 +23,8 @@ LEGACY = {"blobbit", "cinderling", "sproutkin", "bristlehog", "gustling", "burro
 REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "gorehelm",
             "wickling", "hollowhelm", "mournmoth", "gravewight", "hexbride", "dreadmonarch",
             "yipling", "scavenhide", "packstalker", "cacklemaw", "bonecaller", "fangmother",
-            "cinderling", "frostwhelp", "barbwing", "ironscale", "stormwyrm", "aurumdrake"}
+            "cinderling", "frostwhelp", "barbwing", "ironscale", "stormwyrm", "aurumdrake",
+            "slitherkin", "reedcoil", "venomtongue", "tidecaller", "mesmeress", "coilqueen"}
 
 # --- parse the roster ---------------------------------------------------------------------
 def parse_roster():
