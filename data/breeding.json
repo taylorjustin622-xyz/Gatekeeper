@@ -331,6 +331,36 @@
    "b": "accursed",
    "child": "dreameater",
    "either": true
+  },
+  {
+   "a": "tollgrub",
+   "b": "deep",
+   "child": "netcatcher",
+   "either": true
+  },
+  {
+   "a": "tollgrub",
+   "b": "accursed",
+   "child": "crookhag",
+   "either": true
+  },
+  {
+   "a": "mossback",
+   "b": "ooze",
+   "child": "mirewallow",
+   "either": true
+  },
+  {
+   "a": "trollkin",
+   "b": "tollgrub",
+   "child": "twinskull",
+   "either": true
+  },
+  {
+   "a": "mossback",
+   "b": "wyld",
+   "child": "briarhide",
+   "either": true
   }
  ],
  "family_table": {

@@ -1,0 +1,43 @@
+{
+ "id": "crookhag",
+ "name": "Crookhag",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/crookhag.png",
+ "base": {
+  "hp": 15,
+  "mp": 16,
+  "atk": 11,
+  "def": 11,
+  "agl": 11,
+  "int": 20
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_500",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_500"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "crones_hex",
+  "wart_charm",
+  "mend"
+ ],
+ "size": "medium",
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ },
+ "tier": 2,
+ "desc": "The oldest troll in any clan is always a crone, and every chief obeys her. She has outlived three hundred winters on bitter roots and spite, and her warts are said to be a hex for every enemy she has outlived.",
+ "signature": [
+  "crones_hex",
+  "wart_charm"
+ ],
+ "trait": "old_cunning"
+}

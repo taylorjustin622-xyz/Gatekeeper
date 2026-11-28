@@ -7250,6 +7250,215 @@
    ],
    "anim": "spirit_sap_fx",
    "signature": "dreameater"
+  },
+  {
+   "id": "harpoon",
+   "name": "Harpoon",
+   "desc": "Hurls the barbed bone harpoon through a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "netcatcher"
+  },
+  {
+   "id": "cast_net",
+   "name": "Cast Net",
+   "desc": "Throws the weighted net over a foe: may paralyze and slow it.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 75
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "netcatcher"
+  },
+  {
+   "id": "crones_hex",
+   "name": "Crone's Hex",
+   "desc": "Points a crooked finger: damages a foe and may curse it and weaken its defense.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    12,
+    5
+   ],
+   "enemy_power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 65
+    },
+    {
+     "id": "debuff_def",
+     "chance": 50
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "crookhag"
+  },
+  {
+   "id": "wart_charm",
+   "name": "Wart Charm",
+   "desc": "Rubs a warty charm on an ally: heals it and toughens its hide.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 4,
+   "power": [
+    20,
+    8
+   ],
+   "enemy_power": [
+    15,
+    6
+   ],
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "crookhag"
+  },
+  {
+   "id": "leech_swarm",
+   "name": "Leech Swarm",
+   "desc": "Flings a fistful of leeches: they drink the foe's blood and feed it back.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "mirewallow"
+  },
+  {
+   "id": "bog_belch",
+   "name": "Bog Belch",
+   "desc": "A belch of swamp gas over every foe; may poison them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    7,
+    3
+   ],
+   "enemy_power": [
+    5,
+    2
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 60
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "mirewallow"
+  },
+  {
+   "id": "double_bite",
+   "name": "Double Bite",
+   "desc": "Both heads bite at once: two hits.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    3,
+    5
+   ],
+   "hits": 2,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "twinskull"
+  },
+  {
+   "id": "squabble",
+   "name": "Squabble",
+   "desc": "The heads argue over who to hit and the club comes down on a random foe, hard.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 2,
+   "mult": [
+    3,
+    2
+   ],
+   "hits": 1,
+   "effects": [],
+   "anim": "can_opener_fx",
+   "signature": "twinskull"
+  },
+  {
+   "id": "thorn_lash",
+   "name": "Thorn Lash",
+   "desc": "Whips its thorny arms through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "mult": [
+    2,
+    3
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "briarhide"
+  },
+  {
+   "id": "bristle",
+   "name": "Bristle",
+   "desc": "Raises every thorn: its defense goes up and it strikes back at attackers for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "counter",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "briarhide"
   }
  ]
 }

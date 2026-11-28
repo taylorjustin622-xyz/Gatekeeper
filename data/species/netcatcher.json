@@ -1,0 +1,43 @@
+{
+ "id": "netcatcher",
+ "name": "Netcatcher",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/netcatcher.png",
+ "base": {
+  "hp": 15,
+  "mp": 9,
+  "atk": 18,
+  "def": 11,
+  "agl": 20,
+  "int": 11
+ },
+ "curves": {
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_500",
+  "def": "linear_300",
+  "agl": "linear_500",
+  "int": "linear_300"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 2,
+ "skills": [
+  "harpoon",
+  "cast_net",
+  "flash_step"
+ ],
+ "size": "medium",
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ },
+ "tier": 2,
+ "desc": "It squats under river banks with only its eyes above the water, waiting for anything that comes to drink. Fishermen leave it the first catch of the day, and it lets them keep their nets.",
+ "signature": [
+  "harpoon",
+  "cast_net"
+ ],
+ "trait": "riverrunner"
+}

@@ -1,0 +1,43 @@
+{
+ "id": "twinskull",
+ "name": "Twinskull",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/twinskull.png",
+ "base": {
+  "hp": 19,
+  "mp": 11,
+  "atk": 25,
+  "def": 14,
+  "agl": 14,
+  "int": 14
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_500",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 2,
+ "skills": [
+  "double_bite",
+  "squabble",
+  "charge_up"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ },
+ "tier": 3,
+ "desc": "Its two heads have hated each other since birth and have never agreed on anything except dinner. When they argue in battle, the club comes down wherever the stronger head wins.",
+ "signature": [
+  "double_bite",
+  "squabble"
+ ],
+ "trait": "two_minds"
+}

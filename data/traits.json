@@ -1368,6 +1368,45 @@
    "kind": "nightmare",
    "value": 6,
    "desc": "Sleeping foes suffer its nightmares: they lose 6% of their HP each turn they sleep."
+  },
+  {
+   "id": "riverrunner",
+   "name": "Riverrunner",
+   "kind": "quick",
+   "value": 384,
+   "desc": "Used to snatching fish: tends to act a little sooner."
+  },
+  {
+   "id": "old_cunning",
+   "name": "Old Cunning",
+   "kind": "mp_regen",
+   "value": 5,
+   "desc": "Old tricks cost her little: recovers 5% of its MP every turn."
+  },
+  {
+   "id": "leechbound",
+   "name": "Leechbound",
+   "kind": "leech",
+   "value": 20,
+   "desc": "Its leeches feed it: heals 20% of the physical damage it deals."
+  },
+  {
+   "id": "two_minds",
+   "name": "Two Minds",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "confuse",
+    "sleep"
+   ],
+   "desc": "One head always stays awake and keeps the other straight: can't be confused or put to sleep."
+  },
+  {
+   "id": "thornskin",
+   "name": "Thornskin",
+   "kind": "thorns",
+   "value": 20,
+   "desc": "Covered in briars: physical attackers take 20% of the damage they deal."
   }
  ],
  "family": {

@@ -1,0 +1,43 @@
+{
+ "id": "mirewallow",
+ "name": "Mirewallow",
+ "family": "troll",
+ "sprite": "res://assets/art/monsters/mirewallow.png",
+ "base": {
+  "hp": 32,
+  "mp": 11,
+  "atk": 13,
+  "def": 13,
+  "agl": 13,
+  "int": 13
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "leech_swarm",
+  "bog_belch",
+  "ironhide"
+ ],
+ "size": "large",
+ "resist": {
+  "poison": 1,
+  "weaken": 1
+ },
+ "tier": 3,
+ "desc": "It wallows in the deepest bog and lets the leeches feast, and they keep it fed in return. Its belches can kill a heron in flight, and the marsh around its home is silent.",
+ "signature": [
+  "leech_swarm",
+  "bog_belch"
+ ],
+ "trait": "leechbound"
+}

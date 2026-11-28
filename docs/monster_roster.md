@@ -103,7 +103,12 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 |---|------|------|------|-------|-------|
 | 1 | Trollkin | rookie | lumpy troll toddler dragging a club | HP | Club, Regrow (regen) |
 | 2 | Tollgrub | common | under-bridge troll demanding a toll | DEF | Toll (steal gold/item), Grab |
+| 2 | Netcatcher | common | lanky slimy blue-green river troll with a bone harpoon and a weighted net | AGL, ATK | Harpoon, Cast Net (paralyze, slow) |
+| 2 | Crookhag | common | hunched blue troll crone with a hooked nose, white hair and a bone-hung staff | INT, MP | Crone's Hex (curse, DEF down), Wart Charm (heal, DEF up) |
 | 3 | Mossback | common | forest troll with plants on its back | HP | Regrow, Moss Shield |
+| 3 | Mirewallow | common | bloated grey swamp troll studded with leeches, reeds on its back | HP | Leech Swarm (drain), Bog Belch (poison all) |
+| 3 | Twinskull | common | huge two-headed troll with a log club, the heads snarling at each other | ATK | Double Bite (two hits), Squabble (heavy random hit) |
+| 3 | Briarhide | common tank | hulking troll overgrown with thorny briars, iron-grey thorns and red berries | DEF, HP | Thorn Lash (all foes), Bristle (DEF up, counter) |
 | 4 | Stonehide | mid | rock-skinned cave troll that hates light | ATK, DEF; weak to light | Boulder Hurl, Stone Skin |
 | 5 | Rimefang | mid-high | ice troll from the peaks | ATK | Frost Club, Icy Hide |
 | 6 | Moundking | elite / boss | ancient troll the size of a hill | HP, ATK | Great Regrowth, Earth Smash (all), Swallow |
