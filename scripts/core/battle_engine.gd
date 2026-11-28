@@ -312,20 +312,32 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 	if t.fx.has("reflect_phys") and t != a:
 		_msg("%s's mirror bounces the attack!" % t.name)
 		t = a
-	if a.fx.has("blind") and rng.rand(256) < 160:
-		_msg("%s can't see and misses!" % a.name)
-		return 0
-	if t.fx.has("evasion") and rng.rand(2) == 0:
-		_msg("%s nimbly dodged!" % t.name)
-		return 0
-	for tr in _tr(t, "evasive"):
-		if rng.rand(100) < int(tr.get("value", 10)):
-			_msg("%s slips aside! (%s)" % [t.name, tr["name"]])
+	var sure := E.has_effect(sk, "sure_hit")
+	if not sure:
+		if a.fx.has("blind") and rng.rand(256) < 160:
+			_msg("%s can't see and misses!" % a.name)
 			return 0
+		if t.fx.has("evasion") and rng.rand(2) == 0:
+			_msg("%s nimbly dodged!" % t.name)
+			return 0
+		for tr in _tr(t, "evasive"):
+			if rng.rand(100) < int(tr.get("value", 10)):
+				_msg("%s slips aside! (%s)" % [t.name, tr["name"]])
+				return 0
+	var acc := E.get_effect(sk, "accuracy")
+	if not acc.is_empty() and rng.rand(100) >= int(acc.get("value", 60)):
+		_msg("It missed!")
+		a.charged = false
+		return 0
 	# A move's strength scales the damage, not the attack stat: a 3/4-strength hit always does
 	# about 3/4 of a normal hit, even against tough defenses.
 	var at: int = a.b_atk
+	if E.has_effect(sk, "use_def"):
+		at = a.b_def
+	elif E.has_effect(sk, "use_agl"):
+		at = a.b_agl
 	var df: int = t.b_def
+	var keen := E.get_effect(sk, "keen_edge")
 	var pierce := E.get_effect(sk, "pierce")
 	if not pierce.is_empty():
 		df = df * (100 - int(pierce.get("value", 50))) / 100
@@ -338,10 +350,11 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 		else:
 			_msg("It missed!")
 			return 0
-	elif rng.chance256(F.dodge_chance(t.b_agl)):
+	elif not sure and rng.chance256(F.dodge_chance(t.b_agl)):
 		_msg("%s dodged the attack!" % t.name)
 		return 0
-	elif F.crit_roll(a.crit_type, rng) or _keen_roll(a):
+	elif F.crit_roll(a.crit_type, rng) or _keen_roll(a) \
+			or (not keen.is_empty() and rng.rand(100) < int(keen.get("value", 25))):
 		_msg("A critical hit!")
 		dmg = F.crit_damage(at, rng)
 	else:
@@ -384,6 +397,26 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 	if not vs.is_empty() and t.sleep_turns > 0:
 		_msg("It feeds on %s's dreams!" % t.name)
 		dmg = dmg * (100 + int(vs.get("value", 100))) / 100
+	var wt := E.get_effect(sk, "weight")
+	if not wt.is_empty():
+		var steps := body_size(a) - body_size(t)
+		if steps != 0:
+			_msg("%s's bulk %s!" % [a.name, "crushes down" if steps > 0 else "barely counts"])
+			dmg = maxi(1, dmg * (100 + steps * int(wt.get("value", 30))) / 100)
+	var ex := E.get_effect(sk, "execute")
+	if not ex.is_empty() and t.max_hp > 0:
+		dmg = dmg * (100 + int(ex.get("value", 100)) * (t.max_hp - t.hp) / t.max_hp) / 100
+	var de := E.get_effect(sk, "desperation")
+	if not de.is_empty() and a.max_hp > 0:
+		dmg = dmg * (100 + int(de.get("value", 100)) * (a.max_hp - a.hp) / a.max_hp) / 100
+	var va := E.get_effect(sk, "vs_ailing")
+	if not va.is_empty() and is_ailing(t):
+		_msg("It strikes where %s is weak!" % t.name)
+		dmg = dmg * (100 + int(va.get("value", 60))) / 100
+	var rv := E.get_effect(sk, "revenge")
+	if not rv.is_empty() and int(a.tflags.get("hurt_turn", -1)) == turn:
+		_msg("%s strikes back in fury!" % a.name)
+		dmg = dmg * (100 + int(rv.get("value", 100))) / 100
 	if E.has_effect(sk, "punish_buffs") and _is_buffed(t):
 		_msg("It shatters %s's defenses!" % t.name)
 		dmg *= 2
@@ -393,6 +426,19 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 		_msg("Synergy boost!")
 		dmg = dmg * 3 / 2
 	return dmg
+
+## 0 small, 1 medium, 2 large (from the species).
+func body_size(b) -> int:
+	var sp: Dictionary = db.species.get(b.species_id, {})
+	return ["small", "medium", "large"].find(String(sp.get("size", "medium"))) if sp else 1
+
+func is_ailing(t) -> bool:
+	if t.sleep_turns > 0 or t.confused or t.poison > 0:
+		return true
+	for k in E.AILMENTS:
+		if t.fx.has(k):
+			return true
+	return false
 
 func _is_buffed(t) -> bool:
 	return t.b_atk > t.atk or t.b_def > t.def or t.b_agl > t.agl or t.charged \
@@ -430,6 +476,7 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 		_msg("%s takes no damage." % t.name)
 		return 0
 	events.append({"t": "hit", "side": t.side, "slot": t.slot})
+	t.tflags["hurt_turn"] = turn
 	_msg("%s takes %d damage." % [t.name, dealt])
 	if t.alive() and kind == "physical" and t.fx.has("regen_guard"):
 		var h: int = t.heal(dealt / 2)

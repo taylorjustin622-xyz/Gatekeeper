@@ -34,6 +34,7 @@ func _init() -> void:
 	test_data(db)
 	test_effects(db)
 	test_traits(db)
+	test_general_moves(db)
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
@@ -356,6 +357,75 @@ func test_traits(db) -> void:
 	check(AIs.skill_score(a, db.skills["blood_rage"], "charge", eng.enemies, [a], eng) < 0, "AI won't pay HP when low")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
+
+func test_general_moves(db) -> void:
+	# Weight: a large body hits a small one harder, and the reverse
+	var eng = duel(db, 71, "maze_king", "grubling")
+	var big = eng.party[0]
+	var small = eng.enemies[0]
+	var bs: Dictionary = db.skills["body_slam"]
+	check(eng.body_size(big) == 2 and eng.body_size(small) == 0, "body sizes read from species")
+	check(eng._apply_move_modifiers(big, small, bs, 100) == 170, "body slam: +35% per size step bigger")
+	check(eng._apply_move_modifiers(small, big, bs, 100) == 30, "body slam: -35% per size step smaller")
+	# Execute / desperation scale with missing HP
+	var fin: Dictionary = db.skills["finisher"]
+	small.hp = small.max_hp
+	check(eng._apply_move_modifiers(big, small, fin, 100) == 100, "finisher: no bonus on a healthy foe")
+	small.hp = 0 + small.max_hp / 2
+	var half: int = eng._apply_move_modifiers(big, small, fin, 100)
+	check(half > 160 and half < 190, "finisher: about +75 percent at half HP (%d)" % half)
+	small.hp = small.max_hp
+	var ls: Dictionary = db.skills["last_stand"]
+	big.hp = big.max_hp
+	check(eng._apply_move_modifiers(big, small, ls, 100) == 100, "last stand: no bonus at full HP")
+	big.hp = 1
+	check(eng._apply_move_modifiers(big, small, ls, 100) >= 240, "last stand: near x2.5 when nearly down")
+	big.hp = big.max_hp
+	# Cheap Shot needs an ailment
+	var cs: Dictionary = db.skills["cheap_shot"]
+	check(eng._apply_move_modifiers(big, small, cs, 100) == 100, "cheap shot: no bonus on a healthy foe")
+	small.poison = 1
+	check(eng._apply_move_modifiers(big, small, cs, 100) == 180, "cheap shot: +80% on a poisoned foe")
+	small.poison = 0
+	# Payback needs the user to have been hurt this turn
+	var pb: Dictionary = db.skills["payback"]
+	eng.turn = 3
+	check(eng._apply_move_modifiers(big, small, pb, 100) == 100, "payback: no bonus unhurt")
+	eng._damage(big, 1, small, "physical")
+	check(eng._apply_move_modifiers(big, small, pb, 100) == 200, "payback: double after being hit")
+	eng.turn = 4
+	check(eng._apply_move_modifiers(big, small, pb, 100) == 100, "payback: only counts this turn")
+	# Accuracy: Wild Swing misses often but not always; Feint never misses through blind
+	var hit := 0
+	for i in 200:
+		eng = duel(db, 1000 + i, "maze_king", "grubling")
+		if eng._attack(eng.party[0], eng.enemies[0], 5, 2, db.skills["wild_swing"]) > 0:
+			hit += 1
+	check(hit > 50 and hit < 110, "wild swing lands about 40 percent of the time (%d/200)" % hit)
+	hit = 0
+	for i in 100:
+		eng = duel(db, 2000 + i, "maze_king", "grubling")
+		eng.party[0].fx["blind"] = 4
+		eng.enemies[0].fx["evasion"] = 2
+		if eng._attack(eng.party[0], eng.enemies[0], 3, 4, db.skills["feint"]) > 0:
+			hit += 1
+	check(hit == 100, "feint never misses, even blind against evasion (%d/100)" % hit)
+	# Stat swaps: Shield Bash uses DEF, Blitz uses AGL
+	eng = duel(db, 72, "maze_king", "maze_king")
+	var u = eng.party[0]
+	var tt = eng.enemies[0]
+	u.b_atk = 1
+	u.b_def = 200
+	var d1 := 0
+	for i in 5:
+		tt.hp = tt.max_hp
+		d1 = maxi(d1, eng._attack(u, tt, 1, 1, db.skills["shield_bash"]))
+	check(d1 > 20, "shield bash hits with DEF (%d)" % d1)
+	# Priorities: Rush goes first, Haymaker last
+	check(int(db.skills["rush"]["priority"]) > 0 and int(db.skills["haymaker"]["priority"]) < 0, "rush first, haymaker last")
+	# Every new general move is valid and not tied to a monster
+	for id in ["firebolt", "blizzard", "quake", "cataclysm", "storm_breath", "skewer", "flurry", "revive", "hex", "terror"]:
+		check(db.skills.has(id) and not db.skills[id].has("signature"), "general move %s exists" % id)
 
 func test_effects(db) -> void:
 	check(db.validate().is_empty(), "data validates clean: %s" % str(db.validate()))

@@ -8158,6 +8158,1109 @@
    ],
    "anim": "mana_leak_fx",
    "signature": "hellknight"
+  },
+  {
+   "id": "firebolt",
+   "name": "Firebolt",
+   "desc": "A lance of flame at one foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "ember_fx"
+  },
+  {
+   "id": "wildfire",
+   "name": "Wildfire",
+   "desc": "Sets the whole enemy line ablaze.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    24,
+    8
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "chill",
+   "name": "Chill",
+   "desc": "A bite of frost on one foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "effects": [],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "hailstorm",
+   "name": "Hailstorm",
+   "desc": "Hail pelts every foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "effects": [],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "frostlance",
+   "name": "Frostlance",
+   "desc": "A spear of ice at one foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "desc": "A howling whiteout buries every foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    24,
+    8
+   ],
+   "effects": [],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "crackle",
+   "name": "Crackle",
+   "desc": "Sparks leap between every foe.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "effects": [],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "thunderclap",
+   "name": "Thunderclap",
+   "desc": "A bolt from above strikes one foe.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "stormcall",
+   "name": "Stormcall",
+   "desc": "Calls lightning down on every foe.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    24,
+    8
+   ],
+   "effects": [],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "gust",
+   "name": "Gust",
+   "desc": "A sharp blast of air at one foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "effects": [],
+   "anim": "gale_fx"
+  },
+  {
+   "id": "windblade",
+   "name": "Windblade",
+   "desc": "A cutting wind slices one foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "gale_fx"
+  },
+  {
+   "id": "tempest",
+   "name": "Tempest",
+   "desc": "A storm of blades tears through every foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    24,
+    8
+   ],
+   "effects": [],
+   "anim": "gale_fx"
+  },
+  {
+   "id": "stone_dart",
+   "name": "Stone Dart",
+   "desc": "Flings a sharp stone at one foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "effects": [],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "rockslide",
+   "name": "Rockslide",
+   "desc": "Rocks rain down on every foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "effects": [],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "earthspike",
+   "name": "Earthspike",
+   "desc": "A spike of stone bursts up under one foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "quake",
+   "name": "Quake",
+   "desc": "The ground splits under every foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    24,
+    8
+   ],
+   "effects": [],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "glint",
+   "name": "Glint",
+   "desc": "A searing point of light on one foe.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "effects": [],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "radiance",
+   "name": "Radiance",
+   "desc": "Harsh light washes over every foe.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "effects": [],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "sunlance",
+   "name": "Sunlance",
+   "desc": "A beam of noon light pierces one foe.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "pop",
+   "name": "Pop",
+   "desc": "A small burst goes off on one foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 2,
+   "power": [
+    8,
+    4
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "blastwave",
+   "name": "Blastwave",
+   "desc": "Blasts ripple through every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "detonate",
+   "name": "Detonate",
+   "desc": "A violent blast on one foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    20,
+    8
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "cataclysm",
+   "name": "Cataclysm",
+   "desc": "A huge explosion engulfs every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 12,
+   "power": [
+    26,
+    8
+   ],
+   "effects": [],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "blaze_breath",
+   "name": "Blaze Breath",
+   "desc": "A roaring gout of fire over every foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    16,
+    6
+   ],
+   "effects": [],
+   "anim": "scorch_breath_fx"
+  },
+  {
+   "id": "glacier_breath",
+   "name": "Glacier Breath",
+   "desc": "A freezing blast over every foe.",
+   "type": "breath",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    16,
+    6
+   ],
+   "effects": [],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "static_breath",
+   "name": "Static Breath",
+   "desc": "A crackling breath over every foe.",
+   "type": "breath",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 0,
+   "power": [
+    6,
+    4
+   ],
+   "effects": [],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "storm_breath",
+   "name": "Storm Breath",
+   "desc": "Breathes a storm cloud on every foe.",
+   "type": "breath",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    16,
+    6
+   ],
+   "effects": [],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "sand_breath",
+   "name": "Sand Breath",
+   "desc": "Grit in every foe's eyes; may blind.",
+   "type": "breath",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    5,
+    3
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 35,
+     "value": 3
+    }
+   ],
+   "anim": "rust_breath_fx"
+  },
+  {
+   "id": "haymaker",
+   "name": "Haymaker",
+   "desc": "Winds up a huge blow. Strikes last and often misses.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    2,
+    1
+   ],
+   "effects": [
+    {
+     "id": "accuracy",
+     "value": 65
+    }
+   ],
+   "anim": "shatter_fx",
+   "priority": -1024
+  },
+  {
+   "id": "wild_swing",
+   "name": "Wild Swing",
+   "desc": "Swings with everything. Devastating if it lands, which is rarely.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    5,
+    2
+   ],
+   "effects": [
+    {
+     "id": "accuracy",
+     "value": 40
+    }
+   ],
+   "anim": "gamble_slash_fx"
+  },
+  {
+   "id": "rush",
+   "name": "Rush",
+   "desc": "Lunges before anyone can react.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [],
+   "anim": "flash_step_fx",
+   "priority": 1024
+  },
+  {
+   "id": "blitz",
+   "name": "Blitz",
+   "desc": "Hits with speed instead of strength (uses AGL) and goes early.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "use_agl"
+    }
+   ],
+   "anim": "flash_step_fx",
+   "priority": 512
+  },
+  {
+   "id": "body_slam",
+   "name": "Body Slam",
+   "desc": "Throws its whole weight on one foe. Bigger bodies hit harder.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 35
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "ground_pound",
+   "name": "Ground Pound",
+   "desc": "Shakes the ground under every foe. Bigger bodies hit harder.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 3,
+   "mult": [
+    2,
+    3
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 30
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "crushing_drop",
+   "name": "Crushing Drop",
+   "desc": "Leaps and lands on a foe. Heavy bodies crush, small ones bounce off. Can miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 40
+    },
+    {
+     "id": "accuracy",
+     "value": 80
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "airborne": true
+  },
+  {
+   "id": "shield_bash",
+   "name": "Shield Bash",
+   "desc": "Rams with its hide (uses DEF); may stun.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "use_def"
+    },
+    {
+     "id": "stun",
+     "chance": 25
+    }
+   ],
+   "anim": "ironhide_fx"
+  },
+  {
+   "id": "skewer",
+   "name": "Skewer",
+   "desc": "Drives straight through armour, ignoring most DEF.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "sonic_thrust_fx"
+  },
+  {
+   "id": "feint",
+   "name": "Feint",
+   "desc": "A trick strike that can't miss or be dodged.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 1,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "sure_hit"
+    }
+   ],
+   "anim": "flash_step_fx"
+  },
+  {
+   "id": "gouge",
+   "name": "Gouge",
+   "desc": "Aims for the weak spot; high critical chance.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "keen_edge",
+     "value": 12
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "flurry",
+   "name": "Flurry",
+   "desc": "Three quick strikes on one foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    1,
+    2
+   ],
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "hits": 3
+  },
+  {
+   "id": "cleaving_arc",
+   "name": "Cleaving Arc",
+   "desc": "A wide swing that hits every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [],
+   "anim": "tailspin_fx"
+  },
+  {
+   "id": "lacerate",
+   "name": "Lacerate",
+   "desc": "Tears flesh open; the wound may fester (poison).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 60
+    }
+   ],
+   "anim": "blood_whip_fx"
+  },
+  {
+   "id": "armor_break",
+   "name": "Armor Break",
+   "desc": "A blow that cracks armour, lowering DEF.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 80
+    }
+   ],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "leg_sweep",
+   "name": "Leg Sweep",
+   "desc": "Kicks the legs out, lowering AGL.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 80
+    }
+   ],
+   "anim": "tailspin_fx"
+  },
+  {
+   "id": "disarm",
+   "name": "Disarm",
+   "desc": "Knocks the foe's guard aside, lowering ATK.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 80
+    }
+   ],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "reckless_charge",
+   "name": "Reckless Ram",
+   "desc": "Charges headlong. Huge damage, but hurts the user too.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    2,
+    1
+   ],
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 33
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "finisher",
+   "name": "Finisher",
+   "desc": "Hits harder the more hurt the foe is (up to x2.5).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "execute",
+     "value": 150
+    }
+   ],
+   "anim": "gamble_slash_fx"
+  },
+  {
+   "id": "last_stand",
+   "name": "Last Stand",
+   "desc": "Hits harder the more hurt the user is (up to x2.5).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "desperation",
+     "value": 150
+    }
+   ],
+   "anim": "blood_whip_fx"
+  },
+  {
+   "id": "payback",
+   "name": "Payback",
+   "desc": "Strikes last; double damage if the user was hurt this turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "revenge",
+     "value": 100
+    }
+   ],
+   "anim": "shatter_fx",
+   "priority": -1024
+  },
+  {
+   "id": "cheap_shot",
+   "name": "Cheap Shot",
+   "desc": "Hits harder against a foe with an ailment.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "vs_ailing",
+     "value": 80
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "headbutt",
+   "name": "Headbutt",
+   "desc": "A dizzying blow; may confuse.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 25
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "leech_bite",
+   "name": "Leech Bite",
+   "desc": "Bites and drinks; heals half the damage.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    3,
+    4
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "life_tap_fx"
+  },
+  {
+   "id": "greater_mend",
+   "name": "Greater Mend",
+   "desc": "Heals one ally a lot.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_fx",
+   "power": [
+    60,
+    20
+   ]
+  },
+  {
+   "id": "revive",
+   "name": "Revive",
+   "desc": "Brings a fallen ally back at half HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "revive",
+     "chance": 100,
+     "value": 50
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "purify",
+   "name": "Purify",
+   "desc": "Cures all of one ally's ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "cleanse",
+   "name": "Cleanse",
+   "desc": "Cures all ailments on the whole party.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_all_fx"
+  },
+  {
+   "id": "war_cry",
+   "name": "War Cry",
+   "desc": "A roar that raises the party's ATK.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "charge_up_fx"
+  },
+  {
+   "id": "meditate",
+   "name": "Meditate",
+   "desc": "Breathes slowly to recover MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_restore",
+     "value": 12
+    }
+   ],
+   "anim": "mp_gift_fx"
+  },
+  {
+   "id": "hex",
+   "name": "Hex",
+   "desc": "Lays a curse on one foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 65,
+     "value": 6
+    }
+   ],
+   "anim": "blood_link_fx"
+  },
+  {
+   "id": "silence",
+   "name": "Silence",
+   "desc": "Seals one foe's magic.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "seal_magic",
+     "chance": 70,
+     "value": 5
+    }
+   ],
+   "anim": "mana_leak_fx"
+  },
+  {
+   "id": "blind_dust",
+   "name": "Blind Dust",
+   "desc": "Throws dust at every foe; may blind.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 50,
+     "value": 4
+    }
+   ],
+   "anim": "venom_spore_fx"
+  },
+  {
+   "id": "numbing_bolt",
+   "name": "Numbing Bolt",
+   "desc": "A weak shock that may paralyze.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    6,
+    3
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 45
+    }
+   ],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "terror",
+   "name": "Terror",
+   "desc": "A dreadful presence; every foe may freeze in fear (stun).",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 30
+    }
+   ],
+   "anim": "void_wave_fx"
+  },
+  {
+   "id": "drain_mana",
+   "name": "Drain Mana",
+   "desc": "Siphons MP from one foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "chance": 100,
+     "value": 10
+    }
+   ],
+   "anim": "spirit_sap_fx"
   }
  ]
 }

@@ -109,8 +109,18 @@ def main():
             "moves": mv, "res": ["%s %s" % (RES_WORDS[l], ", ".join(res[l])) for l in (3, 2, 1) if res[l]],
             "desc": s.get("desc", ""), "ways": ways(sid), "img": sprite_b64(s.get("sprite", "")),
         })
+    gen = []
+    for k in skills.values():
+        if k.get("signature"):
+            continue
+        gen.append({"n": k["name"], "sig": False, "t": k.get("type", ""), "el": k.get("element", "none"),
+                    "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
+                    "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
+                    "d": k.get("desc", ""), "pri": int(k.get("priority", 0))})
+    tord = ["physical", "magic", "breath", "support", "special", "passive"]
+    gen.sort(key=lambda m: (tord.index(m["t"]) if m["t"] in tord else 9, m["el"], m["mp"], m["n"]))
     fams = [{"id": f, "name": fam(f), "count": sum(1 for m in mons if m["fam"] == f)} for f in FAMILIES]
-    data = json.dumps({"mons": mons, "fams": fams}).replace("<", "\\u003c")
+    data = json.dumps({"mons": mons, "fams": fams, "gen": gen}).replace("<", "\\u003c")
     html = TEMPLATE.replace("__DATA__", data)
     open(OUT, "w").write(html)
     print("wrote", OUT, len(html) // 1024, "KB,", len(mons), "monsters")
@@ -192,6 +202,7 @@ function countFilled(m){ const p = picks[m.id] || {}; return m.lv.filter(l => (p
 // --- rendering ----------------------------------------------------------------------------
 const famSel = document.getElementById("fam");
 famSel.appendChild(new Option("All families", ""));
+famSel.appendChild(new Option("General moves (" + DATA.gen.length + ")", "@moves"));
 for (const f of DATA.fams) famSel.appendChild(new Option(f.name + " (" + f.count + ")", f.id));
 const list = document.getElementById("list");
 const cards = {};
@@ -213,13 +224,7 @@ function buildBody(m, body){
   if (!m.traits.length) body.appendChild(el("div","d","None."));
   for (const t of m.traits){ const it = el("div","item"); it.appendChild(el("b", null, t.n)); it.appendChild(el("div","d", t.d)); body.appendChild(it); }
   body.appendChild(el("h3", null, "MOVES (" + m.moves.length + ")"));
-  for (const mv of m.moves){
-    const it = el("div","item"); const h = el("b", null, mv.n); it.appendChild(h);
-    if (mv.sig){ it.appendChild(el("span","tag","signature")); }
-    const bits = [mv.t, mv.el !== "none" ? mv.el : null, mv.tg, mv.mp ? mv.mp + " MP" : "free", mv.pw ? "power " + mv.pw : null].filter(Boolean);
-    it.appendChild(el("div","meta", bits.join(" · ") + (mv.fx ? " · " + mv.fx : "")));
-    it.appendChild(el("div","d", mv.d)); body.appendChild(it);
-  }
+  for (const mv of m.moves) body.appendChild(moveItem(mv));
   if (m.res.length){ body.appendChild(el("h3", null, "RESISTANCES")); for (const r of m.res) body.appendChild(el("div","d", r)); }
   body.appendChild(el("h3", null, "BRED FROM"));
   body.appendChild(el("div","d", m.ways.length ? m.ways.join("  ·  ") : "Wild only."));
@@ -238,6 +243,13 @@ function buildBody(m, body){
   pw.appendChild(nl); pw.appendChild(nt);
   body.appendChild(pw);
 }
+function moveItem(mv){
+  const it = el("div","item"); it.appendChild(el("b", null, mv.n));
+  if (mv.sig) it.appendChild(el("span","tag","signature"));
+  const bits = [mv.t, mv.el !== "none" ? mv.el : null, mv.tg, mv.mp ? mv.mp + " MP" : "free", mv.pw ? "power " + mv.pw : null, mv.pri > 0 ? "goes first" : (mv.pri < 0 ? "goes last" : null)].filter(Boolean);
+  it.appendChild(el("div","meta", bits.join(" · ") + (mv.fx ? " · " + mv.fx : "")));
+  it.appendChild(el("div","d", mv.d)); return it;
+}
 function updateCount(m){ const c = cards[m.id]; if (c) c.pk.innerHTML = ""; if (c){ const b = el("b", null, countFilled(m) + "/" + m.lv.length); c.pk.appendChild(b); c.pk.appendChild(document.createTextNode(" picks")); } }
 
 function render(){
@@ -245,6 +257,19 @@ function render(){
   const f = famSel.value;
   list.textContent = "";
   let lastFam = "", shown = 0;
+  if (f === "@moves" || (!f && q)){
+    const mvs = DATA.gen.filter(mv => !q || (mv.n + " " + mv.el + " " + mv.t + " " + mv.fx + " " + mv.d).toLowerCase().includes(q));
+    if (mvs.length){
+      list.appendChild(el("div","famhead", "General moves · any monster can learn these"));
+      const box = el("div","card"); const body = el("div","body"); body.style.display = "block"; let lastT = "";
+      for (const mv of mvs){
+        if (mv.t !== lastT){ body.appendChild(el("h3", null, mv.t.toUpperCase())); lastT = mv.t; }
+        body.appendChild(moveItem(mv));
+      }
+      box.appendChild(body); list.appendChild(box); shown++;
+    }
+    if (f === "@moves"){ if (!shown) list.appendChild(el("div","empty","No moves match.")); return; }
+  }
   for (const m of DATA.mons){
     if (f && m.fam !== f) continue;
     if (q){
