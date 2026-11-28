@@ -110,6 +110,17 @@ const LIB := {
 	"recoil": {"group": "Damage", "label": "User takes % recoil", "scope": "hit", "chance": false, "value": "%", "def_value": 25},
 	"decay": {"group": "Damage", "label": "Each next target takes less", "scope": "hit", "chance": false, "value": "% kept", "def_value": 70},
 	"stun_if_faster": {"group": "Damage", "label": "Stun if user is faster", "scope": "hit", "chance": true, "value": "", "def_chance": 70},
+	"imbue": {"group": "Damage", "label": "Leaves its element on the target; a different element sets off a reaction", "scope": "hit", "chance": false, "value": ""},
+	"escalate": {"group": "Damage", "label": "+% for each repeat cast in a row (max 3)", "scope": "hit", "chance": false, "value": "% per repeat", "def_value": 35},
+	"overload": {"group": "Damage", "label": "Spends all MP: +% per 10 extra MP", "scope": "hit", "chance": false, "value": "% per 10 MP", "def_value": 20},
+	"channel": {"group": "Damage", "label": "Charges one turn, then fires at +%", "scope": "hit", "chance": false, "value": "% bonus", "def_value": 150},
+	"delayed": {"group": "Damage", "label": "Lands after N turns", "scope": "hit", "chance": false, "value": "turns", "def_value": 2},
+	"psychic": {"group": "Damage", "label": "Scales with user INT vs target INT", "scope": "hit", "chance": false, "value": ""},
+	"vitality": {"group": "Damage", "label": "Weakens as the user gets hurt (down to %)", "scope": "hit", "chance": false, "value": "% at 0 HP", "def_value": 40},
+	"wild": {"group": "Damage", "label": "Random power: 30% up to %", "scope": "hit", "chance": false, "value": "% max", "def_value": 250},
+	"overflow": {"group": "Damage", "label": "Damage past a kill spills onto another foe", "scope": "hit", "chance": false, "value": ""},
+	"unblockable": {"group": "Damage", "label": "Ignores reflects, shields and barriers", "scope": "hit", "chance": false, "value": ""},
+	"pure": {"group": "Damage", "label": "Ignores elemental resistance", "scope": "hit", "chance": false, "value": ""},
 	"weight": {"group": "Damage", "label": "+/-% per body size bigger/smaller than the target", "scope": "hit", "chance": false, "value": "% per size", "def_value": 30},
 	"use_def": {"group": "Damage", "label": "Hits with DEF instead of ATK", "scope": "hit", "chance": false, "value": ""},
 	"use_agl": {"group": "Damage", "label": "Hits with AGL instead of ATK", "scope": "hit", "chance": false, "value": ""},
@@ -134,6 +145,7 @@ const LIB := {
 	# --- Whole battle ---
 	"gravity": {"group": "Field", "label": "Gravity: blocks wind & airborne moves", "scope": "field", "chance": false, "value": "turns", "def_value": 3},
 	"fog": {"group": "Field", "label": "Fog: nobody can use magic", "scope": "field", "chance": false, "value": "turns", "def_value": 3},
+	"weather": {"group": "Field", "label": "Weather: an element +50% (its opposite -30%) for 4 turns", "scope": "field", "chance": false, "value": "element"},
 	"synergy": {"group": "Field", "label": "Your side's next attack x1.5", "scope": "field", "chance": false, "value": ""},
 	"void": {"group": "Field", "label": "Clear field effects and all buffs", "scope": "field", "chance": false, "value": ""},
 	# --- Passive (works while the monster knows the move) ---
@@ -154,6 +166,17 @@ const GROUP_ORDER := ["Status", "Restore", "Buff", "Debuff", "Damage", "Protect"
 ## Statuses that `cure` / `random_status` / `contagion` know about.
 const AILMENTS := ["sleep", "confuse", "poison", "paralyze", "blind", "stun", "seal_magic", "seal_breath", "curse", "mana_leak", "doom", "burn", "drowsy", "seed", "heal_block", "slow", "expose", "provoke"]
 
+## Weather opposites: the rival element is weakened.
+const OPPOSITE := {"fire": "ice", "ice": "fire", "bolt": "earth", "earth": "bolt", "wind": "earth", "light": "blast", "blast": "light"}
+## Named reactions when a second element hits an imbued target (unordered pairs).
+const REACTIONS := {"fire+ice": "Melt", "bolt+ice": "Shatter", "fire+wind": "Firestorm", "bolt+wind": "Thunderstorm",
+	"earth+fire": "Magma", "bolt+earth": "Grounding", "earth+ice": "Permafrost", "ice+wind": "Frostgale",
+	"blast+fire": "Detonation", "light+blast": "Flashpoint"}
+
+static func reaction_name(a: String, b: String) -> String:
+	var k := "%s+%s" % ([a, b] if a < b else [b, a])
+	return REACTIONS.get(k, REACTIONS.get("%s+%s" % [b, a], "Elemental clash"))
+
 static func info(id: String) -> Dictionary:
 	return LIB.get(id, {})
 
@@ -168,6 +191,8 @@ static func default_entry(id: String) -> Dictionary:
 				e["value"] = "wyrm"
 			"status":
 				e["value"] = "poison"
+			"element":
+				e["value"] = "fire"
 			_:
 				e["value"] = int(d.get("def_value", 1))
 	return e
@@ -219,7 +244,7 @@ static func describe(e: Dictionary) -> String:
 	var d: Dictionary = LIB.get(e.get("id", ""), {})
 	var s: String = d.get("label", e.get("id", "?"))
 	if e.has("value") and d.get("value", "") != "":
-		s += " (%s %s)" % [str(e["value"]), d["value"] if not d["value"] in ["family", "status"] else ""]
+		s += " (%s %s)" % [str(e["value"]), d["value"] if not d["value"] in ["family", "status", "element"] else ""]
 	if d.get("chance", false):
 		s += " %d%%" % int(e.get("chance", 100))
 	return s.replace(" )", ")")

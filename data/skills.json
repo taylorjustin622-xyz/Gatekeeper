@@ -10924,6 +10924,1063 @@
     }
    ],
    "anim": "muddle_fx"
+  },
+  {
+   "id": "heat_wave",
+   "name": "Heat Wave",
+   "desc": "Scorches every foe and brings blazing sun: fire +50%, ice -30% for 4 turns.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 7,
+   "power": [
+    7,
+    3
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "fire"
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "scorching_sun",
+    "level": 32
+   }
+  },
+  {
+   "id": "scorching_sun",
+   "name": "Scorching Sun",
+   "desc": "A brutal heat wave; blazing sun for 4 turns.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "fire"
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "snowfall",
+   "name": "Snowfall",
+   "desc": "Chills every foe and brings snow: ice +50%, fire -30% for 4 turns.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 7,
+   "power": [
+    7,
+    3
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "ice"
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "whiteout",
+    "level": 32
+   }
+  },
+  {
+   "id": "whiteout",
+   "name": "Whiteout",
+   "desc": "A blinding storm of snow; snow for 4 turns.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "ice"
+    }
+   ],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "thunderhead",
+   "name": "Thunderhead",
+   "desc": "Shocks every foe and brings a storm: bolt +50%, earth -30% for 4 turns.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 7,
+   "power": [
+    7,
+    3
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "bolt"
+    }
+   ],
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "tempest_sky",
+    "level": 32
+   }
+  },
+  {
+   "id": "tempest_sky",
+   "name": "Tempest Sky",
+   "desc": "A raging thunderstorm; storm for 4 turns.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "weather",
+     "value": "bolt"
+    }
+   ],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "frost_mark",
+   "name": "Frost Mark",
+   "desc": "Leaves frost on a foe. Fire melts it (x2), bolt shatters it.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    8,
+    3
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "deep_freeze",
+    "level": 26
+   }
+  },
+  {
+   "id": "deep_freeze",
+   "name": "Deep Freeze",
+   "desc": "Freezes a foe deep: leaves frost and may slow it.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    },
+    {
+     "id": "slow",
+     "chance": 50,
+     "value": 2
+    }
+   ],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "static_mark",
+   "name": "Static Mark",
+   "desc": "Leaves a static charge. Wind or earth set it off.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    8,
+    3
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "thunderlock",
+    "level": 26
+   }
+  },
+  {
+   "id": "thunderlock",
+   "name": "Thunderlock",
+   "desc": "Locks a foe in static: leaves a charge and may paralyze.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    },
+    {
+     "id": "paralyze",
+     "chance": 40
+    }
+   ],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "cinder_mark",
+   "name": "Cinder Mark",
+   "desc": "Leaves embers on a foe. Wind fans them, ice or earth react.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    8,
+    3
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "ember_fx",
+   "upgrade": {
+    "to": "searing_brand",
+    "level": 26
+   }
+  },
+  {
+   "id": "searing_brand",
+   "name": "Searing Brand",
+   "desc": "Brands a foe: leaves embers and sets it burning.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    },
+    {
+     "id": "burn",
+     "chance": 60,
+     "value": 8
+    }
+   ],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "cyclone",
+   "name": "Cyclone",
+   "desc": "A whirling wind leaves every foe caught in its currents.",
+   "type": "magic",
+   "element": "wind",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "gale_fx",
+   "upgrade": {
+    "to": "vortex",
+    "level": 30
+   }
+  },
+  {
+   "id": "vortex",
+   "name": "Vortex",
+   "desc": "A vast storm wind charges every foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "all_enemies",
+   "mp": 11,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "gale_fx"
+  },
+  {
+   "id": "tremor",
+   "name": "Tremor",
+   "desc": "The ground shakes, coating every foe in grit.",
+   "type": "magic",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 5,
+   "power": [
+    8,
+    3
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "upgrade": {
+    "to": "fault_line",
+    "level": 30
+   }
+  },
+  {
+   "id": "fault_line",
+   "name": "Fault Line",
+   "desc": "The ground splits open under every foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 10,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "hoar_breath",
+   "name": "Hoar Breath",
+   "desc": "A frosty breath that leaves every foe frosted.",
+   "type": "breath",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 3,
+   "power": [
+    6,
+    3
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "rime_storm",
+    "level": 28
+   }
+  },
+  {
+   "id": "rime_storm",
+   "name": "Rime Storm",
+   "desc": "A freezing storm of breath; frosts every foe.",
+   "type": "breath",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 7,
+   "power": [
+    12,
+    4
+   ],
+   "effects": [
+    {
+     "id": "imbue"
+    }
+   ],
+   "anim": "frost_breath_fx"
+  },
+  {
+   "id": "flame_lash",
+   "name": "Flame Lash",
+   "desc": "A whip of fire. Each cast in a row hits 35% harder (x3 max).",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    9,
+    3
+   ],
+   "effects": [
+    {
+     "id": "escalate",
+     "value": 35
+    }
+   ],
+   "anim": "ember_fx",
+   "upgrade": {
+    "to": "blazing_whip",
+    "level": 28
+   }
+  },
+  {
+   "id": "blazing_whip",
+   "name": "Blazing Whip",
+   "desc": "A roaring whip of fire. Each cast in a row hits 40% harder.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 6,
+   "power": [
+    15,
+    5
+   ],
+   "effects": [
+    {
+     "id": "escalate",
+     "value": 40
+    }
+   ],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "chant",
+   "name": "Chant",
+   "desc": "A holy verse. Each chant in a row hits 35% harder.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    9,
+    3
+   ],
+   "effects": [
+    {
+     "id": "escalate",
+     "value": 35
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "upgrade": {
+    "to": "litany",
+    "level": 30
+   }
+  },
+  {
+   "id": "litany",
+   "name": "Litany",
+   "desc": "A long holy litany on every foe. Each cast in a row hits 40% harder.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 8,
+   "power": [
+    12,
+    4
+   ],
+   "effects": [
+    {
+     "id": "escalate",
+     "value": 40
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "chain_bolt",
+   "name": "Chain Bolt",
+   "desc": "Lightning jumps foe to foe, weaker each time.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 5,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "decay",
+     "value": 60
+    }
+   ],
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "arc_storm",
+    "level": 30
+   }
+  },
+  {
+   "id": "arc_storm",
+   "name": "Arc Storm",
+   "desc": "Lightning arcs through every foe, barely weakening.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 9,
+   "power": [
+    22,
+    6
+   ],
+   "effects": [
+    {
+     "id": "decay",
+     "value": 75
+    }
+   ],
+   "anim": "spark_fx"
+  },
+  {
+   "id": "falling_star",
+   "name": "Falling Star",
+   "desc": "Calls a star down on a foe. It lands in 2 turns, hard.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    26,
+    6
+   ],
+   "effects": [
+    {
+     "id": "delayed",
+     "value": 2
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "upgrade": {
+    "to": "starfall",
+    "level": 36
+   }
+  },
+  {
+   "id": "starfall",
+   "name": "Starfall",
+   "desc": "Stars rain on every foe in 2 turns.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 13,
+   "power": [
+    24,
+    6
+   ],
+   "effects": [
+    {
+     "id": "delayed",
+     "value": 2
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "mana_burst",
+   "name": "Mana Burst",
+   "desc": "Spends ALL MP: +20% per 10 extra MP poured in.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    10,
+    4
+   ],
+   "effects": [
+    {
+     "id": "overload",
+     "value": 20
+    }
+   ],
+   "anim": "void_wave_fx",
+   "upgrade": {
+    "to": "arcane_nova",
+    "level": 32
+   }
+  },
+  {
+   "id": "arcane_nova",
+   "name": "Arcane Nova",
+   "desc": "Spends ALL MP on a blast at every foe: +20% per 10 extra MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "power": [
+    12,
+    4
+   ],
+   "effects": [
+    {
+     "id": "overload",
+     "value": 20
+    }
+   ],
+   "anim": "void_wave_fx"
+  },
+  {
+   "id": "unstable_orb",
+   "name": "Unstable Orb",
+   "desc": "Unpredictable: anywhere from 30% to 250% power.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    14,
+    4
+   ],
+   "effects": [
+    {
+     "id": "wild",
+     "value": 250
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "chaos_orb",
+    "level": 28
+   }
+  },
+  {
+   "id": "chaos_orb",
+   "name": "Chaos Orb",
+   "desc": "Wild magic at every foe: 30% to 280% power.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 8,
+   "power": [
+    14,
+    4
+   ],
+   "effects": [
+    {
+     "id": "wild",
+     "value": 280
+    }
+   ],
+   "anim": "emberstorm_fx"
+  },
+  {
+   "id": "volatile_charge",
+   "name": "Volatile Charge",
+   "desc": "Charges one turn, then blasts a foe at x2.2.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "channel",
+     "value": 120
+    }
+   ],
+   "anim": "charge_up_fx",
+   "upgrade": {
+    "to": "supernova",
+    "level": 34
+   }
+  },
+  {
+   "id": "supernova",
+   "name": "Supernova",
+   "desc": "Charges one turn, then explodes on every foe at x2.2.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 10,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "channel",
+     "value": 120
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "mind_spike",
+   "name": "Mind Spike",
+   "desc": "Scales with the user's INT against the target's (x0.5 to x2).",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    11,
+    4
+   ],
+   "effects": [
+    {
+     "id": "psychic"
+    }
+   ],
+   "anim": "muddle_fx",
+   "upgrade": {
+    "to": "psychic_storm",
+    "level": 28
+   }
+  },
+  {
+   "id": "psychic_storm",
+   "name": "Psychic Storm",
+   "desc": "A mental storm on every foe; scales with INT against INT.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "psychic"
+    }
+   ],
+   "anim": "muddle_fx"
+  },
+  {
+   "id": "soul_rend",
+   "name": "Soul Rend",
+   "desc": "Tears at the soul: up to x2.5 on a badly hurt foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    10,
+    4
+   ],
+   "effects": [
+    {
+     "id": "execute",
+     "value": 150
+    }
+   ],
+   "anim": "life_tap_fx",
+   "upgrade": {
+    "to": "soul_harvest",
+    "level": 30
+   }
+  },
+  {
+   "id": "soul_harvest",
+   "name": "Soul Harvest",
+   "desc": "Up to x3 on a hurt foe; excess past a kill spills onto another.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "execute",
+     "value": 200
+    },
+    {
+     "id": "overflow"
+    }
+   ],
+   "anim": "life_tap_fx"
+  },
+  {
+   "id": "shrapnel",
+   "name": "Shrapnel",
+   "desc": "Blast damage past a kill spills onto another foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    14,
+    5
+   ],
+   "effects": [
+    {
+     "id": "overflow"
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "cluster_bomb",
+    "level": 28
+   }
+  },
+  {
+   "id": "cluster_bomb",
+   "name": "Cluster Bomb",
+   "desc": "Four blasts on random foes; excess spills over.",
+   "type": "magic",
+   "element": "blast",
+   "target": "random_enemies",
+   "mp": 8,
+   "power": [
+    7,
+    3
+   ],
+   "effects": [
+    {
+     "id": "overflow"
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "hits": 4
+  },
+  {
+   "id": "arcane_bolt",
+   "name": "Arcane Bolt",
+   "desc": "Raw force: ignores reflects, shields and barriers.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    10,
+    4
+   ],
+   "effects": [
+    {
+     "id": "unblockable"
+    }
+   ],
+   "anim": "void_wave_fx",
+   "upgrade": {
+    "to": "arcane_lance",
+    "level": 28
+   }
+  },
+  {
+   "id": "arcane_lance",
+   "name": "Arcane Lance",
+   "desc": "Pierces every reflect, shield and barrier.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    18,
+    5
+   ],
+   "effects": [
+    {
+     "id": "unblockable"
+    }
+   ],
+   "anim": "void_wave_fx"
+  },
+  {
+   "id": "holy_smite",
+   "name": "Holy Smite",
+   "desc": "Pure light: ignores light resistance and absorbs.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    11,
+    4
+   ],
+   "effects": [
+    {
+     "id": "pure"
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "upgrade": {
+    "to": "divine_smite",
+    "level": 30
+   }
+  },
+  {
+   "id": "divine_smite",
+   "name": "Divine Smite",
+   "desc": "Pure holy light that nothing resists or blocks.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 8,
+   "power": [
+    20,
+    6
+   ],
+   "effects": [
+    {
+     "id": "pure"
+    },
+    {
+     "id": "unblockable"
+    }
+   ],
+   "anim": "solar_flare_fx"
+  },
+  {
+   "id": "hex_bolt",
+   "name": "Hex Bolt",
+   "desc": "+80% against a foe with an ailment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    10,
+    4
+   ],
+   "effects": [
+    {
+     "id": "vs_ailing",
+     "value": 80
+    }
+   ],
+   "anim": "blood_link_fx",
+   "upgrade": {
+    "to": "witchfire",
+    "level": 28
+   }
+  },
+  {
+   "id": "witchfire",
+   "name": "Witchfire",
+   "desc": "Green fire: +100% against a foe with an ailment.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 7,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "vs_ailing",
+     "value": 100
+    }
+   ],
+   "anim": "ember_fx"
+  },
+  {
+   "id": "wyrmfire",
+   "name": "Wyrmfire",
+   "desc": "A great gout of fire, weaker when the user is hurt (down to 40%).",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    18,
+    6
+   ],
+   "effects": [
+    {
+     "id": "vitality",
+     "value": 40
+    }
+   ],
+   "anim": "scorch_breath_fx",
+   "upgrade": {
+    "to": "ancient_flame",
+    "level": 34
+   }
+  },
+  {
+   "id": "ancient_flame",
+   "name": "Ancient Flame",
+   "desc": "Primeval fire, weaker when the user is hurt (down to 40%).",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 10,
+   "power": [
+    28,
+    8
+   ],
+   "effects": [
+    {
+     "id": "vitality",
+     "value": 40
+    }
+   ],
+   "anim": "scorch_breath_fx"
+  },
+  {
+   "id": "siphon",
+   "name": "Siphon",
+   "desc": "Drains a foe; heals the user half the damage.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 50
+    }
+   ],
+   "anim": "life_tap_fx",
+   "upgrade": {
+    "to": "soul_drink",
+    "level": 28
+   }
+  },
+  {
+   "id": "soul_drink",
+   "name": "Soul Drink",
+   "desc": "Drinks a foe's life; heals the user most of the damage.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 8,
+   "power": [
+    16,
+    5
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 75
+    }
+   ],
+   "anim": "life_tap_fx"
   }
  ]
 }

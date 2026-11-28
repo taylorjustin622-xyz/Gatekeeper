@@ -351,8 +351,8 @@ func _effect_row(i: int, e: Dictionary) -> Control:
 		s[3].text_submitted.connect(setc)
 		v.add_child(UI.row("Chance %", s[0]))
 	var vk: String = d.get("value", "")
-	if vk == "family" or vk == "status":
-		var opts: Array = E.FAMILIES if vk == "family" else E.AILMENTS
+	if vk == "family" or vk == "status" or vk == "element":
+		var opts: Array = E.FAMILIES if vk == "family" else (E.AILMENTS if vk == "status" else E.ELEMENTS.slice(1))
 		var o := UI.option(opts.map(func(x): return E.family_name(x)) if vk == "family" else opts)
 		o.select(maxi(0, opts.find(String(e.get("value", opts[0])))))
 		o.item_selected.connect(func(k):

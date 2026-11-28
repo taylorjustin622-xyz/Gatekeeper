@@ -41,6 +41,8 @@ Physical moves can also scale in new ways: `weight` (size vs size), `use_def` / 
 
 Support and disruption have their own toolkit: `heal_pct`, `regen`, `transfuse`, `barrier`, `reraise` (gets back up once), `haste`, `focus` (next spell x1.5), `buff_all`, `spikes`; and on foes `burn`, `seed` (drains HP to the caster), `drowsy` (asleep next turn), `heal_block`, `slow`, `expose` (takes more damage), `provoke` (can only attack the caster) and `pilfer` (steals raised stats). Most of these moves grow too (Soothe → Restore → Miracle, Ward → Aegis, Mark → Death Mark...).
 
+Damaging spells have their own tricks: `imbue` leaves an element on the target and a different element sets off a reaction (Melt x2, Shatter can stun, Firestorm, Magma, Grounding... +60%); `weather` boosts one element +50% and weakens its opposite for 4 turns; `escalate` (stronger each cast in a row), `channel` (charge a turn, then x2.2), `delayed` (lands later), `overload` (spends all MP), `wild` (random power), `psychic` (INT vs INT), `vitality` (weaker when hurt), `overflow` (damage past a kill spills over), `unblockable` and `pure`.
+
 ## Saving
 
 - The game **autosaves** whenever you change maps (including gate floors), at the healer, and

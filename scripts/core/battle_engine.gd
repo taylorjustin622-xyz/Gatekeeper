@@ -19,7 +19,7 @@ const TIMED := {
 	"curse": "%s's curse lifted.", "mana_leak": "%s stops leaking mana.", "evasion": "",
 	"reflect_magic": "", "reflect_breath": "", "reflect_phys": "", "resist_magic": "", "resist_breath": "",
 	"regen_guard": "", "mana_shield": "", "guardian": "", "taunt": "", "covered": "", "invincible": "",
-	"counter": "", "heal_block": "%s can be healed again.", "slow": "%s is no longer slowed.", "haste": "",
+	"counter": "", "imbue": "", "heal_block": "%s can be healed again.", "slow": "%s is no longer slowed.", "haste": "",
 	"expose": "%s is no longer exposed.", "provoke": "%s calms down.", "regen": "", "spikes": "", "burn": "%s's burn fades.",
 	"seed": "%s shakes off the seed.",
 }
@@ -36,7 +36,10 @@ var run_attempts := 0
 var plan_counts: Dictionary = {}
 var recruit = null        # enemy battler that wants to join, after a win
 var events: Array = []
-var field: Dictionary = {}            # gravity / fog -> turns left
+var field: Dictionary = {}            # gravity / fog / weather -> turns left
+var weather_el := ""                  # element boosted by the weather
+var pending: Array = []               # delayed spells: {n, b, t, sk}
+var _ignore_shields := false          # an unblockable move is resolving
 var synergy := [false, false]         # per side: next attack x1.5
 
 func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = {}) -> void:
@@ -255,6 +258,10 @@ func _act(b, a: Dictionary) -> void:
 			_msg("%s came to its senses." % b.name)
 		else:
 			a = _confused_action(b)
+	if b.fx.has("channel") and (a["kind"] != "skill" or String(a.get("skill", "")) != String(b.fx["channel"])):
+		b.fx.erase("channel")
+	if a["kind"] != "skill":
+		b.tflags["last_move"] = a["kind"]
 	if b.fx.has("provoke") and a["kind"] in ["skill", "defend"]:
 		var by = b.fx.get("provoke_by")
 		var tgt = by if by != null and is_instance_valid(by) and by.alive() and by.side != b.side else null
@@ -409,6 +416,33 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 	if not vs.is_empty() and t.sleep_turns > 0:
 		_msg("It feeds on %s's dreams!" % t.name)
 		dmg = dmg * (100 + int(vs.get("value", 100))) / 100
+	var es := E.get_effect(sk, "escalate")
+	if not es.is_empty():
+		var st := mini(3, int(a.tflags.get("streak", 0)))
+		if st > 0:
+			_msg("The power builds! (x%d)" % (st + 1))
+			dmg = dmg * (100 + st * int(es.get("value", 35))) / 100
+	if a.tflags.has("overload"):
+		var ov := E.get_effect(sk, "overload")
+		dmg = dmg * (100 + int(a.tflags["overload"]) * int(ov.get("value", 20)) / 10) / 100
+	if a.tflags.has("channeled"):
+		_msg("The gathered power is unleashed!")
+		dmg = dmg * (100 + int(a.tflags["channeled"])) / 100
+	if E.has_effect(sk, "psychic"):
+		dmg = dmg * clampi(a.intel * 100 / maxi(1, t.intel), 50, 200) / 100
+	var vt := E.get_effect(sk, "vitality")
+	if not vt.is_empty() and a.max_hp > 0:
+		var lo := int(vt.get("value", 40))
+		dmg = dmg * (lo + (100 - lo) * a.hp / a.max_hp) / 100
+	var wl := E.get_effect(sk, "wild")
+	if not wl.is_empty():
+		var hi := maxi(31, int(wl.get("value", 250)))
+		var r: int = 30 + rng.rand(hi - 29)
+		if r >= 180:
+			_msg("The magic surges wildly!")
+		elif r <= 60:
+			_msg("The magic sputters...")
+		dmg = dmg * r / 100
 	var wt := E.get_effect(sk, "weight")
 	if not wt.is_empty():
 		var steps := body_size(a) - body_size(t)
@@ -475,7 +509,7 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 		return 0
 	if t.fx.has("expose") and kind != "" and kind != "fatal":
 		dmg = dmg * (100 + int(t.fx.get("expose_pct", 30))) / 100
-	if t.fx.has("barrier_hp") and dmg > 0 and kind != "fatal":
+	if t.fx.has("barrier_hp") and dmg > 0 and kind != "fatal" and not _ignore_shields:
 		var soak := mini(int(t.fx["barrier_hp"]), dmg)
 		dmg -= soak
 		t.fx["barrier_hp"] = int(t.fx["barrier_hp"]) - soak
@@ -486,7 +520,7 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 			_msg("%s's barrier absorbs %d." % [t.name, soak])
 		if dmg <= 0:
 			return 0
-	if t.fx.has("mana_shield") and dmg > 0 and t.mp > 0:
+	if t.fx.has("mana_shield") and dmg > 0 and t.mp > 0 and not _ignore_shields:
 		var absorbed := mini(t.mp, dmg)
 		t.mp -= absorbed
 		dmg -= absorbed
@@ -567,8 +601,23 @@ func use_move(b, sk: Dictionary, targets: Array, free: bool = false) -> void:
 	if field.has("gravity") and (sk.get("element", "") == "wind" or sk.get("airborne", false)):
 		_msg("Gravity pins %s down. %s fails!" % [b.name, sk["name"]])
 		return
+	var ch := E.get_effect(sk, "channel")
+	if not ch.is_empty():
+		if String(b.fx.get("channel", "")) != String(sk.get("id", "")):
+			b.fx["channel"] = String(sk.get("id", ""))
+			_msg("%s gathers power for %s..." % [b.name, sk["name"]])
+			return
+		b.fx.erase("channel")
+		b.tflags["channeled"] = int(ch.get("value", 150))
+	var sid := String(sk.get("id", ""))
+	b.tflags["streak"] = int(b.tflags.get("streak", 0)) + 1 if String(b.tflags.get("last_move", "")) == sid else 0
+	b.tflags["last_move"] = sid
 	b.mp -= cost
-	if cost > 0:
+	if E.has_effect(sk, "overload") and b.mp > 0:
+		b.tflags["overload"] = b.mp
+		_msg("%s pours in every drop of mana! (%d MP)" % [b.name, b.mp])
+		b.mp = 0
+	if cost > 0 or b.tflags.has("overload"):
 		_mp(b)
 	_msg("%s %s %s!" % [b.name, "breathes" if type == "breath" else "uses", sk["name"]])
 	var live_targets: Array = targets.filter(func(t): return t != null)
@@ -591,6 +640,7 @@ func use_move(b, sk: Dictionary, targets: Array, free: bool = false) -> void:
 	if not b.alive():
 		return
 
+	_ignore_shields = E.has_effect(sk, "unblockable")
 	var repeats := 1
 	if type == "magic" and b.fx.has("echo") and E.deals_damage(sk):
 		b.fx.erase("echo")
@@ -604,6 +654,9 @@ func use_move(b, sk: Dictionary, targets: Array, free: bool = false) -> void:
 		_move_on_targets(b, sk, live_targets, 50 if rep == 1 else 100)
 	if focused:
 		b.fx.erase("focus")
+	b.tflags.erase("overload")
+	b.tflags.erase("channeled")
+	_ignore_shields = false
 
 func _move_on_targets(b, sk: Dictionary, targets: Array, scale_pct: int) -> void:
 	var damaging := E.deals_damage(sk)
@@ -643,9 +696,27 @@ func _move_on_targets(b, sk: Dictionary, targets: Array, scale_pct: int) -> void
 					dealt += _attack(b, t, int(m[0]), maxi(1, int(m[1])), sk, scale)
 			else:
 				var tt = _redirect(b, t) if tgt_kind == "one_enemy" else t
-				tt = _reflect_spell(b, tt, type)
+				var dl := E.get_effect(sk, "delayed")
+				if not dl.is_empty():
+					pending.append({"n": maxi(1, int(dl.get("value", 2))), "b": b, "t": tt, "sk": sk, "scale": scale})
+					_msg("%s's %s is on its way to %s..." % [b.name, sk["name"], tt.name])
+					continue
+				if not _ignore_shields:
+					tt = _reflect_spell(b, tt, type)
+				b.tflags.erase("spill")
 				dealt = _spell_damage(b, tt, sk, scale)
 				t = tt
+				var spill := int(b.tflags.get("spill", 0))
+				b.tflags.erase("spill")
+				if spill > 0:
+					var other = null
+					for f in living(1 - b.side):
+						if f != t:
+							other = f
+							break
+					if other != null:
+						_msg("The excess spills onto %s!" % other.name)
+						_damage(other, spill, b, type)
 			if dealt > 0:
 				_hit_riders(b, t, sk, dealt)
 		if t == null:
@@ -688,17 +759,34 @@ func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
 		d = F.skill_roll(int(power[0]), int(power[1]), rng)
 		d = F.power_scale(d, _power_stat(b, sk))
 		var el: String = sk.get("element", "none")
-		for tr in _tr(t, "absorb"):
+		var pure := E.has_effect(sk, "pure")
+		for tr in (_tr(t, "absorb") if not pure else []):
 			if el != "none" and String(tr.get("type", "")) == el:
 				var h: int = t.heal(maxi(1, d / 2))
 				_msg("%s absorbs the %s! (%s) +%d HP" % [t.name, el, tr["name"], h])
 				_hp(t)
 				return 0
-		d = F.resist_scale(d, E.dmg_table_type(sk), t.res(el) if el != "none" else 0)
-		if sk.get("type", "") == "magic" and t.fx.has("resist_magic"):
-			d /= 2
-		if sk.get("type", "") == "breath" and t.fx.has("resist_breath"):
-			d /= 2
+		d = F.resist_scale(d, E.dmg_table_type(sk), t.res(el) if el != "none" and not pure else 0)
+		if not _ignore_shields:
+			if sk.get("type", "") == "magic" and t.fx.has("resist_magic"):
+				d /= 2
+			if sk.get("type", "") == "breath" and t.fx.has("resist_breath"):
+				d /= 2
+		if el != "none" and t.fx.has("imbue") and String(t.fx.get("imbue_el", "")) != el:
+			var rn := E.reaction_name(el, String(t.fx["imbue_el"]))
+			var rpct := 100 if rn == "Melt" else 60
+			_msg("%s! (+%d%%)" % [rn, rpct])
+			d = d * (100 + rpct) / 100
+			t.fx.erase("imbue")
+			t.fx.erase("imbue_el")
+			if rn == "Shatter" and rng.rand(100) < 35:
+				t.fx["stun"] = 1
+				_msg("%s is frozen stiff!" % t.name)
+		if weather_el != "" and el != "none":
+			if el == weather_el:
+				d = d * 3 / 2
+			elif String(E.OPPOSITE.get(weather_el, "")) == el:
+				d = d * 7 / 10
 		d = _apply_move_modifiers(b, t, sk, d)
 		if b.fx.has("focus"):
 			d = d * 3 / 2
@@ -710,6 +798,8 @@ func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
 	if d <= 0:
 		_msg("%s is unaffected!" % t.name)
 		return 0
+	if E.has_effect(sk, "overflow") and d > t.hp:
+		b.tflags["spill"] = d - t.hp
 	return _damage(t, d, b, sk.get("type", ""))
 
 func _num(e: Dictionary, fallback: int) -> int:
@@ -720,6 +810,12 @@ func _hit_riders(b, t, sk: Dictionary, dealt: int) -> void:
 	for e in sk.get("effects", []):
 		var v := _num(e, 0)
 		match e.get("id", ""):
+			"imbue":
+				var iel := String(sk.get("element", "none"))
+				if iel != "none" and t.alive():
+					t.fx["imbue"] = 4
+					t.fx["imbue_el"] = iel
+					_msg("%s is charged with %s." % [t.name, iel])
 			"drain_hp":
 				var h: int = b.heal(mini(200, maxi(1, dealt * v / 100)))
 				if h > 0:
@@ -826,6 +922,13 @@ func _apply_field_effect(b, e: Dictionary) -> void:
 		"fog":
 			field["fog"] = v
 			_msg("A thick fog rolls in. Magic is sealed!")
+		"weather":
+			var el := String(e.get("value", "fire"))
+			field["weather"] = 5
+			weather_el = el
+			var words := {"fire": "The sun blazes down", "ice": "Snow begins to fall", "bolt": "Storm clouds gather",
+				"wind": "The wind howls", "earth": "The ground rumbles", "light": "A holy light shines", "blast": "The air crackles"}
+			_msg("%s! (%s +50%%)" % [words.get(el, "The weather shifts"), el])
 		"synergy":
 			synergy[b.side] = true
 			_msg("%s's side is in sync!" % b.name)
@@ -1212,11 +1315,31 @@ func _end_of_turn() -> void:
 						b.fx.erase("covered_by")
 					if TIMED[k] != "" and b.alive():
 						_msg(TIMED[k] % b.name)
+	var still := []
+	for p in pending:
+		p["n"] -= 1
+		if p["n"] > 0:
+			still.append(p)
+			continue
+		var tt = p["t"]
+		if tt == null or not tt.alive():
+			tt = rng.pick(living(tt.side if tt != null else 1 - p["b"].side))
+		if tt == null:
+			continue
+		_msg("%s's %s crashes down!" % [p["b"].name, p["sk"]["name"]])
+		var dd: int = _spell_damage(p["b"], tt, p["sk"], int(p.get("scale", 100)))
+		if dd > 0 and tt.alive():
+			_hit_riders(p["b"], tt, p["sk"], dd)
+		if over:
+			break
+	pending = still
 	for k in field.keys():
 		field[k] -= 1
 		if field[k] <= 0:
 			field.erase(k)
-			_msg("The %s fades." % ("gravity" if k == "gravity" else "fog"))
+			_msg("The %s fades." % ({"gravity": "gravity", "fog": "fog", "weather": "weather"}.get(k, k)))
+			if k == "weather":
+				weather_el = ""
 
 # --- Items --------------------------------------------------------------------------------
 

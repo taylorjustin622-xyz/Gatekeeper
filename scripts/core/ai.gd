@@ -35,6 +35,8 @@ static func choose(b, plan: String, battle) -> Dictionary:
 		if not usable_in_battle(sk) or int(sk.get("mp", 0)) > b.mp:
 			continue
 		var s := skill_score(b, sk, plan, foes, friends, battle)
+		if String(b.fx.get("channel", "")) == String(sid) and s > -100:
+			s += 60   # finish what it started
 		if s <= -100:
 			continue
 		s += battle.rng.rand(noise)
@@ -166,6 +168,8 @@ static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: 
 		"Field":
 			if battle.field.has(id) or (id == "synergy" and battle.synergy[b.side]):
 				return -100
+			if id == "weather":
+				return 18
 			return 12
 		"Special":
 			if id == "summon" and battle.fallen(b.side).is_empty():

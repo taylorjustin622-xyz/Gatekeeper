@@ -36,6 +36,7 @@ func _init() -> void:
 	test_traits(db)
 	test_general_moves(db)
 	test_support_moves(db)
+	test_spell_moves(db)
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
@@ -551,6 +552,124 @@ func test_support_moves(db) -> void:
 	check(not a.fx.has("focus") and msgs(eng.events).contains("focus sharpens"), "focus is spent on the next spell")
 	# Lines grow
 	check(db.skills["soothe"]["upgrade"]["to"] == "restore" and db.skills["restore"]["upgrade"]["to"] == "miracle", "soothe -> restore -> miracle")
+
+func _avg_spell(db, sid: String, prep: Callable, n: int = 40) -> float:
+	var tot := 0
+	for i in n:
+		var eng = duel(db, 500 + i, "maze_king", "maze_king", 30)
+		var a = eng.party[0]
+		var f = eng.enemies[0]
+		f.max_hp = 99999
+		f.hp = 99999
+		for k in f.resist:
+			f.resist[k] = 0
+		prep.call(eng, a, f)
+		var before: int = f.hp
+		eng.use_move(a, db.skills[sid], [f], true)
+		tot += before - f.hp
+	return float(tot) / n
+
+func test_spell_moves(db) -> void:
+	var none := func(_e, _a, _f): pass
+	# Reactions: fire on a frosted foe melts for double
+	var plain := _avg_spell(db, "cinder_mark", none)
+	var melt := _avg_spell(db, "cinder_mark", func(_e, _a, f): f.fx["imbue"] = 3; f.fx["imbue_el"] = "ice")
+	check(melt > plain * 1.8, "melt doubles fire on a frosted foe (%.1f vs %.1f)" % [melt, plain])
+	var eng = duel(db, 91, "maze_king", "maze_king", 30)
+	var a = eng.party[0]
+	var f = eng.enemies[0]
+	f.resist["ice"] = 0
+	eng.use_move(a, db.skills["frost_mark"], [f], true)
+	check(f.fx.get("imbue_el", "") == "ice", "frost mark leaves ice on the foe")
+	eng.use_move(a, db.skills["static_mark"], [f], true)
+	check(msgs(eng.events).contains("Shatter") and f.fx.get("imbue_el", "") == "bolt", "bolt shatters the frost and leaves its own charge")
+	check(E.reaction_name("fire", "wind") == "Firestorm" and E.reaction_name("wind", "fire") == "Firestorm", "reaction names are unordered")
+	# Weather
+	var sun := _avg_spell(db, "ember", func(e, _a, _f): e.field["weather"] = 3; e.weather_el = "fire")
+	var ember := _avg_spell(db, "ember", none)
+	check(sun > ember * 1.35, "sun boosts fire (%.1f vs %.1f)" % [sun, ember])
+	var cold := _avg_spell(db, "chill", func(e, _a, _f): e.field["weather"] = 3; e.weather_el = "fire")
+	var chill := _avg_spell(db, "chill", none)
+	check(cold < chill * 0.8, "sun weakens ice (%.1f vs %.1f)" % [cold, chill])
+	eng = duel(db, 92, "maze_king", "maze_king", 30)
+	eng.use_move(eng.party[0], db.skills["heat_wave"], eng.living(1), true)
+	check(eng.weather_el == "fire" and eng.field.has("weather"), "heat wave sets the sun")
+	for i in 6:
+		eng._end_of_turn()
+	check(eng.weather_el == "" and not eng.field.has("weather"), "weather clears")
+	# Escalate
+	eng = duel(db, 93, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.max_hp = 99999
+	f.hp = 99999
+	var sk: Dictionary = db.skills["flame_lash"]
+	check(eng._apply_move_modifiers(a, f, sk, 100) == 100, "escalate: first cast normal")
+	eng.use_move(a, sk, [f], true)
+	eng.use_move(a, sk, [f], true)
+	check(int(a.tflags["streak"]) == 1 and eng._apply_move_modifiers(a, f, sk, 100) == 135, "escalate: second cast +35")
+	eng.use_move(a, db.skills["ember"], [f], true)
+	check(int(a.tflags["streak"]) == 0, "escalate resets on a different move")
+	# Channel: first use charges for free, second fires big
+	eng = duel(db, 94, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.max_hp = 99999
+	f.hp = 99999
+	var mp0: int = a.mp
+	eng.use_move(a, db.skills["volatile_charge"], [f])
+	check(f.hp == 99999 and a.mp == mp0 and a.fx.get("channel", "") == "volatile_charge", "channel: gathers power, no cost")
+	eng.use_move(a, db.skills["volatile_charge"], [f])
+	check(f.hp < 99999 and not a.fx.has("channel"), "channel: fires on the second use")
+	# Delayed
+	eng = duel(db, 95, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.max_hp = 99999
+	f.hp = 99999
+	eng.use_move(a, db.skills["falling_star"], [f], true)
+	check(f.hp == 99999 and eng.pending.size() == 1, "falling star doesn't hit at once")
+	eng._end_of_turn()
+	check(f.hp == 99999, "falling star: not yet after 1 turn")
+	eng._end_of_turn()
+	check(f.hp < 99999 and eng.pending.is_empty(), "falling star lands after 2 turns")
+	# Overload spends all MP and scales
+	eng = duel(db, 96, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	a.mp = 54
+	eng.use_move(a, db.skills["mana_burst"], [eng.enemies[0]])
+	check(a.mp == 0 and msgs(eng.events).contains("every drop"), "overload empties MP")
+	var lo := _avg_spell(db, "mana_burst", func(_e, a2, _f): a2.mp = 4)
+	var hi := _avg_spell(db, "mana_burst", func(_e, a2, _f): a2.mp = 54)
+	check(hi > lo * 1.8, "overload: 50 extra MP = x2 (%.1f vs %.1f)" % [hi, lo])
+	# Psychic: INT vs INT
+	var smart := _avg_spell(db, "mind_spike", func(_e, a2, f2): a2.intel = 200; f2.intel = 50)
+	var dull := _avg_spell(db, "mind_spike", func(_e, a2, f2): a2.intel = 200; f2.intel = 400)
+	check(smart > dull * 3, "psychic: x2 vs a dull foe, x0.5 vs a smarter one")
+	# Vitality
+	var healthy := _avg_spell(db, "wyrmfire", none)
+	var hurt := _avg_spell(db, "wyrmfire", func(_e, a2, _f): a2.hp = 1)
+	check(hurt < healthy * 0.5, "vitality: weak when hurt (%.1f vs %.1f)" % [hurt, healthy])
+	# Unblockable ignores barriers and reflects
+	eng = duel(db, 97, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.fx["reflect_magic"] = 3
+	f.fx["barrier_hp"] = 9999
+	var fh: int = f.hp
+	eng.use_move(a, db.skills["arcane_bolt"], [f], true)
+	check(f.hp < fh and int(f.fx.get("barrier_hp", 0)) == 9999, "arcane bolt goes through reflect and barrier")
+	# Overflow spills onto another foe
+	var rng = Rng.new(98)
+	var p1 = Battler.from_species(db.species["maze_king"], 40, rng)
+	var e1 = Battler.from_species(db.species["grubling"], 3, rng)
+	var e2 = Battler.from_species(db.species["grubling"], 3, rng)
+	eng = BattleEngine.new()
+	eng.setup(db, rng, [p1], [e1, e2])
+	e1.hp = 1
+	var e2hp: int = e2.hp
+	eng.use_move(p1, db.skills["shrapnel"], [e1], true)
+	check(not e1.alive() and e2.hp < e2hp, "shrapnel spills onto the next foe")
 
 func test_effects(db) -> void:
 	check(db.validate().is_empty(), "data validates clean: %s" % str(db.validate()))
