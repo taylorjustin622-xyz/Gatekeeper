@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "mend_all",
-  "mend"
+  "club_smash",
+  "twin_jab"
  ],
  "resist": {
   "poison": 1,
@@ -33,5 +33,9 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A troll toddler that drags a club it can barely lift. It eats anything, including rocks, and its cuts close in minutes."
+ "desc": "A troll toddler that drags a club it can barely lift. It eats anything, including rocks, and its cuts close in minutes.",
+ "trait": "bottomless_belly",
+ "signature": [
+  "club_smash"
+ ]
 }

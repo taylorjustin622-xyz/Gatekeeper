@@ -24,9 +24,8 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "spark",
-  "pressure_point",
-  "mend",
+  "glare",
+  "mana_beam",
   "mana_shield"
  ],
  "resist": {
@@ -36,5 +35,10 @@
  },
  "size": "medium",
  "tier": 4,
- "desc": "A floating eye ringed with warding runes. Old wizards set them to guard their towers, and some are still watching."
+ "desc": "A floating eye ringed with warding runes. Old wizards set them to guard their towers, and some are still watching.",
+ "trait": "unblinking",
+ "signature": [
+  "glare",
+  "mana_beam"
+ ]
 }

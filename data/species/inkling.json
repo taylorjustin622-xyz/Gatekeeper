@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "solar_flare",
-  "spark",
-  "mend"
+  "blot",
+  "scribble",
+  "spark"
  ],
  "resist": {
   "confuse": 2,
@@ -35,5 +35,10 @@
  },
  "size": "small",
  "tier": 2,
- "desc": "Living ink that splashed out of a spellbook and ran away. It leaves stains wherever it goes and remembers fragments of spells."
+ "desc": "Living ink that splashed out of a spellbook and ran away. It leaves stains wherever it goes and remembers fragments of spells.",
+ "trait": "slippery",
+ "signature": [
+  "blot",
+  "scribble"
+ ]
 }

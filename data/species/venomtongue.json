@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "venom_spore",
-  "twin_jab",
-  "mend"
+  "twin_fang",
+  "toxic_edge",
+  "twin_jab"
  ],
  "resist": {
   "poison": 3,
@@ -35,5 +35,10 @@
  },
  "size": "medium",
  "tier": 3,
- "desc": "A naga duelist who coats both blades in its own venom. It fights for sport and never loses twice to the same foe."
+ "desc": "A naga duelist who coats both blades in its own venom. It fights for sport and never loses twice to the same foe.",
+ "trait": "riposte",
+ "signature": [
+  "twin_fang",
+  "toxic_edge"
+ ]
 }

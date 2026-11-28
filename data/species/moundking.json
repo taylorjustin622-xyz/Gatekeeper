@@ -24,12 +24,10 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "mend",
-  "tailspin",
-  "pressure_point",
-  "regen_guard",
-  "twin_jab",
-  "ironhide"
+  "earth_smash",
+  "swallow",
+  "great_regrowth",
+  "pressure_point"
  ],
  "resist": {
   "poison": 2,
@@ -39,5 +37,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "A troll so ancient it is mistaken for a hill. Whole villages have been built on its back before it woke up."
+ "desc": "A troll so ancient it is mistaken for a hill. Whole villages have been built on its back before it woke up.",
+ "trait": "old_as_the_hills",
+ "signature": [
+  "earth_smash",
+  "swallow",
+  "great_regrowth"
+ ]
 }

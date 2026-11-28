@@ -317,12 +317,242 @@
    "value": 15,
    "type": "any",
    "desc": "Centuries of gold fused to its hide: takes 15% less damage of every kind."
+  },
+  {
+   "id": "venom_blood",
+   "name": "Venom Blood",
+   "kind": "venom_touch",
+   "desc": "Its blood is poison: physical attackers may be poisoned (15%).",
+   "value": 15,
+   "status": "poison"
+  },
+  {
+   "id": "stoneborn",
+   "name": "Stoneborn",
+   "kind": "ward",
+   "desc": "No breath, no mind to cloud: can't be poisoned, put to sleep or confused.",
+   "value": 100,
+   "list": [
+    "poison",
+    "deadly_poison",
+    "sleep",
+    "confuse"
+   ]
+  },
+  {
+   "id": "arcane_mind",
+   "name": "Arcane Mind",
+   "kind": "empower",
+   "desc": "Its spells deal 15% more damage.",
+   "value": 15,
+   "type": "magic"
+  },
+  {
+   "id": "troll_blood",
+   "name": "Troll Blood",
+   "kind": "regen",
+   "desc": "Troll flesh knits itself: recovers 4% of its HP every turn.",
+   "value": 4
+  },
+  {
+   "id": "snake_reflexes",
+   "name": "Snake Reflexes",
+   "kind": "quick",
+   "desc": "Strikes before most foes can react.",
+   "value": 384
+  },
+  {
+   "id": "reed_cover",
+   "name": "Reed Cover",
+   "kind": "evasive",
+   "desc": "Hard to pin down: 15% harder to hit.",
+   "value": 15
+  },
+  {
+   "id": "riposte",
+   "name": "Riposte",
+   "kind": "counter",
+   "desc": "A duelist's instinct: 25% chance to strike back when hit.",
+   "value": 25
+  },
+  {
+   "id": "moon_tide",
+   "name": "Moon Tide",
+   "kind": "mp_regen",
+   "desc": "Draws on the tide: recovers 6% of its MP every turn.",
+   "value": 6
+  },
+  {
+   "id": "hypnotic_hood",
+   "name": "Hypnotic Hood",
+   "kind": "intimidate",
+   "desc": "At battle start, her swaying hood may put each foe to sleep (25%).",
+   "value": 25,
+   "list": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "six_blades",
+   "name": "Six Blades",
+   "kind": "counter",
+   "desc": "A blade in every hand: 30% chance to strike back when hit.",
+   "value": 30
+  },
+  {
+   "id": "pebble_skin",
+   "name": "Pebble Skin",
+   "kind": "hide",
+   "desc": "Takes 15% less physical damage.",
+   "value": 15,
+   "type": "physical"
+  },
+  {
+   "id": "reshaping",
+   "name": "Reshaping",
+   "kind": "undying",
+   "desc": "Once per battle, pulls itself back together from a fatal blow with 1 HP."
+  },
+  {
+   "id": "load_bearing",
+   "name": "Load-Bearing",
+   "kind": "hide",
+   "desc": "Built to hold up a castle: takes 25% less physical damage.",
+   "value": 25,
+   "type": "physical"
+  },
+  {
+   "id": "warding_runes",
+   "name": "Warding Runes",
+   "kind": "hide",
+   "desc": "Its runes drink spells: takes 20% less magic damage.",
+   "value": 20,
+   "type": "magic"
+  },
+  {
+   "id": "prismatic",
+   "name": "Prismatic",
+   "kind": "absorb",
+   "desc": "Light passes through it and feeds it: healed by light.",
+   "type": "light"
+  },
+  {
+   "id": "colossus",
+   "name": "Colossus",
+   "kind": "ward",
+   "desc": "Too big to topple: can't be stunned or paralyzed.",
+   "value": 100,
+   "list": [
+    "stun",
+    "paralyze"
+   ]
+  },
+  {
+   "id": "leaking_runes",
+   "name": "Leaking Runes",
+   "kind": "mp_regen",
+   "desc": "Magic seeps out of its cracks and back in: recovers 8% of its MP every turn.",
+   "value": 8
+  },
+  {
+   "id": "slippery",
+   "name": "Slippery",
+   "kind": "evasive",
+   "desc": "Living ink is hard to hit: 15% harder to hit.",
+   "value": 15
+  },
+  {
+   "id": "spell_eater",
+   "name": "Spell-Eater",
+   "kind": "hide",
+   "desc": "Has eaten so many curses it shrugs them off: takes 25% less magic damage.",
+   "value": 25,
+   "type": "magic"
+  },
+  {
+   "id": "unblinking",
+   "name": "Unblinking",
+   "kind": "ward",
+   "desc": "Never blinks, never sleeps: can't be blinded or put to sleep.",
+   "value": 100,
+   "list": [
+    "blind",
+    "sleep"
+   ]
+  },
+  {
+   "id": "shattering_glass",
+   "name": "Shattering Glass",
+   "kind": "thorns",
+   "desc": "Striking it sends shards back: physical attackers take 20% of the damage they deal.",
+   "value": 20
+  },
+  {
+   "id": "starlight",
+   "name": "Starlight",
+   "kind": "mp_regen",
+   "desc": "The stars in its robe refill it: recovers 10% of its MP every turn.",
+   "value": 10
+  },
+  {
+   "id": "bottomless_belly",
+   "name": "Bottomless Belly",
+   "kind": "ward",
+   "desc": "Eats rocks for fun: can't be poisoned.",
+   "value": 100,
+   "list": [
+    "poison",
+    "deadly_poison"
+   ]
+  },
+  {
+   "id": "bridge_hide",
+   "name": "Bridge Hide",
+   "kind": "hide",
+   "desc": "Hide like old bridge stone: takes 15% less physical damage.",
+   "value": 15,
+   "type": "physical"
+  },
+  {
+   "id": "overgrown",
+   "name": "Overgrown",
+   "kind": "ward",
+   "desc": "Moss and roots soak up hexes: 30% chance to shrug off any ailment.",
+   "value": 30,
+   "list": [
+    "all"
+   ]
+  },
+  {
+   "id": "rock_hide",
+   "name": "Rock Hide",
+   "kind": "hide",
+   "desc": "Skin turned to stone: takes 25% less physical damage.",
+   "value": 25,
+   "type": "physical"
+  },
+  {
+   "id": "icy_hide",
+   "name": "Icy Hide",
+   "kind": "absorb",
+   "desc": "Frost heals it instead of hurting it.",
+   "type": "ice"
+  },
+  {
+   "id": "old_as_the_hills",
+   "name": "Old as the Hills",
+   "kind": "undying",
+   "desc": "Once per battle, survives a fatal blow with 1 HP."
   }
  ],
  "family": {
   "orc": "bloodlust",
   "accursed": "unliving",
   "gnoll": "pack_hunters",
-  "wyrm": "dragonblood"
+  "wyrm": "dragonblood",
+  "naga": "venom_blood",
+  "golem": "stoneborn",
+  "arcane": "arcane_mind",
+  "troll": "troll_blood"
  }
 }

@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "lure",
-  "spirit_sap",
-  "pressure_point"
+  "toll",
+  "grab",
+  "lure"
  ],
  "resist": {
   "poison": 1,
@@ -34,5 +34,10 @@
  },
  "size": "medium",
  "tier": 2,
- "desc": "Lives under bridges and charges a toll in gold, food or blood. It will happily take all three."
+ "desc": "Lives under bridges and charges a toll in gold, food or blood. It will happily take all three.",
+ "trait": "bridge_hide",
+ "signature": [
+  "toll",
+  "grab"
+ ]
 }

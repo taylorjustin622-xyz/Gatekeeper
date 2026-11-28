@@ -24,8 +24,8 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "pressure_point",
-  "solar_flare",
+  "constrict",
+  "mud_spit",
   "venom_spore"
  ],
  "resist": {
@@ -35,5 +35,10 @@
  },
  "size": "medium",
  "tier": 2,
- "desc": "Waits motionless in marsh reeds for days, then strikes. Fishermen check the reeds twice before they wade in."
+ "desc": "Waits motionless in marsh reeds for days, then strikes. Fishermen check the reeds twice before they wade in.",
+ "trait": "reed_cover",
+ "signature": [
+  "constrict",
+  "mud_spit"
+ ]
 }

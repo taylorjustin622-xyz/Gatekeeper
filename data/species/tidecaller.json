@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "mend_all",
-  "mend",
-  "venom_spore",
-  "drowse"
+  "riptide",
+  "healing_tide",
+  "mend"
  ],
  "resist": {
   "poison": 3,
@@ -36,5 +35,10 @@
  },
  "size": "medium",
  "tier": 4,
- "desc": "A priestess of the drowned temples. She calls the tide in with her coral staff and mends her kin with seawater."
+ "desc": "A priestess of the drowned temples. She calls the tide in with her coral staff and mends her kin with seawater.",
+ "trait": "moon_tide",
+ "signature": [
+  "riptide",
+  "healing_tide"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "bubble_shield",
-  "ironhide",
-  "sonic_thrust"
+  "wall_up",
+  "topple",
+  "bubble_shield"
  ],
  "resist": {
   "poison": 3,
@@ -35,5 +35,10 @@
  },
  "size": "large",
  "tier": 3,
- "desc": "Part of a castle wall that walked off when the castle fell. It still blocks paths and takes hits for whoever stands behind it."
+ "desc": "Part of a castle wall that walked off when the castle fell. It still blocks paths and takes hits for whoever stands behind it.",
+ "trait": "load_bearing",
+ "signature": [
+  "wall_up",
+  "topple"
+ ]
 }

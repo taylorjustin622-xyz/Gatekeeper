@@ -53,3 +53,47 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Ironscale | **Iron Scales**: Takes 20% less physical damage. | **Scale Guard** (3 MP): Locks its iron scales: sharply raises its defense.<br>**Crush** (4 MP): Bears down with its whole weight; may lower the foe's defense. |
 | Stormwyrm | **Stormcaller**: Lightning heals it instead of hurting it. | **Thunder Breath** (6 MP): Breathes a storm of lightning over every foe.<br>**Static Coil** (4 MP): Coils around a foe and shocks it: may paralyze. |
 | Aurumdrake | **Gilded Hide**: Centuries of gold fused to its hide: takes 15% less damage of every kind. | **Inferno Breath** (10 MP): An ancient dragon's fire, washing over every foe.<br>**Dragon Fear** (8 MP): A roar of pure dread: foes may freeze in place and lose heart.<br>**Hoard Guard** (8 MP): Curls around its hoard: halves magic and breath damage and raises defense. |
+
+## Naga: family trait **Venom Blood** - Its blood is poison: physical attackers may be poisoned (15%).
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Slitherkin | **Snake Reflexes**: Strikes before most foes can react. | **Hiss** (1 MP): A threatening hiss that may lower a foe's attack.<br>**Fang** (0 MP): A quick bite that may poison. |
+| Reedcoil | **Reed Cover**: Hard to pin down: 15% harder to hit. | **Constrict** (3 MP): Coils around a foe and squeezes: may make it lose a turn.<br>**Mud Spit** (2 MP): Spits marsh mud in a foe's eyes: may blind it. |
+| Venomtongue | **Riposte**: A duelist's instinct: 25% chance to strike back when hit. | **Twin Fang** (2 MP): Two quick blade strikes; each may poison.<br>**Toxic Edge** (4 MP): A deep cut with a venom-soaked blade: may badly poison. |
+| Tidecaller | **Moon Tide**: Draws on the tide: recovers 6% of its MP every turn. | **Riptide** (4 MP): A surge of cold water that drags a foe off its feet; may slow it.<br>**Healing Tide** (7 MP): Washes the party in healing water. |
+| Mesmeress | **Hypnotic Hood**: At battle start, her swaying hood may put each foe to sleep (25%). | **Trance Gaze** (4 MP): Locks eyes with a foe: may put it to sleep.<br>**Charm** (4 MP): Bends a foe's will: it may turn on its own side. |
+| Coilqueen | **Six Blades**: A blade in every hand: 30% chance to strike back when hit. | **Maelstrom** (9 MP): Summons a whirlpool over every foe; may slow them.<br>**Venom Crown** (6 MP): Her crown sprays venom over every foe.<br>**Shed Skin** (6 MP): Sheds her skin, and every wound and ailment with it. |
+
+## Golem: family trait **Stoneborn** - No breath, no mind to cloud: can't be poisoned, put to sleep or confused.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Pebblet | **Pebble Skin**: Takes 15% less physical damage. | **Pebble Shot** (0 MP): Flicks a stone before anyone can move.<br>**Harden** (2 MP): Packs itself tight: sharply raises its defense. |
+| Clayman | **Reshaping**: Once per battle, pulls itself back together from a fatal blow with 1 HP. | **Reshape** (3 MP): Kneads its wounds closed.<br>**Smother** (3 MP): Smothers a foe in wet clay: may blind and slow it. |
+| Brickhulk | **Load-Bearing**: Built to hold up a castle: takes 25% less physical damage. | **Wall Up** (4 MP): Stands in front of the whole party, taking every hit for two turns.<br>**Topple** (3 MP): Falls on a foe with its full weight: may stun it, and it hurts itself. |
+| Runeforged | **Warding Runes**: Its runes drink spells: takes 20% less magic damage. | **Rune Blast** (5 MP): Fires a blast of rune-light at a foe.<br>**Ironfist** (3 MP): An iron punch that ignores half the foe's defense. |
+| Crystalloid | **Prismatic**: Light passes through it and feeds it: healed by light. | **Prism** (5 MP): Bends its body into a prism: reflects spells for three turns.<br>**Shard Storm** (5 MP): Bursts crystal shards at random foes, four times. |
+| Titanforge | **Colossus**: Too big to topple: can't be stunned or paralyzed. | **Earthquake** (8 MP): Stamps the ground: earth damage to every foe.<br>**Siege Fist** (6 MP): A blow meant for castle gates: double damage, ignores half of defense.<br>**Unbreakable** (8 MP): Seals its bronze plates: halves magic and breath damage, sharply raises defense. |
+
+## Arcane: family trait **Arcane Mind** - Its spells deal 15% more damage.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Glyphling | **Leaking Runes**: Magic seeps out of its cracks and back in: recovers 8% of its MP every turn. | **Flicker** (2 MP): Its runes flicker out: dodges half of all hits for two turns.<br>**Glyph Bolt** (2 MP): Fires a crackling rune at a foe. |
+| Inkling | **Slippery**: Living ink is hard to hit: 15% harder to hit. | **Blot** (2 MP): Splashes ink in a foe's eyes: may blind it.<br>**Scribble** (3 MP): Scrawls a half-remembered hex on a foe: a random ailment. |
+| Tomebiter | **Spell-Eater**: Has eaten so many curses it shrugs them off: takes 25% less magic damage. | **Paper Cut** (0 MP): Snaps its pages shut twice.<br>**Read Aloud** (4 MP): Opens to a random page and casts whatever is written there. |
+| Watcheye | **Unblinking**: Never blinks, never sleeps: can't be blinded or put to sleep. | **Glare** (4 MP): Stares a foe down: may paralyze it.<br>**Mana Beam** (5 MP): A beam of raw magic that also steals MP. |
+| Mirrorshade | **Shattering Glass**: Striking it sends shards back: physical attackers take 20% of the damage they deal. | **Reflect** (6 MP): Turns its glass outward: reflects spells and breath for three turns.<br>**Mirror Image** (4 MP): Splits into reflections: dodges half of all hits for three turns. |
+| Grand Magus | **Starlight**: The stars in its robe refill it: recovers 10% of its MP every turn. | **Meteor** (12 MP): Calls a falling star down on every foe.<br>**Time Slip** (6 MP): Slips sideways in time: sharply raises agility and dodges half of all hits.<br>**Mana Storm** (9 MP): A storm of raw magic that drains every foe's MP. |
+
+## Troll: family trait **Troll Blood** - Troll flesh knits itself: recovers 4% of its HP every turn.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Trollkin | **Bottomless Belly**: Eats rocks for fun: can't be poisoned. | **Club Smash** (0 MP): Brings its club down hard; may dent the foe's defense. |
+| Tollgrub | **Bridge Hide**: Hide like old bridge stone: takes 15% less physical damage. | **Toll** (0 MP): Demands its toll: steals MP from a foe.<br>**Grab** (3 MP): Snatches a foe off the bridge: may make it lose a turn. |
+| Mossback | **Overgrown**: Moss and roots soak up hexes: 30% chance to shrug off any ailment. | **Moss Shield** (6 MP): Spreads moss over the party: they heal from physical blows for three turns.<br>**Root Slam** (2 MP): Slams a root-wrapped fist down: earth damage, may slow the foe. |
+| Stonehide | **Rock Hide**: Skin turned to stone: takes 25% less physical damage. | **Boulder Hurl** (4 MP): Rips up a boulder and throws it.<br>**Stone Skin** (4 MP): Turns its skin to stone: sharply raises defense and heals from blows. |
+| Rimefang | **Icy Hide**: Frost heals it instead of hurting it. | **Frost Club** (3 MP): A club caked in ice: may slow the foe.<br>**Frostbite Roar** (6 MP): A freezing roar over every foe. |
+| Moundking | **Old as the Hills**: Once per battle, survives a fatal blow with 1 HP. | **Earth Smash** (8 MP): Pounds the earth: earth damage to every foe.<br>**Swallow** (8 MP): Opens a mouth like a cave: may swallow a foe whole.<br>**Great Regrowth** (12 MP): Its whole body regrows: heals a lot and cures every ailment. |

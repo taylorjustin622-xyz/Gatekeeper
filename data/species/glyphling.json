@@ -24,8 +24,10 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
+  "flicker",
+  "glyph_bolt",
   "mend",
-  "sidestep"
+  "drowse"
  ],
  "size": "small",
  "resist": {
@@ -34,5 +36,10 @@
   "sleep": 1
  },
  "tier": 1,
- "desc": "A runestone that was chained up for a reason. It drifts free now, leaking magic through its cracks and watching everything with its one eye."
+ "desc": "A runestone that was chained up for a reason. It drifts free now, leaking magic through its cracks and watching everything with its one eye.",
+ "trait": "leaking_runes",
+ "signature": [
+  "flicker",
+  "glyph_bolt"
+ ]
 }

@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "venom_mist",
-  "venom_spore",
-  "mend",
-  "drowse",
-  "pressure_point",
+  "maelstrom",
+  "venom_crown",
+  "shed_skin",
   "life_tap"
  ],
  "resist": {
@@ -39,5 +37,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "Queen of the sunken naga cities, with a blade in each of her six hands. Her court worships her as a living goddess."
+ "desc": "Queen of the sunken naga cities, with a blade in each of her six hands. Her court worships her as a living goddess.",
+ "trait": "six_blades",
+ "signature": [
+  "maelstrom",
+  "venom_crown",
+  "shed_skin"
+ ]
 }

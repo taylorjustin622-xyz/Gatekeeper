@@ -24,9 +24,8 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "ironhide",
-  "flash_step",
-  "regen_guard",
+  "boulder_hurl",
+  "stone_skin",
   "twin_jab"
  ],
  "resist": {
@@ -37,5 +36,10 @@
  },
  "size": "large",
  "tier": 4,
- "desc": "A cave troll whose skin has turned to rock. It hates daylight, and it slowly turns to stone while it sleeps."
+ "desc": "A cave troll whose skin has turned to rock. It hates daylight, and it slowly turns to stone while it sleeps.",
+ "trait": "rock_hide",
+ "signature": [
+  "boulder_hurl",
+  "stone_skin"
+ ]
 }

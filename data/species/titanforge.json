@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "ironhide",
-  "tailspin",
-  "sonic_thrust",
-  "gravity_well",
-  "mirror_shield",
+  "earthquake",
+  "siege_fist",
+  "unbreakable",
   "shatter"
  ],
  "resist": {
@@ -39,5 +37,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "A bronze sentinel the size of a mountain, built to guard a kingdom that no longer exists. A forge still burns in its chest."
+ "desc": "A bronze sentinel the size of a mountain, built to guard a kingdom that no longer exists. A forge still burns in its chest.",
+ "trait": "colossus",
+ "signature": [
+  "earthquake",
+  "siege_fist",
+  "unbreakable"
+ ]
 }

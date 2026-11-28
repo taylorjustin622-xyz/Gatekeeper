@@ -2163,6 +2163,1041 @@
    ],
    "anim": "elemental_ward_fx",
    "signature": "aurumdrake"
+  },
+  {
+   "id": "hiss",
+   "name": "Hiss",
+   "desc": "A threatening hiss that may lower a foe's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 1,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 80
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "slitherkin"
+  },
+  {
+   "id": "fang",
+   "name": "Fang",
+   "desc": "A quick bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "slitherkin",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "constrict",
+   "name": "Constrict",
+   "desc": "Coils around a foe and squeezes: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "reedcoil",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "mud_spit",
+   "name": "Mud Spit",
+   "desc": "Spits marsh mud in a foe's eyes: may blind it.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 75
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "reedcoil"
+  },
+  {
+   "id": "twin_fang",
+   "name": "Twin Fang",
+   "desc": "Two quick blade strikes; each may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 30
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "venomtongue",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "id": "toxic_edge",
+   "name": "Toxic Edge",
+   "desc": "A deep cut with a venom-soaked blade: may badly poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 60
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "venomtongue",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riptide",
+   "name": "Riptide",
+   "desc": "A surge of cold water that drags a foe off its feet; may slow it.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "bubble_shield_fx",
+   "signature": "tidecaller",
+   "power": [
+    16,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "healing_tide",
+   "name": "Healing Tide",
+   "desc": "Washes the party in healing water.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "tidecaller",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "trance_gaze",
+   "name": "Trance Gaze",
+   "desc": "Locks eyes with a foe: may put it to sleep.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 80
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "mesmeress"
+  },
+  {
+   "id": "charm",
+   "name": "Charm",
+   "desc": "Bends a foe's will: it may turn on its own side.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 80
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "mesmeress"
+  },
+  {
+   "id": "maelstrom",
+   "name": "Maelstrom",
+   "desc": "Summons a whirlpool over every foe; may slow them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 30
+    }
+   ],
+   "anim": "gale_fx",
+   "signature": "coilqueen",
+   "power": [
+    20,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "venom_crown",
+   "name": "Venom Crown",
+   "desc": "Her crown sprays venom over every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 70
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "coilqueen"
+  },
+  {
+   "id": "shed_skin",
+   "name": "Shed Skin",
+   "desc": "Sheds her skin, and every wound and ailment with it.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "coilqueen",
+   "power": [
+    40,
+    10
+   ],
+   "enemy_power": [
+    32,
+    8
+   ]
+  },
+  {
+   "id": "pebble_shot",
+   "name": "Pebble Shot",
+   "desc": "Flicks a stone before anyone can move.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "pebblet",
+   "mult": [
+    3,
+    4
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "harden",
+   "name": "Harden",
+   "desc": "Packs itself tight: sharply raises its defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "pebblet"
+  },
+  {
+   "id": "reshape",
+   "name": "Reshape",
+   "desc": "Kneads its wounds closed.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "clayman",
+   "power": [
+    30,
+    8
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "smother",
+   "name": "Smother",
+   "desc": "Smothers a foe in wet clay: may blind and slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 40
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "clayman",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "wall_up",
+   "name": "Wall Up",
+   "desc": "Stands in front of the whole party, taking every hit for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "guardian",
+     "value": 2
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "brickhulk"
+  },
+  {
+   "id": "topple",
+   "name": "Topple",
+   "desc": "Falls on a foe with its full weight: may stun it, and it hurts itself.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 30
+    },
+    {
+     "id": "recoil",
+     "value": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "brickhulk",
+   "mult": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "rune_blast",
+   "name": "Rune Blast",
+   "desc": "Fires a blast of rune-light at a foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "runeforged",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "ironfist",
+   "name": "Ironfist",
+   "desc": "An iron punch that ignores half the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "runeforged",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "prism",
+   "name": "Prism",
+   "desc": "Bends its body into a prism: reflects spells for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "reflect_magic",
+     "value": 3
+    }
+   ],
+   "anim": "mirror_shield_fx",
+   "signature": "crystalloid"
+  },
+  {
+   "id": "shard_storm",
+   "name": "Shard Storm",
+   "desc": "Bursts crystal shards at random foes, four times.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 5,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "crystalloid",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 4
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "desc": "Stamps the ground: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "titanforge",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "siege_fist",
+   "name": "Siege Fist",
+   "desc": "A blow meant for castle gates: double damage, ignores half of defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "titanforge",
+   "mult": [
+    2,
+    1
+   ]
+  },
+  {
+   "id": "unbreakable",
+   "name": "Unbreakable",
+   "desc": "Seals its bronze plates: halves magic and breath damage, sharply raises defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "resist_magic",
+     "value": 3
+    },
+    {
+     "id": "resist_breath",
+     "value": 3
+    },
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "elemental_ward_fx",
+   "signature": "titanforge"
+  },
+  {
+   "id": "flicker",
+   "name": "Flicker",
+   "desc": "Its runes flicker out: dodges half of all hits for two turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 2
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "glyphling"
+  },
+  {
+   "id": "glyph_bolt",
+   "name": "Glyph Bolt",
+   "desc": "Fires a crackling rune at a foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "spark_fx",
+   "signature": "glyphling",
+   "power": [
+    9,
+    4
+   ],
+   "enemy_power": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "blot",
+   "name": "Blot",
+   "desc": "Splashes ink in a foe's eyes: may blind it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 80
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "inkling"
+  },
+  {
+   "id": "scribble",
+   "name": "Scribble",
+   "desc": "Scrawls a half-remembered hex on a foe: a random ailment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 70
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "inkling"
+  },
+  {
+   "id": "paper_cut",
+   "name": "Paper Cut",
+   "desc": "Snaps its pages shut twice.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "tomebiter",
+   "mult": [
+    2,
+    3
+   ],
+   "hits": 2
+  },
+  {
+   "id": "read_aloud",
+   "name": "Read Aloud",
+   "desc": "Opens to a random page and casts whatever is written there.",
+   "type": "magic",
+   "element": "none",
+   "target": "none",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "random_move"
+    }
+   ],
+   "anim": "echo_chant_fx",
+   "signature": "tomebiter"
+  },
+  {
+   "id": "glare",
+   "name": "Glare",
+   "desc": "Stares a foe down: may paralyze it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 60
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "watcheye"
+  },
+  {
+   "id": "mana_beam",
+   "name": "Mana Beam",
+   "desc": "A beam of raw magic that also steals MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "watcheye",
+   "power": [
+    20,
+    6
+   ],
+   "enemy_power": [
+    16,
+    4
+   ]
+  },
+  {
+   "id": "reflect",
+   "name": "Reflect",
+   "desc": "Turns its glass outward: reflects spells and breath for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "reflect_magic",
+     "value": 3
+    },
+    {
+     "id": "reflect_breath",
+     "value": 3
+    }
+   ],
+   "anim": "mirror_shield_fx",
+   "signature": "mirrorshade"
+  },
+  {
+   "id": "mirror_image",
+   "name": "Mirror Image",
+   "desc": "Splits into reflections: dodges half of all hits for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 3
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "mirrorshade"
+  },
+  {
+   "id": "meteor",
+   "name": "Meteor",
+   "desc": "Calls a falling star down on every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "grand_magus",
+   "power": [
+    26,
+    8
+   ],
+   "enemy_power": [
+    20,
+    6
+   ]
+  },
+  {
+   "id": "time_slip",
+   "name": "Time Slip",
+   "desc": "Slips sideways in time: sharply raises agility and dodges half of all hits.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "evasion",
+     "value": 2
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "grand_magus"
+  },
+  {
+   "id": "mana_storm",
+   "name": "Mana Storm",
+   "desc": "A storm of raw magic that drains every foe's MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "mp_drain",
+     "value": 8,
+     "chance": 100
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "grand_magus",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "club_smash",
+   "name": "Club Smash",
+   "desc": "Brings its club down hard; may dent the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 25
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "trollkin",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "toll",
+   "name": "Toll",
+   "desc": "Demands its toll: steals MP from a foe.",
+   "type": "support",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "value": 12,
+     "chance": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "tollgrub"
+  },
+  {
+   "id": "grab",
+   "name": "Grab",
+   "desc": "Snatches a foe off the bridge: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "tollgrub",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "moss_shield",
+   "name": "Moss Shield",
+   "desc": "Spreads moss over the party: they heal from physical blows for three turns.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "regen_guard",
+     "value": 3
+    }
+   ],
+   "anim": "regen_guard_fx",
+   "signature": "mossback"
+  },
+  {
+   "id": "root_slam",
+   "name": "Root Slam",
+   "desc": "Slams a root-wrapped fist down: earth damage, may slow the foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "mossback",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "boulder_hurl",
+   "name": "Boulder Hurl",
+   "desc": "Rips up a boulder and throws it.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "stonehide",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "stone_skin",
+   "name": "Stone Skin",
+   "desc": "Turns its skin to stone: sharply raises defense and heals from blows.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "regen_guard",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "stonehide"
+  },
+  {
+   "id": "frost_club",
+   "name": "Frost Club",
+   "desc": "A club caked in ice: may slow the foe.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "signature": "rimefang",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "frostbite_roar",
+   "name": "Frostbite Roar",
+   "desc": "A freezing roar over every foe.",
+   "type": "breath",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [],
+   "anim": "frost_breath_fx",
+   "signature": "rimefang",
+   "power": [
+    14,
+    5
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "earth_smash",
+   "name": "Earth Smash",
+   "desc": "Pounds the earth: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "moundking",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "swallow",
+   "name": "Swallow",
+   "desc": "Opens a mouth like a cave: may swallow a foe whole.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "instant_death",
+     "chance": 25
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "moundking",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "great_regrowth",
+   "name": "Great Regrowth",
+   "desc": "Its whole body regrows: heals a lot and cures every ailment.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "signature": "moundking",
+   "power": [
+    80,
+    20
+   ],
+   "enemy_power": [
+    64,
+    16
+   ]
   }
  ]
 }

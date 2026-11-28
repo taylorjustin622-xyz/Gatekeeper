@@ -24,10 +24,8 @@
  "wild_level": 5,
  "crit_type": 2,
  "skills": [
-  "frost_breath",
-  "ironhide",
-  "flash_step",
-  "regen_guard",
+  "frost_club",
+  "frostbite_roar",
   "twin_jab"
  ],
  "resist": {
@@ -38,5 +36,10 @@
  },
  "size": "large",
  "tier": 5,
- "desc": "An ice troll from the peaks, armoured in frost. Its breath freezes rivers solid, and its wounds seal with ice."
+ "desc": "An ice troll from the peaks, armoured in frost. Its breath freezes rivers solid, and its wounds seal with ice.",
+ "trait": "icy_hide",
+ "signature": [
+  "frost_club",
+  "frostbite_roar"
+ ]
 }

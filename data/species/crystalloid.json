@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "spark",
-  "mirror_shield",
-  "tailspin",
-  "ironhide",
-  "sonic_thrust"
+  "prism",
+  "shard_storm",
+  "spark"
  ],
  "resist": {
   "poison": 3,
@@ -40,5 +38,10 @@
  },
  "size": "large",
  "tier": 5,
- "desc": "Grown in the deepest caves, it bends light through its body. Spells bounce off it, and its glare can blind."
+ "desc": "Grown in the deepest caves, it bends light through its body. Spells bounce off it, and its glare can blind.",
+ "trait": "prismatic",
+ "signature": [
+  "prism",
+  "shard_storm"
+ ]
 }

@@ -24,10 +24,8 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "drowse",
-  "venom_spore",
-  "mend",
-  "pressure_point",
+  "trance_gaze",
+  "charm",
   "life_tap"
  ],
  "resist": {
@@ -38,5 +36,10 @@
  },
  "size": "medium",
  "tier": 5,
- "desc": "Flares her jewelled hood and sways, and those who watch forget why they came. Few remember meeting her at all."
+ "desc": "Flares her jewelled hood and sways, and those who watch forget why they came. Few remember meeting her at all.",
+ "trait": "hypnotic_hood",
+ "signature": [
+  "trance_gaze",
+  "charm"
+ ]
 }

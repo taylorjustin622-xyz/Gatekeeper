@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "echo_chant",
-  "spark",
-  "mend"
+  "paper_cut",
+  "read_aloud",
+  "echo_chant"
  ],
  "resist": {
   "confuse": 2,
@@ -35,5 +35,10 @@
  },
  "size": "small",
  "tier": 3,
- "desc": "A grimoire that grew teeth from reading too many curses. It snaps at anyone who opens it and eats the magic of careless readers."
+ "desc": "A grimoire that grew teeth from reading too many curses. It snaps at anyone who opens it and eats the magic of careless readers.",
+ "trait": "spell_eater",
+ "signature": [
+  "paper_cut",
+  "read_aloud"
+ ]
 }

@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "ironhide",
-  "flash_step"
+  "pebble_shot",
+  "harden"
  ],
  "resist": {
   "poison": 3,
@@ -34,5 +34,10 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A pebble that woke up one day and started walking. It follows larger golems around and tries to copy them."
+ "desc": "A pebble that woke up one day and started walking. It follows larger golems around and tries to copy them.",
+ "trait": "pebble_skin",
+ "signature": [
+  "pebble_shot",
+  "harden"
+ ]
 }
