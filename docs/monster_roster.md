@@ -216,6 +216,7 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 1 | Raptling | rookie | scrappy raptor hatchling with a sickle claw | AGL | Nip, Pounce (two hits) |
 | 2 | Scalescout | common | lizard-folk hunter with a blowgun and bone spear | AGL, ATK | Dart (poison), Ambush (crit) |
 | 3 | Spinetail | common | squat armoured reptile with a spiked club tail | DEF | Tail Club, Spike Guard (counter) |
+| 3 | Mirebelly | common | fat swamp gator flecked with moss, huge orange belly | HP, DEF | Swamp Bite (poison), Belly Flop, Mud Wallow (heal self) |
 | 4 | Basilisk | mid | eight-legged reptile with a petrifying gaze | ATK, DEF | Stone Gaze (paralyze), Crunch |
 | 4 | Ironjaw | mid | crocodile-folk soldier in black plate with a red sash and scimitar | ATK, DEF | Sabre Slash (crit), Death Roll (hold), Iron Scales (DEF up) |
 | 5 | Scaleshaman | mid-high | elder lizard-folk priest with a skull totem and swamp fire | INT, MP | Swamp Fire, Shed Skin (cure + heal), Primal Call |
