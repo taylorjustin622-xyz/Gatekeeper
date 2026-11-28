@@ -183,10 +183,22 @@
     "debuff_agl"
    ],
    "desc": "At battle start, its chains slow every foe."
+  },
+  {
+   "id": "unliving",
+   "name": "Unliving",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "poison",
+    "deadly_poison",
+    "instant_death"
+   ],
+   "desc": "Already dead: can't be poisoned or struck down outright."
   }
  ],
  "family": {
   "orc": "bloodlust",
-  "accursed": "grave_hunger"
+  "accursed": "unliving"
  }
 }

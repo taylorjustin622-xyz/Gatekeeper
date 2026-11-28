@@ -19,7 +19,7 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Warmonger | **Warpath**: Every foe it fells raises its attack. | **Crushing Blow** (4 MP): A two-handed smash that ignores most of the foe's defense.<br>**Earthshaker** (6 MP): Slams the ground: earth damage to every foe, may stun.<br>**War Paint** (4 MP): Smears fresh war paint: raises its attack and defense. |
 | Gorehelm | **Warlord**: At battle start, raises the whole party's attack and defense. | **Warcry** (8 MP): A warlord's roar: raises the whole party's attack and defense.<br>**Cleave** (6 MP): One great sweep of the axe through every foe.<br>**Rally** (15 MP): Calls a fallen ally back to its feet with half its HP. |
 
-## Accursed: family trait **Grave Hunger** - Drinks 15% of the physical damage it deals as HP.
+## Accursed: family trait **Unliving** - Already dead: can't be poisoned or struck down outright.
 
 | Monster | Own trait | Signature moves |
 |---|---|---|

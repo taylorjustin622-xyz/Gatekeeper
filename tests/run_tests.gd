@@ -243,9 +243,14 @@ func test_traits(db) -> void:
 		a.hp = a.max_hp
 		eng._attack(foe, a, 1, 1, {})
 	check(foe.sleep_turns > 0, "touch trait inflicts its ailment")
-	# Grave Hunger: accursed heal from physical hits
+	# Unliving: accursed can't be poisoned or killed outright
 	eng = duel(db, 44, "cryptbreaker", "pallgut")
 	a = eng.party[0]
+	eng._apply_target_effect(eng.enemies[0], a, {"id": "poison", "chance": 100}, {})
+	eng._apply_target_effect(eng.enemies[0], a, {"id": "instant_death", "chance": 100}, {})
+	check(a.alive() and a.poison == 0, "unliving wards poison and instant death")
+	# Leech trait (Grave Hunger, kept for a future monster)
+	a.traits = [db.traits["grave_hunger"]]
 	a.hp = a.max_hp / 2
 	before = a.hp
 	eng._after_physical(a, eng.enemies[0], 40)
