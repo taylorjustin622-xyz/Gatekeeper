@@ -81,7 +81,7 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 
 | # | Name | Tier | Look | Leans | Moves |
 |---|------|------|------|-------|-------|
-| 1 | Glyphling | rookie | a living rune of glowing ink that drifts and flickers | MP, INT | Mend, Drowse, Flicker (dodge) |
+| 1 | Glyphling | rookie | a small cracked runestone with one eye, bound in rusted chain, runes glowing through the cracks | MP, INT | Mend, Drowse, Flicker (dodge) |
 | 2 | Inkling | common | living ink splash escaped from a spellbook | AGL | Blot (blind), Scribble |
 | 3 | Tomebiter | common | grimoire with fangs | INT, ATK | Paper Cut, Read Aloud (random spell) |
 | 4 | Watcheye | mid | floating eye ringed with runes | INT | Glare (paralyze), Mana Beam |
