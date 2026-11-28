@@ -20,16 +20,16 @@ var loading := false
 var pages := {}
 var page_btns := {}
 var status_lbl: Label
-var gate_pick: OptionButton
+var gate_pick: BigOption
 var species_ids: Array = []
 
 # gate page
 var f := {}
 # monsters
 var pool_box: VBoxContainer
-var pool_pick: OptionButton
+var pool_pick: BigOption
 # rooms
-var chunk_pick: OptionButton
+var chunk_pick: BigOption
 var chunk_name: LineEdit
 var chunk_view: Control
 var chunk_i := 0
@@ -229,7 +229,7 @@ func _fill_tile_opts() -> void:
 	var was := loading
 	loading = true
 	for k in ["floor", "wall", "stairs", "gate", "pillar", "void"]:
-		var o: OptionButton = f["tile_" + k]
+		var o: BigOption = f["tile_" + k]
 		o.clear()
 		for i in ts.get("tiles", []).size():
 			o.add_item("%d %s" % [i, ts["tiles"][i].get("name", "")])

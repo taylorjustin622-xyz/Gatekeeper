@@ -19,7 +19,7 @@ var removed: Array = []
 var loading := false
 var undo_stack: Array = []
 
-var map_pick: OptionButton
+var map_pick: BigOption
 var view
 var pages := {}
 var page_btns := {}
@@ -29,14 +29,14 @@ var status_lbl: Label
 var tool := "pen"
 var tool_btns := {}
 var layer := "ground"
-var layer_opt: OptionButton
+var layer_opt: BigOption
 var brush := 0
 var strip: HBoxContainer
 var strip_btns: Array = []
 var zoom_i := 2
 
 # things
-var ent_type: OptionButton
+var ent_type: BigOption
 var placing := false
 var place_btn: Button
 var moving := false
@@ -45,7 +45,7 @@ var sel_ent := -1
 
 # map page
 var f_name: LineEdit
-var f_tileset: OptionButton
+var f_tileset: BigOption
 var f_w: Array
 var f_h: Array
 var enc_rate: Array
@@ -54,7 +54,7 @@ var enc_max: Array
 var enc_lo: Array
 var enc_hi: Array
 var pool_box: VBoxContainer
-var pool_pick: OptionButton
+var pool_pick: BigOption
 var species_ids: Array = []
 
 func _ready() -> void:

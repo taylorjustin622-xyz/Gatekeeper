@@ -16,10 +16,10 @@ var dirty := false
 var loading := false
 var backup_frames = null      # for "Revert" after Generate
 
-var picker: OptionButton
+var picker: BigOption
 var name_edit: LineEdit
-var size_opt: OptionButton
-var place_opt: OptionButton
+var size_opt: BigOption
+var place_opt: BigOption
 var canvas
 var tool_btns := {}
 var swatches: Array = []
@@ -28,8 +28,8 @@ var strip: HBoxContainer
 var dur_step: Array
 var shake_step: Array
 var flash_cb: CheckBox
-var gen_opt: OptionButton
-var pal_opt: OptionButton
+var gen_opt: BigOption
+var pal_opt: BigOption
 var preview: Control
 var status_lbl: Label
 

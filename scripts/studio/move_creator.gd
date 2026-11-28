@@ -29,8 +29,8 @@ var rows := {}
 var f := {}
 var anim_ids: Array = []
 var effects_box: VBoxContainer
-var add_group: OptionButton
-var add_effect: OptionButton
+var add_group: BigOption
+var add_effect: BigOption
 var group_effects: Array = []
 
 func _ready() -> void:

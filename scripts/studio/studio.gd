@@ -60,6 +60,9 @@ func _ready() -> void:
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	root.add_child(body)
 	_open("move", "Moves")
+	var ts := preload("res://scripts/ui/touch_scroll.gd").new()
+	ts.name = "TouchScroll"
+	add_child(ts)
 
 func _open(id: String, name_: String) -> Control:
 	if id == "":

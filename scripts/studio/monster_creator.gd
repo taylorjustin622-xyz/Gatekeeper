@@ -40,26 +40,26 @@ var shown: Array = []
 var sprite_rect: TextureRect
 var sprite_paths: Array = []
 var skills_box: VBoxContainer
-var add_skill: OptionButton
+var add_skill: BigOption
 var skill_ids: Array = []
 
 # curves page
-var curve_pick: OptionButton
+var curve_pick: BigOption
 var curve_name: LineEdit
 var graph
-var shape_pick: OptionButton
+var shape_pick: BigOption
 var shape_total: Array
 var curve_info: Label
 # sim / vs / census
-var sim_pick: OptionButton
+var sim_pick: BigOption
 var sim_level: HSlider
 var sim_view: Control
-var vs_a: OptionButton
-var vs_b: OptionButton
+var vs_a: BigOption
+var vs_b: BigOption
 var vs_level: HSlider
 var vs_view: Control
 var census_list: ItemList
-var census_level: OptionButton
+var census_level: BigOption
 
 signal edit_art(id: String)
 
@@ -272,7 +272,7 @@ func _fill_sprites() -> void:
 
 func _fill_curve_options() -> void:
 	for st in STATS:
-		var o: OptionButton = f["curve_" + st]
+		var o: BigOption = f["curve_" + st]
 		var keep := o.selected
 		o.clear()
 		for c in curves:

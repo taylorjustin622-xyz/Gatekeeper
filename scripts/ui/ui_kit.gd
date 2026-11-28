@@ -45,7 +45,37 @@ static func make_theme() -> Theme:
 	t.set_stylebox("selected", "ItemList", sel)
 	t.set_stylebox("selected_focus", "ItemList", sel)
 	t.set_constant("v_separation", "ItemList", 10)
+	# sliders: a fat track and a big round grabber that a thumb can actually hold
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color8(8, 14, 18)
+	track.set_corner_radius_all(6)
+	track.content_margin_top = 6
+	track.content_margin_bottom = 6
+	var fill := track.duplicate()
+	fill.bg_color = Color8(70, 104, 112)
+	for type in ["HSlider", "VSlider"]:
+		t.set_stylebox("slider", type, track)
+		t.set_stylebox("grabber_area", type, fill)
+		t.set_stylebox("grabber_area_highlight", type, fill)
+		t.set_icon("grabber", type, _dot(30, ACCENT))
+		t.set_icon("grabber_highlight", type, _dot(30, TEXT))
 	return t
+
+static var _dots := {}
+static func _dot(d: int, c: Color) -> Texture2D:
+	var key := "%d_%s" % [d, c.to_html()]
+	if _dots.has(key):
+		return _dots[key]
+	var img := Image.create(d, d, false, Image.FORMAT_RGBA8)
+	var r := d / 2.0
+	for y in d:
+		for x in d:
+			var dist := Vector2(x + 0.5 - r, y + 0.5 - r).length()
+			if dist <= r - 0.5:
+				img.set_pixel(x, y, Color8(15, 26, 32) if dist > r - 3.0 else c)
+	var tex := ImageTexture.create_from_image(img)
+	_dots[key] = tex
+	return tex
 
 static func bg(parent: Control) -> void:
 	var r := ColorRect.new()
@@ -77,8 +107,8 @@ static func row(caption: String, ctl: Control) -> HBoxContainer:
 	h.add_child(ctl)
 	return h
 
-static func option(items: Array) -> OptionButton:
-	var o := OptionButton.new()
+static func option(items: Array) -> BigOption:
+	var o := BigOption.new()
 	for it in items:
 		o.add_item(str(it))
 	o.custom_minimum_size = Vector2(0, 40)
@@ -86,7 +116,7 @@ static func option(items: Array) -> OptionButton:
 	o.clip_text = true
 	return o
 
-static func select_text(o: OptionButton, text: String) -> void:
+static func select_text(o: BigOption, text: String) -> void:
 	for i in o.item_count:
 		if o.get_item_text(i) == text:
 			o.select(i)

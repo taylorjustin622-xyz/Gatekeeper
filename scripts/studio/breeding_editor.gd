@@ -22,22 +22,22 @@ var r_list: ItemList
 var r_rows: Array = []    # recipe indices in display order
 var in_a: LineEdit
 var in_b: LineEdit
-var in_child: OptionButton
+var in_child: BigOption
 var lock_a: CheckBox
 var lock_child: CheckBox
 var either: CheckBox
-var pick_a: OptionButton
-var pick_b: OptionButton
+var pick_a: BigOption
+var pick_b: BigOption
 var r_filter: LineEdit
 # table page
-var t_fam: OptionButton
+var t_fam: BigOption
 var t_box: VBoxContainer
 # tester
-var ts_a: OptionButton
-var ts_b: OptionButton
+var ts_a: BigOption
+var ts_b: BigOption
 var ts_view: VBoxContainer
 # tree
-var tr_pick: OptionButton
+var tr_pick: BigOption
 var tr_text: RichTextLabel
 # rules
 var rule_ctl := {}
@@ -179,7 +179,7 @@ func _build_recipes(page: VBoxContainer) -> void:
 	page.add_child(rd)
 	_refresh_recipes()
 
-func _picker(target: LineEdit) -> OptionButton:
+func _picker(target: LineEdit) -> BigOption:
 	var o := UI.option(_pick_list())
 	o.custom_minimum_size = Vector2(52, 0)
 	o.size_flags_horizontal = 0

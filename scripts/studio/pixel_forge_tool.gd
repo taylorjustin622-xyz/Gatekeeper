@@ -23,7 +23,7 @@ var crop_view
 var browser
 var sheet_boxes: Array = []
 var sheet_i := -1
-var from_mon: OptionButton
+var from_mon: BigOption
 var native: FileDialog
 
 # forge
@@ -35,10 +35,10 @@ var res_line := {}
 var tol_slider: HSlider
 var tol_lbl: Label
 var colors_st: Array
-var size_opt: OptionButton
-var for_mon: OptionButton
-var clean_opt: OptionButton
-var align_opt: OptionButton
+var size_opt: BigOption
+var for_mon: BigOption
+var clean_opt: BigOption
+var align_opt: BigOption
 var contrast: HSlider
 var debounce: Timer
 
@@ -49,7 +49,7 @@ var pickers: Array = []
 var pal: Array = []
 var tool_btns := {}
 var name_edit: LineEdit
-var assign: OptionButton
+var assign: BigOption
 var assign_ids: Array = []
 var confirm_overwrite := ""
 var pal_base: Array = []      # colours before the Hue/Sat/Light shift

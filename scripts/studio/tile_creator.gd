@@ -19,7 +19,7 @@ var pages := {}
 var page_btns := {}
 var status_lbl: Label
 
-var set_pick: OptionButton
+var set_pick: BigOption
 var set_name: LineEdit
 var atlas
 var tile_name: LineEdit
@@ -29,7 +29,7 @@ var tile_info: Label
 var canvas
 var preview: Control
 var prev_tex: Texture2D
-var pal_pick: OptionButton
+var pal_pick: BigOption
 var pickers: Array = []
 var tool_btns := {}
 
@@ -37,7 +37,7 @@ var browser
 var imp_view: Control
 var imp_img: Image
 var imp_tex: Texture2D
-var imp_scale: OptionButton
+var imp_scale: BigOption
 var imp_off: Array = []
 var imp_solid: CheckBox
 var native: FileDialog
