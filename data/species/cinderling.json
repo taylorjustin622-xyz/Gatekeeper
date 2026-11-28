@@ -34,12 +34,12 @@
   "death": 0
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_100",
+  "hp": "linear_400",
+  "mp": "linear_300",
   "atk": "linear_400",
   "def": "linear_300",
-  "agl": "linear_200",
-  "int": "linear_100"
+  "agl": "linear_300",
+  "int": "linear_300"
  },
  "size": "small",
  "tier": 1,

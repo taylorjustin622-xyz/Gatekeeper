@@ -194,6 +194,7 @@ func test_traits(db) -> void:
 	eng.use_move(a, db.skills["pike_wall"], [a], true)
 	check(a.fx.has("counter"), "pike wall sets a counter stance")
 	eng.events = []
+	a.max_hp = 999
 	for i in 6:
 		a.hp = a.max_hp
 		eng._attack(eng.enemies[0], a, 1, 1, {})
@@ -276,6 +277,35 @@ func test_traits(db) -> void:
 	a = eng.party[0]
 	eng.use_move(a, db.skills["wild_hunt"], [a], true)
 	check(a.b_agl > a.agl and eng.synergy[0], "wild hunt buffs agility and sets synergy")
+	# Copy Resists only lasts for the battle
+	eng = duel(db, 48, "mimic_ooze", "pallgut")
+	a = eng.party[0]
+	var res0: Dictionary = a.resist.duplicate()
+	eng._apply_target_effect(a, eng.enemies[0], {"id": "copy_resists"}, {})
+	eng._finish("win")
+	check(a.resist == res0 and a.family == "ooze", "copied resistances are restored after battle")
+	# Doom and instant death bypass survive-a-fatal-blow traits
+	eng = duel(db, 49, "dreadmonarch", "cryptbreaker")
+	t = eng.enemies[0]
+	t.hp = t.max_hp
+	eng._apply_target_effect(eng.party[0], t, {"id": "doom", "value": 1, "chance": 100}, {})
+	eng._end_of_turn()
+	check(not t.alive(), "doom ignores undying")
+	# AI: no party buff when everyone is buffed; self-heal only when the user is hurt
+	var AIs = preload("res://scripts/core/ai.gd")
+	eng = duel(db, 50, "wardrummer", "pallgut")
+	a = eng.party[0]
+	a.b_atk = a.atk * 2
+	check(AIs.skill_score(a, db.skills["war_beat"], "mixed", eng.enemies, [a], eng) < 0, "AI skips a party buff everyone already has")
+	eng = duel(db, 51, "clayman", "pallgut")
+	a = eng.party[0]
+	check(AIs.skill_score(a, db.skills["reshape"], "mixed", eng.enemies, [a], eng) < 0, "AI doesn't self-heal at full HP")
+	a.hp = a.max_hp / 4
+	check(AIs.skill_score(a, db.skills["reshape"], "mixed", eng.enemies, [a], eng) > 0, "AI self-heals when hurt")
+	eng = duel(db, 52, "bonegnasher", "pallgut")
+	a = eng.party[0]
+	a.hp = a.max_hp / 5
+	check(AIs.skill_score(a, db.skills["blood_rage"], "charge", eng.enemies, [a], eng) < 0, "AI won't pay HP when low")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
 
@@ -347,7 +377,7 @@ func test_effects(db) -> void:
 	t.b_def = t.def * 2
 	eng.events = []
 	eng._attack(a, t, 1, 1, db.skills["can_opener"])
-	check(t.b_def == t.def or msgs(eng.events).contains("dodged"), "can opener strips DEF buff: " + msgs(eng.events))
+	check(t.b_def == t.def or msgs(eng.events).contains("dodged") or msgs(eng.events).contains("slips aside"), "can opener strips DEF buff: " + msgs(eng.events))
 	# Echo makes a spell hit twice
 	eng = duel(db, 8, "cinderling", "gustling")
 	a = eng.party[0]

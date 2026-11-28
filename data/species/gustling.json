@@ -36,11 +36,11 @@
  },
  "curves": {
   "hp": "linear_300",
-  "mp": "linear_200",
+  "mp": "linear_300",
   "atk": "linear_300",
-  "def": "linear_200",
-  "agl": "linear_500",
-  "int": "linear_200"
+  "def": "linear_300",
+  "agl": "linear_400",
+  "int": "linear_300"
  },
  "size": "small",
  "tier": 1,

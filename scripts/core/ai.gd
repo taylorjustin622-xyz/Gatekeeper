@@ -91,6 +91,9 @@ static func skill_score(b, sk: Dictionary, plan: String, foes: Array, friends: A
 				score -= mp / 2
 	for e in sk.get("effects", []):
 		score = maxi(score, _effect_score(b, sk, e, plan, foes, friends, battle))
+	# Never pay HP for a move when already low.
+	if E.has_effect(sk, "hp_cost") and b.hp * 100 < b.max_hp * 35:
+		return -100
 	return score
 
 static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: Array, friends: Array, battle) -> int:
@@ -109,14 +112,15 @@ static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: 
 			if id == "revive":
 				return 45 if not battle.fallen(b.side).is_empty() else -100
 			if id in ["cure", "cure_all"]:
-				for a in friends:
+				for a in ([b] if sk.get("target", "") == "self" else friends):
 					if a.poison > 0 or a.confused or a.sleep_turns > 0 or a.fx.has("paralyze"):
 						return 30
 				return -100
 			if id in ["mp_restore", "mp_gift"]:
 				return -100 if b.hp * 2 < b.max_hp else 10
 			var worst := 1.0
-			for a in friends:
+			var who: Array = [b] if sk.get("target", "") == "self" else friends
+			for a in who:
 				worst = minf(worst, float(a.hp) / float(a.max_hp))
 			if worst > 0.55:
 				return -100
@@ -124,16 +128,40 @@ static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: 
 		"Buff":
 			if sk.get("target", "") == "self" and _buffed_with(b, id):
 				return -100
+			if sk.get("target", "") in ["all_allies", "one_ally"]:
+				var open := 0
+				for a in friends:
+					if not _buffed_with(a, id):
+						open += 1
+				if open == 0:
+					return -100
+				if sk.get("target", "") == "all_allies":
+					return 12 + open * 4 + (10 if plan == "cautious" else 0) + (4 if plan == "mixed" else 0)
 			return 14 + (10 if plan == "cautious" else 0) + (4 if plan == "mixed" else 0)
 		"Protect":
+			if id in ["guardian", "taunt"] and b.fx.has(id):
+				return -100
+			if id == "cover":
+				var weak := false
+				for a in friends:
+					if a != b and not a.fx.has("covered") and a.hp * 2 < a.max_hp:
+						weak = true
+				if not weak:
+					return -100
+			if friends.size() < 2 and id in ["guardian", "cover"]:
+				return -100
 			return 10 + (8 if plan == "cautious" else 0)
 		"Sacrifice":
+			if id == "hp_cost":
+				return -100   # never the reason to pick a move
 			return 40 if b.hp * 5 < b.max_hp else -100
 		"Field":
-			if battle.field.has(id):
+			if battle.field.has(id) or (id == "synergy" and battle.synergy[b.side]):
 				return -100
 			return 12
 		"Special":
+			if id == "summon" and battle.fallen(b.side).is_empty():
+				return -100
 			return 10
 	return -100
 

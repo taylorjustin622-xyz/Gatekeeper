@@ -50,6 +50,7 @@ func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = 
 			b.side = side
 			b.slot = i
 			b.reset_battle_stats()
+			b.set_meta("orig", [b.resist.duplicate(), b.family])
 			b.traits = db.traits_for(b.species_id) if db.has_method("traits_for") else []
 			for sid in b.skills:
 				var sk: Dictionary = db.skills.get(sid, {})
@@ -321,7 +322,9 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 		if rng.rand(100) < int(tr.get("value", 10)):
 			_msg("%s slips aside! (%s)" % [t.name, tr["name"]])
 			return 0
-	var at: int = a.b_atk * at_num / at_den
+	# A move's strength scales the damage, not the attack stat: a 3/4-strength hit always does
+	# about 3/4 of a normal hit, even against tough defenses.
+	var at: int = a.b_atk
 	var df: int = t.b_def
 	var pierce := E.get_effect(sk, "pierce")
 	if not pierce.is_empty():
@@ -346,6 +349,8 @@ func _attack(a, t, at_num: int, at_den: int, sk: Dictionary, scale_pct: int = 10
 		if a.charged:
 			dmg = F.charged_damage(dmg, rng)
 	a.charged = false
+	if dmg > 0 and at_num != at_den:
+		dmg = maxi(1, dmg * at_num / at_den)
 	if not sk.is_empty():
 		dmg = _apply_move_modifiers(a, t, sk, dmg)
 	dmg = dmg * scale_pct / 100
@@ -410,7 +415,7 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 		dmg -= absorbed
 		_msg("%s's mana shield absorbs %d!" % [t.name, absorbed])
 		_mp(t)
-	if dmg >= t.hp and t.hp > 1 and not t.tflags.has("undying"):
+	if dmg >= t.hp and t.hp > 1 and not t.tflags.has("undying") and kind != "fatal":
 		for tr in _tr(t, "undying"):
 			t.tflags["undying"] = true
 			dmg = t.hp - 1
@@ -786,7 +791,7 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 			_apply_target_effect(b, t, {"id": pick, "value": 4, "chance": 100}, sk)
 		"instant_death":
 			_msg("%s is struck down!" % t.name)
-			_damage(t, t.hp, b, "")
+			_damage(t, t.hp, b, "fatal")
 		"heal":
 			var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [20, 5]))
 			var h: int = t.heal(F.skill_roll(int(power[0]), int(power[1]), rng) + b.intel / 16)
@@ -964,7 +969,7 @@ func _end_of_turn() -> void:
 			if b.fx["doom"] <= 0:
 				b.fx.erase("doom")
 				_msg("%s's sentence is carried out!" % b.name)
-				_damage(b, b.hp, null, "")
+				_damage(b, b.hp, null, "fatal")
 				if not b.alive():
 					continue
 			else:
@@ -1079,6 +1084,13 @@ func _main_plan() -> String:
 	return best
 
 func _finish(r: String) -> void:
+	# Copy Resists and similar only last for the battle.
+	for b in party + enemies:
+		if b.has_meta("orig"):
+			var o: Array = b.get_meta("orig")
+			b.resist = o[0]
+			b.family = o[1]
+			b.remove_meta("orig")
 	over = true
 	result = r
 	events.append({"t": "end", "result": r})

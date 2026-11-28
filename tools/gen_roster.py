@@ -116,7 +116,9 @@ def pick_curve(tier, weight):
     elif weight <= 0.55:
         target -= 150
     target = max(120, min(999, target))
-    pref = ["early_bloom", "early_peak"] if tier <= 2 else (["linear", "mid_peak"] if tier <= 4 else ["late_bloom", "linear"])
+    # Steady growth for every rank, so a higher rank is never weaker at the same level.
+    # (Low ranks still level up faster: cheaper EXP, lower level cap.)
+    pref = ["linear"]
     best, bd = "linear_300", 10 ** 9
     for cid in CURVES:
         if cid.startswith("flat") or cid.startswith("jumpy"):
