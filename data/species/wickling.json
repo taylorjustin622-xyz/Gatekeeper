@@ -24,8 +24,9 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "ember",
-  "solar_flare"
+  "cold_flame",
+  "gutter",
+  "ember"
  ],
  "resist": {
   "curse": 2,
@@ -34,5 +35,10 @@
   "sleep": 1,
   "fire": 2
  },
- "size": "small"
+ "size": "small",
+ "trait": "flicker",
+ "signature": [
+  "cold_flame",
+  "gutter"
+ ]
 }

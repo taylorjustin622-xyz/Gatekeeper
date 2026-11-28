@@ -218,6 +218,38 @@ func test_traits(db) -> void:
 	check("tantrum" in own and not "warcry" in own, "other species' signature blocked at 0%")
 	var all_in: Array = Breeding.inherit_skills(["tantrum"], ["warcry"], [], 8, db, Rng.new(1), 100, "grubling")
 	check("warcry" in all_in, "signature passes at 100%")
+	# Doom: falls when the count runs out; curable
+	eng = duel(db, 41, "dreadmonarch", "pallgut")
+	t = eng.enemies[0]
+	t.traits = []
+	eng._apply_target_effect(eng.party[0], t, {"id": "doom", "value": 2, "chance": 100}, {})
+	check(t.fx.has("doom"), "doom sentence lands")
+	eng._end_of_turn()
+	check(t.alive(), "doom: still standing after one turn")
+	eng._end_of_turn()
+	check(not t.alive(), "doom: falls when the count runs out")
+	eng = duel(db, 42, "dreadmonarch", "pallgut")
+	t = eng.enemies[0]
+	eng._apply_target_effect(eng.party[0], t, {"id": "doom", "value": 2, "chance": 100}, {})
+	eng._apply_target_effect(t, t, {"id": "cure_all"}, {})
+	check(not t.fx.has("doom"), "cure all lifts doom")
+	# Dust Wings puts physical attackers to sleep
+	eng = duel(db, 43, "mournmoth", "pallgut")
+	a = eng.party[0]
+	a.traits = [{"id": "x", "name": "Dust Wings", "kind": "venom_touch", "value": 100, "status": "sleep"}]
+	var foe = eng.enemies[0]
+	foe.traits = []
+	for i in 4:
+		a.hp = a.max_hp
+		eng._attack(foe, a, 1, 1, {})
+	check(foe.sleep_turns > 0, "touch trait inflicts its ailment")
+	# Grave Hunger: accursed heal from physical hits
+	eng = duel(db, 44, "cryptbreaker", "pallgut")
+	a = eng.party[0]
+	a.hp = a.max_hp / 2
+	before = a.hp
+	eng._after_physical(a, eng.enemies[0], 40)
+	check(a.hp > before, "leech family trait heals the attacker")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
 

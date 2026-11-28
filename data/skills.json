@@ -1294,6 +1294,308 @@
    ],
    "anim": "graveyard_call_fx",
    "signature": "gorehelm"
+  },
+  {
+   "id": "cold_flame",
+   "name": "Cold Flame",
+   "desc": "A pale candle flame that burns with cold.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "frost_breath_fx",
+   "signature": "wickling",
+   "power": [
+    9,
+    4
+   ],
+   "enemy_power": [
+    7,
+    3
+   ]
+  },
+  {
+   "id": "gutter",
+   "name": "Gutter",
+   "desc": "The flame gutters into smoke: may blind a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 70
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "wickling"
+  },
+  {
+   "id": "rust_strike",
+   "name": "Rust Strike",
+   "desc": "A corroding blow that may lower the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 60
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "hollowhelm",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "stand_watch",
+   "name": "Stand Watch",
+   "desc": "Stands its endless watch: strikes back at every physical attacker for three turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "counter",
+     "value": 3
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "hollowhelm"
+  },
+  {
+   "id": "grief_dust",
+   "name": "Grief Dust",
+   "desc": "Shakes weeping dust over every foe; may put them to sleep.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 55
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "mournmoth"
+  },
+  {
+   "id": "soul_sip",
+   "name": "Soul Sip",
+   "desc": "Sips the spirit of a foe, stealing its MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "value": 10,
+     "chance": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "mournmoth"
+  },
+  {
+   "id": "chill_touch",
+   "name": "Chill Touch",
+   "desc": "A grave-cold grip that may paralyze.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "gravewight",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "barrow_call",
+   "name": "Barrow Call",
+   "desc": "Calls a fallen ally up from the barrow with a third of its HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "revive",
+     "value": 33,
+     "chance": 100
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "gravewight"
+  },
+  {
+   "id": "grave_hammer",
+   "name": "Grave Hammer",
+   "desc": "A crushing hammer blow that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "cryptbreaker",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "bone_wall",
+   "name": "Bone Wall",
+   "desc": "Plants itself in front of an ally and takes its hits for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "cover",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "cryptbreaker"
+  },
+  {
+   "id": "vow_of_ruin",
+   "name": "Vow of Ruin",
+   "desc": "A wedding vow turned curse: may curse a foe and weaken it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 85
+    },
+    {
+     "id": "debuff_all",
+     "chance": 60
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "hexbride"
+  },
+  {
+   "id": "bitter_kiss",
+   "name": "Bitter Kiss",
+   "desc": "A cold kiss that drains the foe's life into her.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 100
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "hexbride",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "wail",
+   "name": "Wail",
+   "desc": "A grieving wail that may confuse every foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 50
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "hexbride"
+  },
+  {
+   "id": "doom_sentence",
+   "name": "Doom Sentence",
+   "desc": "Passes judgement: the foe falls in three turns unless cured.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "doom",
+     "value": 3,
+     "chance": 60
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "dreadmonarch"
+  },
+  {
+   "id": "curse_all",
+   "name": "Curse All",
+   "desc": "A royal curse on every foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 60
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "dreadmonarch"
+  },
+  {
+   "id": "chains_of_rule",
+   "name": "Chains of Rule",
+   "desc": "Binds every foe's tongue: may seal their spells.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "seal_magic",
+     "chance": 60
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "dreadmonarch"
   }
  ]
 }

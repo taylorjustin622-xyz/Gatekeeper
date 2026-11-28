@@ -33,6 +33,7 @@ const LIB := {
 	"curse": {"group": "Status", "label": "Curse (1/4 turns frozen)", "scope": "target", "chance": true, "value": "turns", "def_value": 6, "res": "curse", "def_chance": 60},
 	"mana_leak": {"group": "Status", "label": "Mana leak (loses MP when acting)", "scope": "target", "chance": true, "value": "turns", "def_value": 5, "res": "seal", "def_chance": 100},
 	"random_status": {"group": "Status", "label": "Random ailment", "scope": "target", "chance": true, "value": "", "res": "", "def_chance": 100},
+	"doom": {"group": "Status", "label": "Doom (falls when the count runs out)", "scope": "target", "chance": true, "value": "turns", "def_value": 3, "res": "death", "def_chance": 50},
 	"instant_death": {"group": "Status", "label": "Instant death", "scope": "target", "chance": true, "value": "", "res": "death", "def_chance": 40},
 	# --- Cures & restoring ---
 	"heal": {"group": "Restore", "label": "Heal HP (uses Power)", "scope": "target", "chance": false, "value": ""},
@@ -114,7 +115,7 @@ const LIB := {
 const GROUP_ORDER := ["Status", "Restore", "Buff", "Debuff", "Damage", "Protect", "Sacrifice", "Special", "Field", "Passive", "Overworld"]
 
 ## Statuses that `cure` / `random_status` / `contagion` know about.
-const AILMENTS := ["sleep", "confuse", "poison", "paralyze", "blind", "stun", "seal_magic", "seal_breath", "curse", "mana_leak"]
+const AILMENTS := ["sleep", "confuse", "poison", "paralyze", "blind", "stun", "seal_magic", "seal_breath", "curse", "mana_leak", "doom"]
 
 static func info(id: String) -> Dictionary:
 	return LIB.get(id, {})

@@ -18,3 +18,15 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Ashseer | **Ember Soul**: Fire spells and breath heal it instead of hurting it. | **Hex of Ash** (5 MP): Curses a foe with ash: may curse and blind it.<br>**Ember Ward** (6 MP): Wraps the party in embers: halves magic damage for three turns.<br>**Ashfall** (8 MP): Rains burning ash on every foe; may blind them. |
 | Warmonger | **Warpath**: Every foe it fells raises its attack. | **Crushing Blow** (4 MP): A two-handed smash that ignores most of the foe's defense.<br>**Earthshaker** (6 MP): Slams the ground: earth damage to every foe, may stun.<br>**War Paint** (4 MP): Smears fresh war paint: raises its attack and defense. |
 | Gorehelm | **Warlord**: At battle start, raises the whole party's attack and defense. | **Warcry** (8 MP): A warlord's roar: raises the whole party's attack and defense.<br>**Cleave** (6 MP): One great sweep of the axe through every foe.<br>**Rally** (15 MP): Calls a fallen ally back to its feet with half its HP. |
+
+## Accursed: family trait **Grave Hunger** - Drinks 15% of the physical damage it deals as HP.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Wickling | **Flicker**: Its guttering flame makes it 15% harder to hit. | **Cold Flame** (2 MP): A pale candle flame that burns with cold.<br>**Gutter** (2 MP): The flame gutters into smoke: may blind a foe. |
+| Hollowhelm | **Empty Shell**: Nothing inside to sleep, confuse, curse or poison. | **Rust Strike** (0 MP): A corroding blow that may lower the foe's defense.<br>**Stand Watch** (3 MP): Stands its endless watch: strikes back at every physical attacker for three turns. |
+| Mournmoth | **Dust Wings**: Physical attackers may breathe its dust and fall asleep (20%). | **Grief Dust** (4 MP): Shakes weeping dust over every foe; may put them to sleep.<br>**Soul Sip** (0 MP): Sips the spirit of a foe, stealing its MP. |
+| Gravewight | **Barrow Chill**: Physical attackers may be frozen stiff by its touch (20%). | **Chill Touch** (2 MP): A grave-cold grip that may paralyze.<br>**Barrow Call** (8 MP): Calls a fallen ally up from the barrow with a third of its HP. |
+| Cryptbreaker | **Restless Bones**: Once per battle, survives a fatal blow with 1 HP. | **Grave Hammer** (4 MP): A crushing hammer blow that ignores most of the foe's defense.<br>**Bone Wall** (2 MP): Plants itself in front of an ally and takes its hits for two turns. |
+| Hexbride | **Widow's Veil**: Takes 25% less magic damage. | **Vow of Ruin** (6 MP): A wedding vow turned curse: may curse a foe and weaken it.<br>**Bitter Kiss** (5 MP): A cold kiss that drains the foe's life into her.<br>**Wail** (7 MP): A grieving wail that may confuse every foe. |
+| Dreadmonarch | **Throne of Chains**: At battle start, its chains slow every foe. | **Doom Sentence** (10 MP): Passes judgement: the foe falls in three turns unless cured.<br>**Curse All** (9 MP): A royal curse on every foe.<br>**Chains of Rule** (8 MP): Binds every foe's tongue: may seal their spells. |

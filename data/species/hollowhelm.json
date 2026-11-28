@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "drowse",
-  "blood_link",
-  "rust_breath"
+  "rust_strike",
+  "stand_watch",
+  "ironhide"
  ],
  "resist": {
   "curse": 3,
@@ -34,5 +34,10 @@
   "poison": 2,
   "sleep": 3
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "empty_shell",
+ "signature": [
+  "rust_strike",
+  "stand_watch"
+ ]
 }

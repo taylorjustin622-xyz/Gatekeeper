@@ -13,7 +13,7 @@
   "intimidate": "At battle start, debuffs every foe (list = debuff effects, value = % chance)",
   "counter": "Chance to strike back when hit by a physical attack (value = %)",
   "thorns": "Physical attackers take % of the damage they dealt",
-  "venom_touch": "Chance to poison a physical attacker (value = %)",
+  "venom_touch": "Chance to inflict an ailment on a physical attacker (value = %, status = ailment, default poison)",
   "leech": "Heals % of the physical damage it deals",
   "undying": "Once per battle, survives a fatal blow with 1 HP",
   "pack": "Deals % more damage for each living ally of the same family",
@@ -22,30 +22,171 @@
   "slayer": "Deals % more damage to one family (type = family)"
  },
  "traits": [
-  {"id": "bloodlust", "name": "Bloodlust", "kind": "berserk", "value": 25, "below": 50, "type": "physical",
-   "desc": "Hits 25% harder while below half HP."},
-  {"id": "scrappy", "name": "Scrappy", "kind": "ward", "value": 25, "list": ["all"],
-   "desc": "25% chance to shrug off any ailment."},
-  {"id": "junk_plating", "name": "Junk Plating", "kind": "hide", "value": 15, "type": "physical",
-   "desc": "Takes 15% less physical damage."},
-  {"id": "long_reach", "name": "Long Reach", "kind": "quick", "value": 384,
-   "desc": "Its long spear lets it strike sooner."},
-  {"id": "war_rhythm", "name": "War Rhythm", "kind": "rally", "list": ["buff_atk"],
-   "desc": "At battle start, drums up the whole party's attack."},
-  {"id": "thick_skull", "name": "Thick Skull", "kind": "ward", "value": 100, "list": ["stun", "confuse", "paralyze"],
-   "desc": "Can't be stunned, confused or paralyzed."},
-  {"id": "thick_gut", "name": "Thick Gut", "kind": "regen", "value": 6,
-   "desc": "Recovers 6% of its HP every turn."},
-  {"id": "frenzied", "name": "Frenzied", "kind": "keen", "value": 15,
-   "desc": "15% extra chance to land a critical hit."},
-  {"id": "ember_soul", "name": "Ember Soul", "kind": "absorb", "type": "fire",
-   "desc": "Fire spells and breath heal it instead of hurting it."},
-  {"id": "warpath", "name": "Warpath", "kind": "on_kill", "list": ["buff_atk"],
-   "desc": "Every foe it fells raises its attack."},
-  {"id": "warlord", "name": "Warlord", "kind": "rally", "list": ["buff_atk", "buff_def"],
-   "desc": "At battle start, raises the whole party's attack and defense."}
+  {
+   "id": "bloodlust",
+   "name": "Bloodlust",
+   "kind": "berserk",
+   "value": 25,
+   "below": 50,
+   "type": "physical",
+   "desc": "Hits 25% harder while below half HP."
+  },
+  {
+   "id": "scrappy",
+   "name": "Scrappy",
+   "kind": "ward",
+   "value": 25,
+   "list": [
+    "all"
+   ],
+   "desc": "25% chance to shrug off any ailment."
+  },
+  {
+   "id": "junk_plating",
+   "name": "Junk Plating",
+   "kind": "hide",
+   "value": 15,
+   "type": "physical",
+   "desc": "Takes 15% less physical damage."
+  },
+  {
+   "id": "long_reach",
+   "name": "Long Reach",
+   "kind": "quick",
+   "value": 384,
+   "desc": "Its long spear lets it strike sooner."
+  },
+  {
+   "id": "war_rhythm",
+   "name": "War Rhythm",
+   "kind": "rally",
+   "list": [
+    "buff_atk"
+   ],
+   "desc": "At battle start, drums up the whole party's attack."
+  },
+  {
+   "id": "thick_skull",
+   "name": "Thick Skull",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "stun",
+    "confuse",
+    "paralyze"
+   ],
+   "desc": "Can't be stunned, confused or paralyzed."
+  },
+  {
+   "id": "thick_gut",
+   "name": "Thick Gut",
+   "kind": "regen",
+   "value": 6,
+   "desc": "Recovers 6% of its HP every turn."
+  },
+  {
+   "id": "frenzied",
+   "name": "Frenzied",
+   "kind": "keen",
+   "value": 15,
+   "desc": "15% extra chance to land a critical hit."
+  },
+  {
+   "id": "ember_soul",
+   "name": "Ember Soul",
+   "kind": "absorb",
+   "type": "fire",
+   "desc": "Fire spells and breath heal it instead of hurting it."
+  },
+  {
+   "id": "warpath",
+   "name": "Warpath",
+   "kind": "on_kill",
+   "list": [
+    "buff_atk"
+   ],
+   "desc": "Every foe it fells raises its attack."
+  },
+  {
+   "id": "warlord",
+   "name": "Warlord",
+   "kind": "rally",
+   "list": [
+    "buff_atk",
+    "buff_def"
+   ],
+   "desc": "At battle start, raises the whole party's attack and defense."
+  },
+  {
+   "id": "grave_hunger",
+   "name": "Grave Hunger",
+   "kind": "leech",
+   "value": 15,
+   "desc": "Drinks 15% of the physical damage it deals as HP."
+  },
+  {
+   "id": "flicker",
+   "name": "Flicker",
+   "kind": "evasive",
+   "value": 15,
+   "desc": "Its guttering flame makes it 15% harder to hit."
+  },
+  {
+   "id": "empty_shell",
+   "name": "Empty Shell",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "sleep",
+    "confuse",
+    "curse",
+    "poison"
+   ],
+   "desc": "Nothing inside to sleep, confuse, curse or poison."
+  },
+  {
+   "id": "dust_wings",
+   "name": "Dust Wings",
+   "kind": "venom_touch",
+   "value": 20,
+   "status": "sleep",
+   "desc": "Physical attackers may breathe its dust and fall asleep (20%)."
+  },
+  {
+   "id": "barrow_chill",
+   "name": "Barrow Chill",
+   "kind": "venom_touch",
+   "value": 20,
+   "status": "paralyze",
+   "desc": "Physical attackers may be frozen stiff by its touch (20%)."
+  },
+  {
+   "id": "restless_bones",
+   "name": "Restless Bones",
+   "kind": "undying",
+   "desc": "Once per battle, survives a fatal blow with 1 HP."
+  },
+  {
+   "id": "widows_veil",
+   "name": "Widow's Veil",
+   "kind": "hide",
+   "value": 25,
+   "type": "magic",
+   "desc": "Takes 25% less magic damage."
+  },
+  {
+   "id": "throne_of_chains",
+   "name": "Throne of Chains",
+   "kind": "intimidate",
+   "value": 80,
+   "list": [
+    "debuff_agl"
+   ],
+   "desc": "At battle start, its chains slow every foe."
+  }
  ],
  "family": {
-  "orc": "bloodlust"
+  "orc": "bloodlust",
+  "accursed": "grave_hunger"
  }
 }

@@ -757,6 +757,10 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 		"stun":
 			t.fx["stun"] = 1
 			_msg("%s is stunned!" % t.name)
+		"doom":
+			if not t.fx.has("doom"):
+				t.fx["doom"] = maxi(1, v)
+				_msg("A sentence of doom hangs over %s! (%d)" % [t.name, t.fx["doom"]])
 		"blind", "seal_magic", "seal_breath", "curse", "mana_leak":
 			t.fx[id] = maxi(1, v) + 1
 			var words := {"blind": "is blinded", "seal_magic": "can't cast magic", "seal_breath": "can't use breath",
@@ -940,6 +944,16 @@ func _end_of_turn() -> void:
 			_damage(b, F.poison_damage(b.max_hp, b.poison == 2, rng))
 		if not b.alive():
 			continue
+		if b.fx.has("doom"):
+			b.fx["doom"] -= 1
+			if b.fx["doom"] <= 0:
+				b.fx.erase("doom")
+				_msg("%s's sentence is carried out!" % b.name)
+				_damage(b, b.hp, null, "")
+				if not b.alive():
+					continue
+			else:
+				_msg("%s's doom draws near... (%d)" % [b.name, b.fx["doom"]])
 		for tr in _tr(b, "regen"):
 			var h: int = b.heal(maxi(1, b.max_hp * int(tr.get("value", 5)) / 100))
 			if h > 0:
@@ -1135,9 +1149,10 @@ func _after_physical(a, t, dealt: int) -> void:
 			_msg("%s is cut by %s's %s!" % [a.name, t.name, tr["name"]])
 			_damage(a, maxi(1, dealt * int(tr.get("value", 20)) / 100), t, "")
 	for tr in _tr(t, "venom_touch"):
-		if a.alive() and a.poison == 0 and rng.rand(100) < int(tr.get("value", 30)):
-			a.poison = 1
-			_msg("%s is poisoned by %s! (%s)" % [a.name, t.name, tr["name"]])
+		if a.alive() and rng.rand(100) < int(tr.get("value", 30)):
+			var st := String(tr.get("status", "poison"))
+			_msg("%s's %s!" % [t.name, tr["name"]])
+			_apply_target_effect(t, a, {"id": st, "chance": 100}, {})
 	if _countering or not t.alive() or not a.alive():
 		return
 	var chance := 0

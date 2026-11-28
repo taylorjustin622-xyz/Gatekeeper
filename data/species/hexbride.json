@@ -24,11 +24,10 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "blood_link",
-  "life_tap",
-  "ghost_strike",
-  "final_curse"
+  "vow_of_ruin",
+  "bitter_kiss",
+  "wail",
+  "life_tap"
  ],
  "resist": {
   "curse": 3,
@@ -36,5 +35,11 @@
   "poison": 2,
   "sleep": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "widows_veil",
+ "signature": [
+  "vow_of_ruin",
+  "bitter_kiss",
+  "wail"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "drowse",
-  "life_tap",
-  "blood_link"
+  "grief_dust",
+  "soul_sip",
+  "life_tap"
  ],
  "resist": {
   "curse": 2,
@@ -34,5 +34,10 @@
   "poison": 2,
   "sleep": 1
  },
- "size": "medium"
+ "size": "medium",
+ "trait": "dust_wings",
+ "signature": [
+  "grief_dust",
+  "soul_sip"
+ ]
 }

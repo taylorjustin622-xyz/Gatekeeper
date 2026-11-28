@@ -24,9 +24,8 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "sonic_thrust",
-  "bubble_shield",
-  "second_wind",
+  "grave_hammer",
+  "bone_wall",
   "ghost_strike"
  ],
  "size": "large",
@@ -35,5 +34,10 @@
   "death": 2,
   "poison": 3,
   "sleep": 1
- }
+ },
+ "trait": "restless_bones",
+ "signature": [
+  "grave_hammer",
+  "bone_wall"
+ ]
 }

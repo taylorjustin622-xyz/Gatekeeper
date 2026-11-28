@@ -24,12 +24,11 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "blood_link",
-  "void_wave",
+  "doom_sentence",
+  "curse_all",
+  "chains_of_rule",
   "life_tap",
-  "ghost_strike",
-  "final_curse",
-  "mana_leak"
+  "void_wave"
  ],
  "resist": {
   "curse": 3,
@@ -37,5 +36,11 @@
   "poison": 2,
   "sleep": 1
  },
- "size": "large"
+ "size": "large",
+ "trait": "throne_of_chains",
+ "signature": [
+  "doom_sentence",
+  "curse_all",
+  "chains_of_rule"
+ ]
 }
