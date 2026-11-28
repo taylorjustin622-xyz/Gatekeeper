@@ -16,6 +16,12 @@ var pending_foes: Array = []
 
 ## "pixel": the 320x576 game screen (2x a Game Boy-style 160x288 layout), integer-scaled.
 ## "ui": a 360-wide touch layout for the Studio and menus.
+func _ready() -> void:
+	# The game is portrait-only. Project settings already say so; asking again at start-up also
+	# covers runs launched from the Android editor, which itself only works in landscape.
+	if OS.has_feature("mobile"):
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_PORTRAIT)
+
 func set_mode(mode: String) -> void:
 	var w := get_window()
 	if mode == "pixel":
