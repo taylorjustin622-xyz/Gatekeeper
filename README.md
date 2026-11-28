@@ -33,6 +33,12 @@ To update later, download the ZIP again and replace the folder.
   Monster Creator). Each family has a *usual* trait (`"family"` in `data/traits.json`) that new
   monsters start with; it is no longer forced on the whole family.
 
+## Moves that grow
+
+Many general moves grow into a stronger version at a set level (`"upgrade": {"to": id, "level": N}` in skills.json): Ember becomes Firebolt at 24, Rush becomes Blink Strike at 22, Body Slam becomes Landslide at 24, and so on. The swap happens on level-up (with a message) and when a battle starts, so a high-level wild monster already has the grown move. If a monster already knows the grown move, the old one is dropped.
+
+Physical moves can also scale in new ways: `weight` (size vs size), `use_def` / `use_agl`, `accuracy`, `sure_hit`, `keen_edge`, `execute`, `desperation`, `vs_ailing` and `revenge`.
+
 ## Saving
 
 - The game **autosaves** whenever you change maps (including gate floors), at the healer, and

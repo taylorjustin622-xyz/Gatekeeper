@@ -135,6 +135,31 @@ func gain_exp(amount: int, rng) -> Array:
 		gained.append(level)
 	return gained
 
+## Moves grow into stronger versions at set levels (move "upgrade": {"to", "level"}).
+## Returns [[old name, new name], ...] for every move that changed.
+func upgrade_moves(skills_db: Dictionary) -> Array:
+	var changed := []
+	for i in skills.size():
+		var guard := 0
+		while guard < 5:
+			guard += 1
+			var sk: Dictionary = skills_db.get(skills[i], {})
+			var up: Dictionary = sk.get("upgrade", {})
+			if up.is_empty() or level < int(up.get("level", 999)) or not skills_db.has(String(up.get("to", ""))):
+				break
+			var to := String(up["to"])
+			changed.append([String(sk.get("name", skills[i])), String(skills_db[to].get("name", to))])
+			skills[i] = to
+	# a move it already knew in its grown form leaves a duplicate: drop it
+	var seen := {}
+	var out := []
+	for s in skills:
+		if not seen.has(s):
+			seen[s] = true
+			out.append(s)
+	skills = out
+	return changed
+
 func reset_battle_stats() -> void:
 	b_atk = atk
 	b_def = def

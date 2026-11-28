@@ -14,9 +14,9 @@
  "curves": {
   "hp": "linear_850",
   "mp": "linear_850",
-  "atk": "linear_850",
+  "atk": "linear_700",
   "def": "linear_850",
-  "agl": "linear_850",
+  "agl": "linear_600",
   "int": "linear_850"
  },
  "max_level": 99,

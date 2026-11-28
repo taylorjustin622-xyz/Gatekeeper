@@ -423,6 +423,21 @@ func test_general_moves(db) -> void:
 	check(d1 > 20, "shield bash hits with DEF (%d)" % d1)
 	# Priorities: Rush goes first, Haymaker last
 	check(int(db.skills["rush"]["priority"]) > 0 and int(db.skills["haymaker"]["priority"]) < 0, "rush first, haymaker last")
+	# Moves grow into stronger versions with level
+	var rng2 = Rng.new(5)
+	var g = Battler.from_species(db.species["bristlehog"], 10, rng2)
+	g.skills = ["ember", "rush", "firebolt"]
+	check(g.upgrade_moves(db.skills).is_empty(), "no upgrades below the level")
+	g.level = 18
+	var ch: Array = g.upgrade_moves(db.skills)
+	check(ch.size() == 1 and g.skills == ["firebolt", "rush"], "ember grows into firebolt; duplicate dropped (%s)" % str(g.skills))
+	g.level = 30
+	g.upgrade_moves(db.skills)
+	check(g.skills == ["firebolt", "blink_strike"], "rush grows into blink strike at 22")
+	eng = duel(db, 73, "bristlehog", "grubling", 40)
+	eng.party[0].skills = ["body_slam"]
+	eng.setup(db, eng.rng, eng.party, eng.enemies)
+	check(eng.party[0].skills == ["landslide"], "battle setup grows moves for high-level monsters")
 	# Every new general move is valid and not tied to a monster
 	for id in ["firebolt", "blizzard", "quake", "cataclysm", "storm_breath", "skewer", "flurry", "revive", "hex", "terror"]:
 		check(db.skills.has(id) and not db.skills[id].has("signature"), "general move %s exists" % id)

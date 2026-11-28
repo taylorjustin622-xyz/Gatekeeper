@@ -13,7 +13,11 @@
     4
    ],
    "effects": [],
-   "anim": "ember_fx"
+   "anim": "ember_fx",
+   "upgrade": {
+    "to": "firebolt",
+    "level": 24
+   }
   },
   {
    "id": "emberstorm",
@@ -32,7 +36,11 @@
     5
    ],
    "effects": [],
-   "anim": "emberstorm_fx"
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "wildfire",
+    "level": 34
+   }
   },
   {
    "id": "spark",
@@ -47,7 +55,11 @@
     5
    ],
    "effects": [],
-   "anim": "spark_fx"
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "thunderclap",
+    "level": 24
+   }
   },
   {
    "id": "gale",
@@ -66,7 +78,11 @@
     4
    ],
    "effects": [],
-   "anim": "gale_fx"
+   "anim": "gale_fx",
+   "upgrade": {
+    "to": "tempest",
+    "level": 34
+   }
   },
   {
    "id": "scorch_breath",
@@ -81,7 +97,11 @@
     4
    ],
    "effects": [],
-   "anim": "scorch_breath_fx"
+   "anim": "scorch_breath_fx",
+   "upgrade": {
+    "to": "blaze_breath",
+    "level": 30
+   }
   },
   {
    "id": "frost_breath",
@@ -96,7 +116,11 @@
     4
    ],
    "effects": [],
-   "anim": "frost_breath_fx"
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "glacier_breath",
+    "level": 30
+   }
   },
   {
    "id": "mend",
@@ -119,7 +143,11 @@
      "id": "heal"
     }
    ],
-   "anim": "mend_fx"
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "greater_mend",
+    "level": 26
+   }
   },
   {
    "id": "mend_all",
@@ -8166,10 +8194,10 @@
    "type": "magic",
    "element": "fire",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "ember_fx"
@@ -8181,10 +8209,10 @@
    "type": "magic",
    "element": "fire",
    "target": "all_enemies",
-   "mp": 11,
+   "mp": 10,
    "power": [
-    24,
-    8
+    20,
+    6
    ],
    "effects": [],
    "anim": "emberstorm_fx"
@@ -8202,7 +8230,11 @@
     4
    ],
    "effects": [],
-   "anim": "frost_breath_fx"
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "frostlance",
+    "level": 24
+   }
   },
   {
    "id": "hailstorm",
@@ -8217,7 +8249,11 @@
     6
    ],
    "effects": [],
-   "anim": "frost_breath_fx"
+   "anim": "frost_breath_fx",
+   "upgrade": {
+    "to": "blizzard",
+    "level": 34
+   }
   },
   {
    "id": "frostlance",
@@ -8226,10 +8262,10 @@
    "type": "magic",
    "element": "ice",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "frost_breath_fx"
@@ -8241,10 +8277,10 @@
    "type": "magic",
    "element": "ice",
    "target": "all_enemies",
-   "mp": 11,
+   "mp": 10,
    "power": [
-    24,
-    8
+    20,
+    6
    ],
    "effects": [],
    "anim": "frost_breath_fx"
@@ -8262,7 +8298,11 @@
     6
    ],
    "effects": [],
-   "anim": "spark_fx"
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "stormcall",
+    "level": 34
+   }
   },
   {
    "id": "thunderclap",
@@ -8271,10 +8311,10 @@
    "type": "magic",
    "element": "bolt",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "spark_fx"
@@ -8286,10 +8326,10 @@
    "type": "magic",
    "element": "bolt",
    "target": "all_enemies",
-   "mp": 11,
+   "mp": 10,
    "power": [
-    24,
-    8
+    20,
+    6
    ],
    "effects": [],
    "anim": "spark_fx"
@@ -8307,7 +8347,11 @@
     4
    ],
    "effects": [],
-   "anim": "gale_fx"
+   "anim": "gale_fx",
+   "upgrade": {
+    "to": "windblade",
+    "level": 24
+   }
   },
   {
    "id": "windblade",
@@ -8316,10 +8360,10 @@
    "type": "magic",
    "element": "wind",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "gale_fx"
@@ -8331,10 +8375,10 @@
    "type": "magic",
    "element": "wind",
    "target": "all_enemies",
-   "mp": 11,
+   "mp": 10,
    "power": [
-    24,
-    8
+    20,
+    6
    ],
    "effects": [],
    "anim": "gale_fx"
@@ -8352,7 +8396,11 @@
     4
    ],
    "effects": [],
-   "anim": "can_opener_fx"
+   "anim": "can_opener_fx",
+   "upgrade": {
+    "to": "earthspike",
+    "level": 24
+   }
   },
   {
    "id": "rockslide",
@@ -8367,7 +8415,11 @@
     6
    ],
    "effects": [],
-   "anim": "can_opener_fx"
+   "anim": "can_opener_fx",
+   "upgrade": {
+    "to": "quake",
+    "level": 34
+   }
   },
   {
    "id": "earthspike",
@@ -8376,10 +8428,10 @@
    "type": "magic",
    "element": "earth",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "can_opener_fx"
@@ -8391,10 +8443,10 @@
    "type": "magic",
    "element": "earth",
    "target": "all_enemies",
-   "mp": 11,
+   "mp": 10,
    "power": [
-    24,
-    8
+    20,
+    6
    ],
    "effects": [],
    "anim": "gravity_well_fx"
@@ -8412,7 +8464,11 @@
     4
    ],
    "effects": [],
-   "anim": "solar_flare_fx"
+   "anim": "solar_flare_fx",
+   "upgrade": {
+    "to": "sunlance",
+    "level": 24
+   }
   },
   {
    "id": "radiance",
@@ -8427,7 +8483,11 @@
     6
    ],
    "effects": [],
-   "anim": "solar_flare_fx"
+   "anim": "solar_flare_fx",
+   "upgrade": {
+    "to": "solar_flare",
+    "level": 34
+   }
   },
   {
    "id": "sunlance",
@@ -8436,10 +8496,10 @@
    "type": "magic",
    "element": "light",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "solar_flare_fx"
@@ -8457,7 +8517,11 @@
     4
    ],
    "effects": [],
-   "anim": "emberstorm_fx"
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "detonate",
+    "level": 24
+   }
   },
   {
    "id": "blastwave",
@@ -8472,7 +8536,11 @@
     6
    ],
    "effects": [],
-   "anim": "emberstorm_fx"
+   "anim": "emberstorm_fx",
+   "upgrade": {
+    "to": "cataclysm",
+    "level": 34
+   }
   },
   {
    "id": "detonate",
@@ -8481,10 +8549,10 @@
    "type": "magic",
    "element": "blast",
    "target": "one_enemy",
-   "mp": 5,
+   "mp": 4,
    "power": [
-    20,
-    8
+    16,
+    6
    ],
    "effects": [],
    "anim": "emberstorm_fx"
@@ -8496,10 +8564,10 @@
    "type": "magic",
    "element": "blast",
    "target": "all_enemies",
-   "mp": 12,
+   "mp": 11,
    "power": [
-    26,
-    8
+    22,
+    6
    ],
    "effects": [],
    "anim": "emberstorm_fx"
@@ -8511,10 +8579,10 @@
    "type": "breath",
    "element": "fire",
    "target": "all_enemies",
-   "mp": 6,
+   "mp": 4,
    "power": [
-    16,
-    6
+    12,
+    5
    ],
    "effects": [],
    "anim": "scorch_breath_fx"
@@ -8526,10 +8594,10 @@
    "type": "breath",
    "element": "ice",
    "target": "all_enemies",
-   "mp": 6,
+   "mp": 4,
    "power": [
-    16,
-    6
+    12,
+    5
    ],
    "effects": [],
    "anim": "frost_breath_fx"
@@ -8547,7 +8615,11 @@
     4
    ],
    "effects": [],
-   "anim": "spark_fx"
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "storm_breath",
+    "level": 30
+   }
   },
   {
    "id": "storm_breath",
@@ -8556,10 +8628,10 @@
    "type": "breath",
    "element": "bolt",
    "target": "all_enemies",
-   "mp": 6,
+   "mp": 4,
    "power": [
-    16,
-    6
+    12,
+    5
    ],
    "effects": [],
    "anim": "spark_fx"
@@ -8604,7 +8676,11 @@
     }
    ],
    "anim": "shatter_fx",
-   "priority": -1024
+   "priority": -1024,
+   "upgrade": {
+    "to": "titan_fist",
+    "level": 26
+   }
   },
   {
    "id": "wild_swing",
@@ -8624,7 +8700,11 @@
      "value": 40
     }
    ],
-   "anim": "gamble_slash_fx"
+   "anim": "gamble_slash_fx",
+   "upgrade": {
+    "to": "rampage",
+    "level": 26
+   }
   },
   {
    "id": "rush",
@@ -8640,7 +8720,11 @@
    ],
    "effects": [],
    "anim": "flash_step_fx",
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "blink_strike",
+    "level": 22
+   }
   },
   {
    "id": "blitz",
@@ -8680,7 +8764,11 @@
      "value": 35
     }
    ],
-   "anim": "shatter_fx"
+   "anim": "shatter_fx",
+   "upgrade": {
+    "to": "landslide",
+    "level": 24
+   }
   },
   {
    "id": "ground_pound",
@@ -8700,7 +8788,11 @@
      "value": 30
     }
    ],
-   "anim": "gravity_well_fx"
+   "anim": "gravity_well_fx",
+   "upgrade": {
+    "to": "earthbreaker",
+    "level": 26
+   }
   },
   {
    "id": "crushing_drop",
@@ -8725,7 +8817,11 @@
     }
    ],
    "anim": "gravity_well_fx",
-   "airborne": true
+   "airborne": true,
+   "upgrade": {
+    "to": "meteor_drop",
+    "level": 32
+   }
   },
   {
    "id": "shield_bash",
@@ -8748,7 +8844,11 @@
      "chance": 25
     }
    ],
-   "anim": "ironhide_fx"
+   "anim": "ironhide_fx",
+   "upgrade": {
+    "to": "bulwark_ram",
+    "level": 24
+   }
   },
   {
    "id": "skewer",
@@ -8768,7 +8868,11 @@
      "value": 75
     }
    ],
-   "anim": "sonic_thrust_fx"
+   "anim": "sonic_thrust_fx",
+   "upgrade": {
+    "to": "impale",
+    "level": 28
+   }
   },
   {
    "id": "feint",
@@ -8787,7 +8891,11 @@
      "id": "sure_hit"
     }
    ],
-   "anim": "flash_step_fx"
+   "anim": "flash_step_fx",
+   "upgrade": {
+    "to": "phantom_strike",
+    "level": 22
+   }
   },
   {
    "id": "gouge",
@@ -8807,7 +8915,11 @@
      "value": 12
     }
    ],
-   "anim": "pressure_point_fx"
+   "anim": "pressure_point_fx",
+   "upgrade": {
+    "to": "vital_strike",
+    "level": 24
+   }
   },
   {
    "id": "flurry",
@@ -8823,7 +8935,11 @@
    ],
    "effects": [],
    "anim": "twin_jab_fx",
-   "hits": 3
+   "hits": 3,
+   "upgrade": {
+    "to": "thousand_cuts",
+    "level": 28
+   }
   },
   {
    "id": "cleaving_arc",
@@ -8838,7 +8954,11 @@
     4
    ],
    "effects": [],
-   "anim": "tailspin_fx"
+   "anim": "tailspin_fx",
+   "upgrade": {
+    "to": "whirlwind",
+    "level": 26
+   }
   },
   {
    "id": "lacerate",
@@ -8858,7 +8978,11 @@
      "chance": 60
     }
    ],
-   "anim": "blood_whip_fx"
+   "anim": "blood_whip_fx",
+   "upgrade": {
+    "to": "eviscerate",
+    "level": 24
+   }
   },
   {
    "id": "armor_break",
@@ -8878,7 +9002,11 @@
      "chance": 80
     }
    ],
-   "anim": "can_opener_fx"
+   "anim": "can_opener_fx",
+   "upgrade": {
+    "to": "sunder",
+    "level": 24
+   }
   },
   {
    "id": "leg_sweep",
@@ -8898,7 +9026,11 @@
      "chance": 80
     }
    ],
-   "anim": "tailspin_fx"
+   "anim": "tailspin_fx",
+   "upgrade": {
+    "to": "crippling_kick",
+    "level": 24
+   }
   },
   {
    "id": "disarm",
@@ -8938,7 +9070,11 @@
      "value": 33
     }
    ],
-   "anim": "shatter_fx"
+   "anim": "shatter_fx",
+   "upgrade": {
+    "to": "berserk_ram",
+    "level": 26
+   }
   },
   {
    "id": "finisher",
@@ -8958,7 +9094,11 @@
      "value": 150
     }
    ],
-   "anim": "gamble_slash_fx"
+   "anim": "gamble_slash_fx",
+   "upgrade": {
+    "to": "executioner",
+    "level": 28
+   }
   },
   {
    "id": "last_stand",
@@ -8978,7 +9118,11 @@
      "value": 150
     }
    ],
-   "anim": "blood_whip_fx"
+   "anim": "blood_whip_fx",
+   "upgrade": {
+    "to": "final_stand",
+    "level": 28
+   }
   },
   {
    "id": "payback",
@@ -8999,7 +9143,11 @@
     }
    ],
    "anim": "shatter_fx",
-   "priority": -1024
+   "priority": -1024,
+   "upgrade": {
+    "to": "retribution",
+    "level": 26
+   }
   },
   {
    "id": "cheap_shot",
@@ -9019,7 +9167,11 @@
      "value": 80
     }
    ],
-   "anim": "pressure_point_fx"
+   "anim": "pressure_point_fx",
+   "upgrade": {
+    "to": "low_blow",
+    "level": 24
+   }
   },
   {
    "id": "headbutt",
@@ -9039,7 +9191,11 @@
      "chance": 25
     }
    ],
-   "anim": "shatter_fx"
+   "anim": "shatter_fx",
+   "upgrade": {
+    "to": "skullcrack",
+    "level": 22
+   }
   },
   {
    "id": "leech_bite",
@@ -9059,7 +9215,11 @@
      "value": 50
     }
    ],
-   "anim": "life_tap_fx"
+   "anim": "life_tap_fx",
+   "upgrade": {
+    "to": "bloodfang",
+    "level": 26
+   }
   },
   {
    "id": "greater_mend",
@@ -9068,7 +9228,7 @@
    "type": "magic",
    "element": "none",
    "target": "one_ally",
-   "mp": 6,
+   "mp": 5,
    "effects": [
     {
      "id": "heal"
@@ -9076,8 +9236,8 @@
    ],
    "anim": "mend_fx",
    "power": [
-    60,
-    20
+    45,
+    15
    ]
   },
   {
@@ -9261,6 +9421,450 @@
     }
    ],
    "anim": "spirit_sap_fx"
+  },
+  {
+   "id": "titan_fist",
+   "name": "Titan Fist",
+   "desc": "A blow that can level walls. Strikes last and often misses.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    3,
+    1
+   ],
+   "effects": [
+    {
+     "id": "accuracy",
+     "value": 65
+    }
+   ],
+   "anim": "shatter_fx",
+   "priority": -1024
+  },
+  {
+   "id": "blink_strike",
+   "name": "Blink Strike",
+   "desc": "Gone and back before anyone moves.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [],
+   "anim": "flash_step_fx",
+   "priority": 1024
+  },
+  {
+   "id": "landslide",
+   "name": "Landslide",
+   "desc": "Drops its full weight like falling rock. Bigger bodies hit much harder.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    3,
+    2
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 45
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "earthbreaker",
+   "name": "Earthbreaker",
+   "desc": "Splits the ground under every foe. Bigger bodies hit harder.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 35
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "meteor_drop",
+   "name": "Meteor Drop",
+   "desc": "Crashes down from on high. Crushing if heavy; can miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "mult": [
+    5,
+    2
+   ],
+   "effects": [
+    {
+     "id": "weight",
+     "value": 50
+    },
+    {
+     "id": "accuracy",
+     "value": 80
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "airborne": true
+  },
+  {
+   "id": "bulwark_ram",
+   "name": "Bulwark Ram",
+   "desc": "Charges behind its armour (uses DEF); often stuns.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "use_def"
+    },
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "ironhide_fx"
+  },
+  {
+   "id": "impale",
+   "name": "Impale",
+   "desc": "Runs a foe straight through, ignoring all DEF.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 100
+    }
+   ],
+   "anim": "sonic_thrust_fx"
+  },
+  {
+   "id": "phantom_strike",
+   "name": "Phantom Strike",
+   "desc": "A blow from nowhere that can't miss or be dodged.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "sure_hit"
+    }
+   ],
+   "anim": "flash_step_fx"
+  },
+  {
+   "id": "vital_strike",
+   "name": "Vital Strike",
+   "desc": "Finds the gap in any guard; very high critical chance.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "keen_edge",
+     "value": 22
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "thousand_cuts",
+   "name": "Thousand Cuts",
+   "desc": "Five blinding strikes on one foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "mult": [
+    1,
+    2
+   ],
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "hits": 5
+  },
+  {
+   "id": "whirlwind",
+   "name": "Whirlwind",
+   "desc": "Spins through every foe at full strength.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [],
+   "anim": "tailspin_fx"
+  },
+  {
+   "id": "eviscerate",
+   "name": "Eviscerate",
+   "desc": "A savage wound that festers badly (deadly poison).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 60
+    }
+   ],
+   "anim": "blood_whip_fx"
+  },
+  {
+   "id": "sunder",
+   "name": "Sunder",
+   "desc": "Breaks armour apart: lowers DEF and partly pierces.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    },
+    {
+     "id": "debuff_def",
+     "chance": 100
+    }
+   ],
+   "anim": "can_opener_fx"
+  },
+  {
+   "id": "berserk_ram",
+   "name": "Berserk Ram",
+   "desc": "A mindless charge. Enormous damage; heavy recoil.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    5,
+    2
+   ],
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 33
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "executioner",
+   "name": "Executioner",
+   "desc": "Hits harder the more hurt the foe is (up to x3.5).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "execute",
+     "value": 250
+    }
+   ],
+   "anim": "gamble_slash_fx"
+  },
+  {
+   "id": "final_stand",
+   "name": "Final Stand",
+   "desc": "Hits harder the more hurt the user is (up to x3.5).",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "desperation",
+     "value": 250
+    }
+   ],
+   "anim": "blood_whip_fx"
+  },
+  {
+   "id": "retribution",
+   "name": "Retribution",
+   "desc": "Strikes last; x2.5 damage if the user was hurt this turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "revenge",
+     "value": 150
+    }
+   ],
+   "anim": "shatter_fx",
+   "priority": -1024
+  },
+  {
+   "id": "low_blow",
+   "name": "Low Blow",
+   "desc": "Brutal against a foe with an ailment.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "vs_ailing",
+     "value": 120
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "skullcrack",
+   "name": "Skullcrack",
+   "desc": "A crushing headbutt; often confuses.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 45
+    }
+   ],
+   "anim": "shatter_fx"
+  },
+  {
+   "id": "bloodfang",
+   "name": "Bloodfang",
+   "desc": "Sinks in deep; heals most of the damage.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 75
+    }
+   ],
+   "anim": "life_tap_fx"
+  },
+  {
+   "id": "crippling_kick",
+   "name": "Crippling Kick",
+   "desc": "Shatters the legs, sharply lowering AGL.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 100
+    },
+    {
+     "id": "stun",
+     "chance": 20
+    }
+   ],
+   "anim": "tailspin_fx"
+  },
+  {
+   "id": "rampage",
+   "name": "Rampage",
+   "desc": "Swings wildly with everything. Huge if it lands, which is unlikely.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    7,
+    2
+   ],
+   "effects": [
+    {
+     "id": "accuracy",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx"
   }
  ]
 }

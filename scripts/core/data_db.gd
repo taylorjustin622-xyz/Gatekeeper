@@ -135,6 +135,12 @@ func validate() -> Array:
 			out.append("Move %s has an unknown type '%s'." % [nm, sk.get("type", "")])
 		if not String(sk.get("target", "")) in E.TARGETS:
 			out.append("Move %s has an unknown target '%s'." % [nm, sk.get("target", "")])
+		var up: Dictionary = sk.get("upgrade", {})
+		if not up.is_empty():
+			if not String(up.get("to", "")) in skills or String(up.get("to", "")) == String(sk.get("id", "")):
+				out.append("Move %s grows into a missing move '%s'." % [nm, up.get("to", "")])
+			elif int(up.get("level", 0)) < 2:
+				out.append("Move %s needs a level of 2 or more to grow." % nm)
 		if not String(sk.get("element", "none")) in E.ELEMENTS:
 			out.append("Move %s has an unknown element '%s'." % [nm, sk.get("element", "")])
 		if sk.get("anim", "") != "" and not anims.has(sk["anim"]):

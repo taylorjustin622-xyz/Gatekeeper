@@ -50,6 +50,7 @@ func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = 
 			b.side = side
 			b.slot = i
 			b.reset_battle_stats()
+			b.upgrade_moves(db.skills)
 			b.set_meta("orig", [b.resist.duplicate(), b.family])
 			b.traits = db.traits_for(b.species_id) if db.has_method("traits_for") else []
 			for sid in b.skills:
@@ -1123,6 +1124,8 @@ func _victory() -> void:
 		if not lv.is_empty():
 			_msg("%s grew to level %d!" % [b.name, b.level])
 			_hp(b)
+			for ch in b.upgrade_moves(db.skills):
+				_msg("%s's %s grew into %s!" % [b.name, ch[0], ch[1]])
 		P.train(b.personality, plan, b.level)
 	_msg("Each monster earned %d EXP." % total)
 	var best = null

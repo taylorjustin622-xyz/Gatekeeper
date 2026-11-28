@@ -47,6 +47,16 @@ def power_text(sk):
     return ""
 
 
+SKILLS = {}
+
+
+def up_text(k):
+    u = k.get("upgrade")
+    if not u or u.get("to") not in SKILLS:
+        return ""
+    return "grows into %s at Lv %d" % (SKILLS[u["to"]]["name"], int(u["level"]))
+
+
 def sprite_b64(path):
     p = os.path.join(ROOT, path.replace("res://", ""))
     try:
@@ -68,6 +78,7 @@ def main():
     idx += [k for k in sp if k not in idx]
     order = sorted(sp, key=lambda i: (FAMILIES.index(sp[i]["family"]), int(sp[i].get("tier", 9)), idx.index(i)))
     skills = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "data", "skills.json")))["skills"]}
+    SKILLS.update(skills)
     tr = json.load(open(os.path.join(ROOT, "data", "traits.json")))
     traits = {t["id"]: t for t in tr["traits"]}
     br = json.load(open(os.path.join(ROOT, "data", "breeding.json")))
@@ -95,7 +106,7 @@ def main():
             mv.append({"n": k["name"], "sig": m in sig, "t": k.get("type", ""), "el": k.get("element", "none"),
                        "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
                        "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
-                       "d": k.get("desc", "")})
+                       "d": k.get("desc", ""), "pri": int(k.get("priority", 0)), "up": up_text(k)})
         res = {1: [], 2: [], 3: []}
         for k, v in s.get("resist", {}).items():
             v = max(0, min(3, int(v)))
@@ -116,9 +127,18 @@ def main():
         gen.append({"n": k["name"], "sig": False, "t": k.get("type", ""), "el": k.get("element", "none"),
                     "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
                     "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
-                    "d": k.get("desc", ""), "pri": int(k.get("priority", 0))})
+                    "d": k.get("desc", ""), "pri": int(k.get("priority", 0)), "up": up_text(k)})
     tord = ["physical", "magic", "breath", "support", "special", "passive"]
-    gen.sort(key=lambda m: (tord.index(m["t"]) if m["t"] in tord else 9, m["el"], m["mp"], m["n"]))
+    parent = {k["upgrade"]["to"]: k["id"] for k in skills.values() if k.get("upgrade")}
+    byname = {k["name"]: k["id"] for k in skills.values()}
+
+    def line(m):
+        i, depth = byname[m["n"]], 0
+        while i in parent and depth < 5:
+            i, depth = parent[i], depth + 1
+        r = skills[i]
+        return (int(r.get("mp", 0)), r["name"], depth)
+    gen.sort(key=lambda m: (tord.index(m["t"]) if m["t"] in tord else 9, m["el"]) + line(m))
     fams = [{"id": f, "name": fam(f), "count": sum(1 for m in mons if m["fam"] == f)} for f in FAMILIES]
     data = json.dumps({"mons": mons, "fams": fams, "gen": gen}).replace("<", "\\u003c")
     html = TEMPLATE.replace("__DATA__", data)
@@ -160,6 +180,7 @@ h3{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--acc)}
 .item{margin:6px 0}.item b{font-weight:600}.item .d{color:var(--dim);font-size:13.5px}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#3a3020;color:var(--acc);margin-left:4px;vertical-align:1px}
 .meta{font-size:12px;color:var(--dim)}
+.grow{font-size:12.5px;color:var(--ok);margin-top:2px}
 .lore{font-style:italic;color:#c9c9bd;font-size:14px;margin-top:8px}
 .picks label{display:block;font-size:12px;color:var(--dim);margin:8px 0 3px}
 .picks textarea{width:100%;min-height:42px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:14px/1.35 system-ui,sans-serif;resize:vertical}
@@ -248,7 +269,9 @@ function moveItem(mv){
   if (mv.sig) it.appendChild(el("span","tag","signature"));
   const bits = [mv.t, mv.el !== "none" ? mv.el : null, mv.tg, mv.mp ? mv.mp + " MP" : "free", mv.pw ? "power " + mv.pw : null, mv.pri > 0 ? "goes first" : (mv.pri < 0 ? "goes last" : null)].filter(Boolean);
   it.appendChild(el("div","meta", bits.join(" · ") + (mv.fx ? " · " + mv.fx : "")));
-  it.appendChild(el("div","d", mv.d)); return it;
+  it.appendChild(el("div","d", mv.d));
+  if (mv.up) it.appendChild(el("div","grow", "↑ " + mv.up));
+  return it;
 }
 function updateCount(m){ const c = cards[m.id]; if (c) c.pk.innerHTML = ""; if (c){ const b = el("b", null, countFilled(m) + "/" + m.lv.length); c.pk.appendChild(b); c.pk.appendChild(document.createTextNode(" picks")); } }
 
