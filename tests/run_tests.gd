@@ -426,14 +426,14 @@ func test_general_moves(db) -> void:
 	# Moves grow into stronger versions with level
 	var rng2 = Rng.new(5)
 	var g = Battler.from_species(db.species["bristlehog"], 10, rng2)
-	g.skills = ["ember", "rush", "firebolt"]
+	g.skills = ["ember", "haymaker", "firebolt"]
 	check(g.upgrade_moves(db.skills).is_empty(), "no upgrades below the level")
 	g.level = 24
 	var ch: Array = g.upgrade_moves(db.skills)
-	check(ch.size() == 1 and g.skills == ["firebolt", "rush"], "ember grows into firebolt; duplicate dropped (%s)" % str(g.skills))
+	check(ch.size() == 1 and g.skills == ["firebolt", "haymaker"], "ember grows into firebolt; duplicate dropped (%s)" % str(g.skills))
 	g.level = 30
 	g.upgrade_moves(db.skills)
-	check(g.skills == ["firebolt", "blink_strike"], "rush grows into blink strike at 22")
+	check(g.skills == ["firebolt", "titan_fist"], "haymaker grows into titan fist at 26")
 	eng = duel(db, 73, "bristlehog", "grubling", 40)
 	eng.party[0].skills = ["body_slam"]
 	eng.setup(db, eng.rng, eng.party, eng.enemies)
