@@ -15,11 +15,9 @@
  "crit_type": 1,
  "exp_type": 3,
  "skills": [
-  "ember",
-  "scorch_breath",
-  "tailspin",
-  "solar_flare",
-  "sonic_thrust"
+  "spitfire",
+  "coal_bite",
+  "ember"
  ],
  "resist": {
   "fire": 3,
@@ -45,5 +43,10 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A drake hatchling whose scales still glow like coals. It sleeps in campfires and bites anyone who tries to put them out."
+ "desc": "A drake hatchling whose scales still glow like coals. It sleeps in campfires and bites anyone who tries to put them out.",
+ "trait": "smouldering_scales",
+ "signature": [
+  "spitfire",
+  "coal_bite"
+ ]
 }

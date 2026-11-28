@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "scorch_breath",
-  "frost_breath",
-  "flash_step"
+  "rime_breath",
+  "tail_swipe",
+  "frost_breath"
  ],
  "resist": {
   "fire": 2,
@@ -35,5 +35,10 @@
  },
  "size": "small",
  "tier": 2,
- "desc": "Hatched on a glacier and never once warm. Its breath leaves a frost trail, and it hoards icicles the way older dragons hoard gold."
+ "desc": "Hatched on a glacier and never once warm. Its breath leaves a frost trail, and it hoards icicles the way older dragons hoard gold.",
+ "trait": "glacier_born",
+ "signature": [
+  "rime_breath",
+  "tail_swipe"
+ ]
 }

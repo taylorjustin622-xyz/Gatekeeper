@@ -42,3 +42,14 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Ravager | **Savage Retort**: 25% chance to strike back when hit. | **Reaving Arc** (6 MP): A wide swing of the great axe through every foe.<br>**Bone Crunch** (3 MP): A bone-breaking chop that may lower the foe's defense. |
 | Bonecaller | **Feast Rite**: Whenever a foe falls, her whole party heals 10% of its HP. | **Bone Hex** (4 MP): Shakes the fetish rattle at a foe: may curse it and sap its attack.<br>**Spirit Rattle** (7 MP): Rattles the bones over the party: heals a little and cures all ailments. |
 | Fangmother | **Matriarch**: At battle start, raises the whole party's agility. | **Pack Howl** (6 MP): The matriarch howls: raises the whole party's attack.<br>**Rending Pounce** (4 MP): Pounces and rakes twice.<br>**Feast** (5 MP): Tears into a foe and devours half the damage as HP. |
+
+## Wyrm: family trait **Dragonblood** - Its breath attacks deal 20% more damage.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Cinderling | **Smouldering Scales**: Physical attackers are burned for 15% of the damage they deal. | **Spitfire** (2 MP): Spits a gob of burning coal at one foe.<br>**Coal Bite** (0 MP): A red-hot bite that may leave the foe seeing spots. |
+| Frostwhelp | **Glacier-Born**: Ice spells and breath heal it instead of hurting it. | **Rime Breath** (4 MP): Breathes freezing mist over every foe; may slow them.<br>**Tail Swipe** (2 MP): Sweeps its tail through every foe. |
+| Barbwing | **Skyborne**: Always on the wing: 15% harder to hit. | **Venom Barb** (3 MP): Stabs with its barbed tail: may badly poison the foe.<br>**Dive** (4 MP): Swoops down from the sky for heavy damage. |
+| Ironscale | **Iron Scales**: Takes 20% less physical damage. | **Scale Guard** (3 MP): Locks its iron scales: sharply raises its defense.<br>**Crush** (4 MP): Bears down with its whole weight; may lower the foe's defense. |
+| Stormwyrm | **Stormcaller**: Lightning heals it instead of hurting it. | **Thunder Breath** (6 MP): Breathes a storm of lightning over every foe.<br>**Static Coil** (4 MP): Coils around a foe and shocks it: may paralyze. |
+| Aurumdrake | **Gilded Hide**: Centuries of gold fused to its hide: takes 15% less damage of every kind. | **Inferno Breath** (10 MP): An ancient dragon's fire, washing over every foe.<br>**Dragon Fear** (8 MP): A roar of pure dread: foes may freeze in place and lose heart.<br>**Hoard Guard** (8 MP): Curls around its hoard: halves magic and breath damage and raises defense. |

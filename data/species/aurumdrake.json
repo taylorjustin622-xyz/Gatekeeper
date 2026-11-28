@@ -24,11 +24,9 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "scorch_breath",
-  "emberstorm",
-  "bubble_shield",
-  "ember",
-  "tailspin",
+  "inferno_breath",
+  "dragon_fear",
+  "hoard_guard",
   "frost_breath"
  ],
  "resist": {
@@ -38,5 +36,11 @@
  },
  "size": "large",
  "tier": 6,
- "desc": "The oldest dragon anyone knows of. Gold coins are fused to its belly from centuries of sleeping on its hoard, and it remembers every coin ever stolen."
+ "desc": "The oldest dragon anyone knows of. Gold coins are fused to its belly from centuries of sleeping on its hoard, and it remembers every coin ever stolen.",
+ "trait": "gilded_hide",
+ "signature": [
+  "inferno_breath",
+  "dragon_fear",
+  "hoard_guard"
+ ]
 }

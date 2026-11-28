@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "venom_spore",
-  "flash_step",
-  "scorch_breath"
+  "venom_barb",
+  "dive",
+  "flash_step"
  ],
  "resist": {
   "fire": 2,
@@ -34,5 +34,10 @@
  },
  "size": "medium",
  "tier": 3,
- "desc": "A small wyvern that strikes from above with its barbed tail. Shepherds fear it more than wolves."
+ "desc": "A small wyvern that strikes from above with its barbed tail. Shepherds fear it more than wolves.",
+ "trait": "skyborne",
+ "signature": [
+  "venom_barb",
+  "dive"
+ ]
 }

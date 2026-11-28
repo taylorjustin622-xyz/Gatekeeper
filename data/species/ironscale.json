@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "bubble_shield",
-  "scorch_breath",
-  "ember",
-  "tailspin"
+  "scale_guard",
+  "crush",
+  "scorch_breath"
  ],
  "resist": {
   "fire": 2,
@@ -35,5 +34,10 @@
  },
  "size": "large",
  "tier": 4,
- "desc": "Its scales harden like hammered iron with every year it lives. Arrows, swords and siege stones alike bounce off its hide."
+ "desc": "Its scales harden like hammered iron with every year it lives. Arrows, swords and siege stones alike bounce off its hide.",
+ "trait": "iron_scales",
+ "signature": [
+  "scale_guard",
+  "crush"
+ ]
 }

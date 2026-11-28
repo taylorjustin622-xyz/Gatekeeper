@@ -1128,6 +1128,9 @@ func _trait_out(a, t, kind: String, dmg: int) -> int:
 			"berserk":
 				if _type_match(String(tr.get("type", "any")), kind) and a.hp * 100 < a.max_hp * int(tr.get("below", 50)):
 					dmg = dmg * (100 + int(tr.get("value", 25))) / 100
+			"empower":
+				if _type_match(String(tr.get("type", "any")), kind):
+					dmg = dmg * (100 + int(tr.get("value", 15))) / 100
 			"pack":
 				var n := 0
 				for m in living(a.side):

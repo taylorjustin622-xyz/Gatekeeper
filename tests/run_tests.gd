@@ -268,6 +268,9 @@ func test_traits(db) -> void:
 	var hp0: int = g1.hp
 	eng._damage(foe2, foe2.hp + 5, g1, "physical")
 	check(g1.hp > hp0, "feast rite heals the party when a foe falls")
+	# Dragonblood: wyrm breath +20%, other attacks unchanged
+	eng = duel(db, 46, "stormwyrm", "pallgut")
+	check(eng._trait_out(eng.party[0], eng.enemies[0], "breath", 100) == 120 and eng._trait_out(eng.party[0], eng.enemies[0], "physical", 100) == 100, "empower boosts only its type")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
 

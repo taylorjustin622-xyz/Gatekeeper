@@ -20,7 +20,8 @@
   "absorb": "Heals from spells and breath of one element instead of taking damage (type = element)",
   "on_kill": "Each foe it defeats raises a stat (list = buff effects)",
   "slayer": "Deals % more damage to one family (type = family)",
-  "feast": "Whenever a foe falls, heals its whole party (value = % of max HP)"
+  "feast": "Whenever a foe falls, heals its whole party (value = % of max HP)",
+  "empower": "Always deals more damage of one type (value = %, type = physical/magic/breath/any)"
  },
  "traits": [
   {
@@ -264,11 +265,64 @@
     "buff_agl"
    ],
    "desc": "At battle start, raises the whole party's agility."
+  },
+  {
+   "id": "dragonblood",
+   "name": "Dragonblood",
+   "kind": "empower",
+   "value": 20,
+   "type": "breath",
+   "desc": "Its breath attacks deal 20% more damage."
+  },
+  {
+   "id": "smouldering_scales",
+   "name": "Smouldering Scales",
+   "kind": "thorns",
+   "value": 15,
+   "desc": "Physical attackers are burned for 15% of the damage they deal."
+  },
+  {
+   "id": "glacier_born",
+   "name": "Glacier-Born",
+   "kind": "absorb",
+   "type": "ice",
+   "desc": "Ice spells and breath heal it instead of hurting it."
+  },
+  {
+   "id": "skyborne",
+   "name": "Skyborne",
+   "kind": "evasive",
+   "value": 15,
+   "desc": "Always on the wing: 15% harder to hit."
+  },
+  {
+   "id": "iron_scales",
+   "name": "Iron Scales",
+   "kind": "hide",
+   "value": 20,
+   "type": "physical",
+   "desc": "Takes 20% less physical damage."
+  },
+  {
+   "id": "stormcaller",
+   "name": "Stormcaller",
+   "kind": "absorb",
+   "type": "bolt",
+   "desc": "Lightning heals it instead of hurting it."
+  },
+  {
+   "id": "gilded_hide",
+   "name": "Gilded Hide",
+   "kind": "hide",
+   "value": 15,
+   "type": "any",
+   "desc": "Centuries of gold fused to its hide: takes 15% less damage of every kind."
   }
  ],
  "family": {
   "orc": "bloodlust",
   "accursed": "unliving",
-  "gnoll": "pack_hunters"
+  "gnoll": "pack_hunters",
+  "wyrm": "dragonblood"
  }
 }
