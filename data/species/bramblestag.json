@@ -12,9 +12,9 @@
   "int": 15
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_450",
   "mp": "linear_400",
-  "atk": "linear_400",
+  "atk": "linear_450",
   "def": "linear_400",
   "agl": "linear_500",
   "int": "linear_400"
@@ -42,5 +42,23 @@
  "traits": [
   "thick_fur",
   "path_warden"
+ ],
+ "learns": [
+  [
+   5,
+   "rush"
+  ],
+  [
+   12,
+   "sidestep"
+  ],
+  [
+   19,
+   "flash_step"
+  ],
+  [
+   27,
+   "sonic_thrust"
+  ]
  ]
 }

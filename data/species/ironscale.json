@@ -42,5 +42,27 @@
  "traits": [
   "dragonblood",
   "iron_scales"
+ ],
+ "learns": [
+  [
+   6,
+   "body_slam"
+  ],
+  [
+   12,
+   "disarm"
+  ],
+  [
+   19,
+   "shield_bash"
+  ],
+  [
+   26,
+   "wyrmfire"
+  ],
+  [
+   33,
+   "heat_wave"
+  ]
  ]
 }

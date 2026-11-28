@@ -12,12 +12,12 @@
   "int": 47
  },
  "curves": {
-  "hp": "linear_600",
+  "hp": "linear_650",
   "mp": "linear_600",
   "atk": "linear_600",
   "def": "linear_600",
   "agl": "linear_600",
-  "int": "linear_850"
+  "int": "linear_900"
  },
  "max_level": 99,
  "exp_type": 4,
@@ -45,5 +45,23 @@
  "traits": [
   "blessed",
   "scales_of_justice"
+ ],
+ "learns": [
+  [
+   10,
+   "chant"
+  ],
+  [
+   26,
+   "holy_smite"
+  ],
+  [
+   42,
+   "mend_all"
+  ],
+  [
+   59,
+   "life_spark"
+  ]
  ]
 }

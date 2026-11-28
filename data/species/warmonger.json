@@ -46,5 +46,23 @@
  "traits": [
   "bloodlust",
   "warpath"
+ ],
+ "learns": [
+  [
+   8,
+   "gamble_slash"
+  ],
+  [
+   19,
+   "payback"
+  ],
+  [
+   30,
+   "wild_swing"
+  ],
+  [
+   42,
+   "lure"
+  ]
  ]
 }

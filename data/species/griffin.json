@@ -43,5 +43,23 @@
  "traits": [
   "hybrid_vigor",
   "guardians_wrath"
+ ],
+ "learns": [
+  [
+   5,
+   "twin_jab"
+  ],
+  [
+   12,
+   "tailspin"
+  ],
+  [
+   19,
+   "flurry"
+  ],
+  [
+   27,
+   "chaos_breath"
+  ]
  ]
 }

@@ -4,20 +4,20 @@
  "family": "fae",
  "sprite": "res://assets/art/monsters/wisp.png",
  "base": {
-  "hp": 13,
+  "hp": 10,
   "mp": 8,
   "atk": 10,
   "def": 10,
   "agl": 10,
-  "int": 18
+  "int": 15
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_250",
   "mp": "linear_300",
   "atk": "linear_300",
   "def": "linear_300",
   "agl": "linear_300",
-  "int": "linear_400"
+  "int": "linear_350"
  },
  "max_level": 30,
  "exp_type": 1,
@@ -43,5 +43,19 @@
  "traits": [
   "glamour",
   "flitting"
+ ],
+ "learns": [
+  [
+   3,
+   "ember"
+  ],
+  [
+   10,
+   "glint"
+  ],
+  [
+   18,
+   "yawn"
+  ]
  ]
 }

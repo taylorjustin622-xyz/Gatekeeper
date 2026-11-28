@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_250",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_250",
   "def": "linear_300",
   "agl": "linear_500",
   "int": "linear_300"
@@ -43,5 +43,23 @@
  "traits": [
   "arcane_mind",
   "slippery"
+ ],
+ "learns": [
+  [
+   4,
+   "meditate"
+  ],
+  [
+   10,
+   "pop"
+  ],
+  [
+   17,
+   "static_mark"
+  ],
+  [
+   24,
+   "shrapnel"
+  ]
  ]
 }

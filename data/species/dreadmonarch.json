@@ -47,5 +47,19 @@
  "traits": [
   "unliving",
   "throne_of_chains"
+ ],
+ "learns": [
+  [
+   10,
+   "frost_mark"
+  ],
+  [
+   34,
+   "siphon"
+  ],
+  [
+   59,
+   "hailstorm"
+  ]
  ]
 }

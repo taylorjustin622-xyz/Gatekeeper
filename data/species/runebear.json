@@ -43,5 +43,27 @@
  "traits": [
   "thick_fur",
   "ancient_marks"
+ ],
+ "learns": [
+  [
+   8,
+   "thornskin"
+  ],
+  [
+   16,
+   "tremor"
+  ],
+  [
+   25,
+   "rockslide"
+  ],
+  [
+   33,
+   "terror"
+  ],
+  [
+   42,
+   "revive"
+  ]
  ]
 }

@@ -43,5 +43,27 @@
  "traits": [
   "alien_mind",
   "night_terror"
+ ],
+ "learns": [
+  [
+   6,
+   "mark"
+  ],
+  [
+   12,
+   "mind_spike"
+  ],
+  [
+   19,
+   "muddle"
+  ],
+  [
+   26,
+   "blastwave"
+  ],
+  [
+   33,
+   "falling_star"
+  ]
  ]
 }

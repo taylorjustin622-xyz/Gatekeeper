@@ -42,5 +42,27 @@
  "traits": [
   "windborne",
   "carrion_feast"
+ ],
+ "learns": [
+  [
+   6,
+   "gust"
+  ],
+  [
+   12,
+   "leg_sweep"
+  ],
+  [
+   19,
+   "skewer"
+  ],
+  [
+   26,
+   "spark"
+  ],
+  [
+   33,
+   "static_mark"
+  ]
  ]
 }

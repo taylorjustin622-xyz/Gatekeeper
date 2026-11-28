@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "war_rhythm"
+ ],
+ "learns": [
+  [
+   5,
+   "haymaker"
+  ],
+  [
+   12,
+   "synergy"
+  ],
+  [
+   19,
+   "mirror_shield"
+  ],
+  [
+   27,
+   "shatter"
+  ]
  ]
 }

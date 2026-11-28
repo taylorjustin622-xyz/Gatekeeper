@@ -43,5 +43,23 @@
  "traits": [
   "amorphous",
   "corrosive_body"
+ ],
+ "learns": [
+  [
+   5,
+   "lacerate"
+  ],
+  [
+   12,
+   "mark"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   27,
+   "blood_whip"
+  ]
  ]
 }

@@ -42,5 +42,19 @@
  "traits": [
   "stoneborn",
   "pebble_skin"
+ ],
+ "learns": [
+  [
+   3,
+   "bubble_shield"
+  ],
+  [
+   10,
+   "tremor"
+  ],
+  [
+   18,
+   "shell_wall"
+  ]
  ]
 }

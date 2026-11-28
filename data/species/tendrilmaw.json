@@ -43,5 +43,27 @@
  "traits": [
   "alien_mind",
   "writhing_tendrils"
+ ],
+ "learns": [
+  [
+   6,
+   "disarm"
+  ],
+  [
+   12,
+   "headbutt"
+  ],
+  [
+   19,
+   "shrapnel"
+  ],
+  [
+   26,
+   "blood_whip"
+  ],
+  [
+   33,
+   "falling_star"
+  ]
  ]
 }

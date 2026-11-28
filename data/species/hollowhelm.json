@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_350",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -44,5 +44,23 @@
  "traits": [
   "unliving",
   "empty_shell"
+ ],
+ "learns": [
+  [
+   4,
+   "frost_breath"
+  ],
+  [
+   10,
+   "chill"
+  ],
+  [
+   17,
+   "leech_bite"
+  ],
+  [
+   24,
+   "siphon"
+  ]
  ]
 }

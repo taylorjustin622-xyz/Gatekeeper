@@ -4,9 +4,9 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/grubling.png",
  "base": {
-  "hp": 23,
+  "hp": 29,
   "mp": 8,
-  "atk": 9,
+  "atk": 12,
   "def": 9,
   "agl": 9,
   "int": 9
@@ -40,5 +40,19 @@
  "traits": [
   "bloodlust",
   "scrappy"
+ ],
+ "learns": [
+  [
+   3,
+   "goad"
+  ],
+  [
+   10,
+   "quicken"
+  ],
+  [
+   18,
+   "reckless_charge"
+  ]
  ]
 }

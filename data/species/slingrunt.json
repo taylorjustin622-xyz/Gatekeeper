@@ -42,5 +42,19 @@
  "traits": [
   "bloodlust",
   "sneaky"
+ ],
+ "learns": [
+  [
+   3,
+   "haymaker"
+  ],
+  [
+   10,
+   "payback"
+  ],
+  [
+   18,
+   "reckless_charge"
+  ]
  ]
 }

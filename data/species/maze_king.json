@@ -12,9 +12,9 @@
   "int": 26
  },
  "curves": {
-  "hp": "linear_700",
+  "hp": "linear_650",
   "mp": "linear_600",
-  "atk": "linear_700",
+  "atk": "linear_650",
   "def": "linear_600",
   "agl": "linear_600",
   "int": "linear_600"
@@ -46,5 +46,27 @@
  "traits": [
   "thick_fur",
   "kings_charge"
+ ],
+ "learns": [
+  [
+   10,
+   "body_slam"
+  ],
+  [
+   22,
+   "ground_pound"
+  ],
+  [
+   34,
+   "sand_breath"
+  ],
+  [
+   46,
+   "crushing_drop"
+  ],
+  [
+   59,
+   "war_cry"
+  ]
  ]
 }

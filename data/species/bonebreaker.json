@@ -42,5 +42,23 @@
  "signature": [
   "pin_down",
   "suplex"
+ ],
+ "learns": [
+  [
+   5,
+   "wild_swing"
+  ],
+  [
+   12,
+   "reckless_charge"
+  ],
+  [
+   19,
+   "war_cry"
+  ],
+  [
+   27,
+   "regen_guard"
+  ]
  ]
 }

@@ -35,12 +35,12 @@
   "death": 0
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_250",
   "mp": "linear_300",
   "atk": "linear_300",
   "def": "linear_300",
   "agl": "linear_400",
-  "int": "linear_300"
+  "int": "linear_250"
  },
  "size": "small",
  "tier": 1,
@@ -53,5 +53,19 @@
   "windborne",
   "featherweight"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   3,
+   "static_mark"
+  ],
+  [
+   13,
+   "crackle"
+  ],
+  [
+   24,
+   "cyclone"
+  ]
+ ]
 }

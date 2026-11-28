@@ -12,12 +12,12 @@
   "int": 27
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_400",
   "mp": "linear_500",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_500",
-  "int": "linear_600"
+  "int": "linear_500"
  },
  "max_level": 45,
  "exp_type": 2,
@@ -43,5 +43,23 @@
  "traits": [
   "alien_mind",
   "psychic_feedback"
+ ],
+ "learns": [
+  [
+   5,
+   "drain_mana"
+  ],
+  [
+   12,
+   "mind_spike"
+  ],
+  [
+   19,
+   "unstable_orb"
+  ],
+  [
+   27,
+   "falling_star"
+  ]
  ]
 }

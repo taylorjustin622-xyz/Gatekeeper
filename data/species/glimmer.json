@@ -4,12 +4,12 @@
  "family": "celestial",
  "sprite": "res://assets/art/monsters/glimmer.png",
  "base": {
-  "hp": 13,
+  "hp": 8,
   "mp": 14,
   "atk": 10,
   "def": 10,
   "agl": 10,
-  "int": 17
+  "int": 12
  },
  "curves": {
   "hp": "linear_300",
@@ -44,5 +44,19 @@
  "traits": [
   "blessed",
   "guiding_light"
+ ],
+ "learns": [
+  [
+   3,
+   "chant"
+  ],
+  [
+   10,
+   "holy_smite"
+  ],
+  [
+   18,
+   "mend_all"
+  ]
  ]
 }

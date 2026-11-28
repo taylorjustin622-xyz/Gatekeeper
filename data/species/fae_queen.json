@@ -46,5 +46,23 @@
  "traits": [
   "glamour",
   "court_of_thorns"
+ ],
+ "learns": [
+  [
+   10,
+   "glint"
+  ],
+  [
+   26,
+   "sand_breath"
+  ],
+  [
+   42,
+   "radiance"
+  ],
+  [
+   59,
+   "bloom"
+  ]
  ]
 }

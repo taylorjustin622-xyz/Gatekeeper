@@ -42,5 +42,19 @@
  "traits": [
   "venom_blood",
   "snake_reflexes"
+ ],
+ "learns": [
+  [
+   3,
+   "blitz"
+  ],
+  [
+   10,
+   "frost_mark"
+  ],
+  [
+   18,
+   "hailstorm"
+  ]
  ]
 }

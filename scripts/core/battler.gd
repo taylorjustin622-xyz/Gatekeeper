@@ -95,6 +95,7 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 	b.hp = b.max_hp
 	b.mp = b.max_mp
 	b.skills = sp.get("skills", []).duplicate()
+	b.learn_moves(sp, 0, lvl)
 	b.reset_battle_stats()
 	return b
 
@@ -134,6 +135,22 @@ func gain_exp(amount: int, rng) -> Array:
 		mp = mini(max_mp, mp + g["mp"])
 		gained.append(level)
 	return gained
+
+const MAX_MOVES := 8
+
+## Learns the species' level-up moves ("learns": [[level, move id], ...]) for levels in
+## (from_lv, to_lv]. Moves it already knows (or knows in a grown form) are skipped; a full
+## move list (8) learns nothing. Returns the ids learned.
+func learn_moves(sp: Dictionary, from_lv: int, to_lv: int) -> Array:
+	var got := []
+	for pair in sp.get("learns", []):
+		var lv := int(pair[0])
+		var id := String(pair[1])
+		if lv <= from_lv or lv > to_lv or id in skills or skills.size() >= MAX_MOVES:
+			continue
+		skills.append(id)
+		got.append(id)
+	return got
 
 ## Moves grow into stronger versions at set levels (move "upgrade": {"to", "level"}).
 ## Returns [[old name, new name], ...] for every move that changed.

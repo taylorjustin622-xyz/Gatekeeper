@@ -12,9 +12,9 @@
   "int": 15
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_400",
   "mp": "linear_300",
-  "atk": "linear_500",
+  "atk": "linear_600",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -43,5 +43,27 @@
  "traits": [
   "brine_blood",
   "barnacle_plate"
+ ],
+ "learns": [
+  [
+   6,
+   "shield_bash"
+  ],
+  [
+   12,
+   "leech_bite"
+  ],
+  [
+   19,
+   "numbing_bolt"
+  ],
+  [
+   26,
+   "snowfall"
+  ],
+  [
+   33,
+   "thunderhead"
+  ]
  ]
 }

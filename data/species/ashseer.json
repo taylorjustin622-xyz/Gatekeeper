@@ -46,5 +46,23 @@
  "traits": [
   "bloodlust",
   "ember_soul"
+ ],
+ "learns": [
+  [
+   8,
+   "goad"
+  ],
+  [
+   19,
+   "cinder_mark"
+  ],
+  [
+   30,
+   "rust_breath"
+  ],
+  [
+   42,
+   "heat_wave"
+  ]
  ]
 }

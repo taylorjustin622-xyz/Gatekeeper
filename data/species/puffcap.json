@@ -12,9 +12,9 @@
   "int": 10
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_250",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -43,5 +43,23 @@
  "traits": [
   "spore_cloud",
   "spore_sac"
+ ],
+ "learns": [
+  [
+   4,
+   "renew"
+  ],
+  [
+   10,
+   "sand_breath"
+  ],
+  [
+   17,
+   "soothe"
+  ],
+  [
+   24,
+   "tremor"
+  ]
  ]
 }

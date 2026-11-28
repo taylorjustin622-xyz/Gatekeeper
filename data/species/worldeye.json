@@ -12,12 +12,12 @@
   "int": 46
  },
  "curves": {
-  "hp": "linear_850",
+  "hp": "linear_750",
   "mp": "linear_600",
   "atk": "linear_600",
   "def": "linear_600",
   "agl": "linear_600",
-  "int": "linear_850"
+  "int": "linear_750"
  },
  "max_level": 99,
  "exp_type": 4,
@@ -44,5 +44,27 @@
   "worldgaze",
   "avalanche",
   "mountain_rest"
+ ],
+ "learns": [
+  [
+   10,
+   "goad"
+  ],
+  [
+   22,
+   "stone_dart"
+  ],
+  [
+   34,
+   "renew"
+  ],
+  [
+   46,
+   "sand_breath"
+  ],
+  [
+   59,
+   "revive"
+  ]
  ]
 }

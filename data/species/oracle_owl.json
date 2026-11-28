@@ -4,12 +4,12 @@
  "family": "celestial",
  "sprite": "res://assets/art/monsters/oracle_owl.png",
  "base": {
-  "hp": 29,
+  "hp": 27,
   "mp": 17,
   "atk": 22,
   "def": 22,
   "agl": 22,
-  "int": 39
+  "int": 36
  },
  "curves": {
   "hp": "linear_500",
@@ -43,5 +43,27 @@
  "traits": [
   "blessed",
   "third_eye"
+ ],
+ "learns": [
+  [
+   8,
+   "mend"
+  ],
+  [
+   16,
+   "chant"
+  ],
+  [
+   25,
+   "blind_dust"
+  ],
+  [
+   33,
+   "holy_smite"
+  ],
+  [
+   42,
+   "life_spark"
+  ]
  ]
 }

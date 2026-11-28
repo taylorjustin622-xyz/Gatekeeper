@@ -46,5 +46,23 @@
  "traits": [
   "unliving",
   "widows_veil"
+ ],
+ "learns": [
+  [
+   8,
+   "chill"
+  ],
+  [
+   19,
+   "hex"
+  ],
+  [
+   30,
+   "soul_rend"
+  ],
+  [
+   42,
+   "snowfall"
+  ]
  ]
 }

@@ -44,5 +44,27 @@
  "traits": [
   "troll_blood",
   "icy_hide"
+ ],
+ "learns": [
+  [
+   8,
+   "body_slam"
+  ],
+  [
+   16,
+   "haymaker"
+  ],
+  [
+   25,
+   "wild_swing"
+  ],
+  [
+   33,
+   "lure"
+  ],
+  [
+   42,
+   "terror"
+  ]
  ]
 }

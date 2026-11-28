@@ -12,9 +12,9 @@
   "int": 14
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_550",
   "mp": "linear_300",
-  "atk": "linear_500",
+  "atk": "linear_550",
   "def": "linear_300",
   "agl": "linear_300",
   "int": "linear_300"
@@ -44,5 +44,27 @@
  "traits": [
   "unliving",
   "barrow_chill"
+ ],
+ "learns": [
+  [
+   6,
+   "transfuse"
+  ],
+  [
+   12,
+   "mend"
+  ],
+  [
+   19,
+   "tailspin"
+  ],
+  [
+   26,
+   "finisher"
+  ],
+  [
+   33,
+   "leech_bite"
+  ]
  ]
 }

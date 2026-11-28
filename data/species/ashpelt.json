@@ -43,5 +43,23 @@
  "traits": [
   "fleet_footed",
   "keen_nose"
+ ],
+ "learns": [
+  [
+   4,
+   "rush"
+  ],
+  [
+   10,
+   "blitz"
+  ],
+  [
+   17,
+   "frost_mark"
+  ],
+  [
+   24,
+   "sonic_thrust"
+  ]
  ]
 }

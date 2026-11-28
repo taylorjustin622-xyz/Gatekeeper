@@ -4,17 +4,17 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/bonegnasher.png",
  "base": {
-  "hp": 24,
+  "hp": 20,
   "mp": 14,
-  "atk": 46,
+  "atk": 39,
   "def": 9,
   "agl": 18,
   "int": 9
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
-  "atk": "linear_700",
+  "atk": "linear_650",
   "def": "linear_300",
   "agl": "linear_400",
   "int": "linear_300"
@@ -42,5 +42,27 @@
  "traits": [
   "bloodlust",
   "frenzied"
+ ],
+ "learns": [
+  [
+   6,
+   "feint"
+  ],
+  [
+   12,
+   "payback"
+  ],
+  [
+   19,
+   "wild_swing"
+  ],
+  [
+   26,
+   "mana_shield"
+  ],
+  [
+   33,
+   "graveyard_call"
+  ]
  ]
 }

@@ -4,9 +4,9 @@
  "family": "gnoll",
  "sprite": "res://assets/art/monsters/yipling.png",
  "base": {
-  "hp": 13,
+  "hp": 16,
   "mp": 8,
-  "atk": 10,
+  "atk": 13,
   "def": 10,
   "agl": 18,
   "int": 10
@@ -42,5 +42,19 @@
  "traits": [
   "pack_hunters",
   "yapping"
+ ],
+ "learns": [
+  [
+   3,
+   "gouge"
+  ],
+  [
+   10,
+   "last_stand"
+  ],
+  [
+   18,
+   "hex_bolt"
+  ]
  ]
 }

@@ -12,12 +12,12 @@
   "int": 31
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_600",
   "atk": "linear_400",
   "def": "linear_400",
   "agl": "linear_400",
-  "int": "linear_700"
+  "int": "linear_650"
  },
  "max_level": 55,
  "exp_type": 3,
@@ -44,5 +44,23 @@
  "traits": [
   "bloodlust",
   "plaguebound"
+ ],
+ "learns": [
+  [
+   6,
+   "goad"
+  ],
+  [
+   15,
+   "mana_burst"
+  ],
+  [
+   24,
+   "mana_leak"
+  ],
+  [
+   33,
+   "life_spark"
+  ]
  ]
 }

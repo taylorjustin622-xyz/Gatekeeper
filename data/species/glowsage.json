@@ -12,12 +12,12 @@
   "int": 36
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_550",
   "mp": "linear_700",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_500",
-  "int": "linear_700"
+  "int": "linear_750"
  },
  "max_level": 70,
  "exp_type": 3,
@@ -44,5 +44,27 @@
  "traits": [
   "spore_cloud",
   "glowing_gills"
+ ],
+ "learns": [
+  [
+   8,
+   "mind_spike"
+  ],
+  [
+   16,
+   "renew"
+  ],
+  [
+   25,
+   "sand_breath"
+  ],
+  [
+   33,
+   "soothe"
+  ],
+  [
+   42,
+   "rockslide"
+  ]
  ]
 }

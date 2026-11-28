@@ -40,5 +40,19 @@
  "traits": [
   "troll_blood",
   "bottomless_belly"
+ ],
+ "learns": [
+  [
+   3,
+   "goad"
+  ],
+  [
+   10,
+   "stone_dart"
+  ],
+  [
+   18,
+   "tremor"
+  ]
  ]
 }

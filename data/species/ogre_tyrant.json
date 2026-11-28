@@ -44,5 +44,27 @@
   "tyrant_club",
   "chain_sweep",
   "tyrant_roar"
+ ],
+ "learns": [
+  [
+   8,
+   "armor_break"
+  ],
+  [
+   16,
+   "reckless_charge"
+  ],
+  [
+   25,
+   "synergy"
+  ],
+  [
+   33,
+   "blood_whip"
+  ],
+  [
+   42,
+   "void_wave"
+  ]
  ]
 }

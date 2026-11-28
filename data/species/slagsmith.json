@@ -43,5 +43,27 @@
  "traits": [
   "bloodlust",
   "forgeheart"
+ ],
+ "learns": [
+  [
+   6,
+   "wild_swing"
+  ],
+  [
+   12,
+   "ignite"
+  ],
+  [
+   19,
+   "reckless_charge"
+  ],
+  [
+   26,
+   "crushing_drop"
+  ],
+  [
+   33,
+   "emberstorm"
+  ]
  ]
 }

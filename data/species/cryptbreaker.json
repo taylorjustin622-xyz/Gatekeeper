@@ -44,5 +44,27 @@
  "traits": [
   "unliving",
   "restless_bones"
+ ],
+ "learns": [
+  [
+   6,
+   "shield_bash"
+  ],
+  [
+   12,
+   "finisher"
+  ],
+  [
+   19,
+   "hoar_breath"
+  ],
+  [
+   26,
+   "crushing_drop"
+  ],
+  [
+   33,
+   "snowfall"
+  ]
  ]
 }

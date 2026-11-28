@@ -4,12 +4,12 @@
  "family": "wyld",
  "sprite": "res://assets/art/monsters/ironpelt.png",
  "base": {
-  "hp": 25,
+  "hp": 16,
   "mp": 15,
-  "atk": 18,
+  "atk": 15,
   "def": 33,
   "agl": 18,
-  "int": 18
+  "int": 16
  },
  "curves": {
   "hp": "linear_500",
@@ -42,5 +42,27 @@
  "traits": [
   "thick_fur",
   "hunters_plate"
+ ],
+ "learns": [
+  [
+   6,
+   "gamble_slash"
+  ],
+  [
+   12,
+   "ironhide"
+  ],
+  [
+   19,
+   "thornskin"
+  ],
+  [
+   26,
+   "lure"
+  ],
+  [
+   33,
+   "rockslide"
+  ]
  ]
 }

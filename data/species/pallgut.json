@@ -41,5 +41,23 @@
  "traits": [
   "bloodlust",
   "thick_gut"
+ ],
+ "learns": [
+  [
+   5,
+   "body_slam"
+  ],
+  [
+   12,
+   "haymaker"
+  ],
+  [
+   19,
+   "crushing_drop"
+  ],
+  [
+   27,
+   "war_cry"
+  ]
  ]
 }

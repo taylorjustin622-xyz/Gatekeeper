@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "old_cunning"
+ ],
+ "learns": [
+  [
+   4,
+   "goad"
+  ],
+  [
+   10,
+   "crushing_drop"
+  ],
+  [
+   17,
+   "tremor"
+  ],
+  [
+   24,
+   "rockslide"
+  ]
  ]
 }

@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "bridge_hide"
+ ],
+ "learns": [
+  [
+   4,
+   "haymaker"
+  ],
+  [
+   10,
+   "shield_bash"
+  ],
+  [
+   17,
+   "hasten"
+  ],
+  [
+   24,
+   "rockslide"
+  ]
  ]
 }

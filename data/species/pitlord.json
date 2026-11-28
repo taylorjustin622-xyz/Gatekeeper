@@ -45,5 +45,23 @@
  "traits": [
   "hellborn",
   "dread_presence"
+ ],
+ "learns": [
+  [
+   10,
+   "cleaving_arc"
+  ],
+  [
+   26,
+   "ignite"
+  ],
+  [
+   42,
+   "pressure_point"
+  ],
+  [
+   59,
+   "heat_wave"
+  ]
  ]
 }

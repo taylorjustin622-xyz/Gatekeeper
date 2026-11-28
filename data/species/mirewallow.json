@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "leechbound"
+ ],
+ "learns": [
+  [
+   5,
+   "tailspin"
+  ],
+  [
+   12,
+   "pressure_point"
+  ],
+  [
+   19,
+   "synergy"
+  ],
+  [
+   27,
+   "echo_chant"
+  ]
  ]
 }

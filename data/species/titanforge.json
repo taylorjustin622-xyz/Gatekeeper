@@ -12,9 +12,9 @@
   "int": 23
  },
  "curves": {
-  "hp": "linear_850",
+  "hp": "linear_750",
   "mp": "linear_600",
-  "atk": "linear_850",
+  "atk": "linear_750",
   "def": "linear_850",
   "agl": "linear_600",
   "int": "linear_600"
@@ -46,5 +46,23 @@
  "traits": [
   "stoneborn",
   "colossus"
+ ],
+ "learns": [
+  [
+   10,
+   "disarm"
+  ],
+  [
+   26,
+   "ironhide"
+  ],
+  [
+   42,
+   "cleaving_arc"
+  ],
+  [
+   59,
+   "ward"
+  ]
  ]
 }

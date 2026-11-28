@@ -35,9 +35,9 @@
   "death": 0
  },
  "curves": {
-  "hp": "linear_200",
+  "hp": "linear_250",
   "mp": "linear_200",
-  "atk": "linear_400",
+  "atk": "linear_450",
   "def": "linear_400",
   "agl": "linear_200",
   "int": "linear_200"
@@ -53,5 +53,23 @@
   "thick_fur",
   "thorny_bristles"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   4,
+   "disarm"
+  ],
+  [
+   10,
+   "leg_sweep"
+  ],
+  [
+   17,
+   "blood_whip"
+  ],
+  [
+   24,
+   "terror"
+  ]
+ ]
 }

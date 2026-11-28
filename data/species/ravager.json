@@ -12,9 +12,9 @@
   "int": 14
  },
  "curves": {
-  "hp": "linear_600",
+  "hp": "linear_550",
   "mp": "linear_400",
-  "atk": "linear_600",
+  "atk": "linear_550",
   "def": "linear_400",
   "agl": "linear_400",
   "int": "linear_400"
@@ -43,5 +43,27 @@
  "traits": [
   "pack_hunters",
   "savage_retort"
+ ],
+ "learns": [
+  [
+   6,
+   "cheap_shot"
+  ],
+  [
+   12,
+   "gouge"
+  ],
+  [
+   19,
+   "last_stand"
+  ],
+  [
+   26,
+   "elemental_ward"
+  ],
+  [
+   33,
+   "soul_link"
+  ]
  ]
 }

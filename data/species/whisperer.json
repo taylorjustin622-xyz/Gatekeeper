@@ -43,5 +43,23 @@
  "signature": [
   "temptation",
   "hollow_promise"
+ ],
+ "learns": [
+  [
+   5,
+   "flame_lash"
+  ],
+  [
+   12,
+   "ignite"
+  ],
+  [
+   19,
+   "soul_rend"
+  ],
+  [
+   27,
+   "blood_link"
+  ]
  ]
 }

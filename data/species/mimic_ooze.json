@@ -12,12 +12,12 @@
   "int": 35
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_500",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_700",
-  "int": "linear_700"
+  "int": "linear_650"
  },
  "max_level": 70,
  "exp_type": 3,
@@ -44,5 +44,27 @@
  "traits": [
   "amorphous",
   "liquid_metal"
+ ],
+ "learns": [
+  [
+   8,
+   "arcane_bolt"
+  ],
+  [
+   16,
+   "festering"
+  ],
+  [
+   25,
+   "soften"
+  ],
+  [
+   33,
+   "siphon"
+  ],
+  [
+   42,
+   "soul_rend"
+  ]
  ]
 }

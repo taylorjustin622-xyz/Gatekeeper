@@ -4,9 +4,9 @@
  "family": "ooze",
  "sprite": "res://assets/art/monsters/gel_cube.png",
  "base": {
-  "hp": 39,
+  "hp": 42,
   "mp": 13,
-  "atk": 16,
+  "atk": 17,
   "def": 29,
   "agl": 16,
   "int": 16
@@ -43,5 +43,27 @@
  "traits": [
   "amorphous",
   "engulfing_walls"
+ ],
+ "learns": [
+  [
+   6,
+   "sacrifice_play"
+  ],
+  [
+   12,
+   "gamble_slash"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   26,
+   "can_opener"
+  ],
+  [
+   33,
+   "shell_wall"
+  ]
  ]
 }

@@ -12,9 +12,9 @@
   "int": 36
  },
  "curves": {
-  "hp": "linear_700",
+  "hp": "linear_850",
   "mp": "linear_700",
-  "atk": "linear_700",
+  "atk": "linear_850",
   "def": "linear_700",
   "agl": "linear_700",
   "int": "linear_700"
@@ -46,5 +46,23 @@
  "traits": [
   "hybrid_vigor",
   "three_heads"
+ ],
+ "learns": [
+  [
+   10,
+   "scorch_breath"
+  ],
+  [
+   26,
+   "flurry"
+  ],
+  [
+   42,
+   "wyrmfire"
+  ],
+  [
+   59,
+   "chaos_breath"
+  ]
  ]
 }

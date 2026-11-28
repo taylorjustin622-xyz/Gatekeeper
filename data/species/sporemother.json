@@ -47,5 +47,23 @@
  "traits": [
   "spore_cloud",
   "mycelial_web"
+ ],
+ "learns": [
+  [
+   10,
+   "yawn"
+  ],
+  [
+   26,
+   "sand_breath"
+  ],
+  [
+   42,
+   "soothe"
+  ],
+  [
+   59,
+   "cleanse"
+  ]
  ]
 }

@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "thick_skull"
+ ],
+ "learns": [
+  [
+   5,
+   "haymaker"
+  ],
+  [
+   12,
+   "payback"
+  ],
+  [
+   19,
+   "war_cry"
+  ],
+  [
+   27,
+   "elemental_ward"
+  ]
  ]
 }

@@ -12,12 +12,12 @@
   "int": 39
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_350",
   "mp": "linear_500",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_500",
-  "int": "linear_700"
+  "int": "linear_550"
  },
  "max_level": 70,
  "exp_type": 3,
@@ -44,5 +44,27 @@
  "traits": [
   "windborne",
   "phoenix_blood"
+ ],
+ "learns": [
+  [
+   8,
+   "mend"
+  ],
+  [
+   16,
+   "cinder_mark"
+  ],
+  [
+   25,
+   "cyclone"
+  ],
+  [
+   33,
+   "bloom"
+  ],
+  [
+   42,
+   "thunderhead"
+  ]
  ]
 }

@@ -42,5 +42,23 @@
  "traits": [
   "pack_hunters",
   "hunters_eye"
+ ],
+ "learns": [
+  [
+   5,
+   "flash_step"
+  ],
+  [
+   12,
+   "last_stand"
+  ],
+  [
+   19,
+   "finisher"
+  ],
+  [
+   27,
+   "hex_bolt"
+  ]
  ]
 }

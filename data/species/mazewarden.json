@@ -44,5 +44,23 @@
  "traits": [
   "thick_fur",
   "mazeborn"
+ ],
+ "learns": [
+  [
+   4,
+   "filch"
+  ],
+  [
+   10,
+   "sand_breath"
+  ],
+  [
+   17,
+   "life_tap"
+  ],
+  [
+   24,
+   "mana_burst"
+  ]
  ]
 }

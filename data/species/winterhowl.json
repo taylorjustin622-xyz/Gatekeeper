@@ -12,12 +12,12 @@
   "int": 30
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_500",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_700",
-  "int": "linear_700"
+  "int": "linear_650"
  },
  "max_level": 55,
  "exp_type": 3,
@@ -42,5 +42,27 @@
  "traits": [
   "fleet_footed",
   "winter_coat"
+ ],
+ "learns": [
+  [
+   6,
+   "sidestep"
+  ],
+  [
+   12,
+   "flash_step"
+  ],
+  [
+   19,
+   "frost_mark"
+  ],
+  [
+   26,
+   "soul_rend"
+  ],
+  [
+   33,
+   "hailstorm"
+  ]
  ]
 }

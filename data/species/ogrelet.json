@@ -42,5 +42,19 @@
  "signature": [
   "gobble",
   "bone_bash"
+ ],
+ "learns": [
+  [
+   3,
+   "haymaker"
+  ],
+  [
+   10,
+   "reckless_charge"
+  ],
+  [
+   18,
+   "lure"
+  ]
  ]
 }

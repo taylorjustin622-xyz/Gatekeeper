@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "riverrunner"
+ ],
+ "learns": [
+  [
+   4,
+   "raven_beak"
+  ],
+  [
+   10,
+   "rush"
+  ],
+  [
+   17,
+   "wild_swing"
+  ],
+  [
+   24,
+   "terror"
+  ]
  ]
 }

@@ -4,20 +4,20 @@
  "family": "deep",
  "sprite": "res://assets/art/monsters/lasheel.png",
  "base": {
-  "hp": 19,
+  "hp": 17,
   "mp": 11,
-  "atk": 14,
+  "atk": 13,
   "def": 14,
   "agl": 25,
   "int": 14
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
   "atk": "linear_400",
   "def": "linear_400",
   "agl": "linear_500",
-  "int": "linear_400"
+  "int": "linear_350"
  },
  "max_level": 45,
  "exp_type": 2,
@@ -44,5 +44,23 @@
  "traits": [
   "brine_blood",
   "live_wire"
+ ],
+ "learns": [
+  [
+   5,
+   "frost_mark"
+  ],
+  [
+   12,
+   "leech_seed"
+  ],
+  [
+   19,
+   "numbing_bolt"
+  ],
+  [
+   27,
+   "snowfall"
+  ]
  ]
 }

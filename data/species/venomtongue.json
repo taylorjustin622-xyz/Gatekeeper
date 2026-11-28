@@ -43,5 +43,23 @@
  "traits": [
   "venom_blood",
   "riposte"
+ ],
+ "learns": [
+  [
+   5,
+   "chill"
+  ],
+  [
+   12,
+   "flash_step"
+  ],
+  [
+   19,
+   "headbutt"
+  ],
+  [
+   27,
+   "sonic_thrust"
+  ]
  ]
 }

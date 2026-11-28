@@ -43,5 +43,27 @@
  "traits": [
   "hybrid_vigor",
   "iron_spikes"
+ ],
+ "learns": [
+  [
+   6,
+   "twin_jab"
+  ],
+  [
+   12,
+   "gouge"
+  ],
+  [
+   19,
+   "flurry"
+  ],
+  [
+   26,
+   "venom_spore"
+  ],
+  [
+   33,
+   "chaos_breath"
+  ]
  ]
 }

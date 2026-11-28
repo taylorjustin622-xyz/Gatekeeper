@@ -43,5 +43,27 @@
  "traits": [
   "spore_cloud",
   "devourer"
+ ],
+ "learns": [
+  [
+   6,
+   "lacerate"
+  ],
+  [
+   12,
+   "ground_pound"
+  ],
+  [
+   19,
+   "sand_breath"
+  ],
+  [
+   26,
+   "skewer"
+  ],
+  [
+   33,
+   "lure"
+  ]
  ]
 }

@@ -12,9 +12,9 @@
   "int": 13
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_400",
+  "atk": "linear_450",
   "def": "linear_300",
   "agl": "linear_300",
   "int": "linear_300"
@@ -42,5 +42,23 @@
  "traits": [
   "fleet_footed",
   "killer_instinct"
+ ],
+ "learns": [
+  [
+   5,
+   "blitz"
+  ],
+  [
+   12,
+   "leg_sweep"
+  ],
+  [
+   19,
+   "hasten"
+  ],
+  [
+   27,
+   "pressure_point"
+  ]
  ]
 }

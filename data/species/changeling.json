@@ -12,12 +12,12 @@
   "int": 28
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_300",
   "mp": "linear_400",
   "atk": "linear_400",
   "def": "linear_400",
   "agl": "linear_600",
-  "int": "linear_600"
+  "int": "linear_500"
  },
  "max_level": 55,
  "exp_type": 3,
@@ -43,5 +43,27 @@
  "traits": [
   "glamour",
   "shifting_form"
+ ],
+ "learns": [
+  [
+   6,
+   "glint"
+  ],
+  [
+   12,
+   "arcane_bolt"
+  ],
+  [
+   19,
+   "drowse"
+  ],
+  [
+   26,
+   "blind_dust"
+  ],
+  [
+   33,
+   "radiance"
+  ]
  ]
 }

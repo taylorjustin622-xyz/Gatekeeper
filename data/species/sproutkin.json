@@ -51,5 +51,19 @@
   "spore_cloud",
   "rooted_bulb"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   3,
+   "renew"
+  ],
+  [
+   13,
+   "sand_breath"
+  ],
+  [
+   24,
+   "soothe"
+  ]
+ ]
 }

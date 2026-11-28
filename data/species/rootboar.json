@@ -42,5 +42,27 @@
  "traits": [
   "thick_fur",
   "deep_roots"
+ ],
+ "learns": [
+  [
+   6,
+   "flash_step"
+  ],
+  [
+   12,
+   "payback"
+  ],
+  [
+   19,
+   "ground_pound"
+  ],
+  [
+   26,
+   "thornskin"
+  ],
+  [
+   33,
+   "war_cry"
+  ]
  ]
 }

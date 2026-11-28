@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_550",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_350",
   "def": "linear_300",
   "agl": "linear_300",
   "int": "linear_300"
@@ -42,5 +42,23 @@
  "traits": [
   "pack_hunters",
   "iron_stomach"
+ ],
+ "learns": [
+  [
+   4,
+   "transfuse"
+  ],
+  [
+   10,
+   "cheap_shot"
+  ],
+  [
+   17,
+   "lacerate"
+  ],
+  [
+   24,
+   "purify"
+  ]
  ]
 }

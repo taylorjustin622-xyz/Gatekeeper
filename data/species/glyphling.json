@@ -4,12 +4,12 @@
  "family": "arcane",
  "sprite": "res://assets/art/monsters/glyphling.png",
  "base": {
-  "hp": 12,
+  "hp": 7,
   "mp": 13,
   "atk": 9,
   "def": 9,
   "agl": 9,
-  "int": 16
+  "int": 11
  },
  "curves": {
   "hp": "linear_300",
@@ -44,5 +44,19 @@
  "traits": [
   "arcane_mind",
   "leaking_runes"
+ ],
+ "learns": [
+  [
+   3,
+   "mind_spike"
+  ],
+  [
+   10,
+   "unstable_orb"
+  ],
+  [
+   18,
+   "volatile_charge"
+  ]
  ]
 }

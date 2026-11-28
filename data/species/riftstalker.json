@@ -43,5 +43,27 @@
  "traits": [
   "alien_mind",
   "phase"
+ ],
+ "learns": [
+  [
+   6,
+   "headbutt"
+  ],
+  [
+   12,
+   "sonic_thrust"
+  ],
+  [
+   19,
+   "blastwave"
+  ],
+  [
+   26,
+   "shatter"
+  ],
+  [
+   33,
+   "falling_star"
+  ]
  ]
 }

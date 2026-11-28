@@ -12,12 +12,12 @@
   "int": 18
  },
  "curves": {
-  "hp": "linear_200",
+  "hp": "linear_250",
   "mp": "linear_200",
   "atk": "linear_200",
   "def": "linear_200",
   "agl": "linear_400",
-  "int": "linear_400"
+  "int": "linear_450"
  },
  "max_level": 40,
  "exp_type": 2,
@@ -43,5 +43,23 @@
  "traits": [
   "blessed",
   "halos_grace"
+ ],
+ "learns": [
+  [
+   4,
+   "chant"
+  ],
+  [
+   10,
+   "purify"
+  ],
+  [
+   17,
+   "blind_dust"
+  ],
+  [
+   24,
+   "holy_smite"
+  ]
  ]
 }

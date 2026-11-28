@@ -46,5 +46,27 @@
  "traits": [
   "thick_fur",
   "storm_horns"
+ ],
+ "learns": [
+  [
+   6,
+   "spark"
+  ],
+  [
+   12,
+   "chain_bolt"
+  ],
+  [
+   19,
+   "war_cry"
+  ],
+  [
+   26,
+   "rockslide"
+  ],
+  [
+   33,
+   "terror"
+  ]
  ]
 }

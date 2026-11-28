@@ -4,17 +4,17 @@
  "family": "golem",
  "sprite": "res://assets/art/monsters/brickhulk.png",
  "base": {
-  "hp": 18,
+  "hp": 21,
   "mp": 11,
-  "atk": 13,
+  "atk": 15,
   "def": 35,
   "agl": 6,
   "int": 13
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_350",
   "def": "linear_600",
   "agl": "linear_100",
   "int": "linear_300"
@@ -43,5 +43,23 @@
  "traits": [
   "stoneborn",
   "load_bearing"
+ ],
+ "learns": [
+  [
+   5,
+   "headbutt"
+  ],
+  [
+   12,
+   "ward"
+  ],
+  [
+   19,
+   "pressure_point"
+  ],
+  [
+   27,
+   "shell_wall"
+  ]
  ]
 }

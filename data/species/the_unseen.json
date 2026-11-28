@@ -47,5 +47,23 @@
  "traits": [
   "alien_mind",
   "beyond_sight"
+ ],
+ "learns": [
+  [
+   10,
+   "mind_spike"
+  ],
+  [
+   26,
+   "muddle"
+  ],
+  [
+   42,
+   "shrapnel"
+  ],
+  [
+   59,
+   "falling_star"
+  ]
  ]
 }

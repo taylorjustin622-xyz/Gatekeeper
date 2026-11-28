@@ -46,5 +46,23 @@
  "traits": [
   "primal_hide",
   "apex_predator"
+ ],
+ "learns": [
+  [
+   10,
+   "mp_gift"
+  ],
+  [
+   26,
+   "cheap_shot"
+  ],
+  [
+   42,
+   "gouge"
+  ],
+  [
+   59,
+   "leg_sweep"
+  ]
  ]
 }

@@ -4,9 +4,9 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/hornblower.png",
  "base": {
-  "hp": 19,
+  "hp": 23,
   "mp": 11,
-  "atk": 14,
+  "atk": 16,
   "def": 14,
   "agl": 25,
   "int": 14
@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "rallying_call"
+ ],
+ "learns": [
+  [
+   5,
+   "goad"
+  ],
+  [
+   12,
+   "haymaker"
+  ],
+  [
+   19,
+   "payback"
+  ],
+  [
+   27,
+   "armor_break"
+  ]
  ]
 }

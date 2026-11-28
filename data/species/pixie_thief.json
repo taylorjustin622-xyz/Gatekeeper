@@ -12,9 +12,9 @@
   "int": 13
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
-  "atk": "linear_400",
+  "atk": "linear_350",
   "def": "linear_400",
   "agl": "linear_600",
   "int": "linear_400"
@@ -43,5 +43,23 @@
  "traits": [
   "glamour",
   "quick_hands"
+ ],
+ "learns": [
+  [
+   4,
+   "rush"
+  ],
+  [
+   10,
+   "glint"
+  ],
+  [
+   17,
+   "muddle"
+  ],
+  [
+   24,
+   "holy_smite"
+  ]
  ]
 }

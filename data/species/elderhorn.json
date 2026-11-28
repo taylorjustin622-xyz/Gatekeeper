@@ -45,5 +45,23 @@
  "traits": [
   "thick_fur",
   "living_grove"
+ ],
+ "learns": [
+  [
+   10,
+   "arcane_bolt"
+  ],
+  [
+   26,
+   "siphon"
+  ],
+  [
+   42,
+   "tremor"
+  ],
+  [
+   59,
+   "life_spark"
+  ]
  ]
 }

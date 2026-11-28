@@ -4,9 +4,9 @@
  "family": "saurian",
  "sprite": "res://assets/art/monsters/scalescout.png",
  "base": {
-  "hp": 14,
+  "hp": 17,
   "mp": 8,
-  "atk": 17,
+  "atk": 21,
   "def": 10,
   "agl": 17,
   "int": 10
@@ -43,5 +43,23 @@
  "traits": [
   "primal_hide",
   "jungle_stalker"
+ ],
+ "learns": [
+  [
+   4,
+   "cheap_shot"
+  ],
+  [
+   10,
+   "lacerate"
+  ],
+  [
+   17,
+   "stone_dart"
+  ],
+  [
+   24,
+   "ground_pound"
+  ]
  ]
 }

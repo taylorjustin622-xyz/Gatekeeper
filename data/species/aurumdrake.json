@@ -45,5 +45,23 @@
  "traits": [
   "dragonblood",
   "gilded_hide"
+ ],
+ "learns": [
+  [
+   10,
+   "scorch_breath"
+  ],
+  [
+   26,
+   "body_slam"
+  ],
+  [
+   42,
+   "hoar_breath"
+  ],
+  [
+   59,
+   "wyrmfire"
+  ]
  ]
 }

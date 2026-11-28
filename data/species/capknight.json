@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
-  "atk": "linear_500",
+  "atk": "linear_450",
   "def": "linear_500",
   "agl": "linear_400",
   "int": "linear_400"
@@ -43,5 +43,23 @@
  "traits": [
   "spore_cloud",
   "shield_drill"
+ ],
+ "learns": [
+  [
+   5,
+   "gamble_slash"
+  ],
+  [
+   12,
+   "lacerate"
+  ],
+  [
+   19,
+   "flurry"
+  ],
+  [
+   27,
+   "sand_breath"
+  ]
  ]
 }

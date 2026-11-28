@@ -42,5 +42,27 @@
  "traits": [
   "thick_fur",
   "night_hunter"
+ ],
+ "learns": [
+  [
+   6,
+   "rush"
+  ],
+  [
+   11,
+   "sidestep"
+  ],
+  [
+   16,
+   "blitz"
+  ],
+  [
+   21,
+   "flash_step"
+  ],
+  [
+   27,
+   "soul_link"
+  ]
  ]
 }

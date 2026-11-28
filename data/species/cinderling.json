@@ -52,5 +52,19 @@
   "dragonblood",
   "smouldering_scales"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   3,
+   "scorch_breath"
+  ],
+  [
+   13,
+   "venom_spore"
+  ],
+  [
+   24,
+   "wyrmfire"
+  ]
+ ]
 }

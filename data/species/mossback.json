@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "overgrown"
+ ],
+ "learns": [
+  [
+   5,
+   "stone_dart"
+  ],
+  [
+   12,
+   "renew"
+  ],
+  [
+   19,
+   "bloom"
+  ],
+  [
+   27,
+   "mana_shield"
+  ]
  ]
 }

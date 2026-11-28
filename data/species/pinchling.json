@@ -12,9 +12,9 @@
   "int": 10
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_200",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_200",
   "def": "linear_400",
   "agl": "linear_300",
   "int": "linear_300"
@@ -42,5 +42,19 @@
  "traits": [
   "brine_blood",
   "skull_shell"
+ ],
+ "learns": [
+  [
+   3,
+   "frost_mark"
+  ],
+  [
+   10,
+   "numbing_bolt"
+  ],
+  [
+   18,
+   "chain_bolt"
+  ]
  ]
 }

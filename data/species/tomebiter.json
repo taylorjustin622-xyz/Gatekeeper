@@ -43,5 +43,23 @@
  "traits": [
   "arcane_mind",
   "spell_eater"
+ ],
+ "learns": [
+  [
+   5,
+   "arcane_bolt"
+  ],
+  [
+   12,
+   "silence"
+  ],
+  [
+   19,
+   "unstable_orb"
+  ],
+  [
+   27,
+   "volatile_charge"
+  ]
  ]
 }

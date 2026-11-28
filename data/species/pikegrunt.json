@@ -4,17 +4,17 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/pikegrunt.png",
  "base": {
-  "hp": 14,
+  "hp": 15,
   "mp": 8,
-  "atk": 18,
+  "atk": 19,
   "def": 10,
   "agl": 18,
   "int": 10
  },
  "curves": {
-  "hp": "linear_200",
+  "hp": "linear_250",
   "mp": "linear_200",
-  "atk": "linear_400",
+  "atk": "linear_450",
   "def": "linear_200",
   "agl": "linear_400",
   "int": "linear_200"
@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "long_reach"
+ ],
+ "learns": [
+  [
+   4,
+   "drain_mana"
+  ],
+  [
+   10,
+   "last_stand"
+  ],
+  [
+   17,
+   "payback"
+  ],
+  [
+   24,
+   "can_opener"
+  ]
  ]
 }

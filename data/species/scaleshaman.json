@@ -45,5 +45,27 @@
  "traits": [
   "primal_hide",
   "swamp_rites"
+ ],
+ "learns": [
+  [
+   8,
+   "ember"
+  ],
+  [
+   16,
+   "flame_lash"
+  ],
+  [
+   25,
+   "ground_pound"
+  ],
+  [
+   33,
+   "tremor"
+  ],
+  [
+   42,
+   "cleanse"
+  ]
  ]
 }

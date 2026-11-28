@@ -33,6 +33,10 @@ To update later, download the ZIP again and replace the folder.
   Monster Creator). Each family has a *usual* trait (`"family"` in `data/traits.json`) that new
   monsters start with; it is no longer forced on the whole family.
 
+## Learning moves
+
+Each monster starts with its own 2-4 moves and learns 3-5 general moves as it levels (`"learns": [[level, move id], ...]` in its species file, up to 8 moves in all). A wild monster arrives already knowing what it would have learned by its level. `tools/gen_learnsets.py` drew the first learnsets from each monster's stats, element, size and family (`--write --keep` only fills monsters that have none, so hand edits survive). Every monster's main signature move also grows into a stronger form late in its career.
+
 ## Moves that grow
 
 Many general moves grow into a stronger version at a set level (`"upgrade": {"to": id, "level": N}` in skills.json): Ember becomes Firebolt at 24, Rush becomes Blink Strike at 22, Body Slam becomes Landslide at 24, and so on. The swap happens on level-up (with a message) and when a battle starts, so a high-level wild monster already has the grown move. If a monster already knows the grown move, the old one is dropped.
@@ -161,6 +165,8 @@ monster), ground shadows, watermarks and specks before `tools/import_art.gd`; `t
 tidies finished sprites.
 
 ## Balance tools
+
+`tools/auto_balance.py` runs the balance tourney at Lv 10, 25 and 45 and nudges monsters outside 36-63% duel wins (base stats at Lv 10, growth curve steps above it), skipping support monsters whose team win% is fine.
 
 - `tests/balance_tourney.gd`: round-robin tournament within each rank (1v1 and 3v3) at one level
   (`LV=25`). Writes `/tmp/tourney.tsv` (win % per monster). Healthy: everyone ~35-65%.

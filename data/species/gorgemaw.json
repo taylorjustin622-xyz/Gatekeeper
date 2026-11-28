@@ -4,9 +4,9 @@
  "family": "fiend",
  "sprite": "res://assets/art/monsters/gorgemaw.png",
  "base": {
-  "hp": 26,
+  "hp": 24,
   "mp": 10,
-  "atk": 22,
+  "atk": 20,
   "def": 12,
   "agl": 12,
   "int": 12
@@ -43,5 +43,23 @@
  "signature": [
   "gorge",
   "bile_flood"
+ ],
+ "learns": [
+  [
+   5,
+   "twin_jab"
+  ],
+  [
+   12,
+   "ember"
+  ],
+  [
+   19,
+   "blood_whip"
+  ],
+  [
+   27,
+   "heat_wave"
+  ]
  ]
 }

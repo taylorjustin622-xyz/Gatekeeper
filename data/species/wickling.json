@@ -45,5 +45,19 @@
  "traits": [
   "unliving",
   "flicker"
+ ],
+ "learns": [
+  [
+   3,
+   "flame_lash"
+  ],
+  [
+   10,
+   "emberstorm"
+  ],
+  [
+   18,
+   "hailstorm"
+  ]
  ]
 }

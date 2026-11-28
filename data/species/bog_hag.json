@@ -46,5 +46,23 @@
  "traits": [
   "glamour",
   "hexed_rags"
+ ],
+ "learns": [
+  [
+   8,
+   "glint"
+  ],
+  [
+   19,
+   "holy_smite"
+  ],
+  [
+   30,
+   "bloom"
+  ],
+  [
+   42,
+   "cleanse"
+  ]
  ]
 }

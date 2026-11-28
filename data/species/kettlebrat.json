@@ -42,5 +42,19 @@
  "traits": [
   "bloodlust",
   "full_belly"
+ ],
+ "learns": [
+  [
+   3,
+   "transfuse"
+  ],
+  [
+   10,
+   "goad"
+  ],
+  [
+   18,
+   "purify"
+  ]
  ]
 }

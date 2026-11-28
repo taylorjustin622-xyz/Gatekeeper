@@ -107,6 +107,15 @@ def main():
                        "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
                        "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
                        "d": k.get("desc", ""), "pri": int(k.get("priority", 0)), "up": up_text(k)})
+        learns = []
+        for lv, m in s.get("learns", []):
+            if m not in skills:
+                continue
+            k = skills[m]
+            learns.append({"lv": int(lv), "n": k["name"], "sig": False, "t": k.get("type", ""), "el": k.get("element", "none"),
+                           "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
+                           "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
+                           "d": k.get("desc", ""), "pri": int(k.get("priority", 0)), "up": up_text(k)})
         res = {1: [], 2: [], 3: []}
         for k, v in s.get("resist", {}).items():
             v = max(0, min(3, int(v)))
@@ -117,7 +126,7 @@ def main():
             "rank": "%d %s" % (tier, RANKS[tier]), "size": s.get("size", "").capitalize(), "max": mx,
             "lv": list(range(10, mx + 1, 10)), "base": s.get("base", {}),
             "traits": [{"n": traits[t]["name"], "d": traits[t].get("desc", "")} for t in s.get("traits", []) if t in traits],
-            "moves": mv, "res": ["%s %s" % (RES_WORDS[l], ", ".join(res[l])) for l in (3, 2, 1) if res[l]],
+            "moves": mv, "learns": learns, "res": ["%s %s" % (RES_WORDS[l], ", ".join(res[l])) for l in (3, 2, 1) if res[l]],
             "desc": s.get("desc", ""), "ways": ways(sid), "img": sprite_b64(s.get("sprite", "")),
         })
     gen = []
@@ -244,8 +253,12 @@ function buildBody(m, body){
   body.appendChild(el("h3", null, "TRAITS"));
   if (!m.traits.length) body.appendChild(el("div","d","None."));
   for (const t of m.traits){ const it = el("div","item"); it.appendChild(el("b", null, t.n)); it.appendChild(el("div","d", t.d)); body.appendChild(it); }
-  body.appendChild(el("h3", null, "MOVES (" + m.moves.length + ")"));
+  body.appendChild(el("h3", null, "STARTING MOVES (" + m.moves.length + ")"));
   for (const mv of m.moves) body.appendChild(moveItem(mv));
+  if (m.learns.length){
+    body.appendChild(el("h3", null, "LEARNS BY LEVEL"));
+    for (const mv of m.learns){ const it = moveItem(mv); it.firstChild.textContent = "Lv " + mv.lv + "  " + mv.n; body.appendChild(it); }
+  }
   if (m.res.length){ body.appendChild(el("h3", null, "RESISTANCES")); for (const r of m.res) body.appendChild(el("div","d", r)); }
   body.appendChild(el("h3", null, "BRED FROM"));
   body.appendChild(el("div","d", m.ways.length ? m.ways.join("  ·  ") : "Wild only."));
@@ -296,7 +309,7 @@ function render(){
   for (const m of DATA.mons){
     if (f && m.fam !== f) continue;
     if (q){
-      const hay = (m.name + " " + m.famName + " " + m.traits.map(t=>t.n).join(" ") + " " + m.moves.map(x=>x.n).join(" ")).toLowerCase();
+      const hay = (m.name + " " + m.famName + " " + m.traits.map(t=>t.n).join(" ") + " " + m.moves.map(x=>x.n).join(" ") + " " + m.learns.map(x=>x.n).join(" ")).toLowerCase();
       if (!hay.includes(q)) continue;
     }
     if (m.fam !== lastFam){ list.appendChild(el("div","famhead", m.famName)); lastFam = m.fam; }

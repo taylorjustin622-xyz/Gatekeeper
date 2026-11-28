@@ -4,17 +4,17 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/gorehelm.png",
  "base": {
-  "hp": 41,
+  "hp": 32,
   "mp": 25,
-  "atk": 47,
+  "atk": 37,
   "def": 31,
   "agl": 31,
   "int": 31
  },
  "curves": {
-  "hp": "linear_600",
+  "hp": "linear_550",
   "mp": "linear_600",
-  "atk": "linear_850",
+  "atk": "linear_800",
   "def": "linear_600",
   "agl": "linear_600",
   "int": "linear_600"
@@ -45,5 +45,23 @@
  "traits": [
   "bloodlust",
   "warlord"
+ ],
+ "learns": [
+  [
+   10,
+   "body_slam"
+  ],
+  [
+   26,
+   "mend"
+  ],
+  [
+   42,
+   "wild_swing"
+  ],
+  [
+   59,
+   "reckless_charge"
+  ]
  ]
 }

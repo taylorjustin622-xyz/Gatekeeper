@@ -46,5 +46,23 @@
  "traits": [
   "windborne",
   "king_of_the_sky"
+ ],
+ "learns": [
+  [
+   10,
+   "blitz"
+  ],
+  [
+   26,
+   "flash_step"
+  ],
+  [
+   42,
+   "leg_sweep"
+  ],
+  [
+   59,
+   "thunderhead"
+  ]
  ]
 }

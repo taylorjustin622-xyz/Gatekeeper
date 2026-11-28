@@ -45,5 +45,27 @@
  "traits": [
   "alien_mind",
   "whispers"
+ ],
+ "learns": [
+  [
+   8,
+   "drain_mana"
+  ],
+  [
+   16,
+   "mark"
+  ],
+  [
+   25,
+   "mana_burst"
+  ],
+  [
+   33,
+   "blastwave"
+  ],
+  [
+   42,
+   "falling_star"
+  ]
  ]
 }

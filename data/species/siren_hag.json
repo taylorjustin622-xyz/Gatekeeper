@@ -44,5 +44,27 @@
  "traits": [
   "brine_blood",
   "drowned_song"
+ ],
+ "learns": [
+  [
+   8,
+   "frost_mark"
+  ],
+  [
+   16,
+   "leech_seed"
+  ],
+  [
+   25,
+   "slow"
+  ],
+  [
+   33,
+   "static_mark"
+  ],
+  [
+   42,
+   "snowfall"
+  ]
  ]
 }

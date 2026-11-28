@@ -47,5 +47,23 @@
  "traits": [
   "amorphous",
   "reform"
+ ],
+ "learns": [
+  [
+   10,
+   "transfuse"
+  ],
+  [
+   26,
+   "mark"
+  ],
+  [
+   42,
+   "mind_spike"
+  ],
+  [
+   59,
+   "soften"
+  ]
  ]
 }

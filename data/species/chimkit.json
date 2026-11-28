@@ -4,17 +4,17 @@
  "family": "chimera",
  "sprite": "res://assets/art/monsters/chimkit.png",
  "base": {
-  "hp": 13,
+  "hp": 16,
   "mp": 8,
-  "atk": 10,
+  "atk": 13,
   "def": 10,
   "agl": 17,
   "int": 10
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_350",
   "def": "linear_300",
   "agl": "linear_400",
   "int": "linear_300"
@@ -42,5 +42,19 @@
  "traits": [
   "hybrid_vigor",
   "snake_tail"
+ ],
+ "learns": [
+  [
+   3,
+   "gouge"
+  ],
+  [
+   10,
+   "tailspin"
+  ],
+  [
+   18,
+   "flurry"
+  ]
  ]
 }

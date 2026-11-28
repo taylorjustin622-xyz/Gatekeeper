@@ -12,12 +12,12 @@
   "int": 22
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
   "atk": "linear_400",
   "def": "linear_400",
   "agl": "linear_500",
-  "int": "linear_500"
+  "int": "linear_450"
  },
  "max_level": 45,
  "exp_type": 2,
@@ -43,5 +43,23 @@
  "traits": [
   "windborne",
   "static_feathers"
+ ],
+ "learns": [
+  [
+   5,
+   "blitz"
+  ],
+  [
+   12,
+   "gale"
+  ],
+  [
+   19,
+   "cyclone"
+  ],
+  [
+   27,
+   "thunderhead"
+  ]
  ]
 }

@@ -43,5 +43,23 @@
  "traits": [
   "primal_hide",
   "armoured_back"
+ ],
+ "learns": [
+  [
+   5,
+   "cheap_shot"
+  ],
+  [
+   12,
+   "lacerate"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   27,
+   "hex_bolt"
+  ]
  ]
 }

@@ -43,5 +43,23 @@
  "signature": [
   "branding_iron",
   "hook_rake"
+ ],
+ "learns": [
+  [
+   4,
+   "twin_jab"
+  ],
+  [
+   10,
+   "ignite"
+  ],
+  [
+   17,
+   "hex"
+  ],
+  [
+   24,
+   "emberstorm"
+  ]
  ]
 }

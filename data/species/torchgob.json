@@ -43,5 +43,23 @@
  "traits": [
   "bloodlust",
   "firebug"
+ ],
+ "learns": [
+  [
+   4,
+   "scorch_breath"
+  ],
+  [
+   10,
+   "armor_break"
+  ],
+  [
+   17,
+   "reckless_charge"
+  ],
+  [
+   24,
+   "emberstorm"
+  ]
  ]
 }

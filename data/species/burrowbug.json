@@ -4,9 +4,9 @@
  "family": "myconid",
  "sprite": "res://assets/art/monsters/burrowbug.png",
  "base": {
-  "hp": 19,
+  "hp": 21,
   "mp": 6,
-  "atk": 13,
+  "atk": 14,
   "def": 16,
   "agl": 11,
   "int": 10
@@ -34,9 +34,9 @@
   "death": 1
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_350",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -52,5 +52,23 @@
   "spore_cloud",
   "beetle_shell"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   4,
+   "raven_beak"
+  ],
+  [
+   10,
+   "feint"
+  ],
+  [
+   17,
+   "stone_dart"
+  ],
+  [
+   24,
+   "tailspin"
+  ]
+ ]
 }

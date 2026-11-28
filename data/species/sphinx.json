@@ -48,5 +48,23 @@
  "traits": [
   "hybrid_vigor",
   "ancient_mind"
+ ],
+ "learns": [
+  [
+   8,
+   "chant"
+  ],
+  [
+   19,
+   "rust_breath"
+  ],
+  [
+   30,
+   "radiance"
+  ],
+  [
+   42,
+   "chaos_breath"
+  ]
  ]
 }

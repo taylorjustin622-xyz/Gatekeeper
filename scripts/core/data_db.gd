@@ -170,6 +170,11 @@ func validate() -> Array:
 				out.append("Monster %s has an unknown trait '%s'." % [nm, tid])
 		if trait_ids_for(sp).size() > E.MAX_TRAITS:
 			out.append("Monster %s has more than %d traits." % [nm, E.MAX_TRAITS])
+		for pair in sp.get("learns", []):
+			if typeof(pair) != TYPE_ARRAY or pair.size() != 2 or not skills.has(String(pair[1])):
+				out.append("Monster %s learns a missing move '%s'." % [nm, str(pair)])
+			elif int(pair[0]) < 2 or int(pair[0]) > int(sp.get("max_level", 99)):
+				out.append("Monster %s learns %s at an impossible level %s." % [nm, pair[1], pair[0]])
 		for sid in sp.get("signature", []):
 			if not skills.has(sid):
 				out.append("Monster %s has a missing signature move '%s'." % [nm, sid])

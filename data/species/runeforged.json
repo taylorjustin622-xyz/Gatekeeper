@@ -43,5 +43,27 @@
  "traits": [
   "stoneborn",
   "warding_runes"
+ ],
+ "learns": [
+  [
+   6,
+   "feint"
+  ],
+  [
+   12,
+   "pop"
+  ],
+  [
+   19,
+   "shield_bash"
+  ],
+  [
+   26,
+   "bubble_shield"
+  ],
+  [
+   33,
+   "can_opener"
+  ]
  ]
 }

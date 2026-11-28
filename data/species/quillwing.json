@@ -42,5 +42,23 @@
  "traits": [
   "windborne",
   "hawk_eye"
+ ],
+ "learns": [
+  [
+   4,
+   "blitz"
+  ],
+  [
+   10,
+   "static_mark"
+  ],
+  [
+   17,
+   "gale"
+  ],
+  [
+   24,
+   "cyclone"
+  ]
  ]
 }

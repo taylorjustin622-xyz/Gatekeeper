@@ -46,5 +46,23 @@
  "traits": [
   "troll_blood",
   "old_as_the_hills"
+ ],
+ "learns": [
+  [
+   10,
+   "twin_jab"
+  ],
+  [
+   26,
+   "body_slam"
+  ],
+  [
+   42,
+   "bloom"
+  ],
+  [
+   59,
+   "revive"
+  ]
  ]
 }

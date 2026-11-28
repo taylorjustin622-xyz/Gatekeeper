@@ -4,12 +4,12 @@
  "family": "wyld",
  "sprite": "res://assets/art/monsters/cubbin.png",
  "base": {
-  "hp": 23,
+  "hp": 19,
   "mp": 8,
-  "atk": 9,
+  "atk": 8,
   "def": 9,
   "agl": 9,
-  "int": 9
+  "int": 8
  },
  "curves": {
   "hp": "linear_400",
@@ -41,5 +41,19 @@
  "traits": [
   "thick_fur",
   "mamas_shadow"
+ ],
+ "learns": [
+  [
+   3,
+   "purify"
+  ],
+  [
+   10,
+   "tremor"
+  ],
+  [
+   18,
+   "rockslide"
+  ]
  ]
 }

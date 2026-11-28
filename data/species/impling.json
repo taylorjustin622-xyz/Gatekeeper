@@ -42,5 +42,19 @@
  "traits": [
   "hellborn",
   "scurry"
+ ],
+ "learns": [
+  [
+   3,
+   "ember"
+  ],
+  [
+   10,
+   "ignite"
+  ],
+  [
+   18,
+   "soul_rend"
+  ]
  ]
 }

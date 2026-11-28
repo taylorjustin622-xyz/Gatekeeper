@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "junk_plating"
+ ],
+ "learns": [
+  [
+   4,
+   "feint"
+  ],
+  [
+   10,
+   "shield_bash"
+  ],
+  [
+   17,
+   "wild_swing"
+  ],
+  [
+   24,
+   "war_cry"
+  ]
  ]
 }

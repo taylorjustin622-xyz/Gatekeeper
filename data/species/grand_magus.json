@@ -48,5 +48,19 @@
  "traits": [
   "arcane_mind",
   "starlight"
+ ],
+ "learns": [
+  [
+   10,
+   "cinder_mark"
+  ],
+  [
+   34,
+   "unstable_orb"
+  ],
+  [
+   59,
+   "volatile_charge"
+  ]
  ]
 }

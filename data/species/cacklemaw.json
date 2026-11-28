@@ -42,5 +42,27 @@
  "traits": [
   "pack_hunters",
   "hyena_laugh"
+ ],
+ "learns": [
+  [
+   6,
+   "body_slam"
+  ],
+  [
+   12,
+   "last_stand"
+  ],
+  [
+   19,
+   "payback"
+  ],
+  [
+   26,
+   "hex_bolt"
+  ],
+  [
+   33,
+   "lure"
+  ]
  ]
 }

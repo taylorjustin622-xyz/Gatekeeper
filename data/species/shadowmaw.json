@@ -43,5 +43,27 @@
  "traits": [
   "fleet_footed",
   "shadowblend"
+ ],
+ "learns": [
+  [
+   8,
+   "rush"
+  ],
+  [
+   16,
+   "sidestep"
+  ],
+  [
+   25,
+   "blitz"
+  ],
+  [
+   33,
+   "chill"
+  ],
+  [
+   42,
+   "sonic_thrust"
+  ]
  ]
 }

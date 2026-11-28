@@ -43,5 +43,27 @@
  "traits": [
   "pack_hunters",
   "feast_rite"
+ ],
+ "learns": [
+  [
+   8,
+   "filch"
+  ],
+  [
+   16,
+   "hex_bolt"
+  ],
+  [
+   25,
+   "renew"
+  ],
+  [
+   33,
+   "soul_rend"
+  ],
+  [
+   42,
+   "mend_all"
+  ]
  ]
 }

@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "thornskin"
+ ],
+ "learns": [
+  [
+   5,
+   "shield_bash"
+  ],
+  [
+   12,
+   "ground_pound"
+  ],
+  [
+   19,
+   "crushing_drop"
+  ],
+  [
+   27,
+   "rockslide"
+  ]
  ]
 }

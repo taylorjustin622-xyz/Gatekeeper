@@ -4,17 +4,17 @@
  "family": "ooze",
  "sprite": "res://assets/art/monsters/bog_slime.png",
  "base": {
-  "hp": 28,
+  "hp": 30,
   "mp": 9,
-  "atk": 12,
+  "atk": 13,
   "def": 12,
   "agl": 12,
   "int": 12
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_250",
   "def": "linear_300",
   "agl": "linear_300",
   "int": "linear_300"
@@ -43,5 +43,23 @@
  "traits": [
   "amorphous",
   "mud_body"
+ ],
+ "learns": [
+  [
+   4,
+   "sacrifice_play"
+  ],
+  [
+   10,
+   "lacerate"
+  ],
+  [
+   17,
+   "armor_break"
+  ],
+  [
+   24,
+   "quicken"
+  ]
  ]
 }

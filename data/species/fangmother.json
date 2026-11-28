@@ -45,5 +45,23 @@
  "traits": [
   "pack_hunters",
   "matriarch"
+ ],
+ "learns": [
+  [
+   10,
+   "cheap_shot"
+  ],
+  [
+   26,
+   "gouge"
+  ],
+  [
+   42,
+   "filch"
+  ],
+  [
+   59,
+   "finisher"
+  ]
  ]
 }

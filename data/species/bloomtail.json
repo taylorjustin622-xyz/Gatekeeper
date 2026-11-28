@@ -44,5 +44,23 @@
  "traits": [
   "glamour",
   "sweet_scent"
+ ],
+ "learns": [
+  [
+   8,
+   "glint"
+  ],
+  [
+   19,
+   "yawn"
+  ],
+  [
+   30,
+   "radiance"
+  ],
+  [
+   42,
+   "bloom"
+  ]
  ]
 }

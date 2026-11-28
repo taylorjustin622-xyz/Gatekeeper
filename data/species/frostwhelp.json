@@ -43,5 +43,23 @@
  "traits": [
   "dragonblood",
   "glacier_born"
+ ],
+ "learns": [
+  [
+   4,
+   "hoar_breath"
+  ],
+  [
+   10,
+   "rust_breath"
+  ],
+  [
+   17,
+   "hailstorm"
+  ],
+  [
+   24,
+   "wyrmfire"
+  ]
  ]
 }

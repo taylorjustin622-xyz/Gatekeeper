@@ -4,20 +4,20 @@
  "family": "chimera",
  "sprite": "res://assets/art/monsters/cockatrice.png",
  "base": {
-  "hp": 16,
+  "hp": 14,
   "mp": 10,
   "atk": 12,
   "def": 12,
   "agl": 22,
-  "int": 22
+  "int": 18
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_300",
   "mp": "linear_400",
   "atk": "linear_400",
   "def": "linear_400",
   "agl": "linear_600",
-  "int": "linear_600"
+  "int": "linear_500"
  },
  "max_level": 40,
  "exp_type": 2,
@@ -44,5 +44,23 @@
  "traits": [
   "hybrid_vigor",
   "petrifying_stare"
+ ],
+ "learns": [
+  [
+   4,
+   "frost_breath"
+  ],
+  [
+   10,
+   "static_breath"
+  ],
+  [
+   17,
+   "spirit_sap"
+  ],
+  [
+   24,
+   "venom_spore"
+  ]
  ]
 }

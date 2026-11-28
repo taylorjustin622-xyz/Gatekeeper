@@ -46,5 +46,23 @@
  "traits": [
   "dragonblood",
   "stormcaller"
+ ],
+ "learns": [
+  [
+   8,
+   "static_breath"
+  ],
+  [
+   19,
+   "venom_spore"
+  ],
+  [
+   30,
+   "crackle"
+  ],
+  [
+   42,
+   "wyrmfire"
+  ]
  ]
 }

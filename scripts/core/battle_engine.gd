@@ -1397,10 +1397,13 @@ func _victory() -> void:
 	for b in party:
 		if not b.alive():
 			continue
+		var was: int = b.level
 		var lv: Array = b.gain_exp(total, rng)
 		if not lv.is_empty():
 			_msg("%s grew to level %d!" % [b.name, b.level])
 			_hp(b)
+			for nid in b.learn_moves(db.species.get(b.species_id, {}), was, b.level):
+				_msg("%s learned %s!" % [b.name, db.skills.get(nid, {}).get("name", nid)])
 			for ch in b.upgrade_moves(db.skills):
 				_msg("%s's %s grew into %s!" % [b.name, ch[0], ch[1]])
 		P.train(b.personality, plan, b.level)

@@ -12,9 +12,9 @@
   "int": 14
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_350",
   "mp": "linear_300",
-  "atk": "linear_500",
+  "atk": "linear_550",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -44,5 +44,27 @@
  "traits": [
   "primal_hide",
   "soldiers_reflex"
+ ],
+ "learns": [
+  [
+   6,
+   "cheap_shot"
+  ],
+  [
+   12,
+   "gouge"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   26,
+   "regen_guard"
+  ],
+  [
+   33,
+   "graveyard_call"
+  ]
  ]
 }

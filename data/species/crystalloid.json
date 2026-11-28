@@ -12,12 +12,12 @@
   "int": 35
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_500",
   "atk": "linear_500",
   "def": "linear_700",
   "agl": "linear_500",
-  "int": "linear_700"
+  "int": "linear_650"
  },
  "max_level": 70,
  "exp_type": 3,
@@ -46,5 +46,27 @@
  "traits": [
   "stoneborn",
   "prismatic"
+ ],
+ "learns": [
+  [
+   8,
+   "stone_dart"
+  ],
+  [
+   16,
+   "static_mark"
+  ],
+  [
+   25,
+   "ward"
+  ],
+  [
+   33,
+   "chain_bolt"
+  ],
+  [
+   42,
+   "mimicry"
+  ]
  ]
 }

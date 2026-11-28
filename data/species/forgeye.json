@@ -42,5 +42,23 @@
  "signature": [
   "forge_hammer",
   "sparkburst"
+ ],
+ "learns": [
+  [
+   5,
+   "shield_bash"
+  ],
+  [
+   12,
+   "flame_lash"
+  ],
+  [
+   19,
+   "ground_pound"
+  ],
+  [
+   27,
+   "crushing_drop"
+  ]
  ]
 }

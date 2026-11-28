@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
-  "atk": "linear_500",
+  "atk": "linear_450",
   "def": "linear_400",
   "agl": "linear_500",
   "int": "linear_400"
@@ -43,5 +43,23 @@
  "traits": [
   "glamour",
   "fresh_blood"
+ ],
+ "learns": [
+  [
+   5,
+   "headbutt"
+  ],
+  [
+   12,
+   "sonic_thrust"
+  ],
+  [
+   19,
+   "blood_whip"
+  ],
+  [
+   27,
+   "radiance"
+  ]
  ]
 }

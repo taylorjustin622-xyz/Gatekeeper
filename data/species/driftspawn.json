@@ -12,12 +12,12 @@
   "int": 18
  },
  "curves": {
-  "hp": "linear_300",
+  "hp": "linear_250",
   "mp": "linear_300",
   "atk": "linear_300",
   "def": "linear_300",
   "agl": "linear_300",
-  "int": "linear_400"
+  "int": "linear_350"
  },
  "max_level": 30,
  "exp_type": 1,
@@ -42,5 +42,19 @@
  "traits": [
   "alien_mind",
   "starlit_flesh"
+ ],
+ "learns": [
+  [
+   3,
+   "pop"
+  ],
+  [
+   10,
+   "mind_spike"
+  ],
+  [
+   18,
+   "shrapnel"
+  ]
  ]
 }

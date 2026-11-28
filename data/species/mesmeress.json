@@ -44,5 +44,27 @@
  "traits": [
   "venom_blood",
   "hypnotic_hood"
+ ],
+ "learns": [
+  [
+   8,
+   "frost_breath"
+  ],
+  [
+   16,
+   "yawn"
+  ],
+  [
+   25,
+   "frost_mark"
+  ],
+  [
+   33,
+   "muddle"
+  ],
+  [
+   42,
+   "mana_burst"
+  ]
  ]
 }

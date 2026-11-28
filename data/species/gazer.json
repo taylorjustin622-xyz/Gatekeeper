@@ -4,12 +4,12 @@
  "family": "void",
  "sprite": "res://assets/art/monsters/gazer.png",
  "base": {
-  "hp": 15,
+  "hp": 10,
   "mp": 9,
   "atk": 11,
   "def": 11,
   "agl": 20,
-  "int": 20
+  "int": 14
  },
  "curves": {
   "hp": "linear_300",
@@ -17,7 +17,7 @@
   "atk": "linear_300",
   "def": "linear_300",
   "agl": "linear_500",
-  "int": "linear_500"
+  "int": "linear_450"
  },
  "max_level": 40,
  "exp_type": 2,
@@ -43,5 +43,23 @@
  "traits": [
   "alien_mind",
   "many_eyes"
+ ],
+ "learns": [
+  [
+   4,
+   "pop"
+  ],
+  [
+   10,
+   "muddle"
+  ],
+  [
+   17,
+   "drain_mana"
+  ],
+  [
+   24,
+   "mark"
+  ]
  ]
 }

@@ -42,5 +42,23 @@
  "traits": [
   "troll_blood",
   "two_minds"
+ ],
+ "learns": [
+  [
+   5,
+   "body_slam"
+  ],
+  [
+   12,
+   "goad"
+  ],
+  [
+   19,
+   "cleaving_arc"
+  ],
+  [
+   27,
+   "can_opener"
+  ]
  ]
 }

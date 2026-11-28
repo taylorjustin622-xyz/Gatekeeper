@@ -43,5 +43,23 @@
  "traits": [
   "venom_blood",
   "reed_cover"
+ ],
+ "learns": [
+  [
+   4,
+   "chill"
+  ],
+  [
+   10,
+   "headbutt"
+  ],
+  [
+   17,
+   "drowse"
+  ],
+  [
+   24,
+   "hailstorm"
+  ]
  ]
 }

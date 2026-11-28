@@ -42,5 +42,27 @@
  "traits": [
   "bloodlust",
   "mounted"
+ ],
+ "learns": [
+  [
+   6,
+   "sidestep"
+  ],
+  [
+   12,
+   "haymaker"
+  ],
+  [
+   19,
+   "reckless_charge"
+  ],
+  [
+   26,
+   "soften"
+  ],
+  [
+   33,
+   "crushing_drop"
+  ]
  ]
 }

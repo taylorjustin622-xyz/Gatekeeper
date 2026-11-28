@@ -43,5 +43,27 @@
  "traits": [
   "blessed",
   "aegis"
+ ],
+ "learns": [
+  [
+   6,
+   "chant"
+  ],
+  [
+   12,
+   "ward"
+  ],
+  [
+   19,
+   "mend_all"
+  ],
+  [
+   26,
+   "shatter"
+  ],
+  [
+   33,
+   "life_spark"
+  ]
  ]
 }

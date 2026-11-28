@@ -43,5 +43,27 @@
  "traits": [
   "arcane_mind",
   "unblinking"
+ ],
+ "learns": [
+  [
+   6,
+   "focus"
+  ],
+  [
+   12,
+   "mind_spike"
+  ],
+  [
+   19,
+   "silence"
+  ],
+  [
+   26,
+   "unstable_orb"
+  ],
+  [
+   33,
+   "volatile_charge"
+  ]
  ]
 }

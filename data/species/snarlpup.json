@@ -4,17 +4,17 @@
  "family": "warg",
  "sprite": "res://assets/art/monsters/snarlpup.png",
  "base": {
-  "hp": 14,
+  "hp": 15,
   "mp": 9,
-  "atk": 11,
+  "atk": 12,
   "def": 11,
   "agl": 19,
   "int": 11
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_300",
   "mp": "linear_400",
-  "atk": "linear_400",
+  "atk": "linear_300",
   "def": "linear_400",
   "agl": "linear_500",
   "int": "linear_400"
@@ -41,5 +41,19 @@
  "traits": [
   "fleet_footed",
   "underfoot"
+ ],
+ "learns": [
+  [
+   3,
+   "rush"
+  ],
+  [
+   10,
+   "blitz"
+  ],
+  [
+   18,
+   "sonic_thrust"
+  ]
  ]
 }

@@ -4,9 +4,9 @@
  "family": "fiend",
  "sprite": "res://assets/art/monsters/cinderfiend.png",
  "base": {
-  "hp": 29,
+  "hp": 27,
   "mp": 10,
-  "atk": 22,
+  "atk": 20,
   "def": 12,
   "agl": 12,
   "int": 12
@@ -43,5 +43,23 @@
  "traits": [
   "hellborn",
   "molten_core"
+ ],
+ "learns": [
+  [
+   5,
+   "finisher"
+  ],
+  [
+   12,
+   "flame_lash"
+  ],
+  [
+   19,
+   "can_opener"
+  ],
+  [
+   27,
+   "heat_wave"
+  ]
  ]
 }

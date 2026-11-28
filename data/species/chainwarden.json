@@ -43,5 +43,27 @@
  "traits": [
   "hellborn",
   "jailers_chains"
+ ],
+ "learns": [
+  [
+   6,
+   "raven_beak"
+  ],
+  [
+   12,
+   "disarm"
+  ],
+  [
+   19,
+   "flame_lash"
+  ],
+  [
+   26,
+   "shatter"
+  ],
+  [
+   33,
+   "heat_wave"
+  ]
  ]
 }

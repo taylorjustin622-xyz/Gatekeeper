@@ -12,9 +12,9 @@
   "int": 15
  },
  "curves": {
-  "hp": "linear_400",
+  "hp": "linear_350",
   "mp": "linear_400",
-  "atk": "linear_600",
+  "atk": "linear_550",
   "def": "linear_600",
   "agl": "linear_400",
   "int": "linear_400"
@@ -43,5 +43,27 @@
  "traits": [
   "primal_hide",
   "stone_crust"
+ ],
+ "learns": [
+  [
+   6,
+   "body_slam"
+  ],
+  [
+   12,
+   "stone_dart"
+  ],
+  [
+   19,
+   "ground_pound"
+  ],
+  [
+   26,
+   "soften"
+  ],
+  [
+   33,
+   "crushing_drop"
+  ]
  ]
 }

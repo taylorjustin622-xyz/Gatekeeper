@@ -954,7 +954,11 @@
    "effects": [],
    "anim": "tailspin_fx",
    "signature": "grubling",
-   "hits": 3
+   "hits": 3,
+   "upgrade": {
+    "to": "meltdown",
+    "level": 20
+   }
   },
   {
    "id": "shield_wall",
@@ -992,7 +996,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "scrapguard"
+   "signature": "scrapguard",
+   "upgrade": {
+    "to": "scrap_crash",
+    "level": 26
+   }
   },
   {
    "id": "spear_thrust",
@@ -1013,7 +1021,11 @@
     }
    ],
    "anim": "sonic_thrust_fx",
-   "signature": "pikegrunt"
+   "signature": "pikegrunt",
+   "upgrade": {
+    "to": "pike_charge",
+    "level": 26
+   }
   },
   {
    "id": "pike_wall",
@@ -1046,7 +1058,11 @@
     }
    ],
    "anim": "synergy_fx",
-   "signature": "wardrummer"
+   "signature": "wardrummer",
+   "upgrade": {
+    "to": "war_thunder",
+    "level": 30
+   }
   },
   {
    "id": "rattle",
@@ -1084,7 +1100,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "bloodhorn"
+   "signature": "bloodhorn",
+   "upgrade": {
+    "to": "skull_mace",
+    "level": 30
+   }
   },
   {
    "id": "brace",
@@ -1120,7 +1140,11 @@
    ],
    "effects": [],
    "anim": "tailspin_fx",
-   "signature": "pallgut"
+   "signature": "pallgut",
+   "upgrade": {
+    "to": "gut_sweep",
+    "level": 30
+   }
   },
   {
    "id": "frenzy",
@@ -1141,7 +1165,11 @@
     }
    ],
    "anim": "gamble_slash_fx",
-   "signature": "bonegnasher"
+   "signature": "bonegnasher",
+   "upgrade": {
+    "to": "blood_frenzy",
+    "level": 36
+   }
   },
   {
    "id": "blood_rage",
@@ -1227,7 +1255,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "ash_storm",
+    "level": 46
+   }
   },
   {
    "id": "crushing_blow",
@@ -1248,7 +1280,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "warmonger"
+   "signature": "warmonger",
+   "upgrade": {
+    "to": "warlord_blow",
+    "level": 46
+   }
   },
   {
    "id": "earthshaker",
@@ -1323,7 +1359,11 @@
    ],
    "effects": [],
    "anim": "shatter_fx",
-   "signature": "gorehelm"
+   "signature": "gorehelm",
+   "upgrade": {
+    "to": "great_cleave",
+    "level": 64
+   }
   },
   {
    "id": "rally",
@@ -1361,7 +1401,11 @@
    "enemy_power": [
     7,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "grave_flame",
+    "level": 20
+   }
   },
   {
    "id": "gutter",
@@ -1399,7 +1443,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "ruin_strike",
+    "level": 26
+   }
   },
   {
    "id": "stand_watch",
@@ -1458,7 +1506,11 @@
    "enemy_power": [
     8,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "soul_gulp",
+    "level": 30
+   }
   },
   {
    "id": "chill_touch",
@@ -1479,7 +1531,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "death_touch",
+    "level": 36
+   }
   },
   {
    "id": "barrow_call",
@@ -1518,7 +1574,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "tomb_hammer",
+    "level": 36
+   }
   },
   {
    "id": "bone_wall",
@@ -1581,7 +1641,11 @@
    "enemy_power": [
     14,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "kiss_of_death",
+    "level": 46
+   }
   },
   {
    "id": "wail",
@@ -1641,7 +1705,11 @@
    "enemy_power": [
     12,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "curse_of_ages",
+    "level": 64
+   }
   },
   {
    "id": "chains_of_rule",
@@ -1692,7 +1760,11 @@
     3,
     4
    ],
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "savage_nip",
+    "level": 20
+   }
   },
   {
    "id": "gnaw",
@@ -1713,7 +1785,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "bone_gnaw",
+    "level": 26
+   }
   },
   {
    "id": "rummage",
@@ -1761,7 +1837,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "pack_slaughter",
+    "level": 30
+   }
   },
   {
    "id": "hamstring",
@@ -1820,7 +1900,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "skull_crunch",
+    "level": 36
+   }
   },
   {
    "id": "reaving_arc",
@@ -1836,7 +1920,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "reaping_arc",
+    "level": 36
+   }
   },
   {
    "id": "bone_crunch",
@@ -1886,7 +1974,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "bone_curse",
+    "level": 46
+   }
   },
   {
    "id": "spirit_rattle",
@@ -1946,7 +2038,11 @@
     3,
     4
    ],
-   "hits": 2
+   "hits": 2,
+   "upgrade": {
+    "to": "death_pounce",
+    "level": 64
+   }
   },
   {
    "id": "feast",
@@ -1987,7 +2083,11 @@
    "enemy_power": [
     9,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "fireburst",
+    "level": 20
+   }
   },
   {
    "id": "coal_bite",
@@ -2049,7 +2149,11 @@
    "mult": [
     2,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "frost_tail",
+    "level": 26
+   }
   },
   {
    "id": "venom_barb",
@@ -2070,7 +2174,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "venom_lance",
+    "level": 30
+   }
   },
   {
    "id": "dive",
@@ -2127,7 +2235,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "iron_crush",
+    "level": 36
+   }
   },
   {
    "id": "thunder_breath",
@@ -2168,7 +2280,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "storm_coil",
+    "level": 46
+   }
   },
   {
    "id": "inferno_breath",
@@ -2188,7 +2304,11 @@
    "enemy_power": [
     19,
     6
-   ]
+   ],
+   "upgrade": {
+    "to": "golden_inferno",
+    "level": 64
+   }
   },
   {
    "id": "dragon_fear",
@@ -2271,7 +2391,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "venom_fang",
+    "level": 20
+   }
   },
   {
    "id": "constrict",
@@ -2292,7 +2416,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "crush_coil",
+    "level": 26
+   }
   },
   {
    "id": "mud_spit",
@@ -2352,7 +2480,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "venom_edge",
+    "level": 30
+   }
   },
   {
    "id": "riptide",
@@ -2377,7 +2509,11 @@
    "enemy_power": [
     12,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "undertow",
+    "level": 36
+   }
   },
   {
    "id": "healing_tide",
@@ -2443,7 +2579,11 @@
    "enemy_power": [
     12,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "enthrall",
+    "level": 46
+   }
   },
   {
    "id": "maelstrom",
@@ -2468,7 +2608,11 @@
    "enemy_power": [
     16,
     6
-   ]
+   ],
+   "upgrade": {
+    "to": "drowning_gyre",
+    "level": 64
+   }
   },
   {
    "id": "venom_crown",
@@ -2529,7 +2673,11 @@
     3,
     4
    ],
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "boulder_shot",
+    "level": 20
+   }
   },
   {
    "id": "harden",
@@ -2597,7 +2745,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "entomb",
+    "level": 26
+   }
   },
   {
    "id": "wall_up",
@@ -2642,7 +2794,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "collapse",
+    "level": 30
+   }
   },
   {
    "id": "rune_blast",
@@ -2662,7 +2818,11 @@
    "enemy_power": [
     14,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "rune_cannon",
+    "level": 36
+   }
   },
   {
    "id": "ironfist",
@@ -2717,7 +2877,11 @@
     1,
     2
    ],
-   "hits": 4
+   "hits": 4,
+   "upgrade": {
+    "to": "crystal_storm",
+    "level": 46
+   }
   },
   {
    "id": "earthquake",
@@ -2754,7 +2918,11 @@
    "mult": [
     2,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "siege_breaker",
+    "level": 64
+   }
   },
   {
    "id": "unbreakable",
@@ -2818,7 +2986,11 @@
    "enemy_power": [
     7,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "sigil_bolt",
+    "level": 20
+   }
   },
   {
    "id": "blot",
@@ -2852,7 +3024,11 @@
     }
    ],
    "anim": "mana_leak_fx",
-   "signature": "inkling"
+   "signature": "inkling",
+   "upgrade": {
+    "to": "wild_scrawl",
+    "level": 26
+   }
   },
   {
    "id": "paper_cut",
@@ -2869,7 +3045,11 @@
     3,
     5
    ],
-   "hits": 2
+   "hits": 2,
+   "upgrade": {
+    "to": "page_storm",
+    "level": 30
+   }
   },
   {
    "id": "read_aloud",
@@ -2927,7 +3107,11 @@
    "enemy_power": [
     16,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "mana_lance",
+    "level": 36
+   }
   },
   {
    "id": "reflect",
@@ -2965,7 +3149,11 @@
     }
    ],
    "anim": "mimicry_fx",
-   "signature": "mirrorshade"
+   "signature": "mirrorshade",
+   "upgrade": {
+    "to": "mirror_maze",
+    "level": 46
+   }
   },
   {
    "id": "meteor",
@@ -2985,7 +3173,11 @@
    "enemy_power": [
     20,
     6
-   ]
+   ],
+   "upgrade": {
+    "to": "meteor_swarm",
+    "level": 64
+   }
   },
   {
    "id": "time_slip",
@@ -3055,7 +3247,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "club_crush",
+    "level": 20
+   }
   },
   {
    "id": "toll",
@@ -3094,7 +3290,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "shakedown",
+    "level": 26
+   }
   },
   {
    "id": "moss_shield",
@@ -3132,7 +3332,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "grove_slam",
+    "level": 30
+   }
   },
   {
    "id": "boulder_hurl",
@@ -3148,7 +3352,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "mountain_hurl",
+    "level": 36
+   }
   },
   {
    "id": "stone_skin",
@@ -3192,7 +3400,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "glacier_club",
+    "level": 46
+   }
   },
   {
    "id": "frostbite_roar",
@@ -3228,7 +3440,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "world_smash",
+    "level": 64
+   }
   },
   {
    "id": "swallow",
@@ -3293,7 +3509,11 @@
     3,
     4
    ],
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "snapjaw",
+    "level": 20
+   }
   },
   {
    "id": "little_howl",
@@ -3326,7 +3546,11 @@
     1,
     1
    ],
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "blitz_raid",
+    "level": 26
+   }
   },
   {
    "id": "track",
@@ -3359,7 +3583,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "dire_maul",
+    "level": 30
+   }
   },
   {
    "id": "pack_tactics",
@@ -3424,7 +3652,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "glacial_fang",
+    "level": 36
+   }
   },
   {
    "id": "shadow_step",
@@ -3463,7 +3695,11 @@
     1,
     1
    ],
-   "priority": 1024
+   "priority": 1024,
+   "upgrade": {
+    "to": "night_ambush",
+    "level": 46
+   }
   },
   {
    "id": "moon_howl",
@@ -3520,7 +3756,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "full_moon_rend",
+    "level": 64
+   }
   },
   {
    "id": "swipe",
@@ -3536,7 +3776,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "heavy_swipe",
+    "level": 20
+   }
   },
   {
    "id": "nap",
@@ -3580,7 +3824,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "quill_barrage",
+    "level": 26
+   }
   },
   {
    "id": "bristle_up",
@@ -3642,7 +3890,11 @@
    "enemy_power": [
     6,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "killer_swarm",
+    "level": 26
+   }
   },
   {
    "id": "thorn_charge",
@@ -3663,7 +3915,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "briar_charge",
+    "level": 30
+   }
   },
   {
    "id": "entangle",
@@ -3718,7 +3974,11 @@
     3,
     4
    ],
-   "hits": 2
+   "hits": 2,
+   "upgrade": {
+    "to": "night_rend",
+    "level": 36
+   }
   },
   {
    "id": "gore",
@@ -3739,7 +3999,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "razor_gore",
+    "level": 36
+   }
   },
   {
    "id": "uproot",
@@ -3781,7 +4045,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "crushing_hug",
+    "level": 36
+   }
   },
   {
    "id": "thick_hide",
@@ -3847,7 +4115,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "rune_stomp",
+    "level": 46
+   }
   },
   {
    "id": "wild_growth",
@@ -3891,7 +4163,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "great_stampede",
+    "level": 64
+   }
   },
   {
    "id": "overgrowth",
@@ -3979,7 +4255,11 @@
    "mult": [
     2,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "mountain_maul",
+    "level": 64
+   }
   },
   {
    "id": "puff_gust",
@@ -3999,7 +4279,11 @@
    "enemy_power": [
     6,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "whirlpuff",
+    "level": 20
+   }
   },
   {
    "id": "tumble",
@@ -4054,7 +4338,11 @@
     1,
     2
    ],
-   "hits": 3
+   "hits": 3,
+   "upgrade": {
+    "to": "quill_storm",
+    "level": 26
+   }
   },
   {
    "id": "bolt_peck",
@@ -4075,7 +4363,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "thunder_peck",
+    "level": 30
+   }
   },
   {
    "id": "tailwind",
@@ -4108,7 +4400,11 @@
     3,
     2
    ],
-   "airborne": true
+   "airborne": true,
+   "upgrade": {
+    "to": "cliff_plunge",
+    "level": 36
+   }
   },
   {
    "id": "screech",
@@ -4145,7 +4441,11 @@
    "enemy_power": [
     14,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "phoenix_plume",
+    "level": 46
+   }
   },
   {
    "id": "rebirth_spark",
@@ -4204,7 +4504,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "sky_rend",
+    "level": 64
+   }
   },
   {
    "id": "eclipse_wings",
@@ -4246,7 +4550,11 @@
    "enemy_power": [
     4,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "seed_barrage",
+    "level": 20
+   }
   },
   {
    "id": "mulch_bite",
@@ -4267,7 +4575,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "root_bite",
+    "level": 26
+   }
   },
   {
    "id": "burrow",
@@ -4325,7 +4637,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "spore_burst",
+    "level": 26
+   }
   },
   {
    "id": "spore_strike",
@@ -4346,7 +4662,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "spore_blade",
+    "level": 30
+   }
   },
   {
    "id": "cap_shield",
@@ -4405,7 +4725,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "consume",
+    "level": 36
+   }
   },
   {
    "id": "lumen_spores",
@@ -4454,7 +4778,11 @@
    "enemy_power": [
     9,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "dream_haze",
+    "level": 46
+   }
   },
   {
    "id": "spore_storm",
@@ -4479,7 +4807,11 @@
    "enemy_power": [
     8,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "plague_storm",
+    "level": 64
+   }
   },
   {
    "id": "rebirth_bloom",
@@ -4535,7 +4867,11 @@
     2,
     5
    ],
-   "hits": 3
+   "hits": 3,
+   "upgrade": {
+    "to": "triple_bite",
+    "level": 20
+   }
   },
   {
    "id": "bleat",
@@ -4590,7 +4926,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "petrify_peck",
+    "level": 26
+   }
   },
   {
    "id": "griffin_dive",
@@ -4607,7 +4947,11 @@
     3,
     2
    ],
-   "airborne": true
+   "airborne": true,
+   "upgrade": {
+    "to": "sky_plunge",
+    "level": 30
+   }
   },
   {
    "id": "talon_rend",
@@ -4640,7 +4984,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "spike_storm",
+    "level": 36
+   }
   },
   {
    "id": "venom_sting",
@@ -4698,7 +5046,11 @@
    "enemy_power": [
     14,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "elder_light",
+    "level": 46
+   }
   },
   {
    "id": "judgement",
@@ -4757,7 +5109,11 @@
     2,
     3
    ],
-   "hits": 3
+   "hits": 3,
+   "upgrade": {
+    "to": "savage_claws",
+    "level": 64
+   }
   },
   {
    "id": "roar",
@@ -4795,7 +5151,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "vise_claw",
+    "level": 20
+   }
   },
   {
    "id": "shell_up",
@@ -4852,7 +5212,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "swallow_whole",
+    "level": 26
+   }
   },
   {
    "id": "shock",
@@ -4877,7 +5241,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "voltage",
+    "level": 30
+   }
   },
   {
    "id": "lash",
@@ -4915,7 +5283,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "reef_crusher",
+    "level": 36
+   }
   },
   {
    "id": "reef_wall",
@@ -4968,7 +5340,11 @@
    "enemy_power": [
     14,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "tidal_wave",
+    "level": 46
+   }
   },
   {
    "id": "crushing_grip",
@@ -4989,7 +5365,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "abyss_grip",
+    "level": 64
+   }
   },
   {
    "id": "ink_cloud",
@@ -5051,7 +5431,11 @@
    "enemy_power": [
     8,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "fairy_blaze",
+    "level": 20
+   }
   },
   {
    "id": "lead_astray",
@@ -5089,7 +5473,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "grand_theft",
+    "level": 26
+   }
   },
   {
    "id": "pixie_dust",
@@ -5127,7 +5515,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "iron_trample",
+    "level": 30
+   }
   },
   {
    "id": "red_frenzy",
@@ -5175,7 +5567,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "stolen_self",
+    "level": 36
+   }
   },
   {
    "id": "switch",
@@ -5217,7 +5613,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "witch_brew",
+    "level": 46
+   }
   },
   {
    "id": "bog_grasp",
@@ -5290,7 +5690,11 @@
    "enemy_power": [
     9,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "petal_tempest",
+    "level": 46
+   }
   },
   {
    "id": "sly_bite",
@@ -5370,7 +5774,11 @@
     }
    ],
    "anim": "synergy_fx",
-   "signature": "fae_queen"
+   "signature": "fae_queen",
+   "upgrade": {
+    "to": "endless_hunt",
+    "level": 64
+   }
   },
   {
    "id": "gloop",
@@ -5391,7 +5799,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "mega_gloop",
+    "level": 20
+   }
   },
   {
    "id": "engulf",
@@ -5412,7 +5824,11 @@
    "mult": [
     3,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "swamp_engulf",
+    "level": 26
+   }
   },
   {
    "id": "ooze",
@@ -5454,7 +5870,11 @@
    "enemy_power": [
     11,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "acid_wave",
+    "level": 30
+   }
   },
   {
    "id": "dissolve",
@@ -5500,7 +5920,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "assimilate",
+    "level": 36
+   }
   },
   {
    "id": "digest",
@@ -5562,7 +5986,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "perfect_copy",
+    "level": 46
+   }
   },
   {
    "id": "split",
@@ -5625,7 +6053,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "crown_engulf",
+    "level": 64
+   }
   },
   {
    "id": "pitchfork_jab",
@@ -5646,7 +6078,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "trident_jab",
+    "level": 20
+   }
   },
   {
    "id": "imp_fire",
@@ -5707,7 +6143,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "infernal_maul",
+    "level": 26
+   }
   },
   {
    "id": "flame_fist",
@@ -5723,7 +6163,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "magma_fist",
+    "level": 30
+   }
   },
   {
    "id": "ash_cloud",
@@ -5782,7 +6226,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "soul_bind",
+    "level": 36
+   }
   },
   {
    "id": "dark_pact",
@@ -5826,7 +6274,11 @@
     }
    ],
    "anim": "life_tap_fx",
-   "signature": "pactmaker"
+   "signature": "pactmaker",
+   "upgrade": {
+    "to": "soul_contract",
+    "level": 46
+   }
   },
   {
    "id": "inferno",
@@ -5867,7 +6319,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "brimstone_rain",
+    "level": 64
+   }
   },
   {
    "id": "dominion",
@@ -5925,7 +6381,11 @@
    "enemy_power": [
     7,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "dawnfire",
+    "level": 20
+   }
   },
   {
    "id": "halo_ring",
@@ -5950,7 +6410,11 @@
    "enemy_power": [
     8,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "halo_burst",
+    "level": 26
+   }
   },
   {
    "id": "bless",
@@ -5991,7 +6455,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "solar_fang",
+    "level": 30
+   }
   },
   {
    "id": "radiant_howl",
@@ -6048,7 +6516,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "seraph_strike",
+    "level": 36
+   }
   },
   {
    "id": "foresight",
@@ -6085,7 +6557,11 @@
    "enemy_power": [
     17,
     5
-   ]
+   ],
+   "upgrade": {
+    "to": "judgement_beam",
+    "level": 46
+   }
   },
   {
    "id": "sanctuary",
@@ -6132,7 +6608,11 @@
    "enemy_power": [
     19,
     6
-   ]
+   ],
+   "upgrade": {
+    "to": "last_judgment",
+    "level": 64
+   }
   },
   {
    "id": "resurrect",
@@ -6188,7 +6668,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "sickle_claw",
+    "level": 20
+   }
   },
   {
    "id": "poison_dart",
@@ -6209,7 +6693,11 @@
    "mult": [
     2,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "venom_volley",
+    "level": 26
+   }
   },
   {
    "id": "jungle_ambush",
@@ -6252,7 +6740,11 @@
    "mult": [
     3,
     2
-   ]
+   ],
+   "upgrade": {
+    "to": "mace_tail",
+    "level": 30
+   }
   },
   {
    "id": "spike_guard",
@@ -6293,7 +6785,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "bog_jaws",
+    "level": 30
+   }
   },
   {
    "id": "belly_flop",
@@ -6383,7 +6879,11 @@
    "mult": [
     1,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "stone_jaws",
+    "level": 36
+   }
   },
   {
    "id": "sabre_slash",
@@ -6425,7 +6925,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "doom_roll",
+    "level": 36
+   }
   },
   {
    "id": "iron_guard",
@@ -6469,7 +6973,11 @@
    "enemy_power": [
     12,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "marsh_inferno",
+    "level": 46
+   }
   },
   {
    "id": "old_skin",
@@ -6536,7 +7044,11 @@
    "mult": [
     2,
     1
-   ]
+   ],
+   "upgrade": {
+    "to": "rex_bite",
+    "level": 64
+   }
   },
   {
    "id": "earthquake_stomp",
@@ -6620,7 +7132,11 @@
    "enemy_power": [
     7,
     3
-   ]
+   ],
+   "upgrade": {
+    "to": "star_drink",
+    "level": 20
+   }
   },
   {
    "id": "stare",
@@ -6662,7 +7178,11 @@
    "enemy_power": [
     12,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "gaze_beam",
+    "level": 26
+   }
   },
   {
    "id": "mind_sip",
@@ -6687,7 +7207,11 @@
    "enemy_power": [
     9,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "mind_feast",
+    "level": 30
+   }
   },
   {
    "id": "whisper",
@@ -6746,7 +7270,11 @@
    "mult": [
     5,
     4
-   ]
+   ],
+   "upgrade": {
+    "to": "void_gullet",
+    "level": 36
+   }
   },
   {
    "id": "star_fall",
@@ -6766,7 +7294,11 @@
    "enemy_power": [
     17,
     5
-   ]
+   ],
+   "upgrade": {
+    "to": "star_collapse",
+    "level": 46
+   }
   },
   {
    "id": "madness",
@@ -6828,7 +7360,11 @@
     }
    ],
    "anim": "void_wave_fx",
-   "signature": "the_unseen"
+   "signature": "the_unseen",
+   "upgrade": {
+    "to": "erase",
+    "level": 64
+   }
   },
   {
    "id": "void_gaze",
@@ -6887,7 +7423,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "tuskrider"
+   "signature": "tuskrider",
+   "upgrade": {
+    "to": "war_charge",
+    "level": 36
+   }
   },
   {
    "id": "slag_hammer",
@@ -6908,7 +7448,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "slagsmith"
+   "signature": "slagsmith",
+   "upgrade": {
+    "to": "molten_hammer",
+    "level": 36
+   }
   },
   {
    "id": "temper",
@@ -6953,7 +7497,11 @@
     }
    ],
    "anim": "venom_spore_fx",
-   "signature": "fumebearer"
+   "signature": "fumebearer",
+   "upgrade": {
+    "to": "toxic_cloud",
+    "level": 36
+   }
   },
   {
    "id": "bitter_incense",
@@ -6994,7 +7542,11 @@
     }
    ],
    "anim": "flash_step_fx",
-   "signature": "slingrunt"
+   "signature": "slingrunt",
+   "upgrade": {
+    "to": "sling_volley",
+    "level": 20
+   }
   },
   {
    "id": "pocket_sand",
@@ -7032,7 +7584,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "kettlebrat"
+   "signature": "kettlebrat",
+   "upgrade": {
+    "to": "pot_smash",
+    "level": 20
+   }
   },
   {
    "id": "hot_stew",
@@ -7097,7 +7653,11 @@
     }
    ],
    "anim": "gamble_slash_fx",
-   "signature": "gutshiv"
+   "signature": "gutshiv",
+   "upgrade": {
+    "to": "disembowel",
+    "level": 26
+   }
   },
   {
    "id": "firebomb",
@@ -7138,7 +7698,11 @@
     }
    ],
    "anim": "scorch_breath_fx",
-   "signature": "torchgob"
+   "signature": "torchgob",
+   "upgrade": {
+    "to": "blaze_swing",
+    "level": 26
+   }
   },
   {
    "id": "call_to_arms",
@@ -7171,7 +7735,11 @@
     }
    ],
    "anim": "lure_fx",
-   "signature": "hornblower"
+   "signature": "hornblower",
+   "upgrade": {
+    "to": "doom_horn",
+    "level": 30
+   }
   },
   {
    "id": "boulder_toss",
@@ -7187,7 +7755,11 @@
    ],
    "effects": [],
    "anim": "gravity_well_fx",
-   "signature": "rockchucker"
+   "signature": "rockchucker",
+   "upgrade": {
+    "to": "boulder_volley",
+    "level": 30
+   }
   },
   {
    "id": "rockfall",
@@ -7230,7 +7802,11 @@
     }
    ],
    "anim": "sonic_thrust_fx",
-   "signature": "riftstalker"
+   "signature": "riftstalker",
+   "upgrade": {
+    "to": "rift_rend",
+    "level": 36
+   }
   },
   {
    "id": "fold",
@@ -7297,7 +7873,11 @@
     }
    ],
    "anim": "spirit_sap_fx",
-   "signature": "dreameater"
+   "signature": "dreameater",
+   "upgrade": {
+    "to": "dream_feast",
+    "level": 36
+   }
   },
   {
    "id": "harpoon",
@@ -7313,7 +7893,11 @@
    ],
    "effects": [],
    "anim": "sonic_thrust_fx",
-   "signature": "netcatcher"
+   "signature": "netcatcher",
+   "upgrade": {
+    "to": "harpoon_reel",
+    "level": 26
+   }
   },
   {
    "id": "cast_net",
@@ -7363,7 +7947,11 @@
     }
    ],
    "anim": "mana_leak_fx",
-   "signature": "crookhag"
+   "signature": "crookhag",
+   "upgrade": {
+    "to": "hags_curse",
+    "level": 26
+   }
   },
   {
    "id": "wart_charm",
@@ -7411,7 +7999,11 @@
     }
    ],
    "anim": "raven_beak_fx",
-   "signature": "mirewallow"
+   "signature": "mirewallow",
+   "upgrade": {
+    "to": "leech_plague",
+    "level": 30
+   }
   },
   {
    "id": "bog_belch",
@@ -7453,7 +8045,11 @@
    "hits": 2,
    "effects": [],
    "anim": "raven_beak_fx",
-   "signature": "twinskull"
+   "signature": "twinskull",
+   "upgrade": {
+    "to": "twin_maul",
+    "level": 30
+   }
   },
   {
    "id": "squabble",
@@ -7486,7 +8082,11 @@
    ],
    "effects": [],
    "anim": "tailspin_fx",
-   "signature": "briarhide"
+   "signature": "briarhide",
+   "upgrade": {
+    "to": "briar_whip",
+    "level": 30
+   }
   },
   {
    "id": "bristle",
@@ -7544,7 +8144,11 @@
     }
    ],
    "anim": "soul_link_fx",
-   "signature": "mazewarden"
+   "signature": "mazewarden",
+   "upgrade": {
+    "to": "iron_snare",
+    "level": 26
+   }
   },
   {
    "id": "shield_charge",
@@ -7565,7 +8169,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "ironhoof"
+   "signature": "ironhoof",
+   "upgrade": {
+    "to": "bulwark_charge",
+    "level": 30
+   }
   },
   {
    "id": "hold_the_line",
@@ -7602,7 +8210,11 @@
    ],
    "effects": [],
    "anim": "spark_fx",
-   "signature": "stormhorn"
+   "signature": "stormhorn",
+   "upgrade": {
+    "to": "thunderhorn",
+    "level": 36
+   }
   },
   {
    "id": "thunder_stampede",
@@ -7664,7 +8276,11 @@
    ],
    "effects": [],
    "anim": "shatter_fx",
-   "signature": "maze_king"
+   "signature": "maze_king",
+   "upgrade": {
+    "to": "labrys_cleave",
+    "level": 64
+   }
   },
   {
    "id": "bull_rush",
@@ -7707,7 +8323,11 @@
     }
    ],
    "anim": "flash_step_fx",
-   "signature": "peeper"
+   "signature": "peeper",
+   "upgrade": {
+    "to": "rock_sling",
+    "level": 20
+   }
   },
   {
    "id": "watchful_eye",
@@ -7748,7 +8368,11 @@
     }
    ],
    "anim": "twin_jab_fx",
-   "signature": "flockeye"
+   "signature": "flockeye",
+   "upgrade": {
+    "to": "gutting_hook",
+    "level": 26
+   }
   },
   {
    "id": "flock_call",
@@ -7780,7 +8404,11 @@
    ],
    "effects": [],
    "anim": "can_opener_fx",
-   "signature": "forgeye"
+   "signature": "forgeye",
+   "upgrade": {
+    "to": "anvil_strike",
+    "level": 30
+   }
   },
   {
    "id": "sparkburst",
@@ -7830,7 +8458,11 @@
     }
    ],
    "anim": "solar_flare_fx",
-   "signature": "worldeye"
+   "signature": "worldeye",
+   "upgrade": {
+    "to": "allseeing_gaze",
+    "level": 64
+   }
   },
   {
    "id": "avalanche",
@@ -7896,7 +8528,11 @@
     }
    ],
    "anim": "raven_beak_fx",
-   "signature": "ogrelet"
+   "signature": "ogrelet",
+   "upgrade": {
+    "to": "devour_whole",
+    "level": 20
+   }
   },
   {
    "id": "bone_bash",
@@ -7967,7 +8603,11 @@
     }
    ],
    "anim": "gravity_well_fx",
-   "signature": "bonebreaker"
+   "signature": "bonebreaker",
+   "upgrade": {
+    "to": "pile_driver",
+    "level": 30
+   }
   },
   {
    "id": "tyrant_club",
@@ -7988,7 +8628,11 @@
     }
    ],
    "anim": "can_opener_fx",
-   "signature": "ogre_tyrant"
+   "signature": "ogre_tyrant",
+   "upgrade": {
+    "to": "tyrant_smash",
+    "level": 46
+   }
   },
   {
    "id": "chain_sweep",
@@ -8046,7 +8690,11 @@
     }
    ],
    "anim": "scorch_breath_fx",
-   "signature": "tormentor"
+   "signature": "tormentor",
+   "upgrade": {
+    "to": "hellbrand",
+    "level": 26
+   }
   },
   {
    "id": "hook_rake",
@@ -8109,7 +8757,11 @@
     }
    ],
    "anim": "spirit_sap_fx",
-   "signature": "whisperer"
+   "signature": "whisperer",
+   "upgrade": {
+    "to": "broken_oath",
+    "level": 30
+   }
   },
   {
    "id": "gorge",
@@ -8130,7 +8782,11 @@
     }
    ],
    "anim": "raven_beak_fx",
-   "signature": "gorgemaw"
+   "signature": "gorgemaw",
+   "upgrade": {
+    "to": "glutton_maw",
+    "level": 30
+   }
   },
   {
    "id": "bile_flood",
@@ -8176,7 +8832,11 @@
     }
    ],
    "anim": "shatter_fx",
-   "signature": "hellknight"
+   "signature": "hellknight",
+   "upgrade": {
+    "to": "doomblade",
+    "level": 36
+   }
   },
   {
    "id": "brand_of_ruin",
@@ -11981,6 +12641,3440 @@
     }
    ],
    "anim": "life_tap_fx"
+  },
+  {
+   "id": "crown_engulf",
+   "name": "Crown Engulf",
+   "desc": "Grown form of Royal Engulf. Swallows a foe into the royal bulk: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 55
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "slimecrown",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "war_thunder",
+   "name": "War Thunder",
+   "desc": "Grown form of War Beat. Pounds the war drum: raises the whole party's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "wardrummer"
+  },
+  {
+   "id": "dream_haze",
+   "name": "Dream Haze",
+   "desc": "Grown form of Mind Haze. A haze of spores clouds every foe's mind: damages them and may confuse them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 50
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "glowsage",
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ]
+  },
+  {
+   "id": "halo_burst",
+   "name": "Halo Burst",
+   "desc": "Grown form of Halo Ring. Drops a burning halo over a foe: damages it and may paralyze it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 55
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "haloworm",
+   "power": [
+    15,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "thunderhorn",
+   "name": "Thunderhorn",
+   "desc": "Grown form of Horn Bolt. Lowers its horns and looses the lightning between them at one foe.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ],
+   "effects": [],
+   "anim": "spark_fx",
+   "signature": "stormhorn"
+  },
+  {
+   "id": "blitz_raid",
+   "name": "Blitz Raid",
+   "desc": "Grown form of Hit and Run. Darts in first, bites, and is gone.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "ashpelt",
+   "mult": [
+    27,
+    20
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "void_gullet",
+   "name": "Void Gullet",
+   "desc": "Grown form of Void Maw. Pulls a foe into its vertical mouth and feeds.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 98
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "tendrilmaw",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "crystal_storm",
+   "name": "Crystal Storm",
+   "desc": "Grown form of Shard Storm. Bursts crystal shards at random foes, four times.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 7,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "crystalloid",
+   "mult": [
+    27,
+    40
+   ],
+   "hits": 4
+  },
+  {
+   "id": "swallow_whole",
+   "name": "Swallow Whole",
+   "desc": "Grown form of Gulp. Gulps down part of a foe and heals from it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 98
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "gulper",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "mind_feast",
+   "name": "Mind Feast",
+   "desc": "Grown form of Mind Sip. Sips thoughts from a foe: damages it and steals MP from the hit.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "mindleech",
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ]
+  },
+  {
+   "id": "quill_storm",
+   "name": "Quill Storm",
+   "desc": "Grown form of Feather Dart. Flings razor feathers at random foes, three times.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 5,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "quillwing",
+   "mult": [
+    27,
+    40
+   ],
+   "hits": 3
+  },
+  {
+   "id": "kiss_of_death",
+   "name": "Kiss of Death",
+   "desc": "Grown form of Bitter Kiss. A cold kiss that drains the foe's life into her.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 130
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "hexbride",
+   "power": [
+    27,
+    9
+   ],
+   "enemy_power": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "dire_maul",
+   "name": "Dire Maul",
+   "desc": "Grown form of Maul. Bowls a foe over and mauls it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "direfang",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "storm_coil",
+   "name": "Storm Coil",
+   "desc": "Grown form of Static Coil. Coils around a foe and shocks it: may paralyze.",
+   "type": "physical",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 65
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "stormwyrm",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "star_drink",
+   "name": "Star Drink",
+   "desc": "Grown form of Star Sip. Sips the light out of a foe: damages it and steals MP from the hit.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "driftspawn",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "soul_bind",
+   "name": "Soul Bind",
+   "desc": "Grown form of Bind. Wraps a chain around a foe: may paralyze it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 65
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "chainwarden",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "hags_curse",
+   "name": "Hag's Curse",
+   "desc": "Grown form of Crone's Hex. Points a crooked finger: damages a foe and may curse it and weaken its defense.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ],
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 80
+    },
+    {
+     "id": "debuff_def",
+     "chance": 65
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "crookhag"
+  },
+  {
+   "id": "sky_rend",
+   "name": "Sky Rend",
+   "desc": "Grown form of Talon Seize. Snatches a foe in its talons: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 55
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "skyrender",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "twin_maul",
+   "name": "Twin Maul",
+   "desc": "Grown form of Double Bite. Both heads bite at once: two hits.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    81,
+    100
+   ],
+   "hits": 2,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "twinskull"
+  },
+  {
+   "id": "warlord_blow",
+   "name": "Warlord Blow",
+   "desc": "Grown form of Crushing Blow. A two-handed smash that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "warmonger"
+  },
+  {
+   "id": "rock_sling",
+   "name": "Rock Sling",
+   "desc": "Grown form of Stone Sling. Slings a stone at a foe's face; may blind it.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 35
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "peeper"
+  },
+  {
+   "id": "bone_curse",
+   "name": "Bone Curse",
+   "desc": "Grown form of Bone Hex. Shakes the fetish rattle at a foe: damages it and may curse it and sap its attack.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 75
+    },
+    {
+     "id": "debuff_atk",
+     "chance": 75
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "bonecaller",
+   "power": [
+    21,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "tidal_wave",
+   "name": "Tidal Wave",
+   "desc": "Grown form of Tidal Surge. Calls a freezing wave over every foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "frost_breath_fx",
+   "signature": "siren_hag",
+   "power": [
+    27,
+    9
+   ],
+   "enemy_power": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "razor_gore",
+   "name": "Razor Gore",
+   "desc": "Grown form of Gore. Drives its root-tusks deep, ignoring some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "rootboar",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "vise_claw",
+   "name": "Vise Claw",
+   "desc": "Grown form of Pinch. A sharp pinch that may dent armour.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 35
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "pinchling",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "stone_jaws",
+   "name": "Stone Jaws",
+   "desc": "Grown form of Stone Crunch. Jaws that crush stone: ignores most defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "basilisk",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "bulwark_charge",
+   "name": "Bulwark Charge",
+   "desc": "Grown form of Shield Charge. Charges behind the tower shield; may stun the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ironhoof"
+  },
+  {
+   "id": "crushing_hug",
+   "name": "Crushing Hug",
+   "desc": "Grown form of Bear Hug. Crushes a foe in a hug: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "ironpelt",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "rune_cannon",
+   "name": "Rune Cannon",
+   "desc": "Grown form of Rune Blast. Fires a blast of rune-light at a foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "runeforged",
+   "power": [
+    27,
+    9
+   ],
+   "enemy_power": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "harpoon_reel",
+   "name": "Harpoon Reel",
+   "desc": "Grown form of Harpoon. Hurls the barbed bone harpoon through a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "netcatcher"
+  },
+  {
+   "id": "reef_crusher",
+   "name": "Reef Crusher",
+   "desc": "Grown form of Crush Claw. Crushes a foe in its great claw: may lower its defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 55
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "shellbrute",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "abyss_grip",
+   "name": "Abyss Grip",
+   "desc": "Grown form of Crushing Grip. Wraps a foe in a tentacle and squeezes: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "kraken",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "consume",
+   "name": "Consume",
+   "desc": "Grown form of Devour. Swallows part of a foe and grows from it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 98
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "rotmaw",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "great_cleave",
+   "name": "Great Cleave",
+   "desc": "Grown form of Cleave. One great sweep of the axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "gorehelm"
+  },
+  {
+   "id": "killer_swarm",
+   "name": "Killer Swarm",
+   "desc": "Grown form of Bee Swarm. Sends its bees after every foe; they may poison.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 65
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "honeymaw",
+   "power": [
+    12,
+    6
+   ],
+   "enemy_power": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "labrys_cleave",
+   "name": "Labrys Cleave",
+   "desc": "Grown form of Royal Cleave. One sweep of the great double axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "maze_king"
+  },
+  {
+   "id": "savage_nip",
+   "name": "Savage Nip",
+   "desc": "Grown form of Nip. A quick nip that strikes first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "yipling",
+   "mult": [
+    81,
+    80
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "glacier_club",
+   "name": "Glacier Club",
+   "desc": "Grown form of Frost Club. A club caked in ice: may slow the foe.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "frost_breath_fx",
+   "signature": "rimefang",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "witch_brew",
+   "name": "Witch Brew",
+   "desc": "Grown form of Hex Brew. Splashes a foe with a burning hex: damages it and may inflict a random ailment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 65
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "bog_hag",
+   "power": [
+    21,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "boulder_shot",
+   "name": "Boulder Shot",
+   "desc": "Grown form of Pebble Shot. Flicks a stone before anyone can move.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "pebblet",
+   "mult": [
+    81,
+    80
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "enthrall",
+   "name": "Enthrall",
+   "desc": "Grown form of Charm. Bends a foe's will with a painful gaze: may make it turn on its own side.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 65
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "mesmeress",
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ]
+  },
+  {
+   "id": "quill_barrage",
+   "name": "Quill Barrage",
+   "desc": "Grown form of Quill Charge. Charges bristles-first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "sonic_thrust_fx",
+   "signature": "bristlehog",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "venom_volley",
+   "name": "Venom Volley",
+   "desc": "Grown form of Poison Dart. A blowgun dart from the trees: may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 85
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "scalescout",
+   "mult": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "frost_tail",
+   "name": "Frost Tail",
+   "desc": "Grown form of Tail Swipe. Sweeps its tail through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "frostwhelp",
+   "mult": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "swamp_engulf",
+   "name": "Swamp Engulf",
+   "desc": "Grown form of Engulf. Swallows a foe whole for a moment: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "bog_slime",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "golden_inferno",
+   "name": "Golden Inferno",
+   "desc": "Grown form of Inferno Breath. An ancient dragon's fire, washing over every foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 15,
+   "effects": [],
+   "anim": "emberstorm_fx",
+   "signature": "aurumdrake",
+   "power": [
+    36,
+    12
+   ],
+   "enemy_power": [
+    28,
+    9
+   ]
+  },
+  {
+   "id": "assimilate",
+   "name": "Assimilate",
+   "desc": "Grown form of Absorb Whole. Swallows a foe into its body: may make it lose a turn, and drains it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    },
+    {
+     "id": "drain_hp",
+     "value": 39
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "gel_cube",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "death_pounce",
+   "name": "Death Pounce",
+   "desc": "Grown form of Rending Pounce. Pounces and rakes twice.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "fangmother",
+   "mult": [
+    81,
+    80
+   ],
+   "hits": 2
+  },
+  {
+   "id": "rift_rend",
+   "name": "Rift Rend",
+   "desc": "Grown form of Rift Step. Steps through a tear in space and strikes before anyone can move, ignoring half the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    20
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "riftstalker"
+  },
+  {
+   "id": "gut_sweep",
+   "name": "Gut Sweep",
+   "desc": "Grown form of Wide Swing. Swings the spiked mace through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "mult": [
+    81,
+    80
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "pallgut"
+  },
+  {
+   "id": "doomblade",
+   "name": "Doomblade",
+   "desc": "Grown form of Hellblade. A sweep of the burning greatsword through a third of the foe's defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 33
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "hellknight"
+  },
+  {
+   "id": "sling_volley",
+   "name": "Sling Volley",
+   "desc": "Grown form of Sling Stone. A stone from the sling before anyone can move; may slow the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    81,
+    80
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 45
+    }
+   ],
+   "anim": "flash_step_fx",
+   "signature": "slingrunt"
+  },
+  {
+   "id": "dream_feast",
+   "name": "Dream Feast",
+   "desc": "Grown form of Devour Dream. Drinks a foe's dreams: damages it and steals MP. Double damage against a sleeping foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ],
+   "effects": [
+    {
+     "id": "vs_sleep",
+     "value": 100
+    },
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "dreameater"
+  },
+  {
+   "id": "soul_contract",
+   "name": "Soul Contract",
+   "desc": "Grown form of Soul Bargain. Takes 20% of a foe's HP as payment, and keeps it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "hp_percent",
+     "value": 26
+    },
+    {
+     "id": "drain_hp",
+     "value": 130
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "pactmaker"
+  },
+  {
+   "id": "fireburst",
+   "name": "Fireburst",
+   "desc": "Grown form of Spitfire. Spits a gob of burning coal at one foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "scorch_breath_fx",
+   "signature": "cinderling",
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ]
+  },
+  {
+   "id": "pile_driver",
+   "name": "Pile Driver",
+   "desc": "Grown form of Suplex. Hoists a foe overhead and slams it down; may stun it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 35
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "bonebreaker"
+  },
+  {
+   "id": "fairy_blaze",
+   "name": "Fairy Blaze",
+   "desc": "Grown form of Faerie Fire. A flash of fae flame: may blind the foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 55
+    }
+   ],
+   "anim": "ember_fx",
+   "signature": "wisp",
+   "power": [
+    15,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "phoenix_plume",
+   "name": "Phoenix Plume",
+   "desc": "Grown form of Flame Feather. Flings a burning feather at a foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "ember_fx",
+   "signature": "emberwing",
+   "power": [
+    27,
+    9
+   ],
+   "enemy_power": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "reaping_arc",
+   "name": "Reaping Arc",
+   "desc": "Grown form of Reaving Arc. A wide swing of the great axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "ravager",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "mega_gloop",
+   "name": "Mega Gloop",
+   "desc": "Grown form of Gloop. Splats onto a foe: may slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "blobbit",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "petal_tempest",
+   "name": "Petal Tempest",
+   "desc": "Grown form of Petal Storm. A storm of sharp petals over every foe; the scent may confuse.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 35
+    }
+   ],
+   "anim": "gale_fx",
+   "signature": "bloomtail",
+   "power": [
+    18,
+    8
+   ],
+   "enemy_power": [
+    14,
+    6
+   ]
+  },
+  {
+   "id": "collapse",
+   "name": "Collapse",
+   "desc": "Grown form of Topple. Falls on a foe with its full weight: may stun it, and it hurts itself.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 45
+    },
+    {
+     "id": "recoil",
+     "value": 20
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "brickhulk",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "perfect_copy",
+   "name": "Perfect Copy",
+   "desc": "Grown form of Mirror Strike. Copies the foe's own weapon and steals its strength.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "steal_atk",
+     "chance": 75
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "mimic_ooze",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "gutting_hook",
+   "name": "Gutting Hook",
+   "desc": "Grown form of Crook Hook. Hooks a foe's legs with the shepherd's crook; may slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 75
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "flockeye"
+  },
+  {
+   "id": "war_charge",
+   "name": "War Charge",
+   "desc": "Grown form of Gore Charge. A headlong tusk charge that may stun; the rider takes a jolt too.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    81,
+    40
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    },
+    {
+     "id": "recoil",
+     "value": 10
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "tuskrider"
+  },
+  {
+   "id": "ruin_strike",
+   "name": "Ruin Strike",
+   "desc": "Grown form of Rust Strike. A corroding blow that may lower the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 75
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "hollowhelm",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "mirror_maze",
+   "name": "Mirror Maze",
+   "desc": "Grown form of Mirror Image. Splits into reflections: dodges half of all hits for three turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "evasion",
+     "value": 3
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "mirrorshade"
+  },
+  {
+   "id": "mountain_maul",
+   "name": "Mountain Maul",
+   "desc": "Grown form of Royal Maul. A crushing royal blow that ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "ursamaul",
+   "mult": [
+    27,
+    10
+   ]
+  },
+  {
+   "id": "thunder_peck",
+   "name": "Thunder Peck",
+   "desc": "Grown form of Bolt Peck. A crackling peck that may paralyze.",
+   "type": "physical",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 40
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "stormbeak",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "iron_trample",
+   "name": "Iron Trample",
+   "desc": "Grown form of Iron Stomp. Stomps with iron boots: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "redcap",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "iron_snare",
+   "name": "Iron Snare",
+   "desc": "Grown form of Chain Snare. Lashes the rusted chain around a foe; may paralyze it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 50
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "mazewarden"
+  },
+  {
+   "id": "endless_hunt",
+   "name": "Endless Hunt",
+   "desc": "Grown form of Wild Hunt. Calls the Wild Hunt: sharply raises the party's agility and the next attack hits 1.5x.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "synergy"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "fae_queen"
+  },
+  {
+   "id": "undertow",
+   "name": "Undertow",
+   "desc": "Grown form of Riptide. A surge of cold water that drags a foe off its feet; may slow it.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "bubble_shield_fx",
+   "signature": "tidecaller",
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ]
+  },
+  {
+   "id": "scrap_crash",
+   "name": "Scrap Crash",
+   "desc": "Grown form of Junk Bash. Clubs a foe with scrap; may slow it down.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "scrapguard"
+  },
+  {
+   "id": "page_storm",
+   "name": "Page Storm",
+   "desc": "Grown form of Paper Cut. Snaps its pages shut twice.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "tomebiter",
+   "mult": [
+    81,
+    100
+   ],
+   "hits": 2
+  },
+  {
+   "id": "great_stampede",
+   "name": "Great Stampede",
+   "desc": "Grown form of Stampede. Leads the herd through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 11,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "elderhorn",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "broken_oath",
+   "name": "Broken Oath",
+   "desc": "Grown form of Hollow Promise. Promises a foe everything and takes its MP in payment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "power": [
+    20,
+    8
+   ],
+   "enemy_power": [
+    15,
+    6
+   ],
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 60
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "whisperer"
+  },
+  {
+   "id": "skull_mace",
+   "name": "Skull Mace",
+   "desc": "Grown form of Mace Smash. A heavy blow that may stun the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 45
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "bloodhorn"
+  },
+  {
+   "id": "doom_roll",
+   "name": "Doom Roll",
+   "desc": "Grown form of Death Roll. Clamps on and rolls: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    }
+   ],
+   "anim": "tailspin_fx",
+   "signature": "ironjaw",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "snapjaw",
+   "name": "Snapjaw",
+   "desc": "Grown form of Snap. A quick snap of the jaws that strikes first.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "snarlpup",
+   "mult": [
+    81,
+    80
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "seraph_strike",
+   "name": "Seraph Strike",
+   "desc": "Grown form of Smite. A burning sword stroke of light; deals 1.5x to fiends.",
+   "type": "physical",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "slayer",
+     "value": "fiend"
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "seraphel",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "full_moon_rend",
+   "name": "Full Moon Rend",
+   "desc": "Grown form of Crescent Rend. A curved slash like the new moon that ignores half of defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "lunarch",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "gaze_beam",
+   "name": "Gaze Beam",
+   "desc": "Grown form of Eye Beam. A beam from one of its eyes; who knows what it does.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 35
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "gazer",
+   "power": [
+    24,
+    8
+   ],
+   "enemy_power": [
+    18,
+    6
+   ]
+  },
+  {
+   "id": "grave_flame",
+   "name": "Grave Flame",
+   "desc": "Grown form of Cold Flame. A pale candle flame that burns with cold.",
+   "type": "magic",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "frost_breath_fx",
+   "signature": "wickling",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "plague_storm",
+   "name": "Plague Storm",
+   "desc": "Grown form of Spore Storm. A storm of poison spores over every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 85
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "sporemother",
+   "power": [
+    15,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "rex_bite",
+   "name": "Rex Bite",
+   "desc": "Grown form of Tyrant Bite. Jaws like a cave: double damage, ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "tyrantmaw",
+   "mult": [
+    27,
+    10
+   ]
+  },
+  {
+   "id": "mana_lance",
+   "name": "Mana Lance",
+   "desc": "Grown form of Mana Beam. A beam of raw magic that also steals MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "watcheye",
+   "power": [
+    30,
+    9
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "briar_whip",
+   "name": "Briar Whip",
+   "desc": "Grown form of Thorn Lash. Whips its thorny arms through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "mult": [
+    9,
+    10
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "briarhide"
+  },
+  {
+   "id": "boulder_volley",
+   "name": "Boulder Volley",
+   "desc": "Grown form of Boulder Toss. Heaves its boulder at one foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    81,
+    40
+   ],
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "rockchucker"
+  },
+  {
+   "id": "ash_storm",
+   "name": "Ash Storm",
+   "desc": "Grown form of Ashfall. Rains burning ash on every foe; may blind them.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 45
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "signature": "ashseer",
+   "power": [
+    21,
+    9
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "bog_jaws",
+   "name": "Bog Jaws",
+   "desc": "Grown form of Swamp Bite. A muddy bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "mirebelly",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "glutton_maw",
+   "name": "Glutton Maw",
+   "desc": "Grown form of Gorge. The belly-mouth takes a huge bite and swallows half the damage as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "gorgemaw"
+  },
+  {
+   "id": "disembowel",
+   "name": "Disembowel",
+   "desc": "Grown form of Gut Stab. Slips a dagger between the ribs: a critical hit or a miss.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 50
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "gutshiv"
+  },
+  {
+   "id": "erase",
+   "name": "Erase",
+   "desc": "Grown form of Unmake. Picks a foe apart: strips its buffs and weakens everything about it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "dispel"
+    },
+    {
+     "id": "debuff_all",
+     "chance": 95
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "the_unseen"
+  },
+  {
+   "id": "star_collapse",
+   "name": "Star Collapse",
+   "desc": "Grown form of Star Fall. Drops stars on every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 15,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "starspawn",
+   "power": [
+    33,
+    10
+   ],
+   "enemy_power": [
+    26,
+    8
+   ]
+  },
+  {
+   "id": "tyrant_smash",
+   "name": "Tyrant Smash",
+   "desc": "Grown form of Tyrant's Club. A crushing blow of the chained club, through half the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ogre_tyrant"
+  },
+  {
+   "id": "mountain_hurl",
+   "name": "Mountain Hurl",
+   "desc": "Grown form of Boulder Hurl. Rips up a boulder and throws it.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "stonehide",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "venom_lance",
+   "name": "Venom Lance",
+   "desc": "Grown form of Venom Barb. Stabs with its barbed tail: may badly poison the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "barbwing",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "crush_coil",
+   "name": "Crush Coil",
+   "desc": "Grown form of Constrict. Coils around a foe and squeezes: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 65
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "reedcoil",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "bone_gnaw",
+   "name": "Bone Gnaw",
+   "desc": "Grown form of Gnaw. Gnaws on a foe and swallows some of its strength as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "scavenhide",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "skull_crunch",
+   "name": "Skull Crunch",
+   "desc": "Grown form of Crunch. Huge jaws bite through armour, ignoring most defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "cacklemaw",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "grand_theft",
+   "name": "Grand Theft",
+   "desc": "Grown form of Pilfer. A quick bite and a quicker grab: steals MP from the hit.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "pixie_thief",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "meteor_swarm",
+   "name": "Meteor Swarm",
+   "desc": "Grown form of Meteor. Calls a falling star down on every foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "all_enemies",
+   "mp": 18,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "grand_magus",
+   "power": [
+    39,
+    12
+   ],
+   "enemy_power": [
+    30,
+    9
+   ]
+  },
+  {
+   "id": "marsh_inferno",
+   "name": "Marsh Inferno",
+   "desc": "Grown form of Swamp Fire. Green swamp fire over every foe: may poison.",
+   "type": "magic",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 40
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "signature": "scaleshaman",
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ]
+  },
+  {
+   "id": "hellbrand",
+   "name": "Hellbrand",
+   "desc": "Grown form of Branding Iron. Presses the glowing iron into a foe; may weaken its defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 65
+    }
+   ],
+   "anim": "scorch_breath_fx",
+   "signature": "tormentor"
+  },
+  {
+   "id": "trident_jab",
+   "name": "Trident Jab",
+   "desc": "Grown form of Pitchfork Jab. Jabs with a tiny pitchfork, ignoring some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "impling",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "spore_blade",
+   "name": "Spore Blade",
+   "desc": "Grown form of Spore Strike. A spear thrust thick with spores: may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 65
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "capknight",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "sigil_bolt",
+   "name": "Sigil Bolt",
+   "desc": "Grown form of Glyph Bolt. Fires a crackling rune at a foe.",
+   "type": "magic",
+   "element": "blast",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "spark_fx",
+   "signature": "glyphling",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "molten_hammer",
+   "name": "Molten Hammer",
+   "desc": "Grown form of Slag Hammer. A white-hot hammer blow that may melt the foe's armour.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    27,
+    16
+   ],
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 65
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "slagsmith"
+  },
+  {
+   "id": "elder_light",
+   "name": "Elder Light",
+   "desc": "Grown form of Ancient Light. The light of the old tombs washes over every foe.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "sphinx",
+   "power": [
+    27,
+    9
+   ],
+   "enemy_power": [
+    21,
+    6
+   ]
+  },
+  {
+   "id": "last_judgment",
+   "name": "Last Judgment",
+   "desc": "Grown form of Final Verdict. Passes judgement on every foe in a storm of light.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 18,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "archon",
+   "power": [
+    36,
+    12
+   ],
+   "enemy_power": [
+    28,
+    9
+   ]
+  },
+  {
+   "id": "night_rend",
+   "name": "Night Rend",
+   "desc": "Grown form of Rend. Rakes a foe twice with bear claws.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "hootclaw",
+   "mult": [
+    81,
+    80
+   ],
+   "hits": 2
+  },
+  {
+   "id": "magma_fist",
+   "name": "Magma Fist",
+   "desc": "Grown form of Flame Fist. A punch of burning coal.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "ember_fx",
+   "signature": "cinderfiend",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "judgement_beam",
+   "name": "Judgement Beam",
+   "desc": "Grown form of Judgement Ray. A ray of light from its third eye.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "oracle_owl",
+   "power": [
+    33,
+    10
+   ],
+   "enemy_power": [
+    26,
+    8
+   ]
+  },
+  {
+   "id": "petrify_peck",
+   "name": "Petrify Peck",
+   "desc": "Grown form of Stone Peck. A peck that may leave the foe stiff.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "cockatrice",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "venom_edge",
+   "name": "Venom Edge",
+   "desc": "Grown form of Toxic Edge. A deep cut with a venom-soaked blade: may badly poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 75
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "venomtongue",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "world_smash",
+   "name": "World Smash",
+   "desc": "Grown form of Earth Smash. Pounds the earth: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 12,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "moundking",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "entomb",
+   "name": "Entomb",
+   "desc": "Grown form of Smother. Smothers a foe in wet clay: may blind and slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 55
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "clayman",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "root_bite",
+   "name": "Root Bite",
+   "desc": "Grown form of Mulch Bite. A rotten bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 45
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "burrowbug",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "sky_plunge",
+   "name": "Sky Plunge",
+   "desc": "Grown form of Griffin Dive. Dives out of the sky onto a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "griffin",
+   "mult": [
+    81,
+    40
+   ],
+   "airborne": true
+  },
+  {
+   "id": "pot_smash",
+   "name": "Pot Smash",
+   "desc": "Grown form of Ladle Bonk. Whacks a foe with the big ladle; may leave it dazed.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 30
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "kettlebrat"
+  },
+  {
+   "id": "brimstone_rain",
+   "name": "Brimstone Rain",
+   "desc": "Grown form of Brimstone. A burning greatsword blow that ignores half of defense.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "pitlord",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "blood_frenzy",
+   "name": "Blood Frenzy",
+   "desc": "Grown form of Frenzy. A savage flurry for huge damage; the berserker hurts itself too.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    54,
+    25
+   ],
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 20
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "bonegnasher"
+  },
+  {
+   "id": "pack_slaughter",
+   "name": "Pack Slaughter",
+   "desc": "Grown form of Pack Hunt. Strikes with the pack: 25% stronger for each gnoll ally standing.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "per_ally",
+     "value": 25
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "packstalker",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "dawnfire",
+   "name": "Dawnfire",
+   "desc": "Grown form of Kindle. A small bolt of holy light.",
+   "type": "magic",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "glimmer",
+   "power": [
+    14,
+    6
+   ],
+   "enemy_power": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "toxic_cloud",
+   "name": "Toxic Cloud",
+   "desc": "Grown form of Choking Fume. Swings the censer: sickly smoke damages every foe and may poison or blind them.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "power": [
+    12,
+    6
+   ],
+   "enemy_power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 75
+    },
+    {
+     "id": "blind",
+     "chance": 40
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "fumebearer"
+  },
+  {
+   "id": "infernal_maul",
+   "name": "Infernal Maul",
+   "desc": "Grown form of Brimstone Maul. A smoking bite that may leave the foe choking and blind.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 35
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "hellhound",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "death_touch",
+   "name": "Death Touch",
+   "desc": "Grown form of Chill Touch. A grave-cold grip that may paralyze.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 50
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "gravewight",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "triple_bite",
+   "name": "Triple Bite",
+   "desc": "Grown form of Triple Nip. Lion, goat and snake each take a bite.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "chimkit",
+   "mult": [
+    27,
+    50
+   ],
+   "hits": 3
+  },
+  {
+   "id": "leech_plague",
+   "name": "Leech Plague",
+   "desc": "Grown form of Leech Swarm. Flings a fistful of leeches: they drink the foe's blood and feed it back.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "mirewallow"
+  },
+  {
+   "id": "club_crush",
+   "name": "Club Crush",
+   "desc": "Grown form of Club Smash. Brings its club down hard; may dent the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 40
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "trollkin",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "acid_wave",
+   "name": "Acid Wave",
+   "desc": "Grown form of Acid Splash. Splashes acid on a foe: may eat away its defense.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 75
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "acid_jelly",
+   "power": [
+    21,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "spore_burst",
+   "name": "Spore Burst",
+   "desc": "Grown form of Burst. Bursts open over every foe; it hurts itself too.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "recoil",
+     "value": 30
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "puffcap",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "seed_barrage",
+   "name": "Seed Barrage",
+   "desc": "Grown form of Bud Spit. Spits its poison bud at a foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 85
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "sproutkin",
+   "power": [
+    9,
+    4
+   ],
+   "enemy_power": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": "voltage",
+   "name": "Voltage",
+   "desc": "Grown form of Shock. A jolt of eel lightning: may paralyze.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "lasheel",
+   "power": [
+    21,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "heavy_swipe",
+   "name": "Heavy Swipe",
+   "desc": "Grown form of Swipe. A clumsy but heavy paw swipe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "twin_jab_fx",
+   "signature": "cubbin",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "stolen_self",
+   "name": "Stolen Self",
+   "desc": "Grown form of Steal Face. Tears at a foe's face: damages it and may steal its strength.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "steal_atk",
+     "chance": 75
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "changeling",
+   "power": [
+    21,
+    8
+   ],
+   "enemy_power": [
+    16,
+    6
+   ]
+  },
+  {
+   "id": "meltdown",
+   "name": "Meltdown",
+   "desc": "Grown form of Tantrum. Flails wildly: three weak hits on random foes.",
+   "type": "physical",
+   "element": "none",
+   "target": "random_enemies",
+   "mp": 2,
+   "mult": [
+    27,
+    50
+   ],
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "grubling",
+   "hits": 3
+  },
+  {
+   "id": "briar_charge",
+   "name": "Briar Charge",
+   "desc": "Grown form of Thorn Charge. Charges antlers-first; the thorns may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 45
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "bramblestag",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "cliff_plunge",
+   "name": "Cliff Plunge",
+   "desc": "Grown form of Crag Dive. Drops from the cliffs onto a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "cliffshriek",
+   "mult": [
+    81,
+    40
+   ],
+   "airborne": true
+  },
+  {
+   "id": "doom_horn",
+   "name": "Doom Horn",
+   "desc": "Grown form of Dread Blast. A blast that shakes the bones: may lower every foe's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 75
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "hornblower"
+  },
+  {
+   "id": "blaze_swing",
+   "name": "Blaze Swing",
+   "desc": "Grown form of Torch Swing. Swings the torch into a foe's face; may blind it.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 40
+    }
+   ],
+   "anim": "scorch_breath_fx",
+   "signature": "torchgob"
+  },
+  {
+   "id": "wild_scrawl",
+   "name": "Wild Scrawl",
+   "desc": "Grown form of Scribble. Scrawls a half-remembered hex on a foe: a random ailment.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 85
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "inkling"
+  },
+  {
+   "id": "pike_charge",
+   "name": "Pike Charge",
+   "desc": "Grown form of Spear Thrust. A long thrust that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "pikegrunt"
+  },
+  {
+   "id": "devour_whole",
+   "name": "Devour Whole",
+   "desc": "Grown form of Gobble. Takes a big bite out of a foe and swallows half the damage as HP.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    27,
+    20
+   ],
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "ogrelet"
+  },
+  {
+   "id": "iron_crush",
+   "name": "Iron Crush",
+   "desc": "Grown form of Crush. Bears down with its whole weight; may lower the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 55
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ironscale",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "tomb_hammer",
+   "name": "Tomb Hammer",
+   "desc": "Grown form of Grave Hammer. A crushing hammer blow that ignores most of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 75
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "cryptbreaker",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "shakedown",
+   "name": "Shakedown",
+   "desc": "Grown form of Grab. Snatches a foe off the bridge: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 55
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "tollgrub",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "mace_tail",
+   "name": "Mace Tail",
+   "desc": "Grown form of Tail Club. Swings its club tail: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 35
+    }
+   ],
+   "anim": "tailspin_fx",
+   "signature": "spinetail",
+   "mult": [
+    81,
+    40
+   ]
+  },
+  {
+   "id": "glacial_fang",
+   "name": "Glacial Fang",
+   "desc": "Grown form of Frost Fang. An ice-cold bite that may paralyze.",
+   "type": "physical",
+   "element": "ice",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "winterhowl",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "solar_fang",
+   "name": "Solar Fang",
+   "desc": "Grown form of Sunbite. A bite full of sunlight: may blind the foe.",
+   "type": "physical",
+   "element": "light",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 35
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "sunhound",
+   "mult": [
+    27,
+    16
+   ]
+  },
+  {
+   "id": "siege_breaker",
+   "name": "Siege Breaker",
+   "desc": "Grown form of Siege Fist. A blow meant for castle gates: double damage, ignores half of defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "shatter_fx",
+   "signature": "titanforge",
+   "mult": [
+    27,
+    10
+   ]
+  },
+  {
+   "id": "sickle_claw",
+   "name": "Sickle Claw",
+   "desc": "Grown form of Raptor Claw. A slash of the sickle claw that ignores some defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 30
+    }
+   ],
+   "anim": "gamble_slash_fx",
+   "signature": "raptling",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "grove_slam",
+   "name": "Grove Slam",
+   "desc": "Grown form of Root Slam. Slams a root-wrapped fist down: earth damage, may slow the foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 55
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "mossback",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "soul_gulp",
+   "name": "Soul Gulp",
+   "desc": "Grown form of Soul Sip. Sips at a foe's spirit: damages it and steals MP from the hit.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 50
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "mournmoth",
+   "power": [
+    15,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "anvil_strike",
+   "name": "Anvil Strike",
+   "desc": "Grown form of Forge Hammer. Brings the glowing smithing hammer down on one foe.",
+   "type": "physical",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    81,
+    40
+   ],
+   "effects": [],
+   "anim": "can_opener_fx",
+   "signature": "forgeye"
+  },
+  {
+   "id": "night_ambush",
+   "name": "Night Ambush",
+   "desc": "Grown form of Ambush. Strikes from the dark before anyone moves: usually a critical hit.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "crit_or_miss",
+     "value": 70
+    }
+   ],
+   "anim": "ghost_strike_fx",
+   "signature": "shadowmaw",
+   "mult": [
+    27,
+    20
+   ],
+   "priority": 1024
+  },
+  {
+   "id": "rune_stomp",
+   "name": "Rune Stomp",
+   "desc": "Grown form of Stomp. Stomps the ground: earth damage to every foe.",
+   "type": "physical",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [],
+   "anim": "gravity_well_fx",
+   "signature": "runebear",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "allseeing_gaze",
+   "name": "Allseeing Gaze",
+   "desc": "Grown form of Worldgaze. Opens its great eye fully on one foe: crushing damage that may paralyze.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 18,
+   "power": [
+    48,
+    15
+   ],
+   "enemy_power": [
+    36,
+    12
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 45
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "worldeye"
+  },
+  {
+   "id": "drowning_gyre",
+   "name": "Drowning Gyre",
+   "desc": "Grown form of Maelstrom. Summons a whirlpool over every foe; may slow them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 13,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 45
+    }
+   ],
+   "anim": "gale_fx",
+   "signature": "coilqueen",
+   "power": [
+    30,
+    12
+   ],
+   "enemy_power": [
+    24,
+    9
+   ]
+  },
+  {
+   "id": "spike_storm",
+   "name": "Spike Storm",
+   "desc": "Grown form of Spike Volley. Flings iron tail spikes at every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "manticore",
+   "mult": [
+    81,
+    80
+   ]
+  },
+  {
+   "id": "venom_fang",
+   "name": "Venom Fang",
+   "desc": "Grown form of Fang. A quick bite that may poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 65
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "slitherkin",
+   "mult": [
+    27,
+    20
+   ]
+  },
+  {
+   "id": "savage_claws",
+   "name": "Savage Claws",
+   "desc": "Grown form of Rending Claws. Tears at a foe three times.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 9,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "chimera_king",
+   "mult": [
+    9,
+    10
+   ],
+   "hits": 3
+  },
+  {
+   "id": "whirlpuff",
+   "name": "Whirlpuff",
+   "desc": "Grown form of Puff Gust. Puffs up and blows a gust at a foe.",
+   "type": "magic",
+   "element": "wind",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "gale_fx",
+   "signature": "gustling",
+   "power": [
+    12,
+    6
+   ],
+   "enemy_power": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "curse_of_ages",
+   "name": "Curse of Ages",
+   "desc": "Grown form of Curse All. A royal curse on every foe: damages them and may curse them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 13,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 65
+    }
+   ],
+   "anim": "mana_leak_fx",
+   "signature": "dreadmonarch",
+   "power": [
+    24,
+    9
+   ],
+   "enemy_power": [
+    18,
+    6
+   ]
   }
  ]
 }

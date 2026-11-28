@@ -43,5 +43,23 @@
  "traits": [
   "hellborn",
   "soul_hunter"
+ ],
+ "learns": [
+  [
+   4,
+   "rush"
+  ],
+  [
+   10,
+   "finisher"
+  ],
+  [
+   17,
+   "ignite"
+  ],
+  [
+   24,
+   "sonic_thrust"
+  ]
  ]
 }

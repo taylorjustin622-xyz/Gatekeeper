@@ -42,5 +42,23 @@
  "traits": [
   "bloodlust",
   "cutthroat"
+ ],
+ "learns": [
+  [
+   4,
+   "haymaker"
+  ],
+  [
+   10,
+   "reckless_charge"
+  ],
+  [
+   17,
+   "skewer"
+  ],
+  [
+   24,
+   "soften"
+  ]
  ]
 }

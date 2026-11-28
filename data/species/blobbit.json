@@ -51,5 +51,19 @@
   "amorphous",
   "sticky_goo"
  ],
- "wild_level": 3
+ "wild_level": 3,
+ "learns": [
+  [
+   3,
+   "transfuse"
+  ],
+  [
+   13,
+   "festering"
+  ],
+  [
+   24,
+   "renew"
+  ]
+ ]
 }

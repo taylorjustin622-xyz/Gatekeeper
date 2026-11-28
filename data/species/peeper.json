@@ -42,5 +42,19 @@
  "signature": [
   "stone_sling",
   "watchful_eye"
+ ],
+ "learns": [
+  [
+   3,
+   "sidestep"
+  ],
+  [
+   10,
+   "wild_swing"
+  ],
+  [
+   18,
+   "rockslide"
+  ]
  ]
 }

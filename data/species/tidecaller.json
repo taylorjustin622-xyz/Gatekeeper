@@ -12,12 +12,12 @@
   "int": 30
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_700",
   "atk": "linear_500",
   "def": "linear_500",
   "agl": "linear_500",
-  "int": "linear_700"
+  "int": "linear_650"
  },
  "max_level": 55,
  "exp_type": 3,
@@ -43,5 +43,27 @@
  "traits": [
   "venom_blood",
   "moon_tide"
+ ],
+ "learns": [
+  [
+   6,
+   "chill"
+  ],
+  [
+   12,
+   "mind_spike"
+  ],
+  [
+   19,
+   "soothe"
+  ],
+  [
+   26,
+   "hailstorm"
+  ],
+  [
+   33,
+   "life_spark"
+  ]
  ]
 }

@@ -43,5 +43,23 @@
  "traits": [
   "blessed",
   "sunrise"
+ ],
+ "learns": [
+  [
+   5,
+   "raven_beak"
+  ],
+  [
+   12,
+   "feint"
+  ],
+  [
+   19,
+   "chant"
+  ],
+  [
+   27,
+   "holy_smite"
+  ]
  ]
 }

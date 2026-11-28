@@ -44,5 +44,23 @@
  "traits": [
   "unliving",
   "dust_wings"
+ ],
+ "learns": [
+  [
+   5,
+   "frost_breath"
+  ],
+  [
+   12,
+   "chill"
+  ],
+  [
+   19,
+   "leech_bite"
+  ],
+  [
+   27,
+   "siphon"
+  ]
  ]
 }

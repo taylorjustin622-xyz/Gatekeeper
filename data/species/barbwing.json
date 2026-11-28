@@ -12,9 +12,9 @@
   "int": 14
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_500",
-  "atk": "linear_500",
+  "atk": "linear_450",
   "def": "linear_500",
   "agl": "linear_600",
   "int": "linear_500"
@@ -42,5 +42,23 @@
  "traits": [
   "dragonblood",
   "skyborne"
+ ],
+ "learns": [
+  [
+   5,
+   "focus"
+  ],
+  [
+   12,
+   "hoar_breath"
+  ],
+  [
+   19,
+   "rust_breath"
+  ],
+  [
+   27,
+   "chaos_breath"
+  ]
  ]
 }

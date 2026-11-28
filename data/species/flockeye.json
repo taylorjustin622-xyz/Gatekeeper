@@ -4,17 +4,17 @@
  "family": "troll",
  "sprite": "res://assets/art/monsters/flockeye.png",
  "base": {
-  "hp": 18,
+  "hp": 15,
   "mp": 8,
   "atk": 7,
   "def": 16,
   "agl": 10,
-  "int": 10
+  "int": 7
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_300",
-  "atk": "linear_300",
+  "atk": "linear_250",
   "def": "linear_500",
   "agl": "linear_300",
   "int": "linear_300"
@@ -41,5 +41,23 @@
  "signature": [
   "crook_hook",
   "flock_call"
+ ],
+ "learns": [
+  [
+   4,
+   "goad"
+  ],
+  [
+   10,
+   "stone_dart"
+  ],
+  [
+   17,
+   "mend"
+  ],
+  [
+   24,
+   "rockslide"
+  ]
  ]
 }

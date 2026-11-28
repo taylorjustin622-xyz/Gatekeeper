@@ -12,9 +12,9 @@
   "int": 12
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_400",
-  "atk": "linear_400",
+  "atk": "linear_350",
   "def": "linear_500",
   "agl": "linear_400",
   "int": "linear_400"
@@ -44,5 +44,23 @@
  "traits": [
   "primal_hide",
   "wallower"
+ ],
+ "learns": [
+  [
+   5,
+   "transfuse"
+  ],
+  [
+   12,
+   "stone_dart"
+  ],
+  [
+   19,
+   "ground_pound"
+  ],
+  [
+   27,
+   "revive"
+  ]
  ]
 }

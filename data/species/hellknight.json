@@ -43,5 +43,27 @@
  "signature": [
   "hellblade",
   "brand_of_ruin"
+ ],
+ "learns": [
+  [
+   6,
+   "shield_bash"
+  ],
+  [
+   12,
+   "finisher"
+  ],
+  [
+   19,
+   "flame_lash"
+  ],
+  [
+   26,
+   "crushing_drop"
+  ],
+  [
+   33,
+   "heat_wave"
+  ]
  ]
 }

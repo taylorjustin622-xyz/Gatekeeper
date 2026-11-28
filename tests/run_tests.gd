@@ -440,6 +440,32 @@ func test_general_moves(db) -> void:
 	eng.party[0].skills = ["body_slam"]
 	eng.setup(db, eng.rng, eng.party, eng.enemies)
 	check(eng.party[0].skills == ["landslide"], "battle setup grows moves for high-level monsters")
+	# Learnsets: wild monsters arrive knowing what they'd have learned; level-ups teach the rest
+	var lsp: Dictionary = db.species["snarlpup"]
+	check(not lsp.get("learns", []).is_empty(), "snarlpup has a learnset")
+	var first: Array = lsp["learns"][0]
+	var young = Battler.from_species(lsp, maxi(1, int(first[0]) - 1), Rng.new(3))
+	check(not String(first[1]) in young.skills, "not learned before its level")
+	var grown = Battler.from_species(lsp, int(first[0]), Rng.new(3))
+	check(String(first[1]) in grown.skills, "learned at its level")
+	check(young.learn_moves(lsp, young.level, int(first[0])) == [String(first[1])], "level-up teaches the move")
+	var full = Battler.from_species(lsp, 1, Rng.new(4))
+	full.skills = ["a", "b", "c", "d", "e", "f", "g", "h"]
+	check(full.learn_moves(lsp, 0, 99).is_empty(), "a full move list learns nothing")
+	var every := true
+	var sig_up := 0
+	for sid in db.species:
+		var spx: Dictionary = db.species[sid]
+		if spx.get("learns", []).is_empty():
+			every = false
+		for m in spx.get("skills", []):
+			if db.skills[m].get("signature", "") == sid and db.skills[m].has("upgrade"):
+				sig_up += 1
+				var to: String = db.skills[m]["upgrade"]["to"]
+				check(db.skills[to].get("signature", "") == sid and int(db.skills[m]["upgrade"]["level"]) <= int(spx["max_level"]),
+					"%s's %s grows into its own signature move in reach" % [sid, m])
+	check(every, "every monster has a learnset")
+	check(sig_up >= db.species.size(), "every monster has a growing signature move (%d)" % sig_up)
 	# Every new general move is valid and not tied to a monster
 	for id in ["firebolt", "blizzard", "quake", "cataclysm", "storm_breath", "skewer", "flurry", "revive", "hex", "terror"]:
 		check(db.skills.has(id) and not db.skills[id].has("signature"), "general move %s exists" % id)

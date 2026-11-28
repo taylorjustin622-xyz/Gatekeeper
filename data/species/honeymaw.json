@@ -42,5 +42,23 @@
  "traits": [
   "thick_fur",
   "bee_guard"
+ ],
+ "learns": [
+  [
+   4,
+   "charge_up"
+  ],
+  [
+   10,
+   "stone_dart"
+  ],
+  [
+   17,
+   "thornskin"
+  ],
+  [
+   24,
+   "tremor"
+  ]
  ]
 }

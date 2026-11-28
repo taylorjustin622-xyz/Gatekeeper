@@ -44,5 +44,23 @@
  "traits": [
   "thick_fur",
   "tower_shield"
+ ],
+ "learns": [
+  [
+   5,
+   "raven_beak"
+  ],
+  [
+   12,
+   "payback"
+  ],
+  [
+   19,
+   "thornskin"
+  ],
+  [
+   27,
+   "empower"
+  ]
  ]
 }

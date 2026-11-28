@@ -4,17 +4,17 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/rockchucker.png",
  "base": {
-  "hp": 31,
+  "hp": 29,
   "mp": 10,
-  "atk": 21,
+  "atk": 19,
   "def": 13,
   "agl": 6,
   "int": 13
  },
  "curves": {
-  "hp": "linear_500",
+  "hp": "linear_450",
   "mp": "linear_400",
-  "atk": "linear_500",
+  "atk": "linear_450",
   "def": "linear_400",
   "agl": "linear_200",
   "int": "linear_400"
@@ -43,5 +43,23 @@
  "traits": [
   "bloodlust",
   "dim_wit"
+ ],
+ "learns": [
+  [
+   5,
+   "disarm"
+  ],
+  [
+   12,
+   "skewer"
+  ],
+  [
+   19,
+   "pressure_point"
+  ],
+  [
+   27,
+   "mirror_shield"
+  ]
  ]
 }

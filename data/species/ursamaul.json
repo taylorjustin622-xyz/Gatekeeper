@@ -45,5 +45,23 @@
  "traits": [
   "thick_fur",
   "unkillable_king"
+ ],
+ "learns": [
+  [
+   10,
+   "payback"
+  ],
+  [
+   26,
+   "cleaving_arc"
+  ],
+  [
+   42,
+   "thornskin"
+  ],
+  [
+   59,
+   "shatter"
+  ]
  ]
 }
