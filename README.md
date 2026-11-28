@@ -56,7 +56,10 @@ To update later, download the ZIP again and replace the folder.
     colours. Pixel art is read on its own pixel grid (JPEG seams ignored) and only shrunk by whole
     steps or a small squeeze, so nothing smears; boxed-in background and soft edge fringes are
     removed. Pick the monster first and its body size sets the box: small 64, medium 96,
-    large 128. `tools/import_art.gd` batch-converts a family.
+    large 128. `tools/import_art.gd` batch-converts a family, and `tools/restore_accent.py` wins
+    back an accent colour (glowing eyes, fire) that the 8-colour palette dropped.
+    Monsters > Edit > **Edit / recolour art** opens a monster's sprite here for touch-ups,
+    Hue/Sat/Light palette swaps, and **Save variant** copies.
   - **Tile Creator**: 32x32 tiles with 4-colour palettes (max 8 per set), behaviour flags, a 3x3
     repeat preview, and screenshot import that skips duplicate tiles. Saves JSON + a PNG atlas.
   - **Map Creator**: Ground / Deco / Logic layers; Pen, Rect, Fill, Pick and Hand; zoom; the
@@ -76,7 +79,9 @@ To update later, download the ZIP again and replace the folder.
   drawn at 2x, so text is chunky while monster sprites (64/96/128 px by body size) show every
   pixel, standing on one ground line.
 - **Content**: 73 monsters in 12 families (the roster in `docs/monster_roster.md`, built by
-  `tools/gen_roster.py` with placeholder art and stand-in moves) and 53 moves, including the 34 original moves from the old Python
+  `tools/gen_roster.py` with stand-in moves). All 72 roster monsters have real pixel art; ten
+  (Frostwhelp, Blobbit, Inkling, Tomebiter, Ashpelt, Winterhowl, Honeymaw, Quillwing, Stormbeak,
+  Cliffshriek) are placeholders waiting on redesigns and 53 moves, including the 34 original moves from the old Python
   prototype (BloodWhip, LifeTap, SoulLink, GravityWell...), plus 50 move animations. All of it is
   JSON in `data/`.
 
