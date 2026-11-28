@@ -19,7 +19,9 @@ const TIMED := {
 	"curse": "%s's curse lifted.", "mana_leak": "%s stops leaking mana.", "evasion": "",
 	"reflect_magic": "", "reflect_breath": "", "reflect_phys": "", "resist_magic": "", "resist_breath": "",
 	"regen_guard": "", "mana_shield": "", "guardian": "", "taunt": "", "covered": "", "invincible": "",
-	"counter": "",
+	"counter": "", "heal_block": "%s can be healed again.", "slow": "%s is no longer slowed.", "haste": "",
+	"expose": "%s is no longer exposed.", "provoke": "%s calms down.", "regen": "", "spikes": "", "burn": "%s's burn fades.",
+	"seed": "%s shakes off the seed.",
 }
 
 var db
@@ -185,6 +187,10 @@ func _priority(b, a: Dictionary) -> int:
 	if a["kind"] == "defend":
 		return 1536
 	var p := 0
+	if b.fx.has("haste"):
+		p += 1024
+	if b.fx.has("slow"):
+		p -= 1024
 	for tr in _tr(b, "quick"):
 		p += int(tr.get("value", 384))
 	if a["kind"] == "skill":
@@ -249,6 +255,11 @@ func _act(b, a: Dictionary) -> void:
 			_msg("%s came to its senses." % b.name)
 		else:
 			a = _confused_action(b)
+	if b.fx.has("provoke") and a["kind"] in ["skill", "defend"]:
+		var by = b.fx.get("provoke_by")
+		var tgt = by if by != null and is_instance_valid(by) and by.alive() and by.side != b.side else null
+		_msg("%s is provoked and lashes out!" % b.name)
+		a = {"kind": "attack", "skill": "", "targets": [tgt] if tgt != null else []}
 	match a["kind"]:
 		"idle":
 			if a.get("why", "") == "disobey":
@@ -444,7 +455,8 @@ func is_ailing(t) -> bool:
 func _is_buffed(t) -> bool:
 	return t.b_atk > t.atk or t.b_def > t.def or t.b_agl > t.agl or t.charged \
 		or t.fx.has("reflect_magic") or t.fx.has("reflect_breath") or t.fx.has("reflect_phys") \
-		or t.fx.has("invincible") or t.guard == "defend"
+		or t.fx.has("invincible") or t.guard == "defend" or t.fx.has("haste") or t.fx.has("barrier_hp") \
+		or t.fx.has("regen") or t.fx.has("reraise")
 
 func _strip_buffs(t) -> void:
 	t.b_atk = mini(t.b_atk, t.atk)
@@ -452,7 +464,8 @@ func _strip_buffs(t) -> void:
 	t.b_agl = mini(t.b_agl, t.agl)
 	t.charged = false
 	for k in ["reflect_magic", "reflect_breath", "reflect_phys", "invincible", "evasion", "regen_guard",
-			"mana_shield", "resist_magic", "resist_breath", "echo"]:
+			"mana_shield", "resist_magic", "resist_breath", "echo", "haste", "barrier_hp", "regen", "focus",
+			"spikes", "reraise"]:
 		t.fx.erase(k)
 
 ## Apply damage with shields and on-damage passives. Returns damage dealt.
@@ -460,6 +473,19 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 	if t.fx.has("invincible"):
 		_msg("%s is unharmed!" % t.name)
 		return 0
+	if t.fx.has("expose") and kind != "" and kind != "fatal":
+		dmg = dmg * (100 + int(t.fx.get("expose_pct", 30))) / 100
+	if t.fx.has("barrier_hp") and dmg > 0 and kind != "fatal":
+		var soak := mini(int(t.fx["barrier_hp"]), dmg)
+		dmg -= soak
+		t.fx["barrier_hp"] = int(t.fx["barrier_hp"]) - soak
+		if int(t.fx["barrier_hp"]) <= 0:
+			t.fx.erase("barrier_hp")
+			_msg("%s's barrier takes %d and shatters!" % [t.name, soak])
+		else:
+			_msg("%s's barrier absorbs %d." % [t.name, soak])
+		if dmg <= 0:
+			return 0
 	if t.fx.has("mana_shield") and dmg > 0 and t.mp > 0:
 		var absorbed := mini(t.mp, dmg)
 		t.mp -= absorbed
@@ -493,6 +519,14 @@ func _damage(t, dmg: int, source = null, kind: String = "") -> int:
 	return dealt
 
 func _faint(t, source) -> void:
+	if t.fx.has("reraise"):
+		var pct := int(t.fx["reraise"])
+		t.fx.erase("reraise")
+		t.hp = maxi(1, t.max_hp * pct / 100)
+		_msg("%s falls... and rises again!" % t.name)
+		events.append({"t": "revive", "side": t.side, "slot": t.slot})
+		_hp(t)
+		return
 	_msg("%s is defeated!" % t.name)
 	events.append({"t": "faint", "side": t.side, "slot": t.slot})
 	var cursed: bool = t.fx.has("final_curse")
@@ -561,10 +595,15 @@ func use_move(b, sk: Dictionary, targets: Array, free: bool = false) -> void:
 	if type == "magic" and b.fx.has("echo") and E.deals_damage(sk):
 		b.fx.erase("echo")
 		repeats = 2
+	var focused: bool = b.fx.has("focus") and type in ["magic", "breath"] and E.deals_damage(sk)
+	if focused:
+		_msg("%s's focus sharpens the %s!" % [b.name, "spell" if type == "magic" else "breath"])
 	for rep in repeats:
 		if rep == 1:
 			_msg("%s's spell echoes!" % b.name)
 		_move_on_targets(b, sk, live_targets, 50 if rep == 1 else 100)
+	if focused:
+		b.fx.erase("focus")
 
 func _move_on_targets(b, sk: Dictionary, targets: Array, scale_pct: int) -> void:
 	var damaging := E.deals_damage(sk)
@@ -661,6 +700,8 @@ func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
 		if sk.get("type", "") == "breath" and t.fx.has("resist_breath"):
 			d /= 2
 		d = _apply_move_modifiers(b, t, sk, d)
+		if b.fx.has("focus"):
+			d = d * 3 / 2
 		d = _trait_out(b, t, String(sk.get("type", "magic")), d)
 		d = _trait_in(t, String(sk.get("type", "magic")), el, d)
 	d = d * scale_pct / 100
@@ -845,6 +886,90 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 		"random_status":
 			var pick: String = rng.pick(["sleep", "confuse", "poison", "paralyze", "blind", "curse"])
 			_apply_target_effect(b, t, {"id": pick, "value": 4, "chance": 100}, sk)
+		"burn":
+			t.fx["burn"] = 4
+			t.fx["burn_pct"] = maxi(1, v)
+			_msg("%s is burning!" % t.name)
+		"seed":
+			t.fx["seed"] = 6
+			t.fx["seed_pct"] = maxi(1, v)
+			t.fx["seed_by"] = b
+			_msg("A seed takes root in %s!" % t.name)
+		"drowsy":
+			if t.sleep_turns == 0 and not t.fx.has("drowsy"):
+				t.fx["drowsy"] = 1
+				_msg("%s grows drowsy..." % t.name)
+		"heal_block":
+			t.fx["heal_block"] = maxi(1, v) + 1
+			_msg("%s's wounds won't close!" % t.name)
+		"slow":
+			t.fx["slow"] = maxi(1, v) + 1
+			t.fx.erase("haste")
+			_msg("%s slows down!" % t.name)
+		"expose":
+			t.fx["expose"] = 4
+			t.fx["expose_pct"] = maxi(int(t.fx.get("expose_pct", 0)) if t.fx.has("expose") else 0, maxi(1, v))
+			_msg("%s is exposed!" % t.name)
+		"provoke":
+			t.fx["provoke"] = maxi(1, v) + 1
+			t.fx["provoke_by"] = b
+			_msg("%s is provoked!" % t.name)
+		"pilfer":
+			var took := false
+			if t.b_atk > t.atk:
+				b.b_atk = mini(b.b_atk + t.b_atk - t.atk, b.atk * 2)
+				t.b_atk = t.atk
+				took = true
+			if t.b_def > t.def:
+				b.b_def = mini(b.b_def + t.b_def - t.def, b.def * 2)
+				t.b_def = t.def
+				took = true
+			if t.b_agl > t.agl:
+				b.b_agl = mini(b.b_agl + t.b_agl - t.agl, b.agl * 2)
+				t.b_agl = t.agl
+				took = true
+			_msg(("%s steals %s's power!" % [b.name, t.name]) if took else ("%s has nothing to steal." % t.name))
+		"heal_pct":
+			var hp_: int = t.heal(maxi(1, t.max_hp * maxi(1, v) / 100))
+			_msg("%s recovers %d HP." % [t.name, hp_])
+			_hp(t)
+		"regen":
+			t.fx["regen"] = 5
+			t.fx["regen_pct"] = maxi(1, v)
+			_msg("%s begins to regenerate." % t.name)
+		"transfuse":
+			if t == b:
+				return
+			var give: int = mini(b.hp - 1, maxi(1, b.hp * maxi(1, v) / 100))
+			if give <= 0:
+				return
+			var got: int = t.heal(give * 3 / 2)
+			b.hp -= give
+			_msg("%s pours %d HP into %s (+%d)!" % [b.name, give, t.name, got])
+			_hp(b)
+			_hp(t)
+		"barrier":
+			t.fx["barrier_hp"] = maxi(int(t.fx.get("barrier_hp", 0)), maxi(1, t.max_hp * maxi(1, v) / 100))
+			_msg("A barrier surrounds %s!" % t.name)
+		"reraise":
+			t.fx["reraise"] = maxi(1, v)
+			_msg("A spark of life guards %s!" % t.name)
+		"haste":
+			t.fx["haste"] = maxi(1, v) + 1
+			t.fx.erase("slow")
+			_msg("%s speeds up!" % t.name)
+		"focus":
+			t.fx["focus"] = 1
+			_msg("%s focuses its mind!" % t.name)
+		"buff_all":
+			t.b_atk = mini(t.b_atk + t.atk / 3, t.atk * 2)
+			t.b_def = F.def_up(t.b_def, t.def, t.side == 0)
+			t.b_agl = F.agl_up(t.b_agl, t.agl)
+			_msg("%s is empowered all over!" % t.name)
+		"spikes":
+			t.fx["spikes"] = 4
+			t.fx["spikes_pct"] = maxi(1, v)
+			_msg("Spikes bristle from %s!" % t.name)
 		"instant_death":
 			_msg("%s is struck down!" % t.name)
 			_damage(t, t.hp, b, "fatal")
@@ -1020,6 +1145,35 @@ func _end_of_turn() -> void:
 			_damage(b, F.poison_damage(b.max_hp, b.poison == 2, rng))
 		if not b.alive():
 			continue
+		if b.fx.has("burn"):
+			_msg("%s burns." % b.name)
+			_damage(b, maxi(1, b.max_hp * int(b.fx.get("burn_pct", 8)) / 100))
+			if not b.alive():
+				continue
+		if b.fx.has("seed"):
+			var sd := mini(b.hp, maxi(1, b.max_hp * int(b.fx.get("seed_pct", 8)) / 100))
+			var by = b.fx.get("seed_by")
+			_msg("The seed saps %s." % b.name)
+			var got := _damage(b, sd)
+			if by != null and is_instance_valid(by) and by.alive() and got > 0:
+				var hh: int = by.heal(got)
+				if hh > 0:
+					_msg("%s drinks %d HP." % [by.name, hh])
+					_hp(by)
+			if not b.alive():
+				continue
+		if b.fx.has("regen"):
+			var rh: int = b.heal(maxi(1, b.max_hp * int(b.fx.get("regen_pct", 10)) / 100))
+			if rh > 0:
+				_msg("%s regenerates %d HP." % [b.name, rh])
+				_hp(b)
+		if b.fx.has("drowsy"):
+			b.fx["drowsy"] = int(b.fx["drowsy"]) - 1
+			if int(b.fx["drowsy"]) <= 0:
+				b.fx.erase("drowsy")
+				if b.sleep_turns == 0:
+					b.sleep_turns = 1
+					_msg("%s nods off to sleep." % b.name)
 		if b.fx.has("doom"):
 			b.fx["doom"] -= 1
 			if b.fx["doom"] <= 0:
@@ -1246,6 +1400,9 @@ func _after_physical(a, t, dealt: int) -> void:
 			_hp(a)
 	if a.side == t.side:
 		return
+	if t.fx.has("spikes") and a.alive():
+		_msg("%s is cut by %s's spikes!" % [a.name, t.name])
+		_damage(a, maxi(1, dealt * int(t.fx.get("spikes_pct", 35)) / 100), t, "")
 	for tr in _tr(t, "thorns"):
 		if a.alive():
 			_msg("%s is cut by %s's %s!" % [a.name, t.name, tr["name"]])

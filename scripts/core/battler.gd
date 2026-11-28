@@ -189,6 +189,8 @@ func take_damage(n: int) -> int:
 	return d
 
 func heal(n: int) -> int:
+	if fx.has("heal_block") and hp > 0:
+		return 0
 	var h := clampi(n, 0, max_hp - hp)
 	hp += h
 	return h

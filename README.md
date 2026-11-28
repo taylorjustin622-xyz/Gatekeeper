@@ -39,6 +39,8 @@ Many general moves grow into a stronger version at a set level (`"upgrade": {"to
 
 Physical moves can also scale in new ways: `weight` (size vs size), `use_def` / `use_agl`, `accuracy`, `sure_hit`, `keen_edge`, `execute`, `desperation`, `vs_ailing` and `revenge`.
 
+Support and disruption have their own toolkit: `heal_pct`, `regen`, `transfuse`, `barrier`, `reraise` (gets back up once), `haste`, `focus` (next spell x1.5), `buff_all`, `spikes`; and on foes `burn`, `seed` (drains HP to the caster), `drowsy` (asleep next turn), `heal_block`, `slow`, `expose` (takes more damage), `provoke` (can only attack the caster) and `pilfer` (steals raised stats). Most of these moves grow too (Soothe → Restore → Miracle, Ward → Aegis, Mark → Death Mark...).
+
 ## Saving
 
 - The game **autosaves** whenever you change maps (including gate floors), at the healer, and

@@ -39,6 +39,10 @@ const LIB := {
 	"seal_breath": {"group": "Status", "label": "Seal breath", "scope": "target", "chance": true, "value": "turns", "def_value": 5, "res": "seal", "def_chance": 75},
 	"curse": {"group": "Status", "label": "Curse (1/4 turns frozen)", "scope": "target", "chance": true, "value": "turns", "def_value": 6, "res": "curse", "def_chance": 60},
 	"mana_leak": {"group": "Status", "label": "Mana leak (loses MP when acting)", "scope": "target", "chance": true, "value": "turns", "def_value": 5, "res": "seal", "def_chance": 100},
+	"burn": {"group": "Status", "label": "Burn (loses % max HP each turn)", "scope": "target", "chance": true, "value": "% per turn", "def_value": 8, "res": "fire", "def_chance": 75},
+	"drowsy": {"group": "Status", "label": "Drowsy (falls asleep next turn)", "scope": "target", "chance": true, "value": "", "res": "sleep", "def_chance": 85},
+	"seed": {"group": "Status", "label": "Seed (drains % max HP to the user each turn)", "scope": "target", "chance": true, "value": "% per turn", "def_value": 8, "res": "poison", "def_chance": 85},
+	"heal_block": {"group": "Status", "label": "Heal block (can't be healed)", "scope": "target", "chance": true, "value": "turns", "def_value": 4, "res": "curse", "def_chance": 75},
 	"random_status": {"group": "Status", "label": "Random ailment", "scope": "target", "chance": true, "value": "", "res": "", "def_chance": 100},
 	"doom": {"group": "Status", "label": "Doom (falls when the count runs out)", "scope": "target", "chance": true, "value": "turns", "def_value": 3, "res": "death", "def_chance": 50},
 	"instant_death": {"group": "Status", "label": "Instant death", "scope": "target", "chance": true, "value": "", "res": "death", "def_chance": 40},
@@ -51,6 +55,9 @@ const LIB := {
 	"mp_restore": {"group": "Restore", "label": "Restore MP", "scope": "target", "chance": false, "value": "MP", "def_value": 20},
 	"mp_gift": {"group": "Restore", "label": "Give MP (costs user % HP)", "scope": "target", "chance": false, "value": "% user HP", "def_value": 25},
 	"equalize_hp": {"group": "Restore", "label": "Share HP evenly", "scope": "target", "chance": false, "value": ""},
+	"heal_pct": {"group": "Restore", "label": "Heal % of max HP", "scope": "target", "chance": false, "value": "% max HP", "def_value": 30},
+	"regen": {"group": "Restore", "label": "Regen: heals % max HP each turn (4 turns)", "scope": "target", "chance": false, "value": "% per turn", "def_value": 10},
+	"transfuse": {"group": "Restore", "label": "User gives % of its HP to the target", "scope": "target", "chance": false, "value": "% of user HP", "def_value": 40},
 	# --- Buffs on the target ---
 	"buff_atk": {"group": "Buff", "label": "Raise ATK", "scope": "target", "chance": false, "value": ""},
 	"buff_def": {"group": "Buff", "label": "Raise DEF", "scope": "target", "chance": false, "value": ""},
@@ -67,11 +74,21 @@ const LIB := {
 	"echo": {"group": "Buff", "label": "Next spell casts twice", "scope": "target", "chance": false, "value": ""},
 	"charge": {"group": "Buff", "label": "Next hit ~2.5x", "scope": "target", "chance": false, "value": ""},
 	"counter": {"group": "Buff", "label": "Strike back at every physical attacker", "scope": "target", "chance": false, "value": "turns", "def_value": 2},
+	"barrier": {"group": "Buff", "label": "Barrier absorbs damage = % max HP", "scope": "target", "chance": false, "value": "% max HP", "def_value": 25},
+	"reraise": {"group": "Buff", "label": "Revives once at % HP if felled", "scope": "target", "chance": false, "value": "% HP", "def_value": 25},
+	"haste": {"group": "Buff", "label": "Haste: acts first (turns)", "scope": "target", "chance": false, "value": "turns", "def_value": 3},
+	"focus": {"group": "Buff", "label": "Next spell or breath x1.5", "scope": "target", "chance": false, "value": ""},
+	"buff_all": {"group": "Buff", "label": "Raise ATK, DEF and AGL", "scope": "target", "chance": false, "value": ""},
+	"spikes": {"group": "Buff", "label": "Physical attackers take % back (turns)", "scope": "target", "chance": false, "value": "% back", "def_value": 35},
 	# --- Debuffs ---
 	"debuff_atk": {"group": "Debuff", "label": "Lower ATK", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 85},
 	"debuff_def": {"group": "Debuff", "label": "Lower DEF", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 85},
 	"debuff_agl": {"group": "Debuff", "label": "Lower AGL", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 85},
 	"debuff_all": {"group": "Debuff", "label": "Lower ATK, DEF and AGL", "scope": "target", "chance": true, "value": "", "res": "weaken", "def_chance": 70},
+	"slow": {"group": "Debuff", "label": "Slow: acts last (turns)", "scope": "target", "chance": true, "value": "turns", "def_value": 3, "res": "weaken", "def_chance": 80},
+	"expose": {"group": "Debuff", "label": "Exposed: takes +% damage (3 turns)", "scope": "target", "chance": true, "value": "% more damage", "def_value": 30, "res": "weaken", "def_chance": 85},
+	"provoke": {"group": "Debuff", "label": "Provoke: can only attack the user (turns)", "scope": "target", "chance": true, "value": "turns", "def_value": 2, "res": "confuse", "def_chance": 75},
+	"pilfer": {"group": "Debuff", "label": "Steal the target's raised stats", "scope": "target", "chance": false, "value": ""},
 	"dispel": {"group": "Debuff", "label": "Remove buffs", "scope": "target", "chance": false, "value": ""},
 	"mp_drain": {"group": "Debuff", "label": "Drain MP", "scope": "target", "chance": true, "value": "MP", "def_value": 12, "res": "seal", "def_chance": 100},
 	"mp_steal": {"group": "Debuff", "label": "Steal MP", "scope": "target", "chance": true, "value": "MP", "def_value": 12, "res": "seal", "def_chance": 100},
@@ -135,7 +152,7 @@ const LIB := {
 const GROUP_ORDER := ["Status", "Restore", "Buff", "Debuff", "Damage", "Protect", "Sacrifice", "Special", "Field", "Passive", "Overworld"]
 
 ## Statuses that `cure` / `random_status` / `contagion` know about.
-const AILMENTS := ["sleep", "confuse", "poison", "paralyze", "blind", "stun", "seal_magic", "seal_breath", "curse", "mana_leak", "doom"]
+const AILMENTS := ["sleep", "confuse", "poison", "paralyze", "blind", "stun", "seal_magic", "seal_breath", "curse", "mana_leak", "doom", "burn", "drowsy", "seed", "heal_block", "slow", "expose", "provoke"]
 
 static func info(id: String) -> Dictionary:
 	return LIB.get(id, {})

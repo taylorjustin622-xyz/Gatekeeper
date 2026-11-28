@@ -170,7 +170,11 @@
      "id": "heal"
     }
    ],
-   "anim": "mend_all_fx"
+   "anim": "mend_all_fx",
+   "upgrade": {
+    "to": "healing_rain",
+    "level": 32
+   }
   },
   {
    "id": "drowse",
@@ -202,7 +206,11 @@
      "chance": 85
     }
    ],
-   "anim": "muddle_fx"
+   "anim": "muddle_fx",
+   "upgrade": {
+    "to": "bedlam",
+    "level": 28
+   }
   },
   {
    "id": "venom_spore",
@@ -218,7 +226,11 @@
      "chance": 100
     }
    ],
-   "anim": "venom_spore_fx"
+   "anim": "venom_spore_fx",
+   "upgrade": {
+    "to": "venom_mist",
+    "level": 28
+   }
   },
   {
    "id": "soften",
@@ -234,7 +246,11 @@
      "chance": 100
     }
    ],
-   "anim": "soften_fx"
+   "anim": "soften_fx",
+   "upgrade": {
+    "to": "corrode",
+    "level": 28
+   }
   },
   {
    "id": "ironhide",
@@ -9238,7 +9254,11 @@
    "power": [
     45,
     15
-   ]
+   ],
+   "upgrade": {
+    "to": "sacred_mend",
+    "level": 40
+   }
   },
   {
    "id": "revive",
@@ -9255,7 +9275,11 @@
      "value": 50
     }
    ],
-   "anim": "mend_fx"
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "rebirth",
+    "level": 38
+   }
   },
   {
    "id": "purify",
@@ -9270,7 +9294,11 @@
      "id": "cure_all"
     }
    ],
-   "anim": "mend_fx"
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "absolve",
+    "level": 24
+   }
   },
   {
    "id": "cleanse",
@@ -9285,7 +9313,11 @@
      "id": "cure_all"
     }
    ],
-   "anim": "mend_all_fx"
+   "anim": "mend_all_fx",
+   "upgrade": {
+    "to": "sanctify",
+    "level": 32
+   }
   },
   {
    "id": "war_cry",
@@ -9300,7 +9332,11 @@
      "id": "buff_atk"
     }
    ],
-   "anim": "charge_up_fx"
+   "anim": "charge_up_fx",
+   "upgrade": {
+    "to": "battle_hymn",
+    "level": 30
+   }
   },
   {
    "id": "meditate",
@@ -9316,7 +9352,11 @@
      "value": 12
     }
    ],
-   "anim": "mp_gift_fx"
+   "anim": "mp_gift_fx",
+   "upgrade": {
+    "to": "trance",
+    "level": 28
+   }
   },
   {
    "id": "hex",
@@ -9333,7 +9373,11 @@
      "value": 6
     }
    ],
-   "anim": "blood_link_fx"
+   "anim": "blood_link_fx",
+   "upgrade": {
+    "to": "malediction",
+    "level": 30
+   }
   },
   {
    "id": "silence",
@@ -9350,7 +9394,11 @@
      "value": 5
     }
    ],
-   "anim": "mana_leak_fx"
+   "anim": "mana_leak_fx",
+   "upgrade": {
+    "to": "silencing_wave",
+    "level": 28
+   }
   },
   {
    "id": "blind_dust",
@@ -9367,7 +9415,11 @@
      "value": 4
     }
    ],
-   "anim": "venom_spore_fx"
+   "anim": "venom_spore_fx",
+   "upgrade": {
+    "to": "blackout",
+    "level": 26
+   }
   },
   {
    "id": "numbing_bolt",
@@ -9387,7 +9439,11 @@
      "chance": 45
     }
    ],
-   "anim": "spark_fx"
+   "anim": "spark_fx",
+   "upgrade": {
+    "to": "stun_bolt",
+    "level": 26
+   }
   },
   {
    "id": "terror",
@@ -9403,7 +9459,11 @@
      "chance": 30
     }
    ],
-   "anim": "void_wave_fx"
+   "anim": "void_wave_fx",
+   "upgrade": {
+    "to": "dread",
+    "level": 32
+   }
   },
   {
    "id": "drain_mana",
@@ -9420,7 +9480,11 @@
      "value": 10
     }
    ],
-   "anim": "spirit_sap_fx"
+   "anim": "spirit_sap_fx",
+   "upgrade": {
+    "to": "mana_siphon",
+    "level": 26
+   }
   },
   {
    "id": "titan_fist",
@@ -9865,6 +9929,1001 @@
     }
    ],
    "anim": "gamble_slash_fx"
+  },
+  {
+   "id": "soothe",
+   "name": "Soothe",
+   "desc": "Heals a quarter of an ally's max HP. Better on big monsters.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "heal_pct",
+     "value": 25
+    }
+   ],
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "restore",
+    "level": 22
+   }
+  },
+  {
+   "id": "restore",
+   "name": "Restore",
+   "desc": "Heals half of an ally's max HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "heal_pct",
+     "value": 50
+    }
+   ],
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "miracle",
+    "level": 40
+   }
+  },
+  {
+   "id": "miracle",
+   "name": "Miracle",
+   "desc": "Heals an ally completely.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 12,
+   "effects": [
+    {
+     "id": "heal_full"
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "sacred_mend",
+   "name": "Sacred Mend",
+   "desc": "A powerful heal on one ally.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_fx",
+   "power": [
+    90,
+    25
+   ]
+  },
+  {
+   "id": "healing_rain",
+   "name": "Healing Rain",
+   "desc": "Soft rain heals the whole party well.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "heal"
+    }
+   ],
+   "anim": "mend_all_fx",
+   "power": [
+    35,
+    10
+   ]
+  },
+  {
+   "id": "renew",
+   "name": "Renew",
+   "desc": "An ally regenerates 8% max HP each turn for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "regen",
+     "value": 8
+    }
+   ],
+   "anim": "regen_guard_fx",
+   "upgrade": {
+    "to": "rejuvenate",
+    "level": 24
+   }
+  },
+  {
+   "id": "rejuvenate",
+   "name": "Rejuvenate",
+   "desc": "An ally regenerates 14% max HP each turn for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "regen",
+     "value": 14
+    }
+   ],
+   "anim": "regen_guard_fx"
+  },
+  {
+   "id": "bloom",
+   "name": "Bloom",
+   "desc": "The party regenerates 6% max HP each turn for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "regen",
+     "value": 6
+    }
+   ],
+   "anim": "mend_all_fx",
+   "upgrade": {
+    "to": "lifebloom",
+    "level": 34
+   }
+  },
+  {
+   "id": "lifebloom",
+   "name": "Lifebloom",
+   "desc": "The party regenerates 11% max HP each turn for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "regen",
+     "value": 11
+    }
+   ],
+   "anim": "mend_all_fx"
+  },
+  {
+   "id": "transfuse",
+   "name": "Transfuse",
+   "desc": "Gives 40% of the user's HP to an ally, who gets 1.5x that.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "transfuse",
+     "value": 40
+    }
+   ],
+   "anim": "life_tap_fx",
+   "upgrade": {
+    "to": "lifeblood",
+    "level": 28
+   }
+  },
+  {
+   "id": "lifeblood",
+   "name": "Lifeblood",
+   "desc": "Gives 60% of the user's HP to an ally, who gets 1.5x that.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "transfuse",
+     "value": 60
+    }
+   ],
+   "anim": "life_tap_fx"
+  },
+  {
+   "id": "rebirth",
+   "name": "Rebirth",
+   "desc": "Brings a fallen ally back at full HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 18,
+   "effects": [
+    {
+     "id": "revive",
+     "chance": 100,
+     "value": 100
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "absolve",
+   "name": "Absolve",
+   "desc": "Cures every ailment on an ally and heals 20% max HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "cure_all"
+    },
+    {
+     "id": "heal_pct",
+     "value": 20
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "sanctify",
+   "name": "Sanctify",
+   "desc": "Cures the party and starts a gentle regen.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "cure_all"
+    },
+    {
+     "id": "regen",
+     "value": 6
+    }
+   ],
+   "anim": "mend_all_fx"
+  },
+  {
+   "id": "life_spark",
+   "name": "Life Spark",
+   "desc": "If the ally falls, it gets back up once at 25% HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "reraise",
+     "value": 25
+    }
+   ],
+   "anim": "mend_fx",
+   "upgrade": {
+    "to": "phoenix_ward",
+    "level": 34
+   }
+  },
+  {
+   "id": "phoenix_ward",
+   "name": "Phoenix Ward",
+   "desc": "If the ally falls, it gets back up once at 60% HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 14,
+   "effects": [
+    {
+     "id": "reraise",
+     "value": 60
+    }
+   ],
+   "anim": "mend_fx"
+  },
+  {
+   "id": "ward",
+   "name": "Ward",
+   "desc": "A barrier on an ally that soaks 20% of its max HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "barrier",
+     "value": 20
+    }
+   ],
+   "anim": "bubble_shield_fx",
+   "upgrade": {
+    "to": "aegis",
+    "level": 24
+   }
+  },
+  {
+   "id": "aegis",
+   "name": "Aegis",
+   "desc": "A barrier on an ally that soaks 40% of its max HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "barrier",
+     "value": 40
+    }
+   ],
+   "anim": "bubble_shield_fx"
+  },
+  {
+   "id": "shell_wall",
+   "name": "Shell Wall",
+   "desc": "Barriers on the party that soak 15% max HP each.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "barrier",
+     "value": 15
+    }
+   ],
+   "anim": "bubble_shield_fx",
+   "upgrade": {
+    "to": "fortress",
+    "level": 32
+   }
+  },
+  {
+   "id": "fortress",
+   "name": "Fortress",
+   "desc": "Barriers on the party that soak 30% max HP each.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 11,
+   "effects": [
+    {
+     "id": "barrier",
+     "value": 30
+    }
+   ],
+   "anim": "bubble_shield_fx"
+  },
+  {
+   "id": "hasten",
+   "name": "Hasten",
+   "desc": "An ally acts first for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "haste",
+     "value": 3
+    }
+   ],
+   "anim": "quicken_fx",
+   "upgrade": {
+    "to": "time_warp",
+    "level": 32
+   }
+  },
+  {
+   "id": "time_warp",
+   "name": "Time Warp",
+   "desc": "The whole party acts first for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "haste",
+     "value": 3
+    }
+   ],
+   "anim": "quicken_fx"
+  },
+  {
+   "id": "focus",
+   "name": "Focus",
+   "desc": "The next spell or breath hits 1.5x as hard.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 1,
+   "effects": [
+    {
+     "id": "focus"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "upgrade": {
+    "to": "clarity",
+    "level": 24
+   }
+  },
+  {
+   "id": "clarity",
+   "name": "Clarity",
+   "desc": "Focuses (next spell x1.5) and restores some MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "focus"
+    },
+    {
+     "id": "mp_restore",
+     "value": 8
+    }
+   ],
+   "anim": "charge_up_fx"
+  },
+  {
+   "id": "battle_hymn",
+   "name": "Battle Hymn",
+   "desc": "A rousing song: raises the party's ATK and DEF.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "charge_up_fx"
+  },
+  {
+   "id": "empower",
+   "name": "Empower",
+   "desc": "Raises an ally's ATK, DEF and AGL.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "buff_all"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "upgrade": {
+    "to": "ascend",
+    "level": 32
+   }
+  },
+  {
+   "id": "ascend",
+   "name": "Ascend",
+   "desc": "Raises an ally's ATK, DEF and AGL and makes it act first.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "buff_all"
+    },
+    {
+     "id": "haste",
+     "value": 3
+    }
+   ],
+   "anim": "charge_up_fx"
+  },
+  {
+   "id": "thornskin",
+   "name": "Thornskin",
+   "desc": "Physical attackers take 35% of their damage back.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "spikes",
+     "value": 35
+    }
+   ],
+   "anim": "ironhide_fx",
+   "upgrade": {
+    "to": "bramble_armor",
+    "level": 26
+   }
+  },
+  {
+   "id": "bramble_armor",
+   "name": "Bramble Armor",
+   "desc": "Raises DEF; physical attackers take 60% back.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "spikes",
+     "value": 60
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx"
+  },
+  {
+   "id": "trance",
+   "name": "Trance",
+   "desc": "A deep trance restores a lot of MP.",
+   "type": "magic",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_restore",
+     "value": 25
+    }
+   ],
+   "anim": "mp_gift_fx"
+  },
+  {
+   "id": "ignite",
+   "name": "Ignite",
+   "desc": "Sets a foe burning: loses 8% max HP a turn.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "burn",
+     "chance": 75,
+     "value": 8
+    }
+   ],
+   "anim": "ember_fx",
+   "upgrade": {
+    "to": "immolate",
+    "level": 26
+   }
+  },
+  {
+   "id": "immolate",
+   "name": "Immolate",
+   "desc": "Fire damage and a fierce burn (14% a turn).",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "burn",
+     "chance": 80,
+     "value": 14
+    }
+   ],
+   "anim": "emberstorm_fx",
+   "power": [
+    10,
+    4
+   ]
+  },
+  {
+   "id": "leech_seed",
+   "name": "Leech Seed",
+   "desc": "Plants a seed: the foe loses 8% max HP a turn, and the user drinks it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "seed",
+     "chance": 85,
+     "value": 8
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "upgrade": {
+    "to": "strangle_vine",
+    "level": 26
+   }
+  },
+  {
+   "id": "strangle_vine",
+   "name": "Strangle Vine",
+   "desc": "A choking vine: drains 14% max HP a turn to the user.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "seed",
+     "chance": 85,
+     "value": 14
+    }
+   ],
+   "anim": "venom_spore_fx"
+  },
+  {
+   "id": "yawn",
+   "name": "Yawn",
+   "desc": "A huge yawn; the foe falls asleep next turn.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "drowsy",
+     "chance": 85
+    }
+   ],
+   "anim": "drowse_fx",
+   "upgrade": {
+    "to": "lull",
+    "level": 24
+   }
+  },
+  {
+   "id": "lull",
+   "name": "Lull",
+   "desc": "A soft hum; every foe falls asleep next turn.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "drowsy",
+     "chance": 70
+    }
+   ],
+   "anim": "drowse_fx"
+  },
+  {
+   "id": "festering",
+   "name": "Festering",
+   "desc": "The foe's wounds won't close: no healing for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "heal_block",
+     "chance": 80,
+     "value": 4
+    }
+   ],
+   "anim": "blood_link_fx",
+   "upgrade": {
+    "to": "blight",
+    "level": 28
+   }
+  },
+  {
+   "id": "blight",
+   "name": "Blight",
+   "desc": "No foe can be healed for 4 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "heal_block",
+     "chance": 75,
+     "value": 4
+    }
+   ],
+   "anim": "blood_link_fx"
+  },
+  {
+   "id": "slow",
+   "name": "Slow",
+   "desc": "The foe acts last for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "slow",
+     "chance": 80,
+     "value": 3
+    }
+   ],
+   "anim": "soften_fx",
+   "upgrade": {
+    "to": "stasis",
+    "level": 28
+   }
+  },
+  {
+   "id": "stasis",
+   "name": "Stasis",
+   "desc": "Every foe acts last for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "slow",
+     "chance": 75,
+     "value": 3
+    }
+   ],
+   "anim": "gravity_well_fx"
+  },
+  {
+   "id": "mark",
+   "name": "Mark",
+   "desc": "The foe takes 30% more damage for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "expose",
+     "chance": 85,
+     "value": 30
+    }
+   ],
+   "anim": "pressure_point_fx",
+   "upgrade": {
+    "to": "death_mark",
+    "level": 26
+   }
+  },
+  {
+   "id": "death_mark",
+   "name": "Death Mark",
+   "desc": "The foe takes 60% more damage for 3 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "expose",
+     "chance": 85,
+     "value": 60
+    }
+   ],
+   "anim": "pressure_point_fx"
+  },
+  {
+   "id": "goad",
+   "name": "Goad",
+   "desc": "Provokes a foe: it can only attack the user for 2 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "provoke",
+     "chance": 75,
+     "value": 2
+    }
+   ],
+   "anim": "lure_fx",
+   "upgrade": {
+    "to": "challenge",
+    "level": 26
+   }
+  },
+  {
+   "id": "challenge",
+   "name": "Challenge",
+   "desc": "Provokes every foe: they can only attack the user for 2 turns.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "provoke",
+     "chance": 70,
+     "value": 2
+    }
+   ],
+   "anim": "lure_fx"
+  },
+  {
+   "id": "filch",
+   "name": "Filch",
+   "desc": "Steals a foe's raised ATK, DEF and AGL.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "pilfer"
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "upgrade": {
+    "to": "plunder",
+    "level": 26
+   }
+  },
+  {
+   "id": "plunder",
+   "name": "Plunder",
+   "desc": "Steals a foe's raised stats and strips its shields.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "pilfer"
+    },
+    {
+     "id": "dispel"
+    }
+   ],
+   "anim": "spirit_sap_fx"
+  },
+  {
+   "id": "malediction",
+   "name": "Malediction",
+   "desc": "Curses every foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "curse",
+     "chance": 60,
+     "value": 6
+    }
+   ],
+   "anim": "blood_link_fx"
+  },
+  {
+   "id": "silencing_wave",
+   "name": "Silencing Wave",
+   "desc": "Seals every foe's magic.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "seal_magic",
+     "chance": 65,
+     "value": 5
+    }
+   ],
+   "anim": "mana_leak_fx"
+  },
+  {
+   "id": "blackout",
+   "name": "Blackout",
+   "desc": "Darkness falls; every foe may be blinded.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 70,
+     "value": 4
+    }
+   ],
+   "anim": "venom_spore_fx"
+  },
+  {
+   "id": "stun_bolt",
+   "name": "Stun Bolt",
+   "desc": "A heavy shock that often paralyzes.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 65
+    }
+   ],
+   "anim": "spark_fx",
+   "power": [
+    12,
+    4
+   ]
+  },
+  {
+   "id": "dread",
+   "name": "Dread",
+   "desc": "Overwhelming fear; every foe may freeze (stun).",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 45
+    }
+   ],
+   "anim": "void_wave_fx"
+  },
+  {
+   "id": "mana_siphon",
+   "name": "Mana Siphon",
+   "desc": "Siphons a lot of MP from one foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "mp_steal",
+     "chance": 100,
+     "value": 20
+    }
+   ],
+   "anim": "spirit_sap_fx"
+  },
+  {
+   "id": "corrode",
+   "name": "Corrode",
+   "desc": "Eats away armour: lowers DEF and exposes every foe (+20%).",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 80
+    },
+    {
+     "id": "expose",
+     "chance": 80,
+     "value": 20
+    }
+   ],
+   "anim": "rust_breath_fx"
+  },
+  {
+   "id": "bedlam",
+   "name": "Bedlam",
+   "desc": "Madness spreads; every foe may be confused.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 60
+    }
+   ],
+   "anim": "muddle_fx"
   }
  ]
 }

@@ -116,6 +116,14 @@ static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: 
 					if a.poison > 0 or a.confused or a.sleep_turns > 0 or a.fx.has("paralyze"):
 						return 30
 				return -100
+			if id == "regen":
+				var need := false
+				for a in ([b] if sk.get("target", "") == "self" else friends):
+					if not a.fx.has("regen") and a.hp * 100 < a.max_hp * 80:
+						need = true
+				return 28 if need else -100
+			if id == "transfuse" and b.hp * 2 < b.max_hp:
+				return -100
 			if id in ["mp_restore", "mp_gift"]:
 				return -100 if b.hp * 2 < b.max_hp else 10
 			var worst := 1.0
@@ -167,6 +175,10 @@ static func _effect_score(b, sk: Dictionary, e: Dictionary, plan: String, foes: 
 
 static func _afflicted(f, id: String) -> bool:
 	match id:
+		"pilfer":
+			return not (f.b_atk > f.atk or f.b_def > f.def or f.b_agl > f.agl)
+		"drowsy":
+			return f.sleep_turns > 0 or f.fx.has("drowsy")
 		"sleep":
 			return f.sleep_turns > 0
 		"confuse":
@@ -183,6 +195,12 @@ static func _afflicted(f, id: String) -> bool:
 
 static func _buffed_with(b, id: String) -> bool:
 	match id:
+		"barrier":
+			return b.fx.has("barrier_hp")
+		"buff_all":
+			return b.b_atk > b.atk and b.b_def > b.def
+		"reraise":
+			return b.fx.has("reraise")
 		"buff_def":
 			return b.b_def > b.def
 		"buff_agl":

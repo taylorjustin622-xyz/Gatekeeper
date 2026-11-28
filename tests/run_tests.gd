@@ -35,6 +35,7 @@ func _init() -> void:
 	test_effects(db)
 	test_traits(db)
 	test_general_moves(db)
+	test_support_moves(db)
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
@@ -441,6 +442,115 @@ func test_general_moves(db) -> void:
 	# Every new general move is valid and not tied to a monster
 	for id in ["firebolt", "blizzard", "quake", "cataclysm", "storm_breath", "skewer", "flurry", "revive", "hex", "terror"]:
 		check(db.skills.has(id) and not db.skills[id].has("signature"), "general move %s exists" % id)
+
+func test_support_moves(db) -> void:
+	var eng = duel(db, 81, "maze_king", "grubling", 30)
+	var a = eng.party[0]
+	var f = eng.enemies[0]
+	eng.turn = 1
+	# Soothe heals a share of max HP
+	a.hp = 1
+	eng.use_move(a, db.skills["soothe"], [a], true)
+	check(a.hp == 1 + a.max_hp * 25 / 100, "soothe heals 25 percent of max HP")
+	# Regen ticks at end of turn and wears off
+	a.hp = 1
+	eng.use_move(a, db.skills["renew"], [a], true)
+	eng._end_of_turn()
+	check(a.hp > 1, "renew regenerates at end of turn")
+	for i in 6:
+		eng._end_of_turn()
+	check(not a.fx.has("regen"), "regen wears off")
+	# Barrier soaks damage, then breaks
+	a.hp = a.max_hp
+	eng.use_move(a, db.skills["ward"], [a], true)
+	var cap: int = a.fx.get("barrier_hp", 0)
+	check(cap == a.max_hp * 20 / 100, "ward sets a barrier of 20 percent max HP")
+	eng._damage(a, cap - 1, f, "physical")
+	check(a.hp == a.max_hp and a.fx.has("barrier_hp"), "barrier absorbs the hit")
+	eng._damage(a, 10, f, "physical")
+	check(a.hp == a.max_hp - 9 and not a.fx.has("barrier_hp"), "barrier breaks and the rest goes through")
+	# Life Spark: gets back up once
+	eng.use_move(a, db.skills["life_spark"], [a], true)
+	eng._damage(a, a.hp, f, "physical")
+	check(a.alive() and a.hp == maxi(1, a.max_hp * 25 / 100), "life spark revives at 25 percent")
+	eng._damage(a, a.hp, f, "physical")
+	check(not a.alive(), "life spark works only once")
+	# Haste / slow change the turn order priority
+	eng = duel(db, 82, "maze_king", "grubling", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	var p0: int = eng._priority(a, {"kind": "attack"})
+	a.fx["haste"] = 3
+	check(eng._priority(a, {"kind": "attack"}) == p0 + 1024, "haste adds priority")
+	a.fx.erase("haste")
+	a.fx["slow"] = 3
+	check(eng._priority(a, {"kind": "attack"}) == p0 - 1024, "slow lowers priority")
+	a.fx.erase("slow")
+	# Expose raises damage taken
+	f.hp = f.max_hp
+	eng._apply_target_effect(a, f, {"id": "expose", "chance": 100, "value": 50}, {})
+	var before: int = f.hp
+	eng._damage(f, 10, a, "physical")
+	check(before - f.hp == 15, "exposed foe takes +50 percent")
+	# Heal block
+	f.hp = 5
+	eng._apply_target_effect(a, f, {"id": "heal_block", "chance": 100, "value": 3}, {})
+	check(f.heal(50) == 0 and f.hp == 5, "heal block stops healing")
+	# Burn and seed tick; seed heals the user
+	eng = duel(db, 83, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.resist["fire"] = 0
+	f.resist["poison"] = 0
+	eng._apply_target_effect(a, f, {"id": "burn", "chance": 100, "value": 10}, {})
+	before = f.hp
+	eng._end_of_turn()
+	check(before - f.hp == f.max_hp * 10 / 100, "burn takes 10 percent max HP")
+	f.fx.erase("burn")
+	a.hp = a.max_hp / 2
+	var ahp: int = a.hp
+	eng._apply_target_effect(a, f, {"id": "seed", "chance": 100, "value": 10}, {})
+	before = f.hp
+	eng._end_of_turn()
+	check(f.hp < before and a.hp > ahp, "seed drains the foe and heals the user")
+	# Drowsy: asleep after the next turn ends
+	f.fx.erase("seed")
+	f.resist["sleep"] = 0
+	eng._apply_target_effect(a, f, {"id": "drowsy", "chance": 100}, {})
+	check(f.sleep_turns == 0, "drowsy: still awake right away")
+	eng._end_of_turn()
+	check(f.sleep_turns > 0, "drowsy: asleep after the turn")
+	# Provoke: a foe's move becomes an attack on the user
+	eng = duel(db, 84, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	f.resist["confuse"] = 0
+	eng._apply_target_effect(a, f, {"id": "provoke", "chance": 100, "value": 2}, {})
+	eng.events = []
+	eng._act(f, {"kind": "skill", "skill": "ward", "targets": [f]})
+	check(msgs(eng.events).contains("provoked and lashes out") and not f.fx.has("barrier_hp"), "provoke forces an attack")
+	# Filch steals raised stats
+	f.b_atk = f.atk * 3 / 2
+	var my: int = a.b_atk
+	eng._apply_target_effect(a, f, {"id": "pilfer"}, {})
+	check(f.b_atk == f.atk and a.b_atk > my, "filch steals raised ATK")
+	# Transfuse gives HP
+	eng = duel(db, 85, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	var mate = eng.enemies[0]
+	mate.hp = 1
+	a.hp = a.max_hp
+	eng._apply_target_effect(a, mate, {"id": "transfuse", "value": 40}, {})
+	check(a.hp < a.max_hp and mate.hp > 1, "transfuse moves HP")
+	# Focus boosts the next spell only
+	eng = duel(db, 86, "maze_king", "maze_king", 30)
+	a = eng.party[0]
+	f = eng.enemies[0]
+	a.fx["focus"] = 1
+	eng.use_move(a, db.skills["firebolt"], [f], true)
+	check(not a.fx.has("focus") and msgs(eng.events).contains("focus sharpens"), "focus is spent on the next spell")
+	# Lines grow
+	check(db.skills["soothe"]["upgrade"]["to"] == "restore" and db.skills["restore"]["upgrade"]["to"] == "miracle", "soothe -> restore -> miracle")
 
 func test_effects(db) -> void:
 	check(db.validate().is_empty(), "data validates clean: %s" % str(db.validate()))
