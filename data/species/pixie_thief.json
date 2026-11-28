@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "drowse",
-  "spirit_sap",
-  "muddle"
+  "pilfer",
+  "pixie_dust",
+  "flash_step"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +35,10 @@
   "light": 1
  },
  "tier": 2,
- "desc": "A pixie with needle teeth and a sack of stolen trinkets. It steals whatever shines and bites whoever tries to take it back."
+ "desc": "A pixie with needle teeth and a sack of stolen trinkets. It steals whatever shines and bites whoever tries to take it back.",
+ "trait": "quick_hands",
+ "signature": [
+  "pilfer",
+  "pixie_dust"
+ ]
 }

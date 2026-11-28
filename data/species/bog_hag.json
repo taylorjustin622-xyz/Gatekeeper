@@ -24,11 +24,10 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "blood_link",
-  "mend",
-  "pressure_point",
-  "muddle",
-  "spirit_sap"
+  "hex_brew",
+  "bog_grasp",
+  "brew",
+  "venom_spore"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +37,11 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A swamp witch who brews hexes in her cauldron. She will trade a cure for a price, and the price is always too high."
+ "desc": "A swamp witch who brews hexes in her cauldron. She will trade a cure for a price, and the price is always too high.",
+ "trait": "hexed_rags",
+ "signature": [
+  "hex_brew",
+  "bog_grasp",
+  "brew"
+ ]
 }

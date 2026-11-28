@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "mimicry",
-  "spirit_sap",
-  "drowse"
+  "steal_face",
+  "switch",
+  "mimicry"
  ],
  "size": "medium",
  "resist": {
@@ -36,5 +35,10 @@
   "light": 1
  },
  "tier": 4,
- "desc": "A shapeshifter that steals faces and lives. It is never quite right, and those who look too closely see it slip."
+ "desc": "A shapeshifter that steals faces and lives. It is never quite right, and those who look too closely see it slip.",
+ "trait": "shifting_form",
+ "signature": [
+  "steal_face",
+  "switch"
+ ]
 }

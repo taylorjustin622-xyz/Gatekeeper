@@ -271,6 +271,11 @@ func test_traits(db) -> void:
 	# Dragonblood: wyrm breath +20%, other attacks unchanged
 	eng = duel(db, 46, "stormwyrm", "pallgut")
 	check(eng._trait_out(eng.party[0], eng.enemies[0], "breath", 100) == 120 and eng._trait_out(eng.party[0], eng.enemies[0], "physical", 100) == 100, "empower boosts only its type")
+	# Wild Hunt (support with buffs + field synergy) works
+	eng = duel(db, 47, "fae_queen", "pallgut")
+	a = eng.party[0]
+	eng.use_move(a, db.skills["wild_hunt"], [a], true)
+	check(a.b_agl > a.agl and eng.synergy[0], "wild hunt buffs agility and sets synergy")
 	var plain: Array = Breeding.inherit_skills([], ["twin_jab"], [], 8, db, Rng.new(1), 0, "grubling")
 	check("twin_jab" in plain, "normal moves still inherit")
 
@@ -460,7 +465,8 @@ func test_breeding(db) -> void:
 	check(egg.skills.size() <= 8, "skills capped at 8")
 	for s in db.species["burrowbug"]["skills"]:
 		check(s in egg.skills, "keeps own move " + s)
-	check(a.skills[0] in egg.skills, "inherits pedigree move")
+	var plain_moves: Array = a.skills.filter(func(s): return String(db.skills[s].get("signature", "")) == "")
+	check(plain_moves.is_empty() or plain_moves[0] in egg.skills, "inherits pedigree move")
 	check(Breeding.check_pair(db, egg, b) != "", "eggs can't breed")
 	Breeding.hatch(egg)
 	check(not egg.is_egg, "hatched")

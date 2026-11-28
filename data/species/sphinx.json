@@ -24,11 +24,10 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "twin_jab",
-  "scorch_breath",
-  "pressure_point",
-  "raven_beak"
+  "riddle",
+  "ancient_light",
+  "judgement",
+  "mend"
  ],
  "size": "large",
  "resist": {
@@ -40,5 +39,11 @@
   "death": 2
  },
  "tier": 5,
- "desc": "Guards the ancient tombs and asks a riddle of every visitor. It has eaten everyone who has answered wrong."
+ "desc": "Guards the ancient tombs and asks a riddle of every visitor. It has eaten everyone who has answered wrong.",
+ "trait": "ancient_mind",
+ "signature": [
+  "riddle",
+  "ancient_light",
+  "judgement"
+ ]
 }

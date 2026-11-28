@@ -15,11 +15,9 @@
  "crit_type": 1,
  "exp_type": 1,
  "skills": [
+  "gloop",
   "mend",
-  "drowse",
-  "bubble_shield",
-  "soul_link",
-  "regen_guard"
+  "drowse"
  ],
  "resist": {
   "fire": 0,
@@ -45,5 +43,9 @@
  },
  "size": "small",
  "tier": 1,
- "desc": "A blob of ooze with a single bloodshot eye. It swallows anything it can and keeps the bones as souvenirs."
+ "desc": "A blob of ooze with a single bloodshot eye. It swallows anything it can and keeps the bones as souvenirs.",
+ "trait": "sticky_goo",
+ "signature": [
+  "gloop"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "charge_up",
-  "muddle",
-  "spirit_sap"
+  "iron_stomp",
+  "red_frenzy",
+  "twin_jab"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +35,10 @@
   "light": 1
  },
  "tier": 3,
- "desc": "A murderous fae that dyes its cap in the blood of its victims. If the cap dries out, it dies, so it never stops killing."
+ "desc": "A murderous fae that dyes its cap in the blood of its victims. If the cap dries out, it dies, so it never stops killing.",
+ "trait": "fresh_blood",
+ "signature": [
+  "iron_stomp",
+  "red_frenzy"
+ ]
 }

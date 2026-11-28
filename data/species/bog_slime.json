@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "pressure_point",
-  "life_tap",
-  "soften"
+  "engulf",
+  "ooze",
+  "venom_spore"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,10 @@
   "paralyze": 1
  },
  "tier": 2,
- "desc": "A heap of living swamp mud. Bones and lost belongings float inside it, and it slowly digests anything that wades in."
+ "desc": "A heap of living swamp mud. Bones and lost belongings float inside it, and it slowly digests anything that wades in.",
+ "trait": "mud_body",
+ "signature": [
+  "engulf",
+  "ooze"
+ ]
 }

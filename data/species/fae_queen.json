@@ -24,11 +24,10 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "muddle",
-  "echo_chant",
-  "spirit_sap",
-  "drowse",
-  "sidestep"
+  "glamour_wave",
+  "thorn_court",
+  "wild_hunt",
+  "mend"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +37,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "Queen of the wild court, beautiful and cruel. Her bargains always keep their word, and never the way you meant them."
+ "desc": "Queen of the wild court, beautiful and cruel. Her bargains always keep their word, and never the way you meant them.",
+ "trait": "court_of_thorns",
+ "signature": [
+  "glamour_wave",
+  "thorn_court",
+  "wild_hunt"
+ ]
 }

@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "drowse",
-  "pressure_point",
-  "life_tap",
-  "spark",
-  "bubble_shield"
+  "drowning_song",
+  "tidal_surge",
+  "life_tap"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +36,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A sea-witch drowned centuries ago. Her song still lures sailors into the depths, and her curses follow them down."
+ "desc": "A sea-witch drowned centuries ago. Her song still lures sailors into the depths, and her curses follow them down.",
+ "trait": "drowned_song",
+ "signature": [
+  "drowning_song",
+  "tidal_surge"
+ ]
 }

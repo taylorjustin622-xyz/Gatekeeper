@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "pressure_point",
-  "flash_step",
-  "twin_jab"
+  "stone_gaze",
+  "stone_peck",
+  "raven_beak"
  ],
  "size": "medium",
  "resist": {
@@ -36,5 +36,10 @@
   "earth": 2
  },
  "tier": 2,
- "desc": "A rooster-serpent whose stare turns flesh to stone. Its nests are surrounded by statues of the curious."
+ "desc": "A rooster-serpent whose stare turns flesh to stone. Its nests are surrounded by statues of the curious.",
+ "trait": "petrifying_stare",
+ "signature": [
+  "stone_gaze",
+  "stone_peck"
+ ]
 }

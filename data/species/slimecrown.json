@@ -24,11 +24,10 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "mend",
-  "life_tap",
-  "soften",
-  "mimicry",
-  "regen_guard"
+  "split",
+  "acid_rain",
+  "royal_engulf",
+  "life_tap"
  ],
  "size": "large",
  "resist": {
@@ -39,5 +38,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "A vast slime that swallowed a king and kept his crown. It splits into smaller slimes when struck, and they always come back."
+ "desc": "A vast slime that swallowed a king and kept his crown. It splits into smaller slimes when struck, and they always come back.",
+ "trait": "reform",
+ "signature": [
+  "split",
+  "acid_rain",
+  "royal_engulf"
+ ]
 }

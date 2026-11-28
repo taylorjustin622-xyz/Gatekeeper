@@ -24,10 +24,9 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "life_tap",
-  "pressure_point",
-  "soften",
-  "mimicry"
+  "absorb_whole",
+  "digest",
+  "ironhide"
  ],
  "size": "large",
  "resist": {
@@ -36,5 +35,10 @@
   "paralyze": 1
  },
  "tier": 4,
- "desc": "A clear cube that slides through dungeons, swallowing everything in its path. Adventurers can see the last party inside it."
+ "desc": "A clear cube that slides through dungeons, swallowing everything in its path. Adventurers can see the last party inside it.",
+ "trait": "engulfing_walls",
+ "signature": [
+  "absorb_whole",
+  "digest"
+ ]
 }

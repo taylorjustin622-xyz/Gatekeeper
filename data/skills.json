@@ -4424,6 +4424,1097 @@
    ],
    "anim": "soul_link_fx",
    "signature": "sporemother"
+  },
+  {
+   "id": "triple_nip",
+   "name": "Triple Nip",
+   "desc": "Lion, goat and snake each take a bite.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "chimkit",
+   "mult": [
+    1,
+    2
+   ],
+   "hits": 3
+  },
+  {
+   "id": "bleat",
+   "name": "Bleat",
+   "desc": "An awful bleat that may lower every foe's attack.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "debuff_atk",
+     "chance": 50
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "chimkit"
+  },
+  {
+   "id": "stone_gaze",
+   "name": "Stone Gaze",
+   "desc": "Stares a foe down until it stiffens: may paralyze it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 70
+    }
+   ],
+   "anim": "solar_flare_fx",
+   "signature": "cockatrice"
+  },
+  {
+   "id": "stone_peck",
+   "name": "Stone Peck",
+   "desc": "A peck that may leave the foe stiff.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 20
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "cockatrice",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "griffin_dive",
+   "name": "Griffin Dive",
+   "desc": "Dives out of the sky onto a foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [],
+   "anim": "flash_step_fx",
+   "signature": "griffin",
+   "mult": [
+    3,
+    2
+   ],
+   "airborne": true
+  },
+  {
+   "id": "talon_rend",
+   "name": "Talon Rend",
+   "desc": "Rakes a foe twice with its talons.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "griffin",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "id": "spike_volley",
+   "name": "Spike Volley",
+   "desc": "Flings iron tail spikes at every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [],
+   "anim": "tailspin_fx",
+   "signature": "manticore",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "venom_sting",
+   "name": "Venom Sting",
+   "desc": "Drives its stinger in: may badly poison.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "deadly_poison",
+     "chance": 50
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "manticore",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "riddle",
+   "name": "Riddle",
+   "desc": "Asks a riddle no one can answer: may confuse a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 70
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "sphinx"
+  },
+  {
+   "id": "ancient_light",
+   "name": "Ancient Light",
+   "desc": "The light of the old tombs washes over every foe.",
+   "type": "magic",
+   "element": "light",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [],
+   "anim": "solar_flare_fx",
+   "signature": "sphinx",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "judgement",
+   "name": "Judgement",
+   "desc": "Weighs a foe and finds it wanting: takes a fifth of its HP.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "hp_percent",
+     "value": 20
+    }
+   ],
+   "anim": "void_wave_fx",
+   "signature": "sphinx"
+  },
+  {
+   "id": "triple_breath",
+   "name": "Triple Breath",
+   "desc": "Fire, venom and storm from three mouths over every foe.",
+   "type": "breath",
+   "element": "fire",
+   "target": "all_enemies",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "poison",
+     "chance": 30
+    }
+   ],
+   "anim": "chaos_breath_fx",
+   "signature": "chimera_king",
+   "power": [
+    20,
+    7
+   ],
+   "enemy_power": [
+    16,
+    5
+   ]
+  },
+  {
+   "id": "rending_claws",
+   "name": "Rending Claws",
+   "desc": "Tears at a foe three times.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [],
+   "anim": "raven_beak_fx",
+   "signature": "chimera_king",
+   "mult": [
+    2,
+    3
+   ],
+   "hits": 3
+  },
+  {
+   "id": "roar",
+   "name": "Roar",
+   "desc": "All three heads roar at once: foes may freeze in place.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "chaos_breath_fx",
+   "signature": "chimera_king"
+  },
+  {
+   "id": "pinch",
+   "name": "Pinch",
+   "desc": "A sharp pinch that may dent armour.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 20
+    }
+   ],
+   "anim": "twin_jab_fx",
+   "signature": "pinchling",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shell_up",
+   "name": "Shell Up",
+   "desc": "Pulls into its skull: sharply raises defense.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "buff_def"
+    },
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "pinchling"
+  },
+  {
+   "id": "glowing_lure",
+   "name": "Glowing Lure",
+   "desc": "Dangles its lure: foes can't help attacking it for three turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 2,
+   "effects": [
+    {
+     "id": "taunt",
+     "value": 3
+    }
+   ],
+   "anim": "lure_fx",
+   "signature": "gulper"
+  },
+  {
+   "id": "gulp",
+   "name": "Gulp",
+   "desc": "Gulps down part of a foe and heals from it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "drain_hp",
+     "value": 75
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "gulper",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "shock",
+   "name": "Shock",
+   "desc": "A jolt of eel lightning: may paralyze.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 20
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "lasheel",
+   "power": [
+    14,
+    5
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "lash",
+   "name": "Lash",
+   "desc": "Lashes a foe twice before it can blink.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "effects": [],
+   "anim": "blood_whip_fx",
+   "signature": "lasheel",
+   "mult": [
+    3,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "id": "crush_claw",
+   "name": "Crush Claw",
+   "desc": "Crushes a foe in its great claw: may lower its defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 40
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "shellbrute",
+   "mult": [
+    3,
+    2
+   ]
+  },
+  {
+   "id": "reef_wall",
+   "name": "Reef Wall",
+   "desc": "Raises a wall of coral and shell: raises the whole party's defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "buff_def"
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "shellbrute"
+  },
+  {
+   "id": "drowning_song",
+   "name": "Drowning Song",
+   "desc": "Sings of the deep: may put every foe to sleep.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 7,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 50
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "siren_hag"
+  },
+  {
+   "id": "tidal_surge",
+   "name": "Tidal Surge",
+   "desc": "Calls a freezing wave over every foe.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [],
+   "anim": "frost_breath_fx",
+   "signature": "siren_hag",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "crushing_grip",
+   "name": "Crushing Grip",
+   "desc": "Wraps a foe in a tentacle and squeezes: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "kraken",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "ink_cloud",
+   "name": "Ink Cloud",
+   "desc": "Floods the battle with ink: may blind every foe.",
+   "type": "breath",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 70
+    }
+   ],
+   "anim": "venom_mist_fx",
+   "signature": "kraken"
+  },
+  {
+   "id": "abyssal_whirl",
+   "name": "Abyssal Whirl",
+   "desc": "Drags every foe into a whirlpool from the deep.",
+   "type": "magic",
+   "element": "ice",
+   "target": "all_enemies",
+   "mp": 11,
+   "effects": [],
+   "anim": "gale_fx",
+   "signature": "kraken",
+   "power": [
+    24,
+    8
+   ],
+   "enemy_power": [
+    19,
+    6
+   ]
+  },
+  {
+   "id": "faerie_fire",
+   "name": "Faerie Fire",
+   "desc": "A flash of fae flame: may blind the foe.",
+   "type": "magic",
+   "element": "fire",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "blind",
+     "chance": 40
+    }
+   ],
+   "anim": "ember_fx",
+   "signature": "wisp",
+   "power": [
+    10,
+    4
+   ],
+   "enemy_power": [
+    8,
+    3
+   ]
+  },
+  {
+   "id": "lead_astray",
+   "name": "Lead Astray",
+   "desc": "Leads a foe off the path: may confuse it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 70
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "wisp"
+  },
+  {
+   "id": "pilfer",
+   "name": "Pilfer",
+   "desc": "A quick bite and a quicker grab: steals MP from the hit.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "steal_mp_hit",
+     "value": 100
+    }
+   ],
+   "anim": "spirit_sap_fx",
+   "signature": "pixie_thief",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "pixie_dust",
+   "name": "Pixie Dust",
+   "desc": "Shakes stolen dust over every foe: may put them to sleep.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "sleep",
+     "chance": 40
+    }
+   ],
+   "anim": "drowse_fx",
+   "signature": "pixie_thief"
+  },
+  {
+   "id": "iron_stomp",
+   "name": "Iron Stomp",
+   "desc": "Stomps with iron boots: may make the foe lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 25
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "redcap",
+   "mult": [
+    5,
+    4
+   ]
+  },
+  {
+   "id": "red_frenzy",
+   "name": "Red Frenzy",
+   "desc": "Pays 10% of its HP to sharply raise its attack.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "hp_cost",
+     "value": 10
+    },
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "buff_atk"
+    }
+   ],
+   "anim": "charge_up_fx",
+   "signature": "redcap"
+  },
+  {
+   "id": "steal_face",
+   "name": "Steal Face",
+   "desc": "Takes a foe's face, and some of its strength with it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_atk",
+     "chance": 80
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "changeling"
+  },
+  {
+   "id": "switch",
+   "name": "Switch",
+   "desc": "Swaps faces mid-fight: may confuse a foe.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 75
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "changeling"
+  },
+  {
+   "id": "hex_brew",
+   "name": "Hex Brew",
+   "desc": "Splashes a foe with a random hex.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "random_status",
+     "chance": 90
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "bog_hag"
+  },
+  {
+   "id": "bog_grasp",
+   "name": "Bog Grasp",
+   "desc": "Swamp hands grab a foe: may make it lose a turn and slow it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    },
+    {
+     "id": "debuff_agl",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "bog_hag"
+  },
+  {
+   "id": "brew",
+   "name": "Brew",
+   "desc": "A ladle of her better brew: heals an ally and cures its ailments.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_ally",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "heal"
+    },
+    {
+     "id": "cure_all"
+    }
+   ],
+   "anim": "mend_fx",
+   "signature": "bog_hag",
+   "power": [
+    30,
+    8
+   ],
+   "enemy_power": [
+    24,
+    6
+   ]
+  },
+  {
+   "id": "petal_storm",
+   "name": "Petal Storm",
+   "desc": "A storm of sharp petals over every foe; the scent may confuse.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 20
+    }
+   ],
+   "anim": "gale_fx",
+   "signature": "bloomtail",
+   "power": [
+    12,
+    5
+   ],
+   "enemy_power": [
+    9,
+    4
+   ]
+  },
+  {
+   "id": "sly_bite",
+   "name": "Sly Bite",
+   "desc": "A sly nip at the legs: may slow the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "raven_beak_fx",
+   "signature": "bloomtail",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "glamour_wave",
+   "name": "Glamour",
+   "desc": "Casts the court's glamour over every foe: may confuse them.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 50
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "fae_queen"
+  },
+  {
+   "id": "thorn_court",
+   "name": "Thorn Court",
+   "desc": "The forest's thorns rise against every foe.",
+   "type": "magic",
+   "element": "earth",
+   "target": "all_enemies",
+   "mp": 9,
+   "effects": [],
+   "anim": "soul_link_fx",
+   "signature": "fae_queen",
+   "power": [
+    20,
+    7
+   ],
+   "enemy_power": [
+    16,
+    5
+   ]
+  },
+  {
+   "id": "wild_hunt",
+   "name": "Wild Hunt",
+   "desc": "Calls the Wild Hunt: sharply raises the party's agility and the next attack hits 1.5x.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_allies",
+   "mp": 8,
+   "effects": [
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "buff_agl"
+    },
+    {
+     "id": "synergy"
+    }
+   ],
+   "anim": "synergy_fx",
+   "signature": "fae_queen"
+  },
+  {
+   "id": "gloop",
+   "name": "Gloop",
+   "desc": "Splats onto a foe: may slow it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 0,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 40
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "blobbit",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "engulf",
+   "name": "Engulf",
+   "desc": "Swallows a foe whole for a moment: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "bog_slime",
+   "mult": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ooze",
+   "name": "Ooze",
+   "desc": "Spreads sludge under every foe: may slow them.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 60
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "bog_slime"
+  },
+  {
+   "id": "acid_splash",
+   "name": "Acid Splash",
+   "desc": "Splashes acid on a foe: may eat away its defense.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 60
+    }
+   ],
+   "anim": "venom_spore_fx",
+   "signature": "acid_jelly",
+   "power": [
+    14,
+    5
+   ],
+   "enemy_power": [
+    11,
+    4
+   ]
+  },
+  {
+   "id": "dissolve",
+   "name": "Dissolve",
+   "desc": "Dissolves straight through armour: ignores all defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 100
+    }
+   ],
+   "anim": "rust_breath_fx",
+   "signature": "acid_jelly",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "absorb_whole",
+   "name": "Absorb Whole",
+   "desc": "Swallows a foe into its body: may make it lose a turn, and drains it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 50
+    },
+    {
+     "id": "drain_hp",
+     "value": 30
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "gel_cube",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "digest",
+   "name": "Digest",
+   "desc": "Slowly digests a foe: takes a tenth of its HP and heals from it.",
+   "type": "magic",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "hp_percent",
+     "value": 10
+    },
+    {
+     "id": "drain_hp",
+     "value": 100
+    }
+   ],
+   "anim": "life_tap_fx",
+   "signature": "gel_cube"
+  },
+  {
+   "id": "shapeshift",
+   "name": "Shapeshift",
+   "desc": "Reshapes into a deadlier form: raises attack and dodges half of all hits.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "buff_atk"
+    },
+    {
+     "id": "evasion",
+     "value": 2
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "mimic_ooze"
+  },
+  {
+   "id": "mirror_strike",
+   "name": "Mirror Strike",
+   "desc": "Copies the foe's own weapon and steals its strength.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "effects": [
+    {
+     "id": "steal_atk",
+     "chance": 60
+    }
+   ],
+   "anim": "mimicry_fx",
+   "signature": "mimic_ooze",
+   "mult": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "split",
+   "name": "Split",
+   "desc": "Splits off a piece that becomes a fallen ally again.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "summon",
+     "chance": 70
+    }
+   ],
+   "anim": "graveyard_call_fx",
+   "signature": "slimecrown"
+  },
+  {
+   "id": "acid_rain",
+   "name": "Acid Rain",
+   "desc": "Rains acid on every foe: may eat away their defense.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 10,
+   "effects": [
+    {
+     "id": "debuff_def",
+     "chance": 40
+    }
+   ],
+   "anim": "rust_breath_fx",
+   "signature": "slimecrown",
+   "power": [
+    18,
+    6
+   ],
+   "enemy_power": [
+    14,
+    4
+   ]
+  },
+  {
+   "id": "royal_engulf",
+   "name": "Royal Engulf",
+   "desc": "Swallows a foe into the royal bulk: may make it lose a turn.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 40
+    }
+   ],
+   "anim": "blood_link_fx",
+   "signature": "slimecrown",
+   "mult": [
+    5,
+    4
+   ]
   }
  ]
 }

@@ -146,3 +146,48 @@ Every monster has its family's shared trait plus its own trait (both always on i
 | Rotmaw | **Devourer**: Eats what it hits: heals 20% of the physical damage it deals. | **Rot Bite** (3 MP): A bite full of rot: may badly poison.<br>**Devour** (6 MP): Swallows part of a foe and grows from it. |
 | Glowsage | **Glowing Gills**: Its gills glow with stored light: recovers 6% of its MP every turn. | **Lumen Spores** (7 MP): Glowing spores settle on the party and heal them.<br>**Mind Haze** (6 MP): A haze of spores clouds every foe's mind: may confuse them. |
 | Sporemother | **Mycelial Web**: At battle start, her mycelium links the party: they heal from physical blows for 3 turns. | **Spore Storm** (8 MP): A storm of poison spores over every foe.<br>**Rebirth Bloom** (15 MP): A fallen ally sprouts back up with three quarters of its HP.<br>**Mycelium Web** (8 MP): Threads burst from the ground and bind every foe: may hold them and slows them. |
+
+## Chimera: family trait **Hybrid Vigor** - Many natures in one body: 20% chance to shrug off any ailment.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Chimkit | **Snake Tail**: Its tail bites back: physical attackers may be poisoned (15%). | **Triple Nip** (0 MP): Lion, goat and snake each take a bite.<br>**Bleat** (2 MP): An awful bleat that may lower every foe's attack. |
+| Cockatrice | **Petrifying Stare**: At battle start, its stare may paralyze each foe (20%). | **Stone Gaze** (4 MP): Stares a foe down until it stiffens: may paralyze it.<br>**Stone Peck** (0 MP): A peck that may leave the foe stiff. |
+| Griffin | **Guardian's Wrath**: Guards its treasure: 25% chance to strike back when hit. | **Griffin Dive** (4 MP): Dives out of the sky onto a foe.<br>**Talon Rend** (3 MP): Rakes a foe twice with its talons. |
+| Manticore | **Iron Spikes**: Physical attackers are stabbed for 20% of the damage they deal. | **Spike Volley** (6 MP): Flings iron tail spikes at every foe.<br>**Venom Sting** (3 MP): Drives its stinger in: may badly poison. |
+| Sphinx | **Ancient Mind**: Older than any riddle: can't be confused or put to sleep. | **Riddle** (4 MP): Asks a riddle no one can answer: may confuse a foe.<br>**Ancient Light** (8 MP): The light of the old tombs washes over every foe.<br>**Judgement** (10 MP): Weighs a foe and finds it wanting: takes a fifth of its HP. |
+| Chimera King | **Three Heads**: Three sets of jaws: 20% extra critical-hit chance. | **Triple Breath** (10 MP): Fire, venom and storm from three mouths over every foe.<br>**Rending Claws** (6 MP): Tears at a foe three times.<br>**Roar** (6 MP): All three heads roar at once: foes may freeze in place. |
+
+## Deep: family trait **Brine Blood** - Born under crushing depths: can't be poisoned, and often shrugs off sleep.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Pinchling | **Skull Shell**: Its skull home takes the blows: 20% less physical damage. | **Pinch** (0 MP): A sharp pinch that may dent armour.<br>**Shell Up** (2 MP): Pulls into its skull: sharply raises defense. |
+| Gulper | **Hypnotic Lure**: At battle start, its lure may confuse each foe (20%). | **Glowing Lure** (2 MP): Dangles its lure: foes can't help attacking it for three turns.<br>**Gulp** (4 MP): Gulps down part of a foe and heals from it. |
+| Lasheel | **Live Wire**: Touching it is a mistake: physical attackers may be paralyzed (20%). | **Shock** (3 MP): A jolt of eel lightning: may paralyze.<br>**Lash** (2 MP): Lashes a foe twice before it can blink. |
+| Shellbrute | **Barnacle Plate**: Crusted with barnacles and chain: 25% less physical damage. | **Crush Claw** (4 MP): Crushes a foe in its great claw: may lower its defense.<br>**Reef Wall** (6 MP): Raises a wall of coral and shell: raises the whole party's defense. |
+| Siren Hag | **Drowned Song**: At battle start, her song may put each foe to sleep (20%). | **Drowning Song** (7 MP): Sings of the deep: may put every foe to sleep.<br>**Tidal Surge** (8 MP): Calls a freezing wave over every foe. |
+| Kraken | **Many Arms**: An arm for every attacker: 35% chance to strike back when hit. | **Crushing Grip** (5 MP): Wraps a foe in a tentacle and squeezes: may make it lose a turn.<br>**Ink Cloud** (6 MP): Floods the battle with ink: may blind every foe.<br>**Abyssal Whirl** (11 MP): Drags every foe into a whirlpool from the deep. |
+
+## Fae: family trait **Glamour** - At battle start, fae glamour may confuse each foe (15%).
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Wisp | **Flitting**: Never where you aim: 20% harder to hit. | **Faerie Fire** (3 MP): A flash of fae flame: may blind the foe.<br>**Lead Astray** (3 MP): Leads a foe off the path: may confuse it. |
+| Pixie Thief | **Quick Hands**: Always first to the loot: acts sooner. | **Pilfer** (0 MP): A quick bite and a quicker grab: steals MP from the hit.<br>**Pixie Dust** (5 MP): Shakes stolen dust over every foe: may put them to sleep. |
+| Redcap | **Fresh Blood**: Re-dyes its cap with every kill: each foe it fells raises its attack. | **Iron Stomp** (3 MP): Stomps with iron boots: may make the foe lose a turn.<br>**Red Frenzy** (0 MP): Pays 10% of its HP to sharply raise its attack. |
+| Changeling | **Shifting Form**: Never quite where it seems: 15% harder to hit. | **Steal Face** (3 MP): Takes a foe's face, and some of its strength with it.<br>**Switch** (4 MP): Swaps faces mid-fight: may confuse a foe. |
+| Bog Hag | **Hexed Rags**: Her rags are hexed: physical attackers may suffer a random ailment (20%). | **Hex Brew** (4 MP): Splashes a foe with a random hex.<br>**Bog Grasp** (4 MP): Swamp hands grab a foe: may make it lose a turn and slow it.<br>**Brew** (5 MP): A ladle of her better brew: heals an ally and cures its ailments. |
+| Bloomtail | **Sweet Scent**: At battle start, its flowers may lull each foe to sleep (15%). | **Petal Storm** (6 MP): A storm of sharp petals over every foe; the scent may confuse.<br>**Sly Bite** (0 MP): A sly nip at the legs: may slow the foe. |
+| Fae Queen | **Court of Thorns**: Thorns guard the queen: physical attackers take 25% of the damage they deal. | **Glamour** (8 MP): Casts the court's glamour over every foe: may confuse them.<br>**Thorn Court** (9 MP): The forest's thorns rise against every foe.<br>**Wild Hunt** (8 MP): Calls the Wild Hunt: sharply raises the party's agility and the next attack hits 1.5x. |
+
+## Ooze: family trait **Amorphous** - No bones to break: takes 20% less physical damage.
+
+| Monster | Own trait | Signature moves |
+|---|---|---|
+| Blobbit | **Sticky Goo**: Attackers get stuck in it: physical attackers may be slowed (25%). | **Gloop** (0 MP): Splats onto a foe: may slow it. |
+| Bog Slime | **Mud Body**: Soaks up the swamp: recovers 5% of its HP every turn. | **Engulf** (3 MP): Swallows a foe whole for a moment: may make it lose a turn.<br>**Ooze** (3 MP): Spreads sludge under every foe: may slow them. |
+| Acid Jelly | **Corrosive Body**: Eats through armour: physical attackers' defense may drop (25%). | **Acid Splash** (3 MP): Splashes acid on a foe: may eat away its defense.<br>**Dissolve** (5 MP): Dissolves straight through armour: ignores all defense. |
+| Gel Cube | **Engulfing Walls**: Fists sink in and stick: physical attackers may lose a turn (15%). | **Absorb Whole** (4 MP): Swallows a foe into its body: may make it lose a turn, and drains it.<br>**Digest** (4 MP): Slowly digests a foe: takes a tenth of its HP and heals from it. |
+| Mimic Ooze | **Liquid Metal**: Spells slide off its silver skin: 25% less magic damage. | **Shapeshift** (4 MP): Reshapes into a deadlier form: raises attack and dodges half of all hits.<br>**Mirror Strike** (3 MP): Copies the foe's own weapon and steals its strength. |
+| Slimecrown | **Reform**: Pulls itself back together: recovers 6% of its HP every turn. | **Split** (10 MP): Splits off a piece that becomes a fallen ally again.<br>**Acid Rain** (10 MP): Rains acid on every foe: may eat away their defense.<br>**Royal Engulf** (6 MP): Swallows a foe into the royal bulk: may make it lose a turn. |

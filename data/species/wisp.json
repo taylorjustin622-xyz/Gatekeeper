@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "ember",
-  "lure"
+  "faerie_fire",
+  "lead_astray"
  ],
  "size": "small",
  "resist": {
@@ -35,5 +35,10 @@
   "fire": 2
  },
  "tier": 1,
- "desc": "A floating flame that leads travellers off the path and into the bog. Its laughter is the last thing many of them hear."
+ "desc": "A floating flame that leads travellers off the path and into the bog. Its laughter is the last thing many of them hear.",
+ "trait": "flitting",
+ "signature": [
+  "faerie_fire",
+  "lead_astray"
+ ]
 }

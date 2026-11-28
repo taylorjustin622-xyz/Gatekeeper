@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "ironhide",
-  "pressure_point"
+  "pinch",
+  "shell_up"
  ],
  "size": "small",
  "resist": {
@@ -34,5 +34,10 @@
   "poison": 1
  },
  "tier": 1,
- "desc": "A hermit crab that uses a drowned sailor's skull as a shell. It snaps at anything that tries to take its home."
+ "desc": "A hermit crab that uses a drowned sailor's skull as a shell. It snaps at anything that tries to take its home.",
+ "trait": "skull_shell",
+ "signature": [
+  "pinch",
+  "shell_up"
+ ]
 }

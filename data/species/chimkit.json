@@ -24,8 +24,8 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "twin_jab",
-  "flash_step"
+  "triple_nip",
+  "bleat"
  ],
  "size": "small",
  "resist": {
@@ -34,5 +34,10 @@
   "paralyze": 1
  },
  "tier": 1,
- "desc": "A chimera cub still growing into its parts. The lion half wants to pounce, the goat half wants to run, and the snake tail just bites."
+ "desc": "A chimera cub still growing into its parts. The lion half wants to pounce, the goat half wants to run, and the snake tail just bites.",
+ "trait": "snake_tail",
+ "signature": [
+  "triple_nip",
+  "bleat"
+ ]
 }

@@ -24,9 +24,9 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "life_tap",
-  "lure",
-  "pressure_point"
+  "glowing_lure",
+  "gulp",
+  "drowse"
  ],
  "size": "medium",
  "resist": {
@@ -35,5 +35,10 @@
   "poison": 1
  },
  "tier": 2,
- "desc": "An anglerfish from the black depths that has crawled onto land. Its glowing lure draws the curious close to its huge mouth."
+ "desc": "An anglerfish from the black depths that has crawled onto land. Its glowing lure draws the curious close to its huge mouth.",
+ "trait": "hypnotic_lure",
+ "signature": [
+  "glowing_lure",
+  "gulp"
+ ]
 }

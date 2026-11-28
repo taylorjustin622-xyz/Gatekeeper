@@ -794,6 +794,248 @@
    "list": [
     "regen_guard"
    ]
+  },
+  {
+   "id": "hybrid_vigor",
+   "name": "Hybrid Vigor",
+   "kind": "ward",
+   "desc": "Many natures in one body: 20% chance to shrug off any ailment.",
+   "value": 20,
+   "list": [
+    "all"
+   ]
+  },
+  {
+   "id": "brine_blood",
+   "name": "Brine Blood",
+   "kind": "ward",
+   "desc": "Born under crushing depths: can't be poisoned, and often shrugs off sleep.",
+   "value": 60,
+   "list": [
+    "poison",
+    "deadly_poison",
+    "sleep"
+   ]
+  },
+  {
+   "id": "glamour",
+   "name": "Glamour",
+   "kind": "intimidate",
+   "desc": "At battle start, fae glamour may confuse each foe (15%).",
+   "value": 15,
+   "list": [
+    "confuse"
+   ]
+  },
+  {
+   "id": "amorphous",
+   "name": "Amorphous",
+   "kind": "hide",
+   "desc": "No bones to break: takes 20% less physical damage.",
+   "value": 20,
+   "type": "physical"
+  },
+  {
+   "id": "snake_tail",
+   "name": "Snake Tail",
+   "kind": "venom_touch",
+   "desc": "Its tail bites back: physical attackers may be poisoned (15%).",
+   "value": 15,
+   "status": "poison"
+  },
+  {
+   "id": "petrifying_stare",
+   "name": "Petrifying Stare",
+   "kind": "intimidate",
+   "desc": "At battle start, its stare may paralyze each foe (20%).",
+   "value": 20,
+   "list": [
+    "paralyze"
+   ]
+  },
+  {
+   "id": "guardians_wrath",
+   "name": "Guardian's Wrath",
+   "kind": "counter",
+   "desc": "Guards its treasure: 25% chance to strike back when hit.",
+   "value": 25
+  },
+  {
+   "id": "iron_spikes",
+   "name": "Iron Spikes",
+   "kind": "thorns",
+   "desc": "Physical attackers are stabbed for 20% of the damage they deal.",
+   "value": 20
+  },
+  {
+   "id": "ancient_mind",
+   "name": "Ancient Mind",
+   "kind": "ward",
+   "desc": "Older than any riddle: can't be confused or put to sleep.",
+   "value": 100,
+   "list": [
+    "confuse",
+    "sleep"
+   ]
+  },
+  {
+   "id": "three_heads",
+   "name": "Three Heads",
+   "kind": "keen",
+   "desc": "Three sets of jaws: 20% extra critical-hit chance.",
+   "value": 20
+  },
+  {
+   "id": "skull_shell",
+   "name": "Skull Shell",
+   "kind": "hide",
+   "desc": "Its skull home takes the blows: 20% less physical damage.",
+   "value": 20,
+   "type": "physical"
+  },
+  {
+   "id": "hypnotic_lure",
+   "name": "Hypnotic Lure",
+   "kind": "intimidate",
+   "desc": "At battle start, its lure may confuse each foe (20%).",
+   "value": 20,
+   "list": [
+    "confuse"
+   ]
+  },
+  {
+   "id": "live_wire",
+   "name": "Live Wire",
+   "kind": "venom_touch",
+   "desc": "Touching it is a mistake: physical attackers may be paralyzed (20%).",
+   "value": 20,
+   "status": "paralyze"
+  },
+  {
+   "id": "barnacle_plate",
+   "name": "Barnacle Plate",
+   "kind": "hide",
+   "desc": "Crusted with barnacles and chain: 25% less physical damage.",
+   "value": 25,
+   "type": "physical"
+  },
+  {
+   "id": "drowned_song",
+   "name": "Drowned Song",
+   "kind": "intimidate",
+   "desc": "At battle start, her song may put each foe to sleep (20%).",
+   "value": 20,
+   "list": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "many_arms",
+   "name": "Many Arms",
+   "kind": "counter",
+   "desc": "An arm for every attacker: 35% chance to strike back when hit.",
+   "value": 35
+  },
+  {
+   "id": "flitting",
+   "name": "Flitting",
+   "kind": "evasive",
+   "desc": "Never where you aim: 20% harder to hit.",
+   "value": 20
+  },
+  {
+   "id": "quick_hands",
+   "name": "Quick Hands",
+   "kind": "quick",
+   "desc": "Always first to the loot: acts sooner.",
+   "value": 384
+  },
+  {
+   "id": "fresh_blood",
+   "name": "Fresh Blood",
+   "kind": "on_kill",
+   "desc": "Re-dyes its cap with every kill: each foe it fells raises its attack.",
+   "list": [
+    "buff_atk"
+   ]
+  },
+  {
+   "id": "shifting_form",
+   "name": "Shifting Form",
+   "kind": "evasive",
+   "desc": "Never quite where it seems: 15% harder to hit.",
+   "value": 15
+  },
+  {
+   "id": "hexed_rags",
+   "name": "Hexed Rags",
+   "kind": "venom_touch",
+   "desc": "Her rags are hexed: physical attackers may suffer a random ailment (20%).",
+   "value": 20,
+   "status": "random_status"
+  },
+  {
+   "id": "sweet_scent",
+   "name": "Sweet Scent",
+   "kind": "intimidate",
+   "desc": "At battle start, its flowers may lull each foe to sleep (15%).",
+   "value": 15,
+   "list": [
+    "sleep"
+   ]
+  },
+  {
+   "id": "court_of_thorns",
+   "name": "Court of Thorns",
+   "kind": "thorns",
+   "desc": "Thorns guard the queen: physical attackers take 25% of the damage they deal.",
+   "value": 25
+  },
+  {
+   "id": "sticky_goo",
+   "name": "Sticky Goo",
+   "kind": "venom_touch",
+   "desc": "Attackers get stuck in it: physical attackers may be slowed (25%).",
+   "value": 25,
+   "status": "debuff_agl"
+  },
+  {
+   "id": "mud_body",
+   "name": "Mud Body",
+   "kind": "regen",
+   "desc": "Soaks up the swamp: recovers 5% of its HP every turn.",
+   "value": 5
+  },
+  {
+   "id": "corrosive_body",
+   "name": "Corrosive Body",
+   "kind": "venom_touch",
+   "desc": "Eats through armour: physical attackers' defense may drop (25%).",
+   "value": 25,
+   "status": "debuff_def"
+  },
+  {
+   "id": "engulfing_walls",
+   "name": "Engulfing Walls",
+   "kind": "venom_touch",
+   "desc": "Fists sink in and stick: physical attackers may lose a turn (15%).",
+   "value": 15,
+   "status": "stun"
+  },
+  {
+   "id": "liquid_metal",
+   "name": "Liquid Metal",
+   "kind": "hide",
+   "desc": "Spells slide off its silver skin: 25% less magic damage.",
+   "value": 25,
+   "type": "magic"
+  },
+  {
+   "id": "reform",
+   "name": "Reform",
+   "kind": "regen",
+   "desc": "Pulls itself back together: recovers 6% of its HP every turn.",
+   "value": 6
   }
  ],
  "family": {
@@ -808,6 +1050,10 @@
   "warg": "fleet_footed",
   "wyld": "thick_fur",
   "roc": "windborne",
-  "myconid": "spore_cloud"
+  "myconid": "spore_cloud",
+  "chimera": "hybrid_vigor",
+  "deep": "brine_blood",
+  "fae": "glamour",
+  "ooze": "amorphous"
  }
 }

@@ -24,11 +24,10 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "scorch_breath",
-  "twin_jab",
-  "pressure_point",
-  "raven_beak",
-  "chaos_breath"
+  "triple_breath",
+  "rending_claws",
+  "roar",
+  "charge_up"
  ],
  "size": "large",
  "resist": {
@@ -38,5 +37,11 @@
   "death": 3
  },
  "tier": 6,
- "desc": "Lion, goat and dragon in one body, and each head wants to rule. When they agree, nothing can stand against it."
+ "desc": "Lion, goat and dragon in one body, and each head wants to rule. When they agree, nothing can stand against it.",
+ "trait": "three_heads",
+ "signature": [
+  "triple_breath",
+  "rending_claws",
+  "roar"
+ ]
 }

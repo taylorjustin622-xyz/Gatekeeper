@@ -24,11 +24,9 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "mimicry",
-  "life_tap",
-  "soften",
-  "regen_guard",
-  "mend"
+  "shapeshift",
+  "mirror_strike",
+  "mimicry"
  ],
  "size": "medium",
  "resist": {
@@ -38,5 +36,10 @@
   "death": 2
  },
  "tier": 5,
- "desc": "A silver ooze that shapes itself into whatever it fights. It copies faces, weapons and even spells."
+ "desc": "A silver ooze that shapes itself into whatever it fights. It copies faces, weapons and even spells.",
+ "trait": "liquid_metal",
+ "signature": [
+  "shapeshift",
+  "mirror_strike"
+ ]
 }
