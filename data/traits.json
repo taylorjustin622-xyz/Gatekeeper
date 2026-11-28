@@ -1407,6 +1407,41 @@
    "kind": "thorns",
    "value": 20,
    "desc": "Covered in briars: physical attackers take 20% of the damage they deal."
+  },
+  {
+   "id": "mazeborn",
+   "name": "Mazeborn",
+   "kind": "ward",
+   "value": 100,
+   "list": [
+    "confuse",
+    "sleep"
+   ],
+   "desc": "Has walked the maze for an age without rest: can't be confused or put to sleep."
+  },
+  {
+   "id": "tower_shield",
+   "name": "Tower Shield",
+   "kind": "hide",
+   "value": 20,
+   "type": "physical",
+   "desc": "Hides behind its great shield: takes 20% less physical damage."
+  },
+  {
+   "id": "storm_horns",
+   "name": "Storm Horns",
+   "kind": "absorb",
+   "type": "bolt",
+   "desc": "Its horns drink the lightning: bolt spells and breath heal it instead of hurting it."
+  },
+  {
+   "id": "kings_charge",
+   "name": "King's Charge",
+   "kind": "opener",
+   "list": [
+    "buff_atk"
+   ],
+   "desc": "At battle start it paws the ground and charges: raises its attack."
   }
  ],
  "family": {

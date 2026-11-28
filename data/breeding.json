@@ -361,6 +361,30 @@
    "b": "wyld",
    "child": "briarhide",
    "either": true
+  },
+  {
+   "a": "bristlehog",
+   "b": "golem",
+   "child": "mazewarden",
+   "either": true
+  },
+  {
+   "a": "mazewarden",
+   "b": "orc",
+   "child": "ironhoof",
+   "either": true
+  },
+  {
+   "a": "ironhoof",
+   "b": "roc",
+   "child": "stormhorn",
+   "either": true
+  },
+  {
+   "a": "ironhoof",
+   "b": "stormhorn",
+   "child": "maze_king",
+   "either": true
   }
  ],
  "family_table": {

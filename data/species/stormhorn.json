@@ -1,0 +1,47 @@
+{
+ "id": "stormhorn",
+ "name": "Stormhorn",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/stormhorn.png",
+ "base": {
+  "hp": 21,
+  "mp": 23,
+  "atk": 16,
+  "def": 16,
+  "agl": 16,
+  "int": 31
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_600",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_600"
+ },
+ "max_level": 55,
+ "exp_type": 3,
+ "wild_level": 4,
+ "crit_type": 1,
+ "skills": [
+  "horn_bolt",
+  "thunder_stampede",
+  "mend"
+ ],
+ "size": "large",
+ "resist": {
+  "earth": 2,
+  "poison": 1,
+  "weaken": 1,
+  "bolt": 3,
+  "light": 2,
+  "confuse": 2
+ },
+ "tier": 4,
+ "desc": "A herd's shaman climbs the highest peak in every storm and waits for the lightning to strike its horns. Those who survive come down with the storm still crackling in them, and they never lose it.",
+ "signature": [
+  "horn_bolt",
+  "thunder_stampede"
+ ],
+ "trait": "storm_horns"
+}

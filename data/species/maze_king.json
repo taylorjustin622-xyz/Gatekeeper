@@ -1,0 +1,47 @@
+{
+ "id": "maze_king",
+ "name": "Maze King",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/maze_king.png",
+ "base": {
+  "hp": 52,
+  "mp": 20,
+  "atk": 34,
+  "def": 26,
+  "agl": 26,
+  "int": 26
+ },
+ "curves": {
+  "hp": "linear_700",
+  "mp": "linear_600",
+  "atk": "linear_700",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_600"
+ },
+ "max_level": 99,
+ "exp_type": 4,
+ "wild_level": 6,
+ "crit_type": 2,
+ "skills": [
+  "labyrinth",
+  "royal_cleave",
+  "bull_rush"
+ ],
+ "size": "large",
+ "resist": {
+  "earth": 3,
+  "poison": 2,
+  "weaken": 1,
+  "death": 3,
+  "confuse": 2
+ },
+ "tier": 6,
+ "desc": "The king at the heart of the great maze, who hammered his crown onto his own horns. Heroes come to slay him every generation. He keeps their weapons on the walls, and the maze grows a little bigger every time.",
+ "signature": [
+  "labyrinth",
+  "royal_cleave",
+  "bull_rush"
+ ],
+ "trait": "kings_charge"
+}

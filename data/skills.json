@@ -7459,6 +7459,186 @@
    ],
    "anim": "ironhide_fx",
    "signature": "briarhide"
+  },
+  {
+   "id": "lost_ways",
+   "name": "Lost Ways",
+   "desc": "Swings the lantern: every foe sees the walls shift around it and may be confused.",
+   "type": "magic",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "confuse",
+     "chance": 60
+    }
+   ],
+   "anim": "muddle_fx",
+   "signature": "mazewarden"
+  },
+  {
+   "id": "chain_snare",
+   "name": "Chain Snare",
+   "desc": "Lashes the rusted chain around a foe; may paralyze it.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 2,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 35
+    }
+   ],
+   "anim": "soul_link_fx",
+   "signature": "mazewarden"
+  },
+  {
+   "id": "shield_charge",
+   "name": "Shield Charge",
+   "desc": "Charges behind the tower shield; may stun the foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 3,
+   "mult": [
+    5,
+    4
+   ],
+   "effects": [
+    {
+     "id": "stun",
+     "chance": 25
+    }
+   ],
+   "anim": "can_opener_fx",
+   "signature": "ironhoof"
+  },
+  {
+   "id": "hold_the_line",
+   "name": "Hold the Line",
+   "desc": "Plants the shield in front of the party and takes every hit for two turns.",
+   "type": "support",
+   "element": "none",
+   "target": "self",
+   "mp": 4,
+   "effects": [
+    {
+     "id": "guardian",
+     "value": 2
+    }
+   ],
+   "anim": "ironhide_fx",
+   "signature": "ironhoof"
+  },
+  {
+   "id": "horn_bolt",
+   "name": "Horn Bolt",
+   "desc": "Lowers its horns and looses the lightning between them at one foe.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "one_enemy",
+   "mp": 3,
+   "power": [
+    16,
+    6
+   ],
+   "enemy_power": [
+    12,
+    4
+   ],
+   "effects": [],
+   "anim": "spark_fx",
+   "signature": "stormhorn"
+  },
+  {
+   "id": "thunder_stampede",
+   "name": "Thunder Stampede",
+   "desc": "Calls a stampede of thunder over every foe; may paralyze them.",
+   "type": "magic",
+   "element": "bolt",
+   "target": "all_enemies",
+   "mp": 7,
+   "power": [
+    12,
+    5
+   ],
+   "enemy_power": [
+    9,
+    4
+   ],
+   "effects": [
+    {
+     "id": "paralyze",
+     "chance": 20
+    }
+   ],
+   "anim": "spark_fx",
+   "signature": "stormhorn"
+  },
+  {
+   "id": "labyrinth",
+   "name": "Labyrinth",
+   "desc": "Walls rise around every foe: may lower their agility and defense.",
+   "type": "support",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "effects": [
+    {
+     "id": "debuff_agl",
+     "chance": 80
+    },
+    {
+     "id": "debuff_def",
+     "chance": 70
+    }
+   ],
+   "anim": "gravity_well_fx",
+   "signature": "maze_king"
+  },
+  {
+   "id": "royal_cleave",
+   "name": "Royal Cleave",
+   "desc": "One sweep of the great double axe through every foe.",
+   "type": "physical",
+   "element": "none",
+   "target": "all_enemies",
+   "mp": 6,
+   "mult": [
+    1,
+    1
+   ],
+   "effects": [],
+   "anim": "shatter_fx",
+   "signature": "maze_king"
+  },
+  {
+   "id": "bull_rush",
+   "name": "Bull Rush",
+   "desc": "Charges before anyone can move, horns first, through half of the foe's defense.",
+   "type": "physical",
+   "element": "none",
+   "target": "one_enemy",
+   "mp": 5,
+   "mult": [
+    1,
+    1
+   ],
+   "priority": 1024,
+   "effects": [
+    {
+     "id": "pierce",
+     "value": 50
+    }
+   ],
+   "anim": "sonic_thrust_fx",
+   "signature": "maze_king"
   }
  ]
 }

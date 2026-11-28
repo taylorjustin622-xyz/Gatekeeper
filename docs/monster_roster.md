@@ -131,13 +131,17 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 1 | Cubbin | rookie | scrappy bear cub | HP | Swipe, Nap (sleep to heal) |
 | 2 | Bristlehog | common | bristly thorn-hog | DEF, ATK | Twin Jab, Ironhide |
 | 2 | Honeymaw | common | dark bear matted with dripping honey, bees about | HP | Honey Toss (slow), Bee Swarm |
+| 2 | Mazewarden | common | gaunt minotaur jailer in ragged grey robes with a lantern and a rusted chain | AGL, INT | Lost Ways (confuse all), Chain Snare (paralyze) |
 | 3 | Bramblestag | common | stag with antlers of thorny branches | AGL | Thorn Charge, Entangle |
+| 3 | Ironhoof | common tank | armoured minotaur gladiator with a tower shield and spear, steam from its nostrils | DEF, HP | Shield Charge (stun), Hold the Line (guard party) |
 | 4 | Hootclaw | mid | owlbear: bear body, horned-owl head | ATK, AGL | Night Screech (confuse), Rend |
 | 4 | Rootboar | mid | boar with roots for tusks | ATK | Gore, Uproot |
 | 4 | Ironpelt | mid | grizzly in bark-and-scrap armour | DEF | Bear Hug (hold), Thick Hide |
+| 4 | Stormhorn | mid | minotaur shaman with lightning crackling between its horns and a crystal staff | INT, MP | Horn Bolt (lightning), Thunder Stampede (lightning, all) |
 | 5 | Runebear | mid-high | old shaman bear with glowing markings | INT, HP | Earth Spirit (heal party), Stomp |
 | 6 | Elderhorn | elite / boss | giant elk whose antlers hold a living grove | HP, INT | Wild Growth (party regen), Stampede (all), Overgrowth |
 | 6 | Ursamaul | elite / boss | crowned mountain bear king, arrows in its hide | HP, ATK | Earthshaker (all), Rage Roar, Maul |
+| 6 | Maze King | elite / boss | colossal black minotaur king, crown on its horns, red cloak, giant double axe | HP, ATK | Labyrinth (foes AGL+DEF down), Royal Cleave (all), Bull Rush (first, pierce) |
 
 ## Roc — great birds of the high winds
 

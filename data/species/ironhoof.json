@@ -1,0 +1,45 @@
+{
+ "id": "ironhoof",
+ "name": "Ironhoof",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/ironhoof.png",
+ "base": {
+  "hp": 29,
+  "mp": 10,
+  "atk": 12,
+  "def": 22,
+  "agl": 12,
+  "int": 12
+ },
+ "curves": {
+  "hp": "linear_500",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_500",
+  "agl": "linear_400",
+  "int": "linear_400"
+ },
+ "max_level": 45,
+ "exp_type": 2,
+ "wild_level": 3,
+ "crit_type": 1,
+ "skills": [
+  "shield_charge",
+  "hold_the_line",
+  "twin_jab"
+ ],
+ "size": "large",
+ "resist": {
+  "earth": 2,
+  "poison": 1,
+  "weaken": 1,
+  "confuse": 2
+ },
+ "tier": 3,
+ "desc": "Arena masters once bred minotaurs for the pit, and Ironhoof is what survived. It still fights as if a crowd is watching, and it has never once let anyone get past its shield.",
+ "signature": [
+  "shield_charge",
+  "hold_the_line"
+ ],
+ "trait": "tower_shield"
+}

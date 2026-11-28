@@ -1,0 +1,45 @@
+{
+ "id": "mazewarden",
+ "name": "Mazewarden",
+ "family": "wyld",
+ "sprite": "res://assets/art/monsters/mazewarden.png",
+ "base": {
+  "hp": 20,
+  "mp": 9,
+  "atk": 15,
+  "def": 11,
+  "agl": 20,
+  "int": 23
+ },
+ "curves": {
+  "hp": "linear_400",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_500",
+  "int": "linear_500"
+ },
+ "max_level": 40,
+ "exp_type": 2,
+ "wild_level": 2,
+ "crit_type": 1,
+ "skills": [
+  "lost_ways",
+  "chain_snare",
+  "drowse"
+ ],
+ "size": "medium",
+ "resist": {
+  "earth": 2,
+  "poison": 1,
+  "weaken": 1,
+  "confuse": 2
+ },
+ "tier": 2,
+ "desc": "It walks the same halls every night with its lantern, dragging the chain of a prisoner nobody remembers. Those who follow its light always find the way out; those who run from it never do.",
+ "signature": [
+  "lost_ways",
+  "chain_snare"
+ ],
+ "trait": "mazeborn"
+}
