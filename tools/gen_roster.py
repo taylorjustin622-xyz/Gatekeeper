@@ -45,7 +45,7 @@ def parse_roster():
             continue
         if cur and line.startswith("| ") and not line.startswith("| #") and not line.startswith("|--"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) >= 6 and cells[0].isdigit():
+            if len(cells) >= 6 and cells[0].isdigit():   # first column is the tier (1-6, may repeat)
                 cur["mons"].append({"tier": int(cells[0]), "name": cells[1], "rank": cells[2],
                                     "look": cells[3], "leans": cells[4], "moves": cells[5]})
     return [f for f in fams if f["mons"]]
@@ -505,7 +505,7 @@ def main():
         roster[fam] = []
         for mon in f["mons"]:
             sid = mid(mon["name"])
-            roster[fam].append(sid)
+            roster[fam].append((sid, mon["tier"]))
             if sid in have:
                 if redo_art and sid not in REAL_ART and sid not in LEGACY:
                     _redo_art(fam, mon, sid)
@@ -534,7 +534,7 @@ def main():
     json.dump(index, open(index_p, "w"), indent=1)
     if redo_art:
         # species outside the roster (e.g. Burrowbug): rescale doubled 32px art to 96
-        listed = {s for v in roster.values() for s in v}
+        listed = {s for v in roster.values() for s, _ in v}
         for sid in index["species"]:
             png = os.path.join(ART, sid + ".png")
             if sid not in listed and os.path.exists(png):
@@ -568,20 +568,29 @@ def build_breeding(fams, roster):
     b = json.load(open(p))
     ft = b.setdefault("family_table", {})
     order = [f["family"] for f in fams]
+
+    def first(fam, tier):
+        for sid, t in roster[fam]:
+            if t == tier:
+                return sid
+        return None
+
     # cross-family table: pedigree family + mate family -> one of the pedigree family's
     # tier 2-4 monsters (which one depends on the mate's family). Existing entries are kept.
     for pf in order:
         row = ft.setdefault(pf, {})
+        mids = [sid for sid, t in roster[pf] if 2 <= t <= 4]
         for k, mf in enumerate(order):
-            if mf == pf or mf in row:
+            if mf == pf or mf in row or not mids:
                 continue
-            row[mf] = roster[pf][1 + (k % 3)]
+            row[mf] = mids[k % len(mids)]
     have = {(r["a"], r["b"]) for r in b["recipes"]}
     for pf in order:
-        r = roster[pf]
-        if len(r) < 6:
-            continue
-        for a, bb, child in ((r[3], r[2], r[4]), (r[4], roster[PARTNER[pf]][4], r[5])):
+        t2, t3, t4, t5 = first(pf, 3) or first(pf, 2), first(pf, 4), first(pf, 5), first(pf, 6)
+        p4 = first(PARTNER[pf], 5)
+        for a, bb, child in ((t3, t2, t4), (t4, p4, t5)):
+            if None in (a, bb, child):
+                continue
             if (a, bb) not in have and (bb, a) not in have:
                 b["recipes"].append({"a": a, "b": bb, "child": child, "either": True})
                 have.add((a, bb))

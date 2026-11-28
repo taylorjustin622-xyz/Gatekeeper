@@ -211,6 +211,24 @@
    "b": "cinderfiend",
    "child": "pactmaker",
    "either": true
+  },
+  {
+   "a": "cubbin",
+   "b": "myconid",
+   "child": "honeymaw",
+   "either": true
+  },
+  {
+   "a": "bristlehog",
+   "b": "bramblestag",
+   "child": "rootboar",
+   "either": true
+  },
+  {
+   "a": "honeymaw",
+   "b": "golem",
+   "child": "ironpelt",
+   "either": true
   }
  ],
  "family_table": {
@@ -394,42 +412,6 @@
    "ooze": "inkling",
    "fiend": "tomebiter"
   },
-  "wyld": {
-   "orc": "bristlehog",
-   "accursed": "bramblestag",
-   "gnoll": "hootclaw",
-   "wyrm": "bristlehog",
-   "naga": "bramblestag",
-   "golem": "hootclaw",
-   "arcane": "bristlehog",
-   "troll": "bramblestag",
-   "warg": "hootclaw",
-   "roc": "bramblestag",
-   "myconid": "hootclaw",
-   "chimera": "bristlehog",
-   "deep": "bramblestag",
-   "fae": "hootclaw",
-   "ooze": "bristlehog",
-   "fiend": "bramblestag"
-  },
-  "myconid": {
-   "orc": "puffcap",
-   "accursed": "capknight",
-   "gnoll": "rotmaw",
-   "wyrm": "puffcap",
-   "naga": "capknight",
-   "golem": "rotmaw",
-   "arcane": "puffcap",
-   "troll": "capknight",
-   "warg": "rotmaw",
-   "wyld": "puffcap",
-   "roc": "capknight",
-   "chimera": "puffcap",
-   "deep": "capknight",
-   "fae": "rotmaw",
-   "ooze": "puffcap",
-   "fiend": "capknight"
-  },
   "chimera": {
    "orc": "cockatrice",
    "accursed": "griffin",
@@ -519,6 +501,42 @@
    "deep": "cinderfiend",
    "fae": "chainwarden",
    "ooze": "hellhound"
+  },
+  "wyld": {
+   "orc": "bristlehog",
+   "accursed": "honeymaw",
+   "gnoll": "bramblestag",
+   "wyrm": "hootclaw",
+   "naga": "rootboar",
+   "golem": "ironpelt",
+   "arcane": "bristlehog",
+   "troll": "honeymaw",
+   "warg": "bramblestag",
+   "roc": "rootboar",
+   "myconid": "ironpelt",
+   "chimera": "bristlehog",
+   "deep": "honeymaw",
+   "fae": "bramblestag",
+   "ooze": "hootclaw",
+   "fiend": "rootboar"
+  },
+  "myconid": {
+   "orc": "burrowbug",
+   "accursed": "puffcap",
+   "gnoll": "capknight",
+   "wyrm": "rotmaw",
+   "naga": "burrowbug",
+   "golem": "puffcap",
+   "arcane": "capknight",
+   "troll": "rotmaw",
+   "warg": "burrowbug",
+   "wyld": "puffcap",
+   "roc": "capknight",
+   "chimera": "burrowbug",
+   "deep": "puffcap",
+   "fae": "capknight",
+   "ooze": "rotmaw",
+   "fiend": "burrowbug"
   }
  }
 }

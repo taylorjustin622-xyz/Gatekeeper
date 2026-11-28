@@ -1,7 +1,7 @@
 {
  "id": "bloomtail",
  "name": "Bloomtail",
- "family": "wyld",
+ "family": "fae",
  "sprite": "res://assets/art/monsters/bloomtail.png",
  "base": {
   "hp": 29,

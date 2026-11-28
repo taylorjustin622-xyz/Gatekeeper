@@ -1,7 +1,7 @@
 {
  "id": "burrowbug",
  "name": "Burrowbug",
- "family": "naga",
+ "family": "myconid",
  "sprite": "res://assets/art/monsters/burrowbug.png",
  "base": {
   "hp": 19,

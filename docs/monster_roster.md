@@ -1,6 +1,6 @@
 # Monster roster (approved designs)
 
-Seventeen families, six monsters each, ordered weakest to strongest. Moves listed are design
+Seventeen families of six or more, ordered weakest to strongest (the # column is the tier). Moves listed are design
 intent; they get built in the Move Creator.
 
 ## Orc — brutish war-bands, strong and tough, little magic (APPROVED)
@@ -110,13 +110,14 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 |---|------|------|------|-------|-------|
 | 1 | Cubbin | rookie | scrappy bear cub | HP | Swipe, Nap (sleep to heal) |
 | 2 | Bristlehog | common | bristly thorn-hog | DEF, ATK | Twin Jab, Ironhide |
+| 2 | Honeymaw | common | dark bear matted with dripping honey, bees about | HP | Honey Toss (slow), Bee Swarm |
 | 3 | Bramblestag | common | stag with antlers of thorny branches | AGL | Thorn Charge, Entangle |
 | 4 | Hootclaw | mid | owlbear: bear body, horned-owl head | ATK, AGL | Night Screech (confuse), Rend |
+| 4 | Rootboar | mid | boar with roots for tusks | ATK | Gore, Uproot |
+| 4 | Ironpelt | mid | grizzly in bark-and-scrap armour | DEF | Bear Hug (hold), Thick Hide |
 | 5 | Runebear | mid-high | old shaman bear with glowing markings | INT, HP | Earth Spirit (heal party), Stomp |
 | 6 | Elderhorn | elite / boss | giant elk whose antlers hold a living grove | HP, INT | Wild Growth (party regen), Stampede (all), Overgrowth |
-
-Extras (kept in the game as breeding-only rares and gate bosses, not part of the six):
-Honeymaw, Ironpelt, Rootboar, Bloomtail, and **Ursamaul** (mountain bear king, gate-boss material).
+| 6 | Ursamaul | elite / boss | crowned mountain bear king, arrows in its hide | HP, ATK | Earthshaker (all), Rage Roar, Maul |
 
 ## Roc — great birds of the high winds
 
@@ -134,6 +135,7 @@ Honeymaw, Ironpelt, Rootboar, Bloomtail, and **Ursamaul** (mountain bear king, g
 | # | Name | Tier | Look | Leans | Moves |
 |---|------|------|------|-------|-------|
 | 1 | Sproutkin | rookie | knobbly bulb sprout with a poison bud (moved from Wyld) | INT | Venom Spore, Mend All |
+| 2 | Burrowbug | common | grub-beetle that tunnels through rot and mulch | DEF | Gnaw, Burrow (dodge) |
 | 2 | Puffcap | common | squat puffball mushroom that bursts into spore clouds | HP, DEF | Spore Puff (sleep), Burst |
 | 3 | Capknight | common | fungal soldier with a mushroom-cap helm and bark shield | DEF, ATK | Spore Strike (poison), Shield Wall |
 | 4 | Rotmaw | mid | hulking rotten fungus mound with a gaping mouth | HP, ATK | Rot Bite (poison), Devour (drain) |
@@ -171,6 +173,7 @@ Honeymaw, Ironpelt, Rootboar, Bloomtail, and **Ursamaul** (mountain bear king, g
 | 3 | Redcap | common | murderous goblin in iron boots and a blood-red cap | ATK, AGL | Iron Stomp, Bloodlust (stronger when hurt) |
 | 4 | Changeling | mid | half-formed shapeshifter, face melting into others | AGL, INT | Copycat (copy), Switch (confuse) |
 | 5 | Bog Hag | mid-high | crooked swamp witch with a bubbling cauldron | INT, MP | Hex Brew (random ailment), Bog Grasp (hold), Brew (heal) |
+| 5 | Bloomtail | mid-high | sly fox whose tail ends in a cluster of flowers | INT | Pollen (sleep), Bloom Heal, Charm (confuse) |
 | 6 | Fae Queen | elite / boss | thorn-crowned queen of the wild court | INT, AGL | Glamour (confuse all), Thorn Court (all), Wild Hunt (extra turn) |
 
 ## Ooze — slimes, jellies and living goo
@@ -205,9 +208,8 @@ By how big the creature is, not how strong. Sprites are saved at this size and d
 
 ## Notes
 
-- **Burrowbug** (existing placeholder) doesn't fit any family: it stays as a breeding-only extra.
-- **Ursine** was merged into **Wyld** (too similar). Honeymaw, Ironpelt, Rootboar, Bloomtail and
-  Ursamaul stay as Wyld extras: breeding-only rares and gate bosses.
+- **Ursine** was merged into **Wyld** (too similar); its bears and Rootboar are Wyld members.
+- **Bloomtail** moved to **Fae**; **Burrowbug** joined **Myconid**.
 - **Blobbit** moved from Arcane to **Ooze**; **Sproutkin** moved from Wyld to **Myconid**.
 - Keep overlapping families distinct: Fiend = fire and pacts (Accursed = death and curses);
   Fae = tricks and charms (Arcane = raw spellcraft); Myconid = spores and rot (Wyld = the forest).
