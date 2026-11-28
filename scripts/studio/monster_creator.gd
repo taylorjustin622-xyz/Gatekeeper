@@ -263,7 +263,10 @@ func _build_edit(page: VBoxContainer) -> void:
 		grid.add_child(h)
 	form.add_child(grid)
 
-	form.add_child(UI.label("MOVES  (max 8; SIG = signature, rarely passed on by breeding)", 15))
+	form.add_child(UI.label("MOVES  (max 8)", 15))
+	var sig_note := UI.label("SIG marks a signature move: its own move, only rarely passed on by breeding.", 12)
+	sig_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	form.add_child(sig_note)
 	skills_box = VBoxContainer.new()
 	form.add_child(skills_box)
 	var ar := HBoxContainer.new()
