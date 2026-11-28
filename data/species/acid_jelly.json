@@ -4,7 +4,7 @@
  "family": "ooze",
  "sprite": "res://assets/art/monsters/acid_jelly.png",
  "base": {
-  "hp": 19,
+  "hp": 18,
   "mp": 11,
   "atk": 25,
   "def": 14,

@@ -4,20 +4,20 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/pikegrunt.png",
  "base": {
-  "hp": 15,
-  "mp": 9,
-  "atk": 20,
-  "def": 11,
-  "agl": 20,
-  "int": 11
+  "hp": 14,
+  "mp": 8,
+  "atk": 18,
+  "def": 10,
+  "agl": 18,
+  "int": 10
  },
  "curves": {
-  "hp": "linear_300",
-  "mp": "linear_300",
-  "atk": "linear_500",
-  "def": "linear_300",
-  "agl": "linear_500",
-  "int": "linear_300"
+  "hp": "linear_200",
+  "mp": "linear_200",
+  "atk": "linear_400",
+  "def": "linear_200",
+  "agl": "linear_400",
+  "int": "linear_200"
  },
  "max_level": 40,
  "exp_type": 2,

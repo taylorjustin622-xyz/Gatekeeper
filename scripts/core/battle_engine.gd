@@ -595,6 +595,7 @@ func _spell_damage(b, t, sk: Dictionary, scale_pct: int) -> int:
 	else:
 		var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [0, 0]))
 		d = F.skill_roll(int(power[0]), int(power[1]), rng)
+		d = F.power_scale(d, _power_stat(b, sk))
 		var el: String = sk.get("element", "none")
 		for tr in _tr(t, "absorb"):
 			if el != "none" and String(tr.get("type", "")) == el:
@@ -794,7 +795,7 @@ func _apply_target_effect(b, t, e: Dictionary, sk: Dictionary) -> void:
 			_damage(t, t.hp, b, "fatal")
 		"heal":
 			var power: Array = sk.get("power" if b.side == 0 else "enemy_power", sk.get("power", [20, 5]))
-			var h: int = t.heal(F.skill_roll(int(power[0]), int(power[1]), rng) + b.intel / 16)
+			var h: int = t.heal(F.heal_scale(F.skill_roll(int(power[0]), int(power[1]), rng), b.intel))
 			_msg("%s recovers %d HP." % [t.name, h])
 			_hp(t)
 		"heal_full":
@@ -1094,6 +1095,12 @@ func _finish(r: String) -> void:
 	over = true
 	result = r
 	events.append({"t": "end", "result": r})
+
+## The stat that powers a spell or breath: INT for magic, the average of ATK and INT for breath.
+func _power_stat(b, sk: Dictionary) -> int:
+	if sk.get("type", "") == "breath":
+		return (b.b_atk + b.intel) / 2
+	return b.intel
 
 # --- Traits -------------------------------------------------------------------------------
 

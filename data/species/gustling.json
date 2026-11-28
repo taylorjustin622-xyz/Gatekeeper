@@ -4,12 +4,12 @@
  "family": "roc",
  "sprite": "res://assets/art/monsters/gustling.png",
  "base": {
-  "hp": 16,
-  "mp": 10,
-  "atk": 12,
-  "def": 8,
-  "agl": 20,
-  "int": 16
+  "hp": 15,
+  "mp": 9,
+  "atk": 11,
+  "def": 7,
+  "agl": 18,
+  "int": 15
  },
  "max_level": 40,
  "crit_type": 1,

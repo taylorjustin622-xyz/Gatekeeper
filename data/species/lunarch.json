@@ -4,20 +4,20 @@
  "family": "warg",
  "sprite": "res://assets/art/monsters/lunarch.png",
  "base": {
-  "hp": 36,
-  "mp": 21,
-  "atk": 48,
-  "def": 26,
-  "agl": 48,
-  "int": 26
+  "hp": 30,
+  "mp": 17,
+  "atk": 40,
+  "def": 22,
+  "agl": 40,
+  "int": 22
  },
  "curves": {
-  "hp": "linear_600",
-  "mp": "linear_600",
-  "atk": "linear_850",
-  "def": "linear_600",
-  "agl": "linear_850",
-  "int": "linear_600"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_400"
  },
  "max_level": 99,
  "exp_type": 4,

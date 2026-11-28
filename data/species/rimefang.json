@@ -4,20 +4,20 @@
  "family": "troll",
  "sprite": "res://assets/art/monsters/rimefang.png",
  "base": {
-  "hp": 29,
-  "mp": 17,
-  "atk": 39,
-  "def": 22,
-  "agl": 22,
-  "int": 22
+  "hp": 27,
+  "mp": 16,
+  "atk": 36,
+  "def": 20,
+  "agl": 20,
+  "int": 20
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_500",
-  "atk": "linear_700",
-  "def": "linear_500",
-  "agl": "linear_500",
-  "int": "linear_500"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_600",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_400"
  },
  "max_level": 70,
  "exp_type": 3,

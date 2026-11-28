@@ -4,20 +4,20 @@
  "family": "wyrm",
  "sprite": "res://assets/art/monsters/stormwyrm.png",
  "base": {
-  "hp": 26,
-  "mp": 15,
-  "atk": 19,
-  "def": 19,
-  "agl": 35,
-  "int": 35
+  "hp": 24,
+  "mp": 14,
+  "atk": 17,
+  "def": 17,
+  "agl": 32,
+  "int": 32
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_500",
-  "atk": "linear_500",
-  "def": "linear_500",
-  "agl": "linear_700",
-  "int": "linear_700"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_600"
  },
  "max_level": 70,
  "exp_type": 3,

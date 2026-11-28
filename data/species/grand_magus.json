@@ -4,20 +4,20 @@
  "family": "arcane",
  "sprite": "res://assets/art/monsters/grand_magus.png",
  "base": {
-  "hp": 36,
-  "mp": 39,
-  "atk": 27,
-  "def": 27,
-  "agl": 27,
-  "int": 49
+  "hp": 39,
+  "mp": 42,
+  "atk": 29,
+  "def": 29,
+  "agl": 29,
+  "int": 53
  },
  "curves": {
-  "hp": "linear_600",
-  "mp": "linear_850",
-  "atk": "linear_600",
-  "def": "linear_600",
-  "agl": "linear_600",
-  "int": "linear_850"
+  "hp": "linear_700",
+  "mp": "linear_999",
+  "atk": "linear_700",
+  "def": "linear_700",
+  "agl": "linear_700",
+  "int": "linear_999"
  },
  "max_level": 99,
  "exp_type": 4,

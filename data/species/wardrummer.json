@@ -12,12 +12,12 @@
   "int": 16
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_400",
-  "atk": "linear_400",
-  "def": "linear_400",
-  "agl": "linear_400",
-  "int": "linear_400"
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_300",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_300"
  },
  "max_level": 45,
  "exp_type": 2,

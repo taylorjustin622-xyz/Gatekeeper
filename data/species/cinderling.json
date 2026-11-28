@@ -4,12 +4,12 @@
  "family": "wyrm",
  "sprite": "res://assets/art/monsters/cinderling.png",
  "base": {
-  "hp": 24,
+  "hp": 22,
   "mp": 6,
-  "atk": 16,
-  "def": 12,
-  "agl": 8,
-  "int": 12
+  "atk": 15,
+  "def": 11,
+  "agl": 7,
+  "int": 11
  },
  "max_level": 40,
  "crit_type": 1,
@@ -34,12 +34,12 @@
   "death": 0
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_300",
-  "atk": "linear_400",
-  "def": "linear_300",
-  "agl": "linear_300",
-  "int": "linear_300"
+  "hp": "linear_300",
+  "mp": "linear_200",
+  "atk": "linear_300",
+  "def": "linear_200",
+  "agl": "linear_200",
+  "int": "linear_200"
  },
  "size": "small",
  "tier": 1,

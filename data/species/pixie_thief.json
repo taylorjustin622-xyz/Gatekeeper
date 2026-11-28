@@ -4,20 +4,20 @@
  "family": "fae",
  "sprite": "res://assets/art/monsters/pixie_thief.png",
  "base": {
-  "hp": 16,
-  "mp": 10,
-  "atk": 12,
-  "def": 12,
-  "agl": 22,
-  "int": 12
+  "hp": 17,
+  "mp": 11,
+  "atk": 13,
+  "def": 13,
+  "agl": 24,
+  "int": 13
  },
  "curves": {
-  "hp": "linear_300",
-  "mp": "linear_300",
-  "atk": "linear_300",
-  "def": "linear_300",
-  "agl": "linear_500",
-  "int": "linear_300"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_400"
  },
  "max_level": 40,
  "exp_type": 2,

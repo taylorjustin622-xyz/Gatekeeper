@@ -4,20 +4,20 @@
  "family": "void",
  "sprite": "res://assets/art/monsters/tendrilmaw.png",
  "base": {
-  "hp": 36,
-  "mp": 12,
-  "atk": 27,
-  "def": 15,
-  "agl": 15,
-  "int": 15
+  "hp": 33,
+  "mp": 11,
+  "atk": 25,
+  "def": 14,
+  "agl": 14,
+  "int": 14
  },
  "curves": {
-  "hp": "linear_600",
-  "mp": "linear_400",
-  "atk": "linear_600",
-  "def": "linear_400",
-  "agl": "linear_400",
-  "int": "linear_400"
+  "hp": "linear_500",
+  "mp": "linear_300",
+  "atk": "linear_500",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_300"
  },
  "max_level": 55,
  "exp_type": 3,

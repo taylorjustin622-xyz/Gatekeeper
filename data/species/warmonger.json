@@ -4,20 +4,20 @@
  "family": "orc",
  "sprite": "res://assets/art/monsters/warmonger.png",
  "base": {
-  "hp": 48,
-  "mp": 16,
-  "atk": 36,
-  "def": 20,
-  "agl": 20,
-  "int": 10
+  "hp": 40,
+  "mp": 14,
+  "atk": 30,
+  "def": 17,
+  "agl": 17,
+  "int": 8
  },
  "curves": {
-  "hp": "linear_700",
-  "mp": "linear_500",
-  "atk": "linear_700",
-  "def": "linear_500",
-  "agl": "linear_500",
-  "int": "linear_400"
+  "hp": "linear_500",
+  "mp": "linear_300",
+  "atk": "linear_500",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_200"
  },
  "max_level": 70,
  "exp_type": 3,

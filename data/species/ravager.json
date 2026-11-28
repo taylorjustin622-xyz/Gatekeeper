@@ -4,12 +4,12 @@
  "family": "gnoll",
  "sprite": "res://assets/art/monsters/ravager.png",
  "base": {
-  "hp": 36,
-  "mp": 12,
-  "atk": 27,
-  "def": 15,
-  "agl": 15,
-  "int": 15
+  "hp": 33,
+  "mp": 11,
+  "atk": 25,
+  "def": 14,
+  "agl": 14,
+  "int": 14
  },
  "curves": {
   "hp": "linear_600",

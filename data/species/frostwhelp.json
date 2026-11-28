@@ -4,12 +4,12 @@
  "family": "wyrm",
  "sprite": "res://assets/art/monsters/frostwhelp.png",
  "base": {
-  "hp": 15,
-  "mp": 9,
-  "atk": 11,
-  "def": 20,
-  "agl": 11,
-  "int": 20
+  "hp": 14,
+  "mp": 8,
+  "atk": 10,
+  "def": 17,
+  "agl": 10,
+  "int": 17
  },
  "curves": {
   "hp": "linear_300",

@@ -4,12 +4,12 @@
  "family": "celestial",
  "sprite": "res://assets/art/monsters/glimmer.png",
  "base": {
-  "hp": 12,
-  "mp": 13,
-  "atk": 9,
-  "def": 9,
-  "agl": 9,
-  "int": 16
+  "hp": 13,
+  "mp": 14,
+  "atk": 10,
+  "def": 10,
+  "agl": 10,
+  "int": 17
  },
  "curves": {
   "hp": "linear_300",

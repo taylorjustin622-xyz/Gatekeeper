@@ -4,20 +4,20 @@
  "family": "warg",
  "sprite": "res://assets/art/monsters/direfang.png",
  "base": {
-  "hp": 19,
-  "mp": 11,
-  "atk": 25,
-  "def": 14,
-  "agl": 14,
-  "int": 14
+  "hp": 17,
+  "mp": 10,
+  "atk": 23,
+  "def": 13,
+  "agl": 13,
+  "int": 13
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_400",
-  "atk": "linear_500",
-  "def": "linear_400",
-  "agl": "linear_400",
-  "int": "linear_400"
+  "hp": "linear_300",
+  "mp": "linear_300",
+  "atk": "linear_400",
+  "def": "linear_300",
+  "agl": "linear_300",
+  "int": "linear_300"
  },
  "max_level": 45,
  "exp_type": 2,

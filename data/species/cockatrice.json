@@ -4,20 +4,20 @@
  "family": "chimera",
  "sprite": "res://assets/art/monsters/cockatrice.png",
  "base": {
-  "hp": 15,
-  "mp": 9,
-  "atk": 11,
-  "def": 11,
-  "agl": 20,
-  "int": 20
+  "hp": 16,
+  "mp": 10,
+  "atk": 12,
+  "def": 12,
+  "agl": 22,
+  "int": 22
  },
  "curves": {
-  "hp": "linear_300",
-  "mp": "linear_300",
-  "atk": "linear_300",
-  "def": "linear_300",
-  "agl": "linear_500",
-  "int": "linear_500"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_600",
+  "int": "linear_600"
  },
  "max_level": 40,
  "exp_type": 2,

@@ -4,20 +4,20 @@
  "family": "void",
  "sprite": "res://assets/art/monsters/starspawn.png",
  "base": {
-  "hp": 27,
-  "mp": 28,
-  "atk": 20,
-  "def": 20,
-  "agl": 20,
-  "int": 36
+  "hp": 25,
+  "mp": 26,
+  "atk": 18,
+  "def": 18,
+  "agl": 18,
+  "int": 33
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_700",
-  "atk": "linear_500",
-  "def": "linear_500",
-  "agl": "linear_500",
-  "int": "linear_700"
+  "hp": "linear_400",
+  "mp": "linear_600",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_400",
+  "int": "linear_600"
  },
  "max_level": 70,
  "exp_type": 3,

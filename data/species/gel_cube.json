@@ -4,20 +4,20 @@
  "family": "ooze",
  "sprite": "res://assets/art/monsters/gel_cube.png",
  "base": {
-  "hp": 36,
-  "mp": 12,
-  "atk": 15,
-  "def": 27,
-  "agl": 15,
-  "int": 15
+  "hp": 39,
+  "mp": 13,
+  "atk": 16,
+  "def": 29,
+  "agl": 16,
+  "int": 16
  },
  "curves": {
-  "hp": "linear_600",
-  "mp": "linear_400",
-  "atk": "linear_400",
-  "def": "linear_600",
-  "agl": "linear_400",
-  "int": "linear_400"
+  "hp": "linear_700",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_700",
+  "agl": "linear_500",
+  "int": "linear_500"
  },
  "max_level": 55,
  "exp_type": 3,

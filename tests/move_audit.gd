@@ -1,3 +1,5 @@
+## Checks every move: uses it on a neutral target and confirms each effect happens.
+## Run: godot --headless --path . -s tests/move_audit.gd
 extends SceneTree
 const DB = preload("res://scripts/core/data_db.gd")
 const Battler = preload("res://scripts/core/battler.gd")

@@ -112,3 +112,14 @@ python3 tools/gen_tilesets.py                        # regenerate the starter ti
 python3 tools/gen_maps.py                            # regenerate the starter maps
 python3 tools/gen_roster.py                          # add new roster monsters (skips existing)
 ```
+
+## Balance tools
+
+- `tests/balance_tourney.gd`: round-robin tournament within each rank (1v1 and 3v3) at one level
+  (`LV=25`). Writes `/tmp/tourney.tsv` (win % per monster). Healthy: everyone ~35-65%.
+- `tests/rank_check.gd`: how often each rank beats the rank below at the same level.
+- `tests/move_audit.gd`: uses every move and checks each of its effects actually happens.
+
+Balance rules of thumb: every rank grows on a steady (linear) curve, higher ranks with bigger totals;
+a move's strength (`mult`) scales its damage; spells grow +1.67% per INT, breath per avg(ATK, INT);
+healing +0.6% per INT; free multi-hit moves total about 1.2x a normal attack.

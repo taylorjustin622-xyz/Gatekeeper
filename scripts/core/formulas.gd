@@ -62,6 +62,16 @@ static func charged_damage(dd: int, rng) -> int:
 static func skill_roll(dm1: int, dm2: int, rng) -> int:
 	return dm1 + rng.rand(1 + dm2)
 
+## Spells and breath grow with the caster: +1% damage per point of INT (breath: avg of ATK and INT),
+## so a move's listed power is its strength for a fresh low-level monster.
+const POWER_PER_STAT := 60
+static func power_scale(d: int, stat: int) -> int:
+	return d * (100 + stat * 100 / POWER_PER_STAT) / 100
+
+## Healing grows with INT, a little slower than damage.
+static func heal_scale(h: int, intel: int) -> int:
+	return h * (100 + intel * 60 / 100) / 100
+
 ## Damage multiplier tables, in 32nds, by resistance 0..3.
 ## A = elemental slashes, B = spells, C = breaths, D = weak effects.
 const DMG_TABLE := {

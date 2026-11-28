@@ -4,20 +4,20 @@
  "family": "deep",
  "sprite": "res://assets/art/monsters/siren_hag.png",
  "base": {
-  "hp": 27,
-  "mp": 28,
-  "atk": 20,
-  "def": 20,
-  "agl": 20,
-  "int": 36
+  "hp": 29,
+  "mp": 30,
+  "atk": 22,
+  "def": 22,
+  "agl": 22,
+  "int": 39
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_700",
-  "atk": "linear_500",
-  "def": "linear_500",
-  "agl": "linear_500",
-  "int": "linear_700"
+  "hp": "linear_600",
+  "mp": "linear_850",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_600",
+  "int": "linear_850"
  },
  "max_level": 70,
  "exp_type": 3,

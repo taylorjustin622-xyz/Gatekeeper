@@ -4,20 +4,20 @@
  "family": "warg",
  "sprite": "res://assets/art/monsters/snarlpup.png",
  "base": {
-  "hp": 13,
-  "mp": 8,
-  "atk": 10,
-  "def": 10,
-  "agl": 18,
-  "int": 10
+  "hp": 14,
+  "mp": 9,
+  "atk": 11,
+  "def": 11,
+  "agl": 19,
+  "int": 11
  },
  "curves": {
-  "hp": "linear_300",
-  "mp": "linear_300",
-  "atk": "linear_300",
-  "def": "linear_300",
-  "agl": "linear_400",
-  "int": "linear_300"
+  "hp": "linear_400",
+  "mp": "linear_400",
+  "atk": "linear_400",
+  "def": "linear_400",
+  "agl": "linear_500",
+  "int": "linear_400"
  },
  "max_level": 30,
  "exp_type": 1,

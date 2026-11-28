@@ -4,20 +4,20 @@
  "family": "arcane",
  "sprite": "res://assets/art/monsters/mirrorshade.png",
  "base": {
-  "hp": 26,
-  "mp": 15,
-  "atk": 19,
-  "def": 19,
-  "agl": 35,
-  "int": 35
+  "hp": 28,
+  "mp": 16,
+  "atk": 21,
+  "def": 21,
+  "agl": 38,
+  "int": 38
  },
  "curves": {
-  "hp": "linear_500",
-  "mp": "linear_500",
-  "atk": "linear_500",
-  "def": "linear_500",
-  "agl": "linear_700",
-  "int": "linear_700"
+  "hp": "linear_600",
+  "mp": "linear_600",
+  "atk": "linear_600",
+  "def": "linear_600",
+  "agl": "linear_850",
+  "int": "linear_850"
  },
  "max_level": 70,
  "exp_type": 3,
@@ -26,7 +26,8 @@
  "skills": [
   "reflect",
   "mirror_image",
-  "mimicry"
+  "mimicry",
+  "spark"
  ],
  "resist": {
   "confuse": 3,

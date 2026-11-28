@@ -4,20 +4,20 @@
  "family": "wyld",
  "sprite": "res://assets/art/monsters/ironpelt.png",
  "base": {
-  "hp": 23,
-  "mp": 14,
-  "atk": 17,
-  "def": 31,
-  "agl": 17,
-  "int": 17
+  "hp": 25,
+  "mp": 15,
+  "atk": 18,
+  "def": 33,
+  "agl": 18,
+  "int": 18
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_400",
-  "atk": "linear_400",
-  "def": "linear_600",
-  "agl": "linear_400",
-  "int": "linear_400"
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_700",
+  "agl": "linear_500",
+  "int": "linear_500"
  },
  "max_level": 55,
  "exp_type": 3,

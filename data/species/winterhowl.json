@@ -4,20 +4,20 @@
  "family": "warg",
  "sprite": "res://assets/art/monsters/winterhowl.png",
  "base": {
-  "hp": 21,
-  "mp": 12,
-  "atk": 15,
-  "def": 15,
-  "agl": 28,
-  "int": 28
+  "hp": 23,
+  "mp": 13,
+  "atk": 16,
+  "def": 16,
+  "agl": 30,
+  "int": 30
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_400",
-  "atk": "linear_400",
-  "def": "linear_400",
-  "agl": "linear_600",
-  "int": "linear_600"
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_700",
+  "int": "linear_700"
  },
  "max_level": 55,
  "exp_type": 3,

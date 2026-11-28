@@ -4,12 +4,12 @@
  "family": "wyld",
  "sprite": "res://assets/art/monsters/bramblestag.png",
  "base": {
-  "hp": 19,
-  "mp": 11,
-  "atk": 14,
-  "def": 14,
-  "agl": 25,
-  "int": 14
+  "hp": 21,
+  "mp": 12,
+  "atk": 15,
+  "def": 15,
+  "agl": 27,
+  "int": 15
  },
  "curves": {
   "hp": "linear_400",

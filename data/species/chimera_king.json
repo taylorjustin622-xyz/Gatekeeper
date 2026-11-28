@@ -4,20 +4,20 @@
  "family": "chimera",
  "sprite": "res://assets/art/monsters/chimera_king.png",
  "base": {
-  "hp": 45,
-  "mp": 27,
-  "atk": 33,
-  "def": 33,
-  "agl": 33,
-  "int": 33
+  "hp": 49,
+  "mp": 29,
+  "atk": 36,
+  "def": 36,
+  "agl": 36,
+  "int": 36
  },
  "curves": {
-  "hp": "linear_600",
-  "mp": "linear_600",
-  "atk": "linear_600",
-  "def": "linear_600",
-  "agl": "linear_600",
-  "int": "linear_600"
+  "hp": "linear_700",
+  "mp": "linear_700",
+  "atk": "linear_700",
+  "def": "linear_700",
+  "agl": "linear_700",
+  "int": "linear_700"
  },
  "max_level": 99,
  "exp_type": 4,

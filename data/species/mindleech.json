@@ -4,20 +4,20 @@
  "family": "void",
  "sprite": "res://assets/art/monsters/mindleech.png",
  "base": {
-  "hp": 19,
-  "mp": 11,
-  "atk": 14,
-  "def": 14,
-  "agl": 14,
-  "int": 25
+  "hp": 21,
+  "mp": 12,
+  "atk": 15,
+  "def": 15,
+  "agl": 15,
+  "int": 27
  },
  "curves": {
-  "hp": "linear_400",
-  "mp": "linear_400",
-  "atk": "linear_400",
-  "def": "linear_400",
-  "agl": "linear_400",
-  "int": "linear_500"
+  "hp": "linear_500",
+  "mp": "linear_500",
+  "atk": "linear_500",
+  "def": "linear_500",
+  "agl": "linear_500",
+  "int": "linear_600"
  },
  "max_level": 45,
  "exp_type": 2,
