@@ -13,7 +13,9 @@ const STATS := ["hp", "mp", "atk", "def", "agl", "int"]
 const STAT_NAMES := {"hp": "HP", "mp": "MP", "atk": "ATK", "def": "DEF", "agl": "AGL", "int": "INT"}
 const STAT_COLORS := {"hp": Color8(214, 96, 86), "mp": Color8(98, 140, 214), "atk": Color8(226, 160, 72),
 	"def": Color8(150, 160, 120), "agl": Color8(110, 196, 140), "int": Color8(176, 120, 210)}
-const RES_WORDS := ["", "resists", "strong vs", "immune to"]
+const RES_WORDS := ["", "Resists", "Strong against", "Immune to"]
+const RES_NAMES := {"surround": "blinding", "death": "instant death", "weaken": "weakening", "seal": "sealing",
+	"blast": "blast", "bolt": "lightning"}
 const EXP_WORDS := ["", "fast", "normal", "slow", "very slow"]
 
 var order: Array = []          # species ids in bestiary order
@@ -262,12 +264,12 @@ func _open(i: int) -> void:
 	for k in res:
 		var lv := clampi(int(res[k]), 0, 3)
 		if lv > 0:
-			by_level[lv].append(k)
+			by_level[lv].append(RES_NAMES.get(k, k))
 	var any := false
 	for lv in [3, 2, 1]:
 		if not by_level[lv].is_empty():
 			any = true
-			_line("%s %s" % [RES_WORDS[lv].capitalize(), ", ".join(by_level[lv])], 15)
+			_line("%s %s" % [RES_WORDS[lv], ", ".join(by_level[lv])], 15)
 	if not any:
 		_line("No special resistances.", 15)
 
