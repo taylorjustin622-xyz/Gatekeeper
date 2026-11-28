@@ -36,7 +36,8 @@ REAL_ART = {"grubling", "scrapguard", "wardrummer", "bonegnasher", "ashseer", "g
             "raptling", "scalescout", "spinetail", "basilisk", "scaleshaman", "tyrantmaw",
             "puffcap", "capknight", "rotmaw", "glowsage", "sporemother",
             "chimkit", "cockatrice", "griffin", "manticore", "sphinx", "chimera_king",
-            "pinchling", "gulper", "lasheel", "shellbrute", "siren_hag", "kraken", "glyphling"}
+            "pinchling", "gulper", "lasheel", "shellbrute", "siren_hag", "kraken", "glyphling",
+            "wisp", "pixie_thief", "redcap", "changeling", "bog_hag", "fae_queen"}
 
 # --- parse the roster ---------------------------------------------------------------------
 def parse_roster():
