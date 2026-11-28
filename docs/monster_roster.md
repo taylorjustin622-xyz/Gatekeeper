@@ -35,6 +35,7 @@ Breeding idea: Orc + Warg = **Wolfrider** (cross-family special).
 | 2 | Scavenhide | common | hunched carrion-picker with a sack of bones | HP | Gnaw, Scavenge (steal an item) |
 | 3 | Packstalker | common | lean hunter with a bone spear | AGL, ATK | Pack Hunt (stronger per gnoll ally), Hamstring (AGL down) |
 | 4 | Cacklemaw | mid | huge-jawed brute whose laugh unsettles | ATK | Maddening Laugh (confuse all), Crunch (ignores DEF) |
+| 4 | Ravager | mid | black-furred gnoll brute with a great axe and fire-cracked eyes | ATK, HP | Cleave (all foes), Blood Rage (stronger when hurt), Bone Crunch |
 | 5 | Bonecaller | mid-high | gnoll witch shaking a fetish rattle | INT | Bone Hex (curse), Feast Rite (heal party when a foe falls) |
 | 6 | Fangmother | elite / boss | towering scarred matriarch, mane of bones | ATK, AGL | Pack Howl (party AGL up), Rending Pounce (2 hits), Feast |
 
