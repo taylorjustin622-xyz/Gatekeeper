@@ -52,6 +52,12 @@ var name_edit: LineEdit
 var assign: OptionButton
 var assign_ids: Array = []
 var confirm_overwrite := ""
+var pal_base: Array = []      # colours before the Hue/Sat/Light shift
+var shift_sl := {}            # hue | sat | lit -> HSlider
+var back_btn: Button
+var back_id := ""
+
+signal back_to_monsters(id: String)
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
@@ -168,9 +174,20 @@ func load_file(path: String) -> void:
 func _load_monster_sprite(i: int) -> void:
 	if i <= 0:
 		return
-	var sp: Dictionary = Data.db.species[assign_ids[i - 1]]
-	var tex: Texture2D = Data.texture(sp.get("sprite", ""))
 	from_mon.select(0)
+	edit_monster(assign_ids[i - 1], false)
+
+## Open a monster's current sprite straight in the editor (used by the Monster Creator too).
+func edit_monster(id: String, from_creator: bool = true) -> void:
+	_fill_monster_list()
+	_refill_assign()
+	if not Data.db.species.has(id):
+		_say("Save that monster first.")
+		return
+	var sp: Dictionary = Data.db.species[id]
+	var tex: Texture2D = Data.texture(sp.get("sprite", ""))
+	back_id = id if from_creator else ""
+	back_btn.visible = back_id != ""
 	if tex == null:
 		_say("That monster has no sprite yet.")
 		return
@@ -179,14 +196,22 @@ func _load_monster_sprite(i: int) -> void:
 	var d := Forge.from_image(img)
 	_to_editor(d["px"], d["size"], d["palette"])
 	name_edit.text = String(sp.get("sprite", "")).get_file().get_basename()
-	assign.select(assign_ids.find(sp["id"]) + 1)
-	for_mon.select(assign_ids.find(sp["id"]) + 1)
+	assign.select(assign_ids.find(id) + 1)
+	for_mon.select(assign_ids.find(id) + 1)
 	size_opt.select([64, 96, 128].find(Forge.sprite_px(sp)))
 	opts["size"] = Forge.sprite_px(sp)
 	src_img = img
 	crop_view.set_image(img)
 	_show_page("3 Edit")
-	_say("Editing %s's sprite." % sp["name"])
+	_say("Editing %s. Recolour with Hue/Sat/Light or tap a colour; Save keeps it, Save variant makes a copy." % sp["name"])
+
+func _refill_assign() -> void:
+	var keep := assign.selected
+	assign.clear()
+	assign.add_item("(no monster)")
+	for id in assign_ids:
+		assign.add_item("for " + Data.db.species[id]["name"])
+	assign.select(clampi(keep, 0, assign.item_count - 1))
 
 func _open_native() -> void:
 	if native == null:
@@ -402,6 +427,33 @@ func _build_edit(page: VBoxContainer) -> void:
 		pickers.append(cp)
 		sw.add_child(cp)
 	page.add_child(sw)
+	var rc := HBoxContainer.new()
+	for spec in [["Hue", "hue", -180.0, 180.0, 0.0], ["Sat", "sat", 0.0, 2.0, 1.0], ["Light", "lit", 0.5, 1.5, 1.0]]:
+		rc.add_child(UI.label(spec[0], 13))
+		var sl := HSlider.new()
+		sl.min_value = spec[2]
+		sl.max_value = spec[3]
+		sl.step = 0.01 if spec[1] != "hue" else 1.0
+		sl.value = spec[4]
+		sl.custom_minimum_size = Vector2(0, 36)
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sl.size_flags_stretch_ratio = 1.6 if spec[1] == "hue" else 1.0
+		sl.value_changed.connect(func(_v): _apply_shift())
+		shift_sl[spec[1]] = sl
+		rc.add_child(sl)
+	page.add_child(rc)
+	var rb := HBoxContainer.new()
+	for spec in [["Random", _random_shift], ["Reset colours", _reset_shift]]:
+		var b := UI.button(spec[0], spec[1], 36)
+		b.add_theme_font_size_override("font_size", 14)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rb.add_child(b)
+	back_btn = UI.button("< Monsters", func(): back_to_monsters.emit(back_id), 36)
+	back_btn.add_theme_font_size_override("font_size", 14)
+	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	back_btn.visible = false
+	rb.add_child(back_btn)
+	page.add_child(rb)
 	var nr := HBoxContainer.new()
 	name_edit = LineEdit.new()
 	name_edit.placeholder_text = "file name"
@@ -414,7 +466,12 @@ func _build_edit(page: VBoxContainer) -> void:
 	page.add_child(nr)
 	for id in assign_ids:
 		assign.add_item("for " + Data.db.species[id]["name"])
-	page.add_child(UI.button("SAVE SPRITE", _save, 46))
+	var sv := HBoxContainer.new()
+	for spec in [["SAVE SPRITE", _save], ["SAVE VARIANT", _save_variant]]:
+		var b := UI.button(spec[0], spec[1], 46)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sv.add_child(b)
+	page.add_child(sv)
 	_to_editor("0".repeat(96 * 96), 96, [Color8(24, 20, 32), Color8(52, 48, 72), Color8(80, 76, 104), Color8(110, 108, 136),
 		Color8(142, 140, 166), Color8(176, 174, 196), Color8(210, 208, 226), Color8(244, 242, 250)])
 	_set_tool("pen")
@@ -426,6 +483,9 @@ func _to_editor(px: String, size: int, palette: Array) -> void:
 	canvas.colors = [Color.TRANSPARENT] + pal
 	canvas.set_pixels(px, size)
 	canvas.clear_undo()
+	pal_base = pal.duplicate()
+	for k in shift_sl:
+		shift_sl[k].set_value_no_signal(0.0 if k == "hue" else 1.0)
 	for i in Forge.MAX_COLORS:
 		pickers[i].color = pal[i]
 		pickers[i].disabled = i >= palette.size()
@@ -440,6 +500,36 @@ func _recolor(c: Color, i: int) -> void:
 	pal[i - 1] = c
 	canvas.colors[i] = c
 	canvas.queue_redraw()
+	# A hand-picked colour becomes the new starting point for the sliders.
+	pal_base = pal.duplicate()
+	for k in shift_sl:
+		shift_sl[k].set_value_no_signal(0.0 if k == "hue" else 1.0)
+
+## Shift every colour's hue / saturation / brightness from pal_base (quick palette swaps).
+static func shift_color(c: Color, hue_deg: float, sat: float, lit: float) -> Color:
+	return Color.from_hsv(fposmod(c.h + hue_deg / 360.0, 1.0), clampf(c.s * sat, 0.0, 1.0), clampf(c.v * lit, 0.0, 1.0))
+
+func _apply_shift() -> void:
+	if pal_base.is_empty():
+		return
+	for i in pal_base.size():
+		if i == 0 and pal_base[0].v < 0.2:
+			continue  # keep the near-black outline as it is
+		pal[i] = shift_color(pal_base[i], shift_sl["hue"].value, shift_sl["sat"].value, shift_sl["lit"].value)
+		canvas.colors[i + 1] = pal[i]
+		pickers[i].color = pal[i]
+	canvas.queue_redraw()
+
+func _random_shift() -> void:
+	shift_sl["hue"].set_value_no_signal(fposmod(randf_range(30, 330) + 180.0, 360.0) - 180.0)  # never ~0: a visible change
+	shift_sl["sat"].set_value_no_signal(randf_range(0.7, 1.4))
+	shift_sl["lit"].set_value_no_signal(randf_range(0.85, 1.15))
+	_apply_shift()
+
+func _reset_shift() -> void:
+	for k in shift_sl:
+		shift_sl[k].set_value_no_signal(0.0 if k == "hue" else 1.0)
+	_apply_shift()
 
 func _set_tool(t: String) -> void:
 	canvas.tool = t
@@ -469,6 +559,23 @@ func _used_palette() -> Array:
 		if not pickers[i].disabled:
 			n = i + 1
 	return pal.slice(0, maxi(n, 1))
+
+## Save the current colours as a new sprite file, leaving the original (and its monster) alone.
+func _save_variant() -> void:
+	var base := name_edit.text.strip_edges().to_lower().replace(" ", "_")
+	if base == "":
+		base = "sprite"
+	var m := RegEx.create_from_string("_v\\d+$").search(base)
+	if m:
+		base = base.substr(0, m.get_start())
+	var n := 2
+	while FileAccess.file_exists("res://assets/art/monsters/%s_v%d.png" % [base, n]):
+		n += 1
+	name_edit.text = "%s_v%d" % [base, n]
+	assign.select(0)
+	_save()
+	if FileAccess.file_exists("res://assets/art/monsters/%s.png" % name_edit.text):
+		_say("Saved variant %s.png. To use it: Monsters > Copy a monster, then pick this sprite." % name_edit.text)
 
 func _save() -> void:
 	var nm := name_edit.text.strip_edges().to_lower().replace(" ", "_")

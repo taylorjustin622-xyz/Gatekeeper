@@ -76,10 +76,12 @@ func _open(id: String, name_: String) -> Control:
 				t.closed.connect(_on_anim_closed)
 			"monster":
 				t = MonsterCreator.new()
+				t.edit_art.connect(_on_edit_art)
 			"breed":
 				t = BreedingEditor.new()
 			"forge":
 				t = PixelForgeTool.new()
+				t.back_to_monsters.connect(_on_art_done)
 			"tiles":
 				t = TileCreator.new()
 			"maps":
@@ -100,3 +102,11 @@ func _on_edit_anim(anim_id: String, move_name: String) -> void:
 func _on_anim_closed(anim_id: String) -> void:
 	var mc = _open("move", "Moves")
 	mc.refresh_anims(anim_id if Data.db.anims.has(anim_id) else "")
+
+func _on_edit_art(id: String) -> void:
+	var forge = _open("forge", "Pixel Forge")
+	forge.edit_monster(id)
+
+func _on_art_done(id: String) -> void:
+	var mc = _open("monster", "Monsters")
+	mc.select_id(id)

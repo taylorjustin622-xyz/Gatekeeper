@@ -61,6 +61,25 @@ var vs_view: Control
 var census_list: ItemList
 var census_level: OptionButton
 
+signal edit_art(id: String)
+
+func _edit_art() -> void:
+	if cur < 0:
+		return
+	var id: String = species[cur]["id"]
+	if dirty or not Data.db.species.has(id):
+		_mark("Save this monster first, then edit its art.")
+		return
+	edit_art.emit(id)
+
+func select_id(id: String) -> void:
+	for i in species.size():
+		if species[i]["id"] == id:
+			cur = i
+			_refresh_list()
+			_select(i)
+			return
+
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 	visibility_changed.connect(func():
@@ -172,6 +191,7 @@ func _build_edit(page: VBoxContainer) -> void:
 	f["sprite"] = UI.option([])
 	f["sprite"].item_selected.connect(func(_i): _changed())
 	tv.add_child(f["sprite"])
+	tv.add_child(UI.button("Edit / recolour art", _edit_art, 38))
 	top.add_child(tv)
 	form.add_child(top)
 	_fill_sprites()
