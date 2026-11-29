@@ -10,9 +10,10 @@ const TileCreator = preload("res://scripts/studio/tile_creator.gd")
 const MapCreator = preload("res://scripts/studio/map_creator.gd")
 const GateEditor = preload("res://scripts/studio/gate_editor.gd")
 const AnimMaker = preload("res://scripts/studio/anim_maker.gd")
+const ExportTool = preload("res://scripts/studio/export_tool.gd")
 
 const TOOLS := [
-	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", "maps"], ["Gates", "gates"], ["Tiles", "tiles"], ["Pixel Forge", "forge"],
+	["Moves", "move"], ["Anims", "anim"], ["Monsters", "monster"], ["Breeding", "breed"], ["Maps", "maps"], ["Gates", "gates"], ["Tiles", "tiles"], ["Pixel Forge", "forge"], ["Export", "export"],
 ]
 
 var body: Control
@@ -96,6 +97,8 @@ func _open(id: String, name_: String) -> Control:
 				t = MapCreator.new()
 			"gates":
 				t = GateEditor.new()
+			"export":
+				t = ExportTool.new()
 		t.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		body.add_child(t)
 		tools[id] = t

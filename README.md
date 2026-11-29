@@ -14,7 +14,17 @@ All names, art and music are original. Only the game mechanics are modelled on t
    **Bestiary**, the **Studio** and a **Test Battle**.
    In battle, the top half is the game screen and the bottom half has the D-pad, A/B and MENU.
 
-To update later, download the ZIP again and replace the folder.
+To update later, download the ZIP again and replace the folder. **First send your Studio work**
+(below), or replacing the folder will overwrite it.
+
+### Sending your Studio changes to Claude
+
+Studio → **Export** → **Make ZIP**. It finds every sprite, monster, move, map and so on you
+changed or added (compared with the game as shipped, listed in `export_manifest.json`) and
+packs them into `Gatekeeper_changes_<date>.zip` in the folder above the game (e.g. Documents).
+Attach that one file in the chat. To rescue work from an older copy of the game, unzip the new
+version to a new folder, open it, and use **Scan another folder** on the old one; files that
+are just older shipped versions are ignored, so only your own edits are packed.
 
 ## Controls
 
