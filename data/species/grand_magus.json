@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "meteor",
-  "time_slip",
-  "mana_storm",
   "emberstorm",
   "mend"
  ],
@@ -51,16 +48,44 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "ember"
+  ],
+  [
+   14,
+   "meteor"
+  ],
+  [
+   21,
    "cinder_mark"
   ],
   [
-   34,
+   28,
+   "ignite"
+  ],
+  [
+   35,
+   "time_slip"
+  ],
+  [
+   41,
    "unstable_orb"
   ],
   [
-   59,
+   48,
+   "mana_storm"
+  ],
+  [
+   55,
    "volatile_charge"
+  ],
+  [
+   62,
+   "life_spark"
+  ],
+  [
+   69,
+   "revive"
   ]
  ]
 }

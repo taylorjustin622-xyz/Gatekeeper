@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "maddening_laugh",
-  "crunch",
   "twin_jab"
  ],
  "resist": {
@@ -45,24 +43,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "body_slam"
   ],
   [
-   12,
+   9,
+   "crunch"
+  ],
+  [
+   13,
+   "lacerate"
+  ],
+  [
+   17,
    "last_stand"
   ],
   [
-   19,
-   "payback"
+   21,
+   "maddening_laugh"
   ],
   [
-   26,
-   "hex_bolt"
+   25,
+   "hasten"
+  ],
+  [
+   29,
+   "lure"
   ],
   [
    33,
-   "lure"
+   "crushing_drop"
+  ],
+  [
+   38,
+   "war_cry"
   ]
  ]
 }

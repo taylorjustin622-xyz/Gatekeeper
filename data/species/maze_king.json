@@ -24,9 +24,7 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "labyrinth",
-  "royal_cleave",
-  "bull_rush"
+  "body_slam"
  ],
  "size": "large",
  "resist": {
@@ -49,24 +47,48 @@
  ],
  "learns": [
   [
-   10,
-   "body_slam"
+   8,
+   "stone_dart"
   ],
   [
-   22,
+   14,
    "ground_pound"
   ],
   [
-   34,
-   "sand_breath"
+   20,
+   "royal_cleave"
   ],
   [
-   46,
+   26,
+   "thornskin"
+  ],
+  [
+   32,
+   "bull_rush"
+  ],
+  [
+   38,
+   "ward"
+  ],
+  [
+   44,
    "crushing_drop"
   ],
   [
-   59,
-   "war_cry"
+   50,
+   "labyrinth"
+  ],
+  [
+   56,
+   "tremor"
+  ],
+  [
+   62,
+   "blood_whip"
+  ],
+  [
+   69,
+   "terror"
   ]
  ]
 }

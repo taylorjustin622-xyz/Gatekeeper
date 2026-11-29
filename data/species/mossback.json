@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "moss_shield",
-  "root_slam",
   "mend"
  ],
  "resist": {
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
-   "stone_dart"
+   4,
+   "charge_up"
   ],
   [
-   12,
-   "renew"
+   7,
+   "root_slam"
+  ],
+  [
+   11,
+   "ironhide"
+  ],
+  [
+   15,
+   "moss_shield"
   ],
   [
    19,
-   "bloom"
+   "last_stand"
+  ],
+  [
+   23,
+   "renew"
   ],
   [
    27,
-   "mana_shield"
+   "bloom"
+  ],
+  [
+   31,
+   "revive"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "mind_sip",
-  "whisper",
   "life_tap"
  ],
  "size": "small",
@@ -46,19 +44,39 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "drain_mana"
   ],
   [
-   12,
-   "mind_spike"
+   7,
+   "mind_sip"
   ],
   [
-   19,
-   "unstable_orb"
+   10,
+   "arcane_bolt"
+  ],
+  [
+   14,
+   "muddle"
+  ],
+  [
+   17,
+   "whisper"
+  ],
+  [
+   20,
+   "silence"
+  ],
+  [
+   24,
+   "shrapnel"
   ],
   [
    27,
+   "unstable_orb"
+  ],
+  [
+   31,
    "falling_star"
   ]
  ]

@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "shapeshift",
-  "mirror_strike",
   "mimicry"
  ],
  "size": "medium",
@@ -47,23 +45,43 @@
  ],
  "learns": [
   [
-   8,
-   "arcane_bolt"
+   6,
+   "lacerate"
   ],
   [
-   16,
+   10,
+   "mirror_strike"
+  ],
+  [
+   15,
+   "mark"
+  ],
+  [
+   20,
    "festering"
   ],
   [
    25,
+   "shapeshift"
+  ],
+  [
+   29,
+   "mind_spike"
+  ],
+  [
+   34,
    "soften"
   ],
   [
-   33,
+   39,
+   "mana_burst"
+  ],
+  [
+   44,
    "siphon"
   ],
   [
-   42,
+   49,
    "soul_rend"
   ]
  ]

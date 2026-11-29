@@ -24,9 +24,7 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "swamp_bite",
-  "belly_flop",
-  "mud_wallow"
+  "transfuse"
  ],
  "size": "medium",
  "resist": {
@@ -47,19 +45,39 @@
  ],
  "learns": [
   [
-   5,
-   "transfuse"
+   4,
+   "gouge"
   ],
   [
-   12,
-   "stone_dart"
+   7,
+   "swamp_bite"
   ],
   [
-   19,
+   10,
    "ground_pound"
   ],
   [
+   14,
+   "hex_bolt"
+  ],
+  [
+   17,
+   "belly_flop"
+  ],
+  [
+   20,
+   "sand_breath"
+  ],
+  [
+   24,
+   "mud_wallow"
+  ],
+  [
    27,
+   "mend_all"
+  ],
+  [
+   31,
    "revive"
   ]
  ]

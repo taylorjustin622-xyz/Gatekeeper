@@ -24,9 +24,7 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "worldgaze",
-  "avalanche",
-  "mountain_rest"
+  "goad"
  ],
  "size": "large",
  "resist": {
@@ -47,24 +45,48 @@
  ],
  "learns": [
   [
-   10,
-   "goad"
+   8,
+   "hex_bolt"
   ],
   [
-   22,
-   "stone_dart"
-  ],
-  [
-   34,
+   14,
    "renew"
   ],
   [
-   46,
+   20,
+   "worldgaze"
+  ],
+  [
+   26,
    "sand_breath"
   ],
   [
-   59,
-   "revive"
+   32,
+   "avalanche"
+  ],
+  [
+   38,
+   "siphon"
+  ],
+  [
+   44,
+   "mend_all"
+  ],
+  [
+   50,
+   "mountain_rest"
+  ],
+  [
+   56,
+   "rockslide"
+  ],
+  [
+   62,
+   "terror"
+  ],
+  [
+   69,
+   "bloom"
   ]
  ]
 }

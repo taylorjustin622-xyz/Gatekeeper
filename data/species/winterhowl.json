@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "blizzard_howl",
-  "frost_fang",
   "frost_breath"
  ],
  "resist": {
@@ -45,24 +43,40 @@
  ],
  "learns": [
   [
-   6,
-   "sidestep"
+   5,
+   "blitz"
   ],
   [
-   12,
-   "flash_step"
+   9,
+   "frost_fang"
   ],
   [
-   19,
-   "frost_mark"
+   13,
+   "chill"
   ],
   [
-   26,
+   17,
+   "hoar_breath"
+  ],
+  [
+   21,
+   "blizzard_howl"
+  ],
+  [
+   25,
+   "spirit_sap"
+  ],
+  [
+   29,
    "soul_rend"
   ],
   [
    33,
-   "hailstorm"
+   "snowfall"
+  ],
+  [
+   38,
+   "mimicry"
   ]
  ]
 }

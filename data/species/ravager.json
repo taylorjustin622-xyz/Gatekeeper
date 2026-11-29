@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "reaving_arc",
-  "bone_crunch",
   "charge_up"
  ],
  "size": "large",
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "cheap_shot"
   ],
   [
-   12,
+   9,
+   "reaving_arc"
+  ],
+  [
+   13,
    "gouge"
   ],
   [
-   19,
+   17,
    "last_stand"
   ],
   [
-   26,
-   "elemental_ward"
+   21,
+   "bone_crunch"
+  ],
+  [
+   25,
+   "leg_sweep"
+  ],
+  [
+   29,
+   "lure"
   ],
   [
    33,
-   "soul_link"
+   "elemental_ward"
+  ],
+  [
+   38,
+   "gravity_well"
   ]
  ]
 }

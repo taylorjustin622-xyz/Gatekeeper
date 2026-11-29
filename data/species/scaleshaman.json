@@ -24,9 +24,7 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "swamp_fire",
-  "old_skin",
-  "primal_call"
+  "flame_lash"
  ],
  "size": "medium",
  "resist": {
@@ -48,24 +46,44 @@
  ],
  "learns": [
   [
-   8,
-   "ember"
-  ],
-  [
-   16,
-   "flame_lash"
-  ],
-  [
-   25,
+   6,
    "ground_pound"
   ],
   [
-   33,
-   "tremor"
+   10,
+   "swamp_fire"
   ],
   [
-   42,
+   15,
+   "soften"
+  ],
+  [
+   20,
+   "emberstorm"
+  ],
+  [
+   25,
+   "old_skin"
+  ],
+  [
+   29,
+   "rockslide"
+  ],
+  [
+   34,
+   "primal_call"
+  ],
+  [
+   39,
+   "heat_wave"
+  ],
+  [
+   44,
    "cleanse"
+  ],
+  [
+   49,
+   "life_spark"
   ]
  ]
 }

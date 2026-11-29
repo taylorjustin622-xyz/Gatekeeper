@@ -24,9 +24,7 @@
  "wild_level": 5,
  "crit_type": 2,
  "skills": [
-  "tyrant_club",
-  "chain_sweep",
-  "tyrant_roar"
+  "meditate"
  ],
  "size": "large",
  "resist": {
@@ -47,23 +45,47 @@
  ],
  "learns": [
   [
-   8,
-   "armor_break"
+   6,
+   "raven_beak"
   ],
   [
-   16,
-   "reckless_charge"
+   10,
+   "haymaker"
   ],
   [
-   25,
-   "synergy"
+   14,
+   "tyrant_club"
   ],
   [
-   33,
-   "blood_whip"
+   18,
+   "wild_swing"
   ],
   [
-   42,
+   23,
+   "chain_sweep"
+  ],
+  [
+   27,
+   "skewer"
+  ],
+  [
+   31,
+   "soften"
+  ],
+  [
+   36,
+   "tyrant_roar"
+  ],
+  [
+   40,
+   "lure"
+  ],
+  [
+   44,
+   "mirror_shield"
+  ],
+  [
+   49,
    "void_wave"
   ]
  ]

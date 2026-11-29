@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "harpoon",
-  "cast_net",
   "flash_step"
  ],
  "size": "medium",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   4,
-   "raven_beak"
+   3,
+   "rush"
+  ],
+  [
+   6,
+   "harpoon"
   ],
   [
    10,
-   "rush"
+   "stone_dart"
+  ],
+  [
+   13,
+   "cast_net"
   ],
   [
    17,
    "wild_swing"
   ],
   [
+   20,
+   "ground_pound"
+  ],
+  [
    24,
-   "terror"
+   "crushing_drop"
+  ],
+  [
+   28,
+   "rockslide"
   ]
  ]
 }

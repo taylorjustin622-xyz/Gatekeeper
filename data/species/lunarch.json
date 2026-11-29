@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "moon_howl",
-  "feral_rush",
-  "crescent_rend",
   "pressure_point"
  ],
  "resist": {
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
-   "blitz"
+   8,
+   "frost_breath"
+  ],
+  [
+   14,
+   "rush"
+  ],
+  [
+   20,
+   "crescent_rend"
   ],
   [
    26,
+   "sidestep"
+  ],
+  [
+   32,
+   "feral_rush"
+  ],
+  [
+   38,
+   "blitz"
+  ],
+  [
+   44,
+   "chill"
+  ],
+  [
+   50,
+   "moon_howl"
+  ],
+  [
+   56,
    "flash_step"
   ],
   [
-   42,
-   "leg_sweep"
+   62,
+   "gouge"
   ],
   [
-   59,
-   "hasten"
+   69,
+   "snowfall"
   ]
  ]
 }

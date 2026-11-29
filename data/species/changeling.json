@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "steal_face",
-  "switch",
   "mimicry"
  ],
  "size": "medium",
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "glint"
+  ],
+  [
+   8,
+   "steal_face"
   ],
   [
    12,
    "arcane_bolt"
   ],
   [
-   19,
-   "drowse"
+   16,
+   "hasten"
   ],
   [
-   26,
+   19,
+   "switch"
+  ],
+  [
+   23,
+   "muddle"
+  ],
+  [
+   27,
    "blind_dust"
   ],
   [
-   33,
+   30,
+   "holy_smite"
+  ],
+  [
+   34,
    "radiance"
+  ],
+  [
+   38,
+   "ghost_strike"
   ]
  ]
 }

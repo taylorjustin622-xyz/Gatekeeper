@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "hiss",
-  "fang"
+  "rush"
  ],
  "resist": {
   "poison": 3,
@@ -45,15 +44,31 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "blitz"
   ],
   [
-   10,
+   5,
+   "fang"
+  ],
+  [
+   8,
+   "chill"
+  ],
+  [
+   11,
+   "hiss"
+  ],
+  [
+   14,
+   "flash_step"
+  ],
+  [
+   17,
    "frost_mark"
   ],
   [
-   18,
+   21,
    "hailstorm"
   ]
  ]

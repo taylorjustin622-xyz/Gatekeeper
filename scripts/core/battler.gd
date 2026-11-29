@@ -136,11 +136,11 @@ func gain_exp(amount: int, rng) -> Array:
 		gained.append(level)
 	return gained
 
-const MAX_MOVES := 8
+const MAX_MOVES := 12
 
 ## Learns the species' level-up moves ("learns": [[level, move id], ...]) for levels in
 ## (from_lv, to_lv]. Moves it already knows (or knows in a grown form) are skipped; a full
-## move list (8) learns nothing. Returns the ids learned.
+## move list (12) learns nothing. Returns the ids learned.
 func learn_moves(sp: Dictionary, from_lv: int, to_lv: int) -> Array:
 	var got := []
 	for pair in sp.get("learns", []):

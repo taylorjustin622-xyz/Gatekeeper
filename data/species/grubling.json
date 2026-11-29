@@ -24,7 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "tantrum",
   "flash_step"
  ],
  "resist": {
@@ -43,16 +42,28 @@
  ],
  "learns": [
   [
-   3,
-   "goad"
+   2,
+   "charge_up"
   ],
   [
-   10,
-   "quicken"
+   5,
+   "tantrum"
   ],
   [
-   18,
-   "reckless_charge"
+   9,
+   "disarm"
+  ],
+  [
+   13,
+   "payback"
+  ],
+  [
+   17,
+   "wild_swing"
+  ],
+  [
+   21,
+   "shatter"
   ]
  ]
 }

@@ -24,9 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "vow_of_ruin",
-  "bitter_kiss",
-  "wail",
   "life_tap"
  ],
  "resist": {
@@ -49,19 +46,47 @@
  ],
  "learns": [
   [
-   8,
-   "chill"
+   6,
+   "frost_breath"
   ],
   [
-   19,
+   10,
+   "festering"
+  ],
+  [
+   14,
+   "bitter_kiss"
+  ],
+  [
+   18,
+   "hoar_breath"
+  ],
+  [
+   23,
+   "vow_of_ruin"
+  ],
+  [
+   27,
+   "leech_seed"
+  ],
+  [
+   31,
    "hex"
   ],
   [
-   30,
+   36,
+   "wail"
+  ],
+  [
+   40,
    "soul_rend"
   ],
   [
-   42,
+   44,
+   "mirror_shield"
+  ],
+  [
+   49,
    "snowfall"
   ]
  ]

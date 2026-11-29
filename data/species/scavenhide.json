@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "gnaw",
-  "rummage",
   "twin_jab"
  ],
  "resist": {
@@ -45,20 +43,32 @@
  ],
  "learns": [
   [
-   4,
-   "transfuse"
-  ],
-  [
-   10,
+   3,
    "cheap_shot"
   ],
   [
-   17,
-   "lacerate"
+   7,
+   "gnaw"
   ],
   [
-   24,
-   "purify"
+   11,
+   "gouge"
+  ],
+  [
+   15,
+   "rummage"
+  ],
+  [
+   19,
+   "payback"
+  ],
+  [
+   23,
+   "soothe"
+  ],
+  [
+   28,
+   "mend_all"
   ]
  ]
 }

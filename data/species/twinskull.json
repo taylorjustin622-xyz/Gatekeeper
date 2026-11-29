@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "double_bite",
-  "squabble",
   "charge_up"
  ],
  "size": "large",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "body_slam"
   ],
   [
-   12,
-   "goad"
+   7,
+   "double_bite"
+  ],
+  [
+   11,
+   "wild_swing"
+  ],
+  [
+   15,
+   "squabble"
   ],
   [
    19,
    "cleaving_arc"
   ],
   [
+   23,
+   "ground_pound"
+  ],
+  [
    27,
-   "can_opener"
+   "synergy"
+  ],
+  [
+   31,
+   "terror"
   ]
  ]
 }

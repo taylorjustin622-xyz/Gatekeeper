@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "foresight",
-  "judgement_ray",
   "mend_all"
  ],
  "size": "medium",
@@ -46,24 +44,48 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "glint"
+  ],
+  [
+   10,
    "mend"
   ],
   [
-   16,
+   14,
+   "judgement_ray"
+  ],
+  [
+   18,
    "chant"
   ],
   [
-   25,
+   23,
+   "foresight"
+  ],
+  [
+   27,
    "blind_dust"
   ],
   [
-   33,
+   31,
    "holy_smite"
   ],
   [
-   42,
+   36,
+   "siphon"
+  ],
+  [
+   40,
+   "shell_wall"
+  ],
+  [
+   44,
    "life_spark"
+  ],
+  [
+   49,
+   "revive"
   ]
  ]
 }

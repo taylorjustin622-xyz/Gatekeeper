@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "slag_hammer",
-  "temper",
   "charge_up"
  ],
  "size": "large",
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "body_slam"
+  ],
+  [
+   9,
+   "slag_hammer"
+  ],
+  [
+   13,
+   "ember"
+  ],
+  [
+   17,
+   "goad"
+  ],
+  [
+   21,
+   "temper"
+  ],
+  [
+   25,
    "wild_swing"
   ],
   [
-   12,
-   "ignite"
-  ],
-  [
-   19,
-   "reckless_charge"
-  ],
-  [
-   26,
-   "crushing_drop"
+   29,
+   "armor_break"
   ],
   [
    33,
-   "emberstorm"
+   "crushing_drop"
+  ],
+  [
+   38,
+   "war_cry"
   ]
  ]
 }

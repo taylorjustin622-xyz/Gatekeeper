@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "dark_pact",
-  "soul_bargain",
   "muddle"
  ],
  "size": "medium",
@@ -46,23 +44,43 @@
  ],
  "learns": [
   [
-   8,
-   "flame_lash"
+   6,
+   "sacrifice_play"
   ],
   [
-   16,
-   "hex"
+   10,
+   "soul_bargain"
+  ],
+  [
+   15,
+   "ember"
+  ],
+  [
+   20,
+   "goad"
   ],
   [
    25,
-   "soul_rend"
+   "dark_pact"
   ],
   [
-   33,
-   "blood_link"
+   29,
+   "festering"
   ],
   [
-   42,
+   34,
+   "flame_lash"
+  ],
+  [
+   39,
+   "mind_spike"
+  ],
+  [
+   44,
+   "hex"
+  ],
+  [
+   49,
    "heat_wave"
   ]
  ]

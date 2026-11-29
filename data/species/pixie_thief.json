@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "pilfer",
-  "pixie_dust",
   "flash_step"
  ],
  "size": "small",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
-   "rush"
+   3,
+   "blitz"
   ],
   [
-   10,
+   7,
+   "pilfer"
+  ],
+  [
+   11,
    "glint"
   ],
   [
-   17,
-   "muddle"
+   15,
+   "pixie_dust"
   ],
   [
-   24,
-   "holy_smite"
+   19,
+   "headbutt"
+  ],
+  [
+   23,
+   "chant"
+  ],
+  [
+   28,
+   "radiance"
   ]
  ]
 }

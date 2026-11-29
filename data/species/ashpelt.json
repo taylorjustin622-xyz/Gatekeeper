@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "hit_and_run",
-  "track",
   "sidestep"
  ],
  "resist": {
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "rush"
   ],
   [
-   10,
+   7,
+   "hit_and_run"
+  ],
+  [
+   11,
    "blitz"
   ],
   [
-   17,
-   "frost_mark"
+   15,
+   "track"
   ],
   [
-   24,
+   19,
+   "flash_step"
+  ],
+  [
+   23,
    "sonic_thrust"
+  ],
+  [
+   28,
+   "hailstorm"
   ]
  ]
 }

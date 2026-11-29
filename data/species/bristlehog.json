@@ -15,8 +15,6 @@
  "crit_type": 2,
  "exp_type": 2,
  "skills": [
-  "quill_charge",
-  "bristle_up",
   "twin_jab",
   "ironhide"
  ],
@@ -56,20 +54,36 @@
  "wild_level": 3,
  "learns": [
   [
-   4,
-   "disarm"
+   3,
+   "headbutt"
+  ],
+  [
+   6,
+   "quill_charge"
   ],
   [
    10,
    "leg_sweep"
   ],
   [
+   13,
+   "bristle_up"
+  ],
+  [
    17,
-   "blood_whip"
+   "payback"
+  ],
+  [
+   20,
+   "cleaving_arc"
   ],
   [
    24,
-   "terror"
+   "thornskin"
+  ],
+  [
+   28,
+   "ward"
   ]
  ]
 }

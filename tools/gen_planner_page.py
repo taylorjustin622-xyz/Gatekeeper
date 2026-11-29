@@ -112,7 +112,7 @@ def main():
             if m not in skills:
                 continue
             k = skills[m]
-            learns.append({"lv": int(lv), "n": k["name"], "sig": False, "t": k.get("type", ""), "el": k.get("element", "none"),
+            learns.append({"lv": int(lv), "n": k["name"], "sig": m in sig, "t": k.get("type", ""), "el": k.get("element", "none"),
                            "tg": TARGETS.get(k.get("target", ""), k.get("target", "")), "mp": int(k.get("mp", 0)),
                            "pw": power_text(k), "fx": ", ".join(eff_text(e) for e in k.get("effects", [])),
                            "d": k.get("desc", ""), "pri": int(k.get("priority", 0)), "up": up_text(k)})
@@ -253,7 +253,7 @@ function buildBody(m, body){
   body.appendChild(el("h3", null, "TRAITS"));
   if (!m.traits.length) body.appendChild(el("div","d","None."));
   for (const t of m.traits){ const it = el("div","item"); it.appendChild(el("b", null, t.n)); it.appendChild(el("div","d", t.d)); body.appendChild(it); }
-  body.appendChild(el("h3", null, "STARTING MOVES (" + m.moves.length + ")"));
+  body.appendChild(el("h3", null, "BORN KNOWING (" + m.moves.length + ")"));
   for (const mv of m.moves) body.appendChild(moveItem(mv));
   if (m.learns.length){
     body.appendChild(el("h3", null, "LEARNS BY LEVEL"));

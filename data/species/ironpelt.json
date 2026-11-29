@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "bear_hug",
-  "thick_hide",
   "charge_up"
  ],
  "resist": {
@@ -45,24 +43,44 @@
  ],
  "learns": [
   [
-   6,
-   "gamble_slash"
+   5,
+   "rush"
+  ],
+  [
+   8,
+   "bear_hug"
   ],
   [
    12,
-   "ironhide"
+   "sidestep"
+  ],
+  [
+   16,
+   "flash_step"
   ],
   [
    19,
-   "thornskin"
+   "thick_hide"
   ],
   [
-   26,
-   "lure"
+   23,
+   "shield_bash"
   ],
   [
-   33,
-   "rockslide"
+   27,
+   "stone_dart"
+  ],
+  [
+   30,
+   "sonic_thrust"
+  ],
+  [
+   34,
+   "war_cry"
+  ],
+  [
+   38,
+   "graveyard_call"
   ]
  ]
 }

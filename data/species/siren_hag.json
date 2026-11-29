@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "drowning_song",
-  "tidal_surge",
   "life_tap"
  ],
  "size": "medium",
@@ -47,24 +45,48 @@
  ],
  "learns": [
   [
-   8,
-   "frost_mark"
+   6,
+   "hoar_breath"
   ],
   [
-   16,
+   10,
+   "leech_bite"
+  ],
+  [
+   14,
+   "tidal_surge"
+  ],
+  [
+   18,
    "leech_seed"
   ],
   [
-   25,
+   23,
+   "drowning_song"
+  ],
+  [
+   27,
    "slow"
   ],
   [
-   33,
+   31,
+   "spirit_sap"
+  ],
+  [
+   36,
    "static_mark"
   ],
   [
-   42,
-   "snowfall"
+   40,
+   "lure"
+  ],
+  [
+   44,
+   "numbing_bolt"
+  ],
+  [
+   49,
+   "thunderhead"
   ]
  ]
 }

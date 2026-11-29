@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "wild_growth",
-  "stampede",
-  "overgrowth",
   "soul_link"
  ],
  "resist": {
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "mend"
+  ],
+  [
+   14,
    "arcane_bolt"
   ],
   [
+   20,
+   "stampede"
+  ],
+  [
    26,
-   "siphon"
+   "mind_spike"
   ],
   [
-   42,
-   "tremor"
+   32,
+   "overgrowth"
   ],
   [
-   59,
-   "life_spark"
+   38,
+   "purify"
+  ],
+  [
+   44,
+   "soothe"
+  ],
+  [
+   50,
+   "wild_growth"
+  ],
+  [
+   56,
+   "mana_burst"
+  ],
+  [
+   62,
+   "rockslide"
+  ],
+  [
+   69,
+   "terror"
   ]
  ]
 }

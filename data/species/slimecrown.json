@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "split",
-  "acid_rain",
-  "royal_engulf",
   "life_tap"
  ],
  "size": "large",
@@ -50,20 +47,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
    "transfuse"
   ],
   [
-   26,
+   14,
    "mark"
   ],
   [
-   42,
+   20,
+   "royal_engulf"
+  ],
+  [
+   26,
+   "hex_bolt"
+  ],
+  [
+   32,
+   "acid_rain"
+  ],
+  [
+   38,
    "mind_spike"
   ],
   [
-   59,
+   44,
    "soften"
+  ],
+  [
+   50,
+   "split"
+  ],
+  [
+   56,
+   "mana_burst"
+  ],
+  [
+   62,
+   "siphon"
+  ],
+  [
+   69,
+   "blood_link"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "lost_ways",
-  "chain_snare",
   "drowse"
  ],
  "size": "medium",
@@ -47,20 +45,32 @@
  ],
  "learns": [
   [
-   4,
-   "filch"
+   3,
+   "leech_seed"
   ],
   [
-   10,
+   7,
+   "chain_snare"
+  ],
+  [
+   11,
+   "mind_spike"
+  ],
+  [
+   15,
+   "lost_ways"
+  ],
+  [
+   19,
    "sand_breath"
   ],
   [
-   17,
-   "life_tap"
+   23,
+   "thornskin"
   ],
   [
-   24,
-   "mana_burst"
+   28,
+   "mana_leak"
   ]
  ]
 }

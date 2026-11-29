@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "pin_down",
-  "suplex",
   "charge_up"
  ],
  "size": "large",
@@ -45,19 +43,39 @@
  ],
  "learns": [
   [
-   5,
-   "wild_swing"
+   4,
+   "focus"
   ],
   [
-   12,
+   7,
+   "suplex"
+  ],
+  [
+   10,
+   "leg_sweep"
+  ],
+  [
+   14,
+   "armor_break"
+  ],
+  [
+   17,
+   "pin_down"
+  ],
+  [
+   20,
    "reckless_charge"
   ],
   [
-   19,
-   "war_cry"
+   24,
+   "can_opener"
   ],
   [
    27,
+   "war_cry"
+  ],
+  [
+   31,
    "regen_guard"
   ]
  ]

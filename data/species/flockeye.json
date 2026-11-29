@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "crook_hook",
-  "flock_call",
   "twin_jab"
  ],
  "size": "large",
@@ -44,19 +42,31 @@
  ],
  "learns": [
   [
-   4,
-   "goad"
+   3,
+   "haymaker"
   ],
   [
-   10,
-   "stone_dart"
+   7,
+   "crook_hook"
   ],
   [
-   17,
-   "mend"
+   11,
+   "shield_bash"
   ],
   [
-   24,
+   15,
+   "flock_call"
+  ],
+  [
+   19,
+   "ground_pound"
+  ],
+  [
+   23,
+   "crushing_drop"
+  ],
+  [
+   28,
    "rockslide"
   ]
  ]

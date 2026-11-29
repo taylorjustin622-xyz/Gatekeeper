@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "chains",
-  "bind",
   "ironhide"
  ],
  "size": "large",
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
-   "raven_beak"
-  ],
-  [
-   12,
+   5,
    "disarm"
   ],
   [
-   19,
-   "flame_lash"
+   9,
+   "bind"
   ],
   [
-   26,
-   "shatter"
+   13,
+   "ember"
+  ],
+  [
+   17,
+   "gamble_slash"
+  ],
+  [
+   21,
+   "chains"
+  ],
+  [
+   25,
+   "last_stand"
+  ],
+  [
+   29,
+   "finisher"
   ],
   [
    33,
-   "heat_wave"
+   "flame_lash"
+  ],
+  [
+   38,
+   "ignite"
   ]
  ]
 }

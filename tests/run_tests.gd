@@ -450,7 +450,7 @@ func test_general_moves(db) -> void:
 	check(String(first[1]) in grown.skills, "learned at its level")
 	check(young.learn_moves(lsp, young.level, int(first[0])) == [String(first[1])], "level-up teaches the move")
 	var full = Battler.from_species(lsp, 1, Rng.new(4))
-	full.skills = ["a", "b", "c", "d", "e", "f", "g", "h"]
+	full.skills = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"]
 	check(full.learn_moves(lsp, 0, 99).is_empty(), "a full move list learns nothing")
 	var every := true
 	var sig_up := 0
@@ -458,7 +458,12 @@ func test_general_moves(db) -> void:
 		var spx: Dictionary = db.species[sid]
 		if spx.get("learns", []).is_empty():
 			every = false
-		for m in spx.get("skills", []):
+		var all_moves: Array = spx.get("skills", []).duplicate()
+		for pr in spx.get("learns", []):
+			all_moves.append(String(pr[1]))
+		check(not spx.get("signature", []).any(func(x): return x in spx.get("skills", [])), "%s isn't born knowing its signature" % sid)
+		check(all_moves.size() - spx.get("skills", []).size() >= 6 and all_moves.size() <= 12, "%s learns 6+ moves and stays within 12" % sid)
+		for m in all_moves:
 			if db.skills[m].get("signature", "") == sid and db.skills[m].has("upgrade"):
 				sig_up += 1
 				var to: String = db.skills[m]["upgrade"]["to"]

@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "pinch",
-  "shell_up"
+  "gamble_slash"
  ],
  "size": "small",
  "resist": {
@@ -45,16 +44,28 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "frost_mark"
   ],
   [
-   10,
+   5,
+   "pinch"
+  ],
+  [
+   9,
+   "shell_up"
+  ],
+  [
+   13,
+   "static_mark"
+  ],
+  [
+   17,
    "numbing_bolt"
   ],
   [
-   18,
-   "chain_bolt"
+   21,
+   "crackle"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "rune_blast",
-  "ironfist",
   "ironhide"
  ],
  "resist": {
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
-   "feint"
+   5,
+   "gamble_slash"
   ],
   [
-   12,
-   "pop"
+   9,
+   "rune_blast"
   ],
   [
-   19,
+   13,
    "shield_bash"
   ],
   [
-   26,
-   "bubble_shield"
+   17,
+   "skewer"
+  ],
+  [
+   21,
+   "ironfist"
+  ],
+  [
+   25,
+   "can_opener"
+  ],
+  [
+   29,
+   "shrapnel"
   ],
   [
    33,
-   "can_opener"
+   "blastwave"
+  ],
+  [
+   38,
+   "shell_wall"
   ]
  ]
 }

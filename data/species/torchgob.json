@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "firebomb",
-  "torch_swing",
   "ember"
  ],
  "size": "medium",
@@ -46,19 +44,35 @@
  ],
  "learns": [
   [
-   4,
-   "scorch_breath"
+   3,
+   "haymaker"
+  ],
+  [
+   6,
+   "torch_swing"
   ],
   [
    10,
-   "armor_break"
+   "payback"
+  ],
+  [
+   13,
+   "firebomb"
   ],
   [
    17,
-   "reckless_charge"
+   "cinder_mark"
+  ],
+  [
+   20,
+   "flame_lash"
   ],
   [
    24,
+   "reckless_charge"
+  ],
+  [
+   28,
    "emberstorm"
   ]
  ]

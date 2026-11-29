@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "sharp_peck",
-  "feather_dart",
   "quicken"
  ],
  "resist": {
@@ -45,19 +43,31 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "blitz"
   ],
   [
-   10,
+   7,
+   "feather_dart"
+  ],
+  [
+   11,
+   "spark"
+  ],
+  [
+   15,
+   "sharp_peck"
+  ],
+  [
+   19,
    "static_mark"
   ],
   [
-   17,
-   "gale"
+   23,
+   "chain_bolt"
   ],
   [
-   24,
+   28,
    "cyclone"
   ]
  ]

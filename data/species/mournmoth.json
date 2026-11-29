@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "grief_dust",
-  "soul_sip",
   "life_tap"
  ],
  "resist": {
@@ -47,20 +45,36 @@
  ],
  "learns": [
   [
-   5,
-   "frost_breath"
+   4,
+   "chill"
   ],
   [
-   12,
-   "chill"
+   7,
+   "soul_sip"
+  ],
+  [
+   11,
+   "frost_mark"
+  ],
+  [
+   15,
+   "grief_dust"
   ],
   [
    19,
    "leech_bite"
   ],
   [
-   27,
+   23,
    "siphon"
+  ],
+  [
+   27,
+   "blood_link"
+  ],
+  [
+   31,
+   "snowfall"
   ]
  ]
 }

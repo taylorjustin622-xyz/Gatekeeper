@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 2,
  "skills": [
-  "frost_club",
-  "frostbite_roar",
   "twin_jab"
  ],
  "resist": {
@@ -47,24 +45,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
    "body_slam"
   ],
   [
-   16,
-   "haymaker"
+   10,
+   "frost_club"
   ],
   [
-   25,
+   15,
    "wild_swing"
   ],
   [
-   33,
-   "lure"
+   20,
+   "ground_pound"
   ],
   [
-   42,
+   25,
+   "frostbite_roar"
+  ],
+  [
+   29,
+   "crushing_drop"
+  ],
+  [
+   34,
+   "empower"
+  ],
+  [
+   39,
+   "hailstorm"
+  ],
+  [
+   44,
    "terror"
+  ],
+  [
+   49,
+   "graveyard_call"
   ]
  ]
 }

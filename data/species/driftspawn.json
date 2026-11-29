@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "void_glare",
-  "star_sip"
+  "mark"
  ],
  "size": "small",
  "resist": {
@@ -45,16 +44,28 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "pop"
   ],
   [
-   10,
+   5,
+   "star_sip"
+  ],
+  [
+   9,
+   "void_glare"
+  ],
+  [
+   13,
    "mind_spike"
   ],
   [
-   18,
+   17,
    "shrapnel"
+  ],
+  [
+   21,
+   "unstable_orb"
   ]
  ]
 }

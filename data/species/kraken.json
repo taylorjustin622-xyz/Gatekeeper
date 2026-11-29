@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "crushing_grip",
-  "ink_cloud",
-  "abyssal_whirl",
   "tailspin"
  ],
  "size": "large",
@@ -49,19 +46,47 @@
  ],
  "learns": [
   [
-   10,
-   "leech_bite"
+   8,
+   "feint"
+  ],
+  [
+   14,
+   "cleaving_arc"
+  ],
+  [
+   20,
+   "crushing_grip"
   ],
   [
    26,
+   "flurry"
+  ],
+  [
+   32,
+   "ink_cloud"
+  ],
+  [
+   38,
+   "frost_mark"
+  ],
+  [
+   44,
+   "leech_bite"
+  ],
+  [
+   50,
+   "abyssal_whirl"
+  ],
+  [
+   56,
+   "static_mark"
+  ],
+  [
+   62,
    "numbing_bolt"
   ],
   [
-   42,
-   "snowfall"
-  ],
-  [
-   59,
+   69,
    "thunderhead"
   ]
  ]

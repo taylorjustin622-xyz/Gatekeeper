@@ -24,9 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "riddle",
-  "ancient_light",
-  "judgement",
   "mend"
  ],
  "size": "large",
@@ -51,19 +48,43 @@
  ],
  "learns": [
   [
-   8,
-   "chant"
+   6,
+   "glint"
   ],
   [
-   19,
-   "rust_breath"
+   10,
+   "ancient_light"
   ],
   [
-   30,
+   15,
+   "hoar_breath"
+  ],
+  [
+   20,
+   "venom_spore"
+  ],
+  [
+   25,
+   "riddle"
+  ],
+  [
+   29,
+   "holy_smite"
+  ],
+  [
+   34,
+   "judgement"
+  ],
+  [
+   39,
    "radiance"
   ],
   [
-   42,
+   44,
+   "cleanse"
+  ],
+  [
+   49,
    "chaos_breath"
   ]
  ]

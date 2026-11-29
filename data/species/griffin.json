@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "griffin_dive",
-  "talon_rend",
   "quicken"
  ],
  "size": "large",
@@ -46,20 +44,40 @@
  ],
  "learns": [
   [
-   5,
-   "twin_jab"
+   4,
+   "gouge"
   ],
   [
-   12,
+   7,
+   "griffin_dive"
+  ],
+  [
+   10,
    "tailspin"
   ],
   [
-   19,
+   14,
    "flurry"
   ],
   [
-   27,
+   17,
+   "talon_rend"
+  ],
+  [
+   20,
+   "pressure_point"
+  ],
+  [
+   24,
    "chaos_breath"
+  ],
+  [
+   27,
+   "soul_link"
+  ],
+  [
+   31,
+   "void_wave"
   ]
  ]
 }

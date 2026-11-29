@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "cold_flame",
-  "gutter",
   "ember"
  ],
  "resist": {
@@ -48,15 +46,27 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "flame_lash"
   ],
   [
-   10,
-   "emberstorm"
+   5,
+   "cold_flame"
   ],
   [
-   18,
+   9,
+   "gutter"
+  ],
+  [
+   13,
+   "hoar_breath"
+  ],
+  [
+   17,
+   "soul_rend"
+  ],
+  [
+   21,
    "hailstorm"
   ]
  ]

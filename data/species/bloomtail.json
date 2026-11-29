@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "petal_storm",
-  "sly_bite",
   "mend",
   "sidestep"
  ],
@@ -47,19 +45,43 @@
  ],
  "learns": [
   [
-   8,
+   6,
    "glint"
   ],
   [
-   19,
-   "yawn"
+   10,
+   "petal_storm"
   ],
   [
-   30,
+   15,
+   "drowse"
+  ],
+  [
+   20,
+   "filch"
+  ],
+  [
+   25,
+   "sly_bite"
+  ],
+  [
+   29,
+   "renew"
+  ],
+  [
+   34,
+   "blind_dust"
+  ],
+  [
+   39,
+   "holy_smite"
+  ],
+  [
+   44,
    "radiance"
   ],
   [
-   42,
+   49,
    "bloom"
   ]
  ]

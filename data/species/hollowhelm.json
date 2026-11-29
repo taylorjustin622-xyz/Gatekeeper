@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "rust_strike",
-  "stand_watch",
   "ironhide"
  ],
  "resist": {
@@ -47,20 +45,36 @@
  ],
  "learns": [
   [
-   4,
-   "frost_breath"
+   3,
+   "chill"
+  ],
+  [
+   6,
+   "rust_strike"
   ],
   [
    10,
-   "chill"
+   "finisher"
+  ],
+  [
+   13,
+   "stand_watch"
   ],
   [
    17,
    "leech_bite"
   ],
   [
-   24,
+   20,
    "siphon"
+  ],
+  [
+   24,
+   "soul_rend"
+  ],
+  [
+   28,
+   "hailstorm"
   ]
  ]
 }

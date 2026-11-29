@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "trample",
-  "gore_charge",
   "flash_step"
  ],
  "size": "large",
@@ -45,24 +43,44 @@
  ],
  "learns": [
   [
-   6,
-   "sidestep"
+   5,
+   "charge_up"
+  ],
+  [
+   8,
+   "gore_charge"
   ],
   [
    12,
-   "haymaker"
+   "mp_gift"
+  ],
+  [
+   16,
+   "body_slam"
   ],
   [
    19,
-   "reckless_charge"
+   "trample"
   ],
   [
-   26,
+   23,
+   "haymaker"
+  ],
+  [
+   27,
+   "armor_break"
+  ],
+  [
+   30,
    "soften"
   ],
   [
-   33,
+   34,
    "crushing_drop"
+  ],
+  [
+   38,
+   "void_wave"
   ]
  ]
 }

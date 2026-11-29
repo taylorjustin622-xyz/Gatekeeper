@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "engulf",
-  "ooze",
   "venom_spore"
  ],
  "size": "medium",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "sacrifice_play"
   ],
   [
-   10,
+   7,
+   "engulf"
+  ],
+  [
+   11,
+   "feint"
+  ],
+  [
+   15,
+   "ooze"
+  ],
+  [
+   19,
    "lacerate"
   ],
   [
-   17,
-   "armor_break"
+   23,
+   "last_stand"
   ],
   [
-   24,
-   "quicken"
+   28,
+   "cleaving_arc"
   ]
  ]
 }

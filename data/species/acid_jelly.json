@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "acid_splash",
-  "dissolve",
   "rust_breath"
  ],
  "size": "medium",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "cheap_shot"
+  ],
+  [
+   7,
+   "acid_splash"
+  ],
+  [
+   11,
    "lacerate"
   ],
   [
-   12,
-   "mark"
+   15,
+   "dissolve"
   ],
   [
    19,
+   "leg_sweep"
+  ],
+  [
+   23,
    "armor_break"
   ],
   [
    27,
-   "blood_whip"
+   "festering"
+  ],
+  [
+   31,
+   "synergy"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "glowing_lure",
-  "gulp",
   "drowse"
  ],
  "size": "medium",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
-   "hoar_breath"
+   3,
+   "frost_mark"
   ],
   [
-   10,
+   7,
+   "gulp"
+  ],
+  [
+   11,
    "static_mark"
   ],
   [
-   17,
+   15,
+   "glowing_lure"
+  ],
+  [
+   19,
    "life_tap"
   ],
   [
-   24,
+   23,
    "numbing_bolt"
+  ],
+  [
+   28,
+   "crackle"
   ]
  ]
 }

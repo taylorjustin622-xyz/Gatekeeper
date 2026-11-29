@@ -308,24 +308,28 @@ def main():
                 p.text("None yet.", 9, "Sans", TEXT, 3)
             sigs = s.get("signature", [])
 
-            def move(mid):
+            def move(mid, prefix=""):
                 sk = skills.get(mid)
                 if not sk:
                     return
                 mp = int(sk.get("mp", 0))
                 tag = sk.get("type", "") + ("  ·  %d MP" % mp if mp else "")
-                p.text("%s   [%s]" % (sk.get("name", mid), tag), 9.5, "SansB", TEXT, 1)
-                p.text(sk.get("desc", ""), 8.5, "Sans", DIM, 2.5, indent=8)
+                star = " *" if mid in sigs else ""
+                p.text("%s%s%s   [%s]" % (prefix, sk.get("name", mid), star, tag), 9.5, "SansB", TEXT, 1)
+                d = sk.get("desc", "")
+                up = sk.get("upgrade")
+                if up and up.get("to") in skills:
+                    d += " Grows into %s at Lv %d." % (skills[up["to"]]["name"], int(up["level"]))
+                p.text(d, 8.5, "Sans", DIM, 2.5, indent=8)
 
-            if sigs:
-                p.head("SIGNATURE MOVES")
-                for m in sigs:
+            if s.get("skills"):
+                p.head("BORN KNOWING")
+                for m in s.get("skills", []):
                     move(m)
-            others = [m for m in s.get("skills", []) if m not in sigs]
-            if others:
-                p.head("OTHER MOVES")
-                for m in others:
-                    move(m)
+            if s.get("learns"):
+                p.head("LEARNS  (* signature)")
+                for lv, m in s.get("learns", []):
+                    move(m, "Lv %d  " % int(lv))
             p.head("RESISTANCES")
             by = {1: [], 2: [], 3: []}
             for k, v in s.get("resist", {}).items():

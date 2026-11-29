@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "war_beat",
-  "rattle",
   "twin_jab"
  ],
  "resist": {
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "haymaker"
   ],
   [
-   12,
-   "synergy"
+   7,
+   "war_beat"
+  ],
+  [
+   11,
+   "wild_swing"
+  ],
+  [
+   15,
+   "rattle"
   ],
   [
    19,
-   "mirror_shield"
+   "reckless_charge"
+  ],
+  [
+   23,
+   "blood_whip"
   ],
   [
    27,
-   "shatter"
+   "elemental_ward"
+  ],
+  [
+   31,
+   "mana_shield"
   ]
  ]
 }

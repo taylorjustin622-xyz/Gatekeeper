@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "tendril_grasp",
-  "void_maw",
   "twin_jab"
  ],
  "size": "large",
@@ -46,23 +44,39 @@
  ],
  "learns": [
   [
-   6,
-   "disarm"
+   5,
+   "raven_beak"
   ],
   [
-   12,
+   9,
+   "void_maw"
+  ],
+  [
+   13,
    "headbutt"
   ],
   [
-   19,
+   17,
+   "skewer"
+  ],
+  [
+   21,
+   "tendril_grasp"
+  ],
+  [
+   25,
+   "pressure_point"
+  ],
+  [
+   29,
    "shrapnel"
   ],
   [
-   26,
-   "blood_whip"
+   33,
+   "unstable_orb"
   ],
   [
-   33,
+   38,
    "falling_star"
   ]
  ]

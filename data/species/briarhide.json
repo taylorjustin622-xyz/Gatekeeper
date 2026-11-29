@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "thorn_lash",
-  "bristle",
   "twin_jab"
  ],
  "size": "large",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "body_slam"
+  ],
+  [
+   7,
+   "thorn_lash"
+  ],
+  [
+   11,
    "shield_bash"
   ],
   [
-   12,
-   "ground_pound"
+   15,
+   "bristle"
   ],
   [
    19,
-   "crushing_drop"
+   "stone_dart"
+  ],
+  [
+   23,
+   "ground_pound"
   ],
   [
    27,
-   "rockslide"
+   "crushing_drop"
+  ],
+  [
+   31,
+   "tremor"
   ]
  ]
 }

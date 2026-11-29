@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "stare",
-  "eye_beam",
   "spark"
  ],
  "size": "medium",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
+   3,
+   "mark"
+  ],
+  [
+   7,
+   "eye_beam"
+  ],
+  [
+   11,
    "pop"
   ],
   [
-   10,
-   "muddle"
+   15,
+   "stare"
   ],
   [
-   17,
-   "drain_mana"
+   19,
+   "numbing_bolt"
   ],
   [
-   24,
-   "mark"
+   23,
+   "shrapnel"
+  ],
+  [
+   28,
+   "blastwave"
   ]
  ]
 }

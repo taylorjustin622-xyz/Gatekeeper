@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "prism",
-  "shard_storm",
   "spark"
  ],
  "resist": {
@@ -49,24 +47,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "goad"
+  ],
+  [
+   10,
+   "shard_storm"
+  ],
+  [
+   15,
+   "ironhide"
+  ],
+  [
+   20,
    "stone_dart"
   ],
   [
-   16,
+   25,
+   "prism"
+  ],
+  [
+   29,
    "static_mark"
   ],
   [
-   25,
+   34,
    "ward"
   ],
   [
-   33,
+   39,
    "chain_bolt"
   ],
   [
-   42,
-   "mimicry"
+   44,
+   "crackle"
+  ],
+  [
+   49,
+   "shell_wall"
   ]
  ]
 }

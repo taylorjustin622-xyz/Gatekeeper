@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "riptide",
-  "healing_tide",
   "mend"
  ],
  "resist": {
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "chill"
   ],
   [
-   12,
-   "mind_spike"
+   9,
+   "riptide"
   ],
   [
-   19,
+   13,
+   "yawn"
+  ],
+  [
+   17,
    "soothe"
   ],
   [
-   26,
+   21,
+   "healing_tide"
+  ],
+  [
+   25,
    "hailstorm"
   ],
   [
+   29,
+   "bloom"
+  ],
+  [
    33,
-   "life_spark"
+   "snowfall"
+  ],
+  [
+   38,
+   "revive"
   ]
  ]
 }

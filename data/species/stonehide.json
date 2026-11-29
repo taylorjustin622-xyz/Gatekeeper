@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "boulder_hurl",
-  "stone_skin",
   "twin_jab"
  ],
  "resist": {
@@ -47,24 +45,40 @@
  ],
  "learns": [
   [
-   6,
-   "raven_beak"
+   5,
+   "charge_up"
   ],
   [
-   12,
-   "feint"
+   9,
+   "boulder_hurl"
   ],
   [
-   19,
-   "can_opener"
+   13,
+   "sacrifice_play"
   ],
   [
-   26,
-   "empower"
+   17,
+   "haymaker"
+  ],
+  [
+   21,
+   "stone_skin"
+  ],
+  [
+   25,
+   "bubble_shield"
+  ],
+  [
+   29,
+   "pressure_point"
   ],
   [
    33,
-   "gravity_well"
+   "blood_whip"
+  ],
+  [
+   38,
+   "shatter"
   ]
  ]
 }

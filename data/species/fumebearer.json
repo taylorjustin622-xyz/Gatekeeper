@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "choking_fume",
-  "bitter_incense",
   "mend",
   "venom_mist"
  ],
@@ -47,19 +45,39 @@
  ],
  "learns": [
   [
-   6,
-   "goad"
+   5,
+   "transfuse"
   ],
   [
-   15,
+   9,
+   "choking_fume"
+  ],
+  [
+   13,
+   "arcane_bolt"
+  ],
+  [
+   17,
+   "mind_spike"
+  ],
+  [
+   21,
+   "bitter_incense"
+  ],
+  [
+   25,
+   "soften"
+  ],
+  [
+   29,
    "mana_burst"
   ],
   [
-   24,
-   "mana_leak"
+   33,
+   "siphon"
   ],
   [
-   33,
+   38,
    "life_spark"
   ]
  ]

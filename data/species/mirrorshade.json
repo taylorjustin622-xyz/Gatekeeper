@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "reflect",
-  "mirror_image",
   "mimicry",
   "spark"
  ],
@@ -48,20 +46,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "meditate"
+  ],
+  [
+   10,
+   "mirror_image"
+  ],
+  [
+   15,
+   "focus"
+  ],
+  [
+   20,
+   "pop"
+  ],
+  [
+   25,
+   "reflect"
+  ],
+  [
+   29,
    "silence"
   ],
   [
-   19,
+   34,
    "static_mark"
   ],
   [
-   30,
+   39,
    "unstable_orb"
   ],
   [
-   42,
+   44,
    "volatile_charge"
+  ],
+  [
+   49,
+   "echo_chant"
   ]
  ]
 }

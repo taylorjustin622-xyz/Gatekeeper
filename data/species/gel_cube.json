@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "absorb_whole",
-  "digest",
   "ironhide"
  ],
  "size": "large",
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   6,
-   "sacrifice_play"
+   5,
+   "feint"
+  ],
+  [
+   8,
+   "absorb_whole"
   ],
   [
    12,
-   "gamble_slash"
+   "lacerate"
+  ],
+  [
+   16,
+   "mark"
   ],
   [
    19,
+   "digest"
+  ],
+  [
+   23,
    "armor_break"
   ],
   [
-   26,
-   "can_opener"
+   27,
+   "quicken"
   ],
   [
-   33,
-   "shell_wall"
+   30,
+   "lure"
+  ],
+  [
+   34,
+   "shatter"
+  ],
+  [
+   38,
+   "regen_guard"
   ]
  ]
 }

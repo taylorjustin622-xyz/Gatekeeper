@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "paper_cut",
-  "read_aloud",
   "echo_chant"
  ],
  "resist": {
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "disarm"
+  ],
+  [
+   7,
+   "paper_cut"
+  ],
+  [
+   11,
    "arcane_bolt"
   ],
   [
-   12,
-   "silence"
+   15,
+   "read_aloud"
   ],
   [
    19,
+   "silence"
+  ],
+  [
+   23,
    "unstable_orb"
   ],
   [
    27,
    "volatile_charge"
+  ],
+  [
+   31,
+   "blastwave"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "hellblade",
-  "brand_of_ruin",
   "charge_up"
  ],
  "size": "large",
@@ -46,23 +44,39 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "payback"
+  ],
+  [
+   9,
+   "hellblade"
+  ],
+  [
+   13,
    "shield_bash"
   ],
   [
-   12,
+   17,
    "finisher"
   ],
   [
-   19,
+   21,
+   "brand_of_ruin"
+  ],
+  [
+   25,
    "flame_lash"
   ],
   [
-   26,
-   "crushing_drop"
+   29,
+   "ignite"
   ],
   [
    33,
+   "crushing_drop"
+  ],
+  [
+   38,
    "heat_wave"
   ]
  ]

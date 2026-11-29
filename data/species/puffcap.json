@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "spore_puff",
-  "burst",
   "mend"
  ],
  "size": "small",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
+   3,
+   "transfuse"
+  ],
+  [
+   7,
+   "burst"
+  ],
+  [
+   11,
+   "stone_dart"
+  ],
+  [
+   15,
+   "spore_puff"
+  ],
+  [
+   19,
    "renew"
   ],
   [
-   10,
+   23,
    "sand_breath"
   ],
   [
-   17,
+   28,
    "soothe"
-  ],
-  [
-   24,
-   "tremor"
   ]
  ]
 }

@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "inferno_breath",
-  "dragon_fear",
-  "hoard_guard",
   "frost_breath"
  ],
  "resist": {
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
    "scorch_breath"
   ],
   [
-   26,
-   "body_slam"
+   14,
+   "focus"
   ],
   [
-   42,
+   20,
+   "inferno_breath"
+  ],
+  [
+   26,
+   "cinder_mark"
+  ],
+  [
+   32,
+   "dragon_fear"
+  ],
+  [
+   38,
    "hoar_breath"
   ],
   [
-   59,
+   44,
+   "venom_spore"
+  ],
+  [
+   50,
+   "hoard_guard"
+  ],
+  [
+   56,
+   "rust_breath"
+  ],
+  [
+   62,
    "wyrmfire"
+  ],
+  [
+   69,
+   "chaos_breath"
   ]
  ]
 }

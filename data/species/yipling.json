@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "cackle",
-  "nip",
   "flash_step"
  ],
  "resist": {
@@ -45,15 +43,27 @@
  ],
  "learns": [
   [
-   3,
-   "gouge"
+   2,
+   "lacerate"
   ],
   [
-   10,
+   5,
+   "nip"
+  ],
+  [
+   9,
+   "cackle"
+  ],
+  [
+   13,
    "last_stand"
   ],
   [
-   18,
+   17,
+   "finisher"
+  ],
+  [
+   21,
    "hex_bolt"
   ]
  ]

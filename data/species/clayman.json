@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "reshape",
-  "smother",
   "ironhide"
  ],
  "resist": {
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "mend"
   ],
   [
-   10,
+   7,
+   "smother"
+  ],
+  [
+   11,
    "ground_pound"
   ],
   [
-   17,
-   "bubble_shield"
+   15,
+   "reshape"
   ],
   [
-   24,
+   19,
+   "thornskin"
+  ],
+  [
+   23,
    "tremor"
+  ],
+  [
+   28,
+   "rockslide"
   ]
  ]
 }

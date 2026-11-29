@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "glare",
-  "mana_beam",
   "mana_shield"
  ],
  "resist": {
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "meditate"
+  ],
+  [
+   9,
+   "mana_beam"
+  ],
+  [
+   13,
    "focus"
   ],
   [
-   12,
-   "mind_spike"
+   17,
+   "arcane_bolt"
   ],
   [
-   19,
-   "silence"
+   21,
+   "glare"
   ],
   [
-   26,
+   25,
    "unstable_orb"
   ],
   [
-   33,
+   29,
    "volatile_charge"
+  ],
+  [
+   33,
+   "falling_star"
+  ],
+  [
+   38,
+   "echo_chant"
   ]
  ]
 }

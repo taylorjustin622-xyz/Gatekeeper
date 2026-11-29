@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "snap",
-  "little_howl"
+  "rush"
  ],
  "resist": {
   "ice": 1,
@@ -44,15 +43,31 @@
  ],
  "learns": [
   [
-   3,
-   "rush"
+   2,
+   "sidestep"
   ],
   [
-   10,
+   5,
+   "snap"
+  ],
+  [
+   8,
    "blitz"
   ],
   [
-   18,
+   11,
+   "little_howl"
+  ],
+  [
+   14,
+   "chill"
+  ],
+  [
+   17,
+   "finisher"
+  ],
+  [
+   21,
    "sonic_thrust"
   ]
  ]

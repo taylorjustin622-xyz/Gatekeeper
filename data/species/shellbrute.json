@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "crush_claw",
-  "reef_wall",
   "ironhide"
  ],
  "size": "large",
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   6,
-   "shield_bash"
+   5,
+   "body_slam"
+  ],
+  [
+   8,
+   "crush_claw"
   ],
   [
    12,
-   "leech_bite"
+   "shield_bash"
+  ],
+  [
+   16,
+   "frost_mark"
   ],
   [
    19,
+   "reef_wall"
+  ],
+  [
+   23,
+   "leech_bite"
+  ],
+  [
+   27,
+   "static_mark"
+  ],
+  [
+   30,
    "numbing_bolt"
   ],
   [
-   26,
-   "snowfall"
+   34,
+   "crushing_drop"
   ],
   [
-   33,
-   "thunderhead"
+   38,
+   "snowfall"
   ]
  ]
 }

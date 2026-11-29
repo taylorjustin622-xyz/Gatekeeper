@@ -15,7 +15,6 @@
  "crit_type": 1,
  "exp_type": 1,
  "skills": [
-  "gloop",
   "mend",
   "drowse"
  ],
@@ -54,16 +53,32 @@
  "wild_level": 3,
  "learns": [
   [
-   3,
+   2,
    "transfuse"
   ],
   [
-   13,
+   6,
+   "gloop"
+  ],
+  [
+   10,
    "festering"
   ],
   [
-   24,
+   15,
+   "mind_spike"
+  ],
+  [
+   19,
    "renew"
+  ],
+  [
+   23,
+   "soften"
+  ],
+  [
+   28,
+   "soothe"
   ]
  ]
 }

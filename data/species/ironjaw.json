@@ -24,9 +24,7 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "sabre_slash",
-  "death_roll",
-  "iron_guard"
+  "gouge"
  ],
  "size": "large",
  "resist": {
@@ -47,24 +45,40 @@
  ],
  "learns": [
   [
-   6,
-   "cheap_shot"
+   5,
+   "ironhide"
   ],
   [
-   12,
-   "gouge"
+   9,
+   "death_roll"
   ],
   [
-   19,
-   "armor_break"
+   13,
+   "shield_bash"
   ],
   [
-   26,
-   "regen_guard"
+   17,
+   "quicken"
+  ],
+  [
+   21,
+   "iron_guard"
+  ],
+  [
+   25,
+   "soften"
+  ],
+  [
+   29,
+   "sabre_slash"
   ],
   [
    33,
-   "graveyard_call"
+   "pressure_point"
+  ],
+  [
+   38,
+   "blood_whip"
   ]
  ]
 }

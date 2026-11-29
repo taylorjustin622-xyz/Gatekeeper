@@ -24,9 +24,6 @@
  "wild_level": 5,
  "crit_type": 2,
  "skills": [
-  "crushing_blow",
-  "earthshaker",
-  "war_paint",
   "twin_jab"
  ],
  "size": "large",
@@ -49,19 +46,43 @@
  ],
  "learns": [
   [
-   8,
-   "gamble_slash"
+   6,
+   "goad"
   ],
   [
-   19,
+   10,
+   "crushing_blow"
+  ],
+  [
+   15,
+   "haymaker"
+  ],
+  [
+   20,
    "payback"
   ],
   [
-   30,
-   "wild_swing"
+   25,
+   "war_paint"
   ],
   [
-   42,
+   29,
+   "armor_break"
+  ],
+  [
+   34,
+   "earthshaker"
+  ],
+  [
+   39,
+   "reckless_charge"
+  ],
+  [
+   44,
+   "bubble_shield"
+  ],
+  [
+   49,
    "lure"
   ]
  ]

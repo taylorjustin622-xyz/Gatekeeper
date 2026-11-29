@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "temptation",
-  "hollow_promise",
   "drowse"
  ],
  "size": "medium",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "festering"
+  ],
+  [
+   7,
+   "hollow_promise"
+  ],
+  [
+   11,
    "flame_lash"
   ],
   [
-   12,
-   "ignite"
+   15,
+   "temptation"
   ],
   [
    19,
    "soul_rend"
   ],
   [
-   27,
+   23,
    "blood_link"
+  ],
+  [
+   27,
+   "emberstorm"
+  ],
+  [
+   31,
+   "heat_wave"
   ]
  ]
 }

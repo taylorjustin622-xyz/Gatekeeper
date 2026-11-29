@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "sunbite",
-  "radiant_howl",
   "twin_jab"
  ],
  "size": "medium",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
-   "raven_beak"
+   4,
+   "rush"
   ],
   [
-   12,
-   "feint"
+   7,
+   "sunbite"
   ],
   [
-   19,
+   11,
    "chant"
   ],
   [
-   27,
+   15,
+   "radiant_howl"
+  ],
+  [
+   19,
+   "cleaving_arc"
+  ],
+  [
+   23,
    "holy_smite"
+  ],
+  [
+   27,
+   "blood_whip"
+  ],
+  [
+   31,
+   "shatter"
   ]
  ]
 }

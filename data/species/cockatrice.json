@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "stone_gaze",
-  "stone_peck",
   "raven_beak"
  ],
  "size": "medium",
@@ -47,20 +45,36 @@
  ],
  "learns": [
   [
-   4,
-   "frost_breath"
+   3,
+   "scorch_breath"
+  ],
+  [
+   6,
+   "stone_peck"
   ],
   [
    10,
    "static_breath"
   ],
   [
+   13,
+   "stone_gaze"
+  ],
+  [
    17,
-   "spirit_sap"
+   "twin_jab"
+  ],
+  [
+   20,
+   "tailspin"
   ],
   [
    24,
    "venom_spore"
+  ],
+  [
+   28,
+   "rust_breath"
   ]
  ]
 }

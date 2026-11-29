@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "maelstrom",
-  "venom_crown",
-  "shed_skin",
   "life_tap"
  ],
  "resist": {
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
    "frost_breath"
   ],
   [
+   14,
+   "chill"
+  ],
+  [
+   20,
+   "maelstrom"
+  ],
+  [
    26,
+   "mend"
+  ],
+  [
+   32,
+   "shed_skin"
+  ],
+  [
+   38,
+   "yawn"
+  ],
+  [
+   44,
    "drowse"
   ],
   [
-   42,
-   "snowfall"
+   50,
+   "venom_crown"
   ],
   [
-   59,
-   "cleanse"
+   56,
+   "muddle"
+  ],
+  [
+   62,
+   "soothe"
+  ],
+  [
+   69,
+   "hailstorm"
   ]
  ]
 }

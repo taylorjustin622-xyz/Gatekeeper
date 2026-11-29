@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "poison_dart",
-  "jungle_ambush",
   "flash_step"
  ],
  "size": "medium",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
-   "cheap_shot"
+   3,
+   "feint"
   ],
   [
-   10,
-   "lacerate"
+   7,
+   "poison_dart"
   ],
   [
-   17,
-   "stone_dart"
+   11,
+   "gouge"
   ],
   [
-   24,
+   15,
+   "jungle_ambush"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   23,
    "ground_pound"
+  ],
+  [
+   28,
+   "tremor"
   ]
  ]
 }

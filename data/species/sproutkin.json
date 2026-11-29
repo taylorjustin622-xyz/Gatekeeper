@@ -15,7 +15,6 @@
  "crit_type": 0,
  "exp_type": 1,
  "skills": [
-  "bud_spit",
   "venom_spore",
   "mend_all"
  ],
@@ -54,16 +53,28 @@
  "wild_level": 3,
  "learns": [
   [
-   3,
+   2,
+   "mend"
+  ],
+  [
+   7,
+   "bud_spit"
+  ],
+  [
+   12,
+   "yawn"
+  ],
+  [
+   17,
    "renew"
   ],
   [
-   13,
+   22,
    "sand_breath"
   ],
   [
-   24,
-   "soothe"
+   28,
+   "rockslide"
   ]
  ]
 }

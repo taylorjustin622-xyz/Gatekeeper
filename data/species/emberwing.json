@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "flame_feather",
-  "rebirth_spark",
   "ember"
  ],
  "resist": {
@@ -47,23 +45,47 @@
  ],
  "learns": [
   [
-   8,
-   "mend"
+   6,
+   "transfuse"
   ],
   [
-   16,
+   10,
    "cinder_mark"
   ],
   [
-   25,
+   14,
+   "flame_feather"
+  ],
+  [
+   18,
+   "hasten"
+  ],
+  [
+   23,
+   "rebirth_spark"
+  ],
+  [
+   27,
+   "ignite"
+  ],
+  [
+   31,
+   "purify"
+  ],
+  [
+   36,
    "cyclone"
   ],
   [
-   33,
-   "bloom"
+   40,
+   "mend_all"
   ],
   [
-   42,
+   44,
+   "heat_wave"
+  ],
+  [
+   49,
    "thunderhead"
   ]
  ]

@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "twin_fang",
-  "toxic_edge",
   "twin_jab"
  ],
  "resist": {
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
-   "chill"
-  ],
-  [
-   12,
+   4,
    "flash_step"
   ],
   [
-   19,
+   7,
+   "toxic_edge"
+  ],
+  [
+   11,
    "headbutt"
+  ],
+  [
+   15,
+   "twin_fang"
+  ],
+  [
+   19,
+   "lacerate"
+  ],
+  [
+   23,
+   "frost_mark"
   ],
   [
    27,
    "sonic_thrust"
+  ],
+  [
+   31,
+   "snowfall"
   ]
  ]
 }

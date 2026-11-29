@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "spike_volley",
-  "venom_sting",
   "charge_up"
  ],
  "size": "large",
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   6,
-   "twin_jab"
+   5,
+   "body_slam"
+  ],
+  [
+   8,
+   "spike_volley"
   ],
   [
    12,
    "gouge"
   ],
   [
+   16,
+   "tailspin"
+  ],
+  [
    19,
+   "venom_sting"
+  ],
+  [
+   23,
    "flurry"
   ],
   [
-   26,
+   27,
    "venom_spore"
   ],
   [
-   33,
+   30,
+   "rust_breath"
+  ],
+  [
+   34,
    "chaos_breath"
+  ],
+  [
+   38,
+   "soul_link"
   ]
  ]
 }

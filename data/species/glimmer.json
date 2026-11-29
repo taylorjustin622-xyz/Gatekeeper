@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "flash",
-  "kindle",
   "mend"
  ],
  "size": "small",
@@ -47,16 +45,28 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "chant"
   ],
   [
-   10,
+   5,
+   "kindle"
+  ],
+  [
+   9,
+   "flash"
+  ],
+  [
+   13,
+   "renew"
+  ],
+  [
+   17,
    "holy_smite"
   ],
   [
-   18,
-   "mend_all"
+   21,
+   "radiance"
   ]
  ]
 }

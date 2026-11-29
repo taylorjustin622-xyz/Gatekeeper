@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "pitchfork_jab",
-  "imp_fire"
+  "ember"
  ],
  "size": "small",
  "resist": {
@@ -45,16 +44,32 @@
  ],
  "learns": [
   [
-   3,
-   "ember"
+   2,
+   "last_stand"
   ],
   [
-   10,
+   5,
+   "pitchfork_jab"
+  ],
+  [
+   8,
+   "finisher"
+  ],
+  [
+   11,
+   "imp_fire"
+  ],
+  [
+   14,
+   "flame_lash"
+  ],
+  [
+   17,
    "ignite"
   ],
   [
-   18,
-   "soul_rend"
+   21,
+   "hex"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "gobble",
-  "bone_bash",
   "charge_up"
  ],
  "size": "small",
@@ -45,16 +43,28 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "haymaker"
   ],
   [
-   10,
+   5,
+   "gobble"
+  ],
+  [
+   9,
+   "bone_bash"
+  ],
+  [
+   13,
+   "payback"
+  ],
+  [
+   17,
    "reckless_charge"
   ],
   [
-   18,
-   "lure"
+   21,
+   "can_opener"
   ]
  ]
 }

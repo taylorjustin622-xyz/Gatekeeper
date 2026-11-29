@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "constrict",
-  "mud_spit",
   "venom_spore"
  ],
  "resist": {
@@ -46,19 +44,31 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "chill"
   ],
   [
-   10,
+   7,
+   "constrict"
+  ],
+  [
+   11,
    "headbutt"
   ],
   [
-   17,
-   "drowse"
+   15,
+   "mud_spit"
   ],
   [
-   24,
+   19,
+   "hoar_breath"
+  ],
+  [
+   23,
+   "muddle"
+  ],
+  [
+   28,
    "hailstorm"
   ]
  ]

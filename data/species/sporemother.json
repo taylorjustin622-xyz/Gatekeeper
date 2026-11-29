@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "spore_storm",
-  "rebirth_bloom",
-  "mycelium_web",
   "venom_mist"
  ],
  "size": "large",
@@ -50,19 +47,47 @@
  ],
  "learns": [
   [
-   10,
-   "yawn"
+   8,
+   "stone_dart"
+  ],
+  [
+   14,
+   "drowse"
+  ],
+  [
+   20,
+   "spore_storm"
   ],
   [
    26,
+   "renew"
+  ],
+  [
+   32,
+   "mycelium_web"
+  ],
+  [
+   38,
    "sand_breath"
   ],
   [
-   42,
-   "soothe"
+   44,
+   "blind_dust"
   ],
   [
-   59,
+   50,
+   "rebirth_bloom"
+  ],
+  [
+   56,
+   "tremor"
+  ],
+  [
+   62,
+   "bloom"
+  ],
+  [
+   69,
    "cleanse"
   ]
  ]

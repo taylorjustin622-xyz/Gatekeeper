@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "night_screech",
-  "rend",
   "sonic_thrust"
  ],
  "resist": {
@@ -45,23 +43,43 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "rush"
   ],
   [
-   11,
+   7,
+   "rend"
+  ],
+  [
+   10,
    "sidestep"
   ],
   [
-   16,
+   13,
    "blitz"
   ],
   [
-   21,
+   16,
+   "night_screech"
+  ],
+  [
+   19,
    "flash_step"
   ],
   [
-   27,
+   22,
+   "payback"
+  ],
+  [
+   25,
+   "contagion"
+  ],
+  [
+   28,
+   "war_cry"
+  ],
+  [
+   31,
    "soul_link"
   ]
  ]

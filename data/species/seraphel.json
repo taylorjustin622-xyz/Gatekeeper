@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "holy_guard",
-  "smite",
   "mend"
  ],
  "size": "large",
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   6,
-   "chant"
+   5,
+   "twin_jab"
+  ],
+  [
+   8,
+   "smite"
   ],
   [
    12,
-   "ward"
+   "shield_bash"
+  ],
+  [
+   16,
+   "chant"
   ],
   [
    19,
-   "mend_all"
+   "holy_guard"
   ],
   [
-   26,
-   "shatter"
+   23,
+   "holy_smite"
   ],
   [
-   33,
+   27,
+   "shell_wall"
+  ],
+  [
+   30,
+   "cleanse"
+  ],
+  [
+   34,
    "life_spark"
+  ],
+  [
+   38,
+   "revive"
   ]
  ]
 }

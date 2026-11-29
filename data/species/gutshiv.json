@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "knife_fan",
-  "gut_stab",
   "flash_step"
  ],
  "size": "medium",
@@ -45,20 +43,32 @@
  ],
  "learns": [
   [
-   4,
-   "haymaker"
+   3,
+   "drain_mana"
   ],
   [
-   10,
-   "reckless_charge"
+   7,
+   "gut_stab"
   ],
   [
-   17,
-   "skewer"
+   11,
+   "feint"
   ],
   [
-   24,
-   "soften"
+   15,
+   "knife_fan"
+  ],
+  [
+   19,
+   "wild_swing"
+  ],
+  [
+   23,
+   "armor_break"
+  ],
+  [
+   28,
+   "sonic_thrust"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "grave_hammer",
-  "bone_wall",
   "ghost_strike"
  ],
  "size": "large",
@@ -47,24 +45,44 @@
  ],
  "learns": [
   [
-   6,
-   "shield_bash"
+   5,
+   "cheap_shot"
+  ],
+  [
+   8,
+   "grave_hammer"
   ],
   [
    12,
-   "finisher"
+   "chill"
+  ],
+  [
+   16,
+   "shield_bash"
   ],
   [
    19,
-   "hoar_breath"
+   "bone_wall"
   ],
   [
-   26,
-   "crushing_drop"
+   23,
+   "finisher"
   ],
   [
-   33,
-   "snowfall"
+   27,
+   "frost_mark"
+  ],
+  [
+   30,
+   "leech_bite"
+  ],
+  [
+   34,
+   "siphon"
+  ],
+  [
+   38,
+   "hailstorm"
   ]
  ]
 }

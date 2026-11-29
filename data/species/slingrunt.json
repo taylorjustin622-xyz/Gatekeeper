@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "sling_stone",
-  "pocket_sand",
   "flash_step"
  ],
  "size": "small",
@@ -45,16 +43,28 @@
  ],
  "learns": [
   [
-   3,
-   "haymaker"
+   2,
+   "armor_break"
   ],
   [
-   10,
-   "payback"
+   5,
+   "sling_stone"
   ],
   [
-   18,
+   9,
+   "pocket_sand"
+  ],
+  [
+   13,
    "reckless_charge"
+  ],
+  [
+   17,
+   "synergy"
+  ],
+  [
+   21,
+   "shatter"
   ]
  ]
 }

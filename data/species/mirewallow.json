@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "leech_swarm",
-  "bog_belch",
   "ironhide"
  ],
  "size": "large",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
-   "tailspin"
+   4,
+   "twin_jab"
   ],
   [
-   12,
-   "pressure_point"
+   7,
+   "leech_swarm"
+  ],
+  [
+   11,
+   "gamble_slash"
+  ],
+  [
+   15,
+   "bog_belch"
   ],
   [
    19,
-   "synergy"
+   "haymaker"
+  ],
+  [
+   23,
+   "tailspin"
   ],
   [
    27,
-   "echo_chant"
+   "tremor"
+  ],
+  [
+   31,
+   "mirror_shield"
   ]
  ]
 }

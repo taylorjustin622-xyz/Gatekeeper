@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "honey_toss",
-  "bee_swarm",
   "twin_jab"
  ],
  "resist": {
@@ -45,19 +43,31 @@
  ],
  "learns": [
   [
-   4,
-   "charge_up"
+   3,
+   "sacrifice_play"
   ],
   [
-   10,
+   7,
+   "bee_swarm"
+  ],
+  [
+   11,
    "stone_dart"
   ],
   [
-   17,
+   15,
+   "honey_toss"
+  ],
+  [
+   19,
    "thornskin"
   ],
   [
-   24,
+   23,
+   "can_opener"
+  ],
+  [
+   28,
    "tremor"
   ]
  ]

@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "chill_touch",
-  "barrow_call",
   "pressure_point"
  ],
  "resist": {
@@ -47,24 +45,44 @@
  ],
  "learns": [
   [
-   6,
-   "transfuse"
+   5,
+   "raven_beak"
+  ],
+  [
+   8,
+   "chill_touch"
   ],
   [
    12,
-   "mend"
+   "transfuse"
   ],
   [
-   19,
-   "tailspin"
-  ],
-  [
-   26,
+   16,
    "finisher"
   ],
   [
-   33,
+   19,
+   "barrow_call"
+  ],
+  [
+   23,
    "leech_bite"
+  ],
+  [
+   27,
+   "slow"
+  ],
+  [
+   30,
+   "can_opener"
+  ],
+  [
+   34,
+   "blood_link"
+  ],
+  [
+   38,
+   "life_spark"
   ]
  ]
 }

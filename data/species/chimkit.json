@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "triple_nip",
-  "bleat"
+  "rush"
  ],
  "size": "small",
  "resist": {
@@ -45,16 +44,28 @@
  ],
  "learns": [
   [
-   3,
-   "gouge"
+   2,
+   "twin_jab"
   ],
   [
-   10,
+   5,
+   "triple_nip"
+  ],
+  [
+   9,
+   "bleat"
+  ],
+  [
+   13,
    "tailspin"
   ],
   [
-   18,
+   17,
    "flurry"
+  ],
+  [
+   21,
+   "rust_breath"
   ]
  ]
 }

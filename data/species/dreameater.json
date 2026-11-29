@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "lullaby_deep",
-  "devour_dream",
   "drowse"
  ],
  "size": "large",
@@ -46,23 +44,39 @@
  ],
  "learns": [
   [
-   6,
-   "mark"
+   5,
+   "drain_mana"
   ],
   [
-   12,
-   "mind_spike"
+   9,
+   "devour_dream"
   ],
   [
-   19,
-   "muddle"
+   13,
+   "arcane_bolt"
   ],
   [
-   26,
-   "blastwave"
+   17,
+   "silence"
+  ],
+  [
+   21,
+   "lullaby_deep"
+  ],
+  [
+   25,
+   "mana_leak"
+  ],
+  [
+   29,
+   "shrapnel"
   ],
   [
    33,
+   "unstable_orb"
+  ],
+  [
+   38,
    "falling_star"
   ]
  ]

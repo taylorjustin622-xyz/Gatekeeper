@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "call_to_arms",
-  "dread_blast",
   "twin_jab"
  ],
  "size": "medium",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "goad"
   ],
   [
-   12,
-   "haymaker"
+   7,
+   "dread_blast"
   ],
   [
-   19,
+   11,
    "payback"
   ],
   [
+   15,
+   "call_to_arms"
+  ],
+  [
+   19,
+   "reckless_charge"
+  ],
+  [
+   23,
+   "skewer"
+  ],
+  [
    27,
-   "armor_break"
+   "pressure_point"
+  ],
+  [
+   31,
+   "war_cry"
   ]
  ]
 }

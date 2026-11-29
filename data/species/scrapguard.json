@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "shield_wall",
-  "junk_bash",
   "lure"
  ],
  "resist": {
@@ -45,20 +43,32 @@
  ],
  "learns": [
   [
-   4,
-   "feint"
+   3,
+   "goad"
   ],
   [
-   10,
-   "shield_bash"
+   7,
+   "junk_bash"
   ],
   [
-   17,
+   11,
    "wild_swing"
   ],
   [
-   24,
-   "war_cry"
+   15,
+   "shield_wall"
+  ],
+  [
+   19,
+   "armor_break"
+  ],
+  [
+   23,
+   "reckless_charge"
+  ],
+  [
+   28,
+   "crushing_drop"
   ]
  ]
 }

@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "earth_smash",
-  "swallow",
-  "great_regrowth",
   "pressure_point"
  ],
  "resist": {
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
-   "twin_jab"
+   8,
+   "feint"
   ],
   [
-   26,
+   14,
    "body_slam"
   ],
   [
-   42,
+   20,
+   "earth_smash"
+  ],
+  [
+   26,
+   "wild_swing"
+  ],
+  [
+   32,
+   "swallow"
+  ],
+  [
+   38,
+   "ground_pound"
+  ],
+  [
+   44,
+   "renew"
+  ],
+  [
+   50,
+   "great_regrowth"
+  ],
+  [
+   56,
    "bloom"
   ],
   [
-   59,
-   "revive"
+   62,
+   "elemental_ward"
+  ],
+  [
+   69,
+   "life_spark"
   ]
  ]
 }

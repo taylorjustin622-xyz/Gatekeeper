@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "pack_howl",
-  "rending_pounce",
-  "feast",
   "gamble_slash"
  ],
  "resist": {
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "rush"
+  ],
+  [
+   14,
    "cheap_shot"
   ],
   [
+   20,
+   "rending_pounce"
+  ],
+  [
    26,
+   "flash_step"
+  ],
+  [
+   32,
+   "feast"
+  ],
+  [
+   38,
    "gouge"
   ],
   [
-   42,
+   44,
    "filch"
   ],
   [
-   59,
-   "finisher"
+   50,
+   "pack_howl"
+  ],
+  [
+   56,
+   "bubble_shield"
+  ],
+  [
+   62,
+   "mirror_shield"
+  ],
+  [
+   69,
+   "regen_guard"
   ]
  ]
 }

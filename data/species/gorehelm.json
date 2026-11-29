@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "warcry",
-  "cleave",
-  "rally",
   "can_opener"
  ],
  "resist": {
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
-   "body_slam"
+   8,
+   "haymaker"
+  ],
+  [
+   14,
+   "leg_sweep"
+  ],
+  [
+   20,
+   "cleave"
   ],
   [
    26,
    "mend"
   ],
   [
-   42,
-   "wild_swing"
+   32,
+   "warcry"
   ],
   [
-   59,
+   38,
+   "armor_break"
+  ],
+  [
+   44,
    "reckless_charge"
+  ],
+  [
+   50,
+   "rally"
+  ],
+  [
+   56,
+   "war_cry"
+  ],
+  [
+   62,
+   "mend_all"
+  ],
+  [
+   69,
+   "bloom"
   ]
  ]
 }

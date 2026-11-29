@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "pounce",
-  "raptor_claw"
+  "rush"
  ],
  "size": "small",
  "resist": {
@@ -45,16 +44,28 @@
  ],
  "learns": [
   [
-   3,
-   "charge_up"
+   2,
+   "twin_jab"
   ],
   [
-   10,
-   "sidestep"
+   5,
+   "raptor_claw"
   ],
   [
-   18,
+   9,
+   "pounce"
+  ],
+  [
+   13,
    "cheap_shot"
+  ],
+  [
+   17,
+   "hex_bolt"
+  ],
+  [
+   21,
+   "blood_whip"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "stone_sling",
-  "watchful_eye",
   "flash_step"
  ],
  "size": "small",
@@ -45,15 +43,27 @@
  ],
  "learns": [
   [
-   3,
-   "sidestep"
+   2,
+   "haymaker"
   ],
   [
-   10,
+   5,
+   "stone_sling"
+  ],
+  [
+   9,
+   "watchful_eye"
+  ],
+  [
+   13,
    "wild_swing"
   ],
   [
-   18,
+   17,
+   "tremor"
+  ],
+  [
+   21,
    "rockslide"
   ]
  ]

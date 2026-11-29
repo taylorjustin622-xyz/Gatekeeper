@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "sanctuary",
-  "final_verdict",
-  "resurrect",
   "mend"
  ],
  "size": "large",
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
    "chant"
   ],
   [
+   14,
+   "mind_spike"
+  ],
+  [
+   20,
+   "final_verdict"
+  ],
+  [
    26,
+   "purify"
+  ],
+  [
+   32,
+   "sanctuary"
+  ],
+  [
+   38,
+   "blind_dust"
+  ],
+  [
+   44,
    "holy_smite"
   ],
   [
-   42,
-   "mend_all"
+   50,
+   "resurrect"
   ],
   [
-   59,
-   "life_spark"
+   56,
+   "radiance"
+  ],
+  [
+   62,
+   "bloom"
+  ],
+  [
+   69,
+   "cleanse"
   ]
  ]
 }

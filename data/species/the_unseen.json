@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "event_horizon",
-  "unmake",
-  "void_gaze",
   "life_tap"
  ],
  "size": "large",
@@ -50,19 +47,47 @@
  ],
  "learns": [
   [
-   10,
-   "mind_spike"
+   8,
+   "charge_up"
+  ],
+  [
+   14,
+   "drain_mana"
+  ],
+  [
+   20,
+   "unmake"
   ],
   [
    26,
    "muddle"
   ],
   [
-   42,
-   "shrapnel"
+   32,
+   "void_gaze"
   ],
   [
-   59,
+   38,
+   "silence"
+  ],
+  [
+   44,
+   "mana_burst"
+  ],
+  [
+   50,
+   "event_horizon"
+  ],
+  [
+   56,
+   "unstable_orb"
+  ],
+  [
+   62,
+   "blastwave"
+  ],
+  [
+   69,
    "falling_star"
   ]
  ]

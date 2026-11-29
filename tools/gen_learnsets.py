@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gives every monster a level-up learnset ("learns": [[level, move id], ...]) drawn from the
+"""Gives every monster its birth moves and a level-up learnset ("learns": [[level, move id], ...]) drawn from the
 general moves, matched to its stats, elements, size, family and role.
 
     python3 tools/gen_learnsets.py            # preview
@@ -55,9 +55,11 @@ FAM_LIKE = {
     "ooze": {"poison", "debuff_def", "expose", "regen", "transfuse", "heal_block"},
     "chimera": {"imbue", "wild", "breath", "keen_edge", "multi"},
 }
-FAM_COUNT_BY_RANK = {1: 3, 2: 4, 3: 4, 4: 5, 5: 5, 6: 5}
-FIRST_LV = {1: 3, 2: 4, 3: 5, 4: 6, 5: 8, 6: 10}
-LAST_FRAC = 0.6
+# Moves learned over a lifetime (signature moves included), by rank.
+TOTAL_BY_RANK = {1: 6, 2: 7, 3: 8, 4: 9, 5: 10, 6: 11}
+FIRST_LV = {1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 8}
+LAST_FRAC = 0.7
+MAX_MOVES = 12
 
 HEAL = {"heal", "heal_pct", "heal_full", "regen", "revive", "transfuse", "reraise", "cure", "cure_all"}
 BUFF = {"buff_atk", "buff_def", "buff_agl", "buff_all", "barrier", "haste", "focus", "spikes", "evasion", "charge",
@@ -147,25 +149,35 @@ def score(k, p, rnd):
 
 
 USES = {}
-CAP = 10   # no general move goes to more than this many monsters
+CAP = 15   # no general move goes to more than this many monsters
+
+
+def birth_moves(sp):
+    """Moves known from birth: the species' own non-signature starters."""
+    sig = set(sp.get("signature", []))
+    return [m for m in sp.get("skills", []) if m not in sig]
 
 
 def pick(sp):
     p = profile(sp)
     rnd = random.Random(sp["id"])
-    want = min(FAM_COUNT_BY_RANK[p["tier"]], 8 - len(sp.get("skills", [])))
-    if want <= 0:
-        return []
-    known = set(sp.get("skills", []))
+    # the signature move that grows comes first, so it arrives well before it grows
+    sigs = sorted(sp.get("signature", []), key=lambda m: (0 if SKILLS[m].get("upgrade") else 1,
+                                                          int(SKILLS[m].get("mp", 0)), SKILLS[m]["name"]))
+    birth = birth_moves(sp)
+    total = TOTAL_BY_RANK[p["tier"]] + rnd.choice([0, 0, 1])
+    total = min(total, MAX_MOVES - max(1, len(birth)))
+    want = max(0, total - len(sigs)) + (0 if birth else 1)   # one extra to start with if born knowing nothing
+    known = set(birth) | set(sigs)
     cand = [k for k in POOL if k["id"] not in known and USES.get(k["id"], 0) < CAP]
-    ranked = sorted(cand, key=lambda k: -(score(k, p, rnd) - 0.35 * USES.get(k["id"], 0)))
+    ranked = sorted(cand, key=lambda k: -(score(k, p, rnd) - 0.25 * USES.get(k["id"], 0)))
     out, kinds, els = [], {}, {}
     for k in ranked:
         kd = kind(k)
         el = k.get("element", "none")
-        if kinds.get(kd, 0) >= (3 if kd in ("phys", "spell") else 2):
+        if kinds.get(kd, 0) >= (4 if kd in ("phys", "spell") else 3):
             continue
-        if el != "none" and els.get(el, 0) >= 2:
+        if el != "none" and els.get(el, 0) >= 3:
             continue
         out.append(k)
         USES[k["id"]] = USES.get(k["id"], 0) + 1
@@ -173,15 +185,33 @@ def pick(sp):
         els[el] = els.get(el, 0) + 1
         if len(out) >= want:
             break
-    # cheaper moves first, strongest last
     out.sort(key=lambda k: (int(k.get("mp", 0)), k["name"]))
+    if not birth and out:
+        birth = [out.pop(0)["id"]]
+    # Lay out levels: general moves cheap-to-strong, signature moves slotted in at set points.
     lo = FIRST_LV[p["tier"]]
-    hi = max(lo + len(out), int(int(sp.get("max_level", 40)) * LAST_FRAC))
-    res = []
-    for i, k in enumerate(out):
-        lv = lo if len(out) == 1 else lo + (hi - lo) * i // (len(out) - 1)
-        res.append([int(lv), k["id"]])
-    return res
+    mx = int(sp.get("max_level", 40))
+    hi = max(lo + len(out) + len(sigs), int(mx * LAST_FRAC))
+    n = len(out) + len(sigs)
+    slots = [lo + (hi - lo) * i // max(1, n - 1) for i in range(n)]
+    # signature slots: spread over the first ~60% so the main one arrives before it grows
+    sig_idx = [round((n - 1) * f) for f in ([0.15, 0.45, 0.7][:len(sigs)] if len(sigs) <= 3 else
+                                             [i / (len(sigs) + 1) for i in range(1, len(sigs) + 1)])]
+    used = set()
+    fixed = {}
+    for m, i in zip(sigs, sig_idx):
+        while i in used:
+            i += 1
+        used.add(i)
+        lv = slots[min(i, n - 1)]
+        up = SKILLS[m].get("upgrade")
+        if up:
+            lv = min(lv, int(up["level"]) - 4)
+        fixed[m] = max(2, lv)
+    gen_slots = [slots[i] for i in range(n) if i not in used]
+    res = [[lv, m] for m, lv in fixed.items()] + [[lv, k["id"]] for lv, k in zip(gen_slots, out)]
+    res.sort(key=lambda x: (x[0], x[1]))
+    return birth, res
 
 
 def main():
@@ -190,23 +220,25 @@ def main():
     random.Random(7).shuffle(order)
     picked = {}
     for sid, (f, sp) in order:
-        if KEEP and sp.get("learns"):
+        if KEEP and sp.get("learns") and not set(sp.get("signature", [])) & set(sp.get("skills", [])):
             continue
         picked[sid] = pick(sp)
     for sid, (f, sp) in sorted(SPECIES.items(), key=lambda x: (x[1][1]["family"], x[1][1]["tier"])):
         if sid not in picked:
             continue
-        ls = picked[sid]
+        birth, ls = picked[sid]
         for _, m in ls:
             counts[m] = counts.get(m, 0) + 1
         if not WRITE or "-q" not in sys.argv:
-            print("%-8s %d %-14s %s" % (sp["family"][:8], sp["tier"], sp["name"],
-                                        ", ".join("%d %s" % (lv, SKILLS[m]["name"]) for lv, m in ls)))
+            print("%-8s %d %-14s [%s] %s" % (sp["family"][:8], sp["tier"], sp["name"], ", ".join(SKILLS[m]["name"] for m in birth),
+                                        ", ".join("%d %s%s" % (lv, SKILLS[m]["name"], "*" if m in sp.get("signature", []) else "") for lv, m in ls)))
         if WRITE:
             sp["learns"] = ls
+            sp["skills"] = birth
             json.dump(sp, open(os.path.join(ROOT, "data", "species", f), "w"), indent=1)
     unused = [k["name"] for k in POOL if k["id"] not in counts]
-    print("\nmoves handed out: %d of %d; unused: %s" % (len(counts), len(POOL), ", ".join(sorted(unused))))
+    print("\nmoves handed out: %d slots, %d different of %d; unused: %s" % (sum(counts.values()),
+          len([m for m in counts if m in {k["id"] for k in POOL}]), len(POOL), ", ".join(sorted(unused))))
     top = sorted(counts.items(), key=lambda x: -x[1])[:10]
     print("most common:", ", ".join("%s x%d" % (SKILLS[m]["name"], n) for m, n in top))
 

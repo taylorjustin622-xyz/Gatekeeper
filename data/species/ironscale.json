@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "scale_guard",
-  "crush",
   "scorch_breath"
  ],
  "resist": {
@@ -45,23 +43,39 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "raven_beak"
+  ],
+  [
+   9,
+   "crush"
+  ],
+  [
+   13,
    "body_slam"
   ],
   [
-   12,
-   "disarm"
+   17,
+   "cinder_mark"
   ],
   [
-   19,
-   "shield_bash"
+   21,
+   "scale_guard"
   ],
   [
-   26,
-   "wyrmfire"
+   25,
+   "crushing_drop"
+  ],
+  [
+   29,
+   "shatter"
   ],
   [
    33,
+   "wyrmfire"
+  ],
+  [
+   38,
    "heat_wave"
   ]
  ]

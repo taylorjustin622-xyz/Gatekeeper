@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "shadow_step",
-  "ambush",
   "twin_jab"
  ],
  "resist": {
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "frost_breath"
+  ],
+  [
+   10,
+   "ambush"
+  ],
+  [
+   15,
    "rush"
   ],
   [
-   16,
+   20,
    "sidestep"
   ],
   [
    25,
+   "shadow_step"
+  ],
+  [
+   29,
    "blitz"
   ],
   [
-   33,
-   "chill"
+   34,
+   "flash_step"
   ],
   [
-   42,
+   39,
+   "frost_mark"
+  ],
+  [
+   44,
    "sonic_thrust"
+  ],
+  [
+   49,
+   "snowfall"
   ]
  ]
 }

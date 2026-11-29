@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "forge_hammer",
-  "sparkburst",
   "ironhide"
  ],
  "size": "large",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
-   "shield_bash"
+   4,
+   "body_slam"
   ],
   [
-   12,
-   "flame_lash"
+   7,
+   "forge_hammer"
+  ],
+  [
+   11,
+   "goad"
+  ],
+  [
+   15,
+   "sparkburst"
   ],
   [
    19,
+   "shield_bash"
+  ],
+  [
+   23,
    "ground_pound"
   ],
   [
    27,
    "crushing_drop"
+  ],
+  [
+   31,
+   "emberstorm"
   ]
  ]
 }

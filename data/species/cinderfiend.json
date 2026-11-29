@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "flame_fist",
-  "ash_cloud",
   "charge_up"
  ],
  "size": "large",
@@ -46,19 +44,35 @@
  ],
  "learns": [
   [
-   5,
-   "finisher"
+   4,
+   "disarm"
   ],
   [
-   12,
-   "flame_lash"
+   7,
+   "flame_fist"
+  ],
+  [
+   11,
+   "ember"
+  ],
+  [
+   15,
+   "ash_cloud"
   ],
   [
    19,
-   "can_opener"
+   "gamble_slash"
+  ],
+  [
+   23,
+   "finisher"
   ],
   [
    27,
+   "flame_lash"
+  ],
+  [
+   31,
    "heat_wave"
   ]
  ]

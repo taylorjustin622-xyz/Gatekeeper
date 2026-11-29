@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 1,
  "skills": [
-  "horn_bolt",
-  "thunder_stampede",
   "mend"
  ],
  "size": "large",
@@ -49,24 +47,44 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "spark"
   ],
   [
+   8,
+   "horn_bolt"
+  ],
+  [
    12,
-   "chain_bolt"
+   "thornskin"
+  ],
+  [
+   16,
+   "mana_leak"
   ],
   [
    19,
-   "war_cry"
+   "thunder_stampede"
   ],
   [
-   26,
+   23,
+   "chain_bolt"
+  ],
+  [
+   27,
+   "crackle"
+  ],
+  [
+   30,
    "rockslide"
   ],
   [
-   33,
-   "terror"
+   34,
+   "ghost_strike"
+  ],
+  [
+   38,
+   "mimicry"
   ]
  ]
 }

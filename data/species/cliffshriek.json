@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "crag_dive",
-  "screech",
   "rust_breath"
  ],
  "resist": {
@@ -45,24 +43,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "blitz"
+  ],
+  [
+   9,
+   "crag_dive"
+  ],
+  [
+   13,
    "gust"
   ],
   [
-   12,
+   17,
    "leg_sweep"
   ],
   [
-   19,
-   "skewer"
+   21,
+   "screech"
   ],
   [
-   26,
-   "spark"
+   25,
+   "can_opener"
+  ],
+  [
+   29,
+   "crackle"
   ],
   [
    33,
-   "static_mark"
+   "cyclone"
+  ],
+  [
+   38,
+   "thunderhead"
   ]
  ]
 }

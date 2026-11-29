@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "iron_stomp",
-  "red_frenzy",
   "twin_jab"
  ],
  "size": "small",
@@ -46,20 +44,40 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "disarm"
+  ],
+  [
+   7,
+   "iron_stomp"
+  ],
+  [
+   10,
+   "glint"
+  ],
+  [
+   14,
    "headbutt"
   ],
   [
-   12,
-   "sonic_thrust"
+   17,
+   "red_frenzy"
   ],
   [
-   19,
-   "blood_whip"
+   20,
+   "chant"
+  ],
+  [
+   24,
+   "hasten"
   ],
   [
    27,
-   "radiance"
+   "sonic_thrust"
+  ],
+  [
+   31,
+   "blood_whip"
   ]
  ]
 }

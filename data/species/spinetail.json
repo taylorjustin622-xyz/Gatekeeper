@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "tail_club",
-  "spike_guard",
   "twin_jab"
  ],
  "size": "medium",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "cheap_shot"
   ],
   [
-   12,
+   7,
+   "tail_club"
+  ],
+  [
+   11,
    "lacerate"
   ],
   [
+   15,
+   "spike_guard"
+  ],
+  [
    19,
-   "armor_break"
+   "hex_bolt"
+  ],
+  [
+   23,
+   "empower"
   ],
   [
    27,
-   "hex_bolt"
+   "elemental_ward"
+  ],
+  [
+   31,
+   "regen_guard"
   ]
  ]
 }

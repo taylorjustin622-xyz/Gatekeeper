@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "mace_smash",
-  "brace",
   "can_opener"
  ],
  "size": "large",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   5,
-   "haymaker"
+   4,
+   "mp_gift"
   ],
   [
-   12,
-   "payback"
+   7,
+   "mace_smash"
+  ],
+  [
+   11,
+   "sacrifice_play"
+  ],
+  [
+   15,
+   "brace"
   ],
   [
    19,
-   "war_cry"
+   "haymaker"
+  ],
+  [
+   23,
+   "flurry"
   ],
   [
    27,
-   "elemental_ward"
+   "shatter"
+  ],
+  [
+   31,
+   "regen_guard"
   ]
  ]
 }

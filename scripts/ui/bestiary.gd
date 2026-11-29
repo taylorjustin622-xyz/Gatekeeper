@@ -251,15 +251,14 @@ func _open(i: int) -> void:
 		_line("None yet.", 14)
 
 	var sigs: Array = sp.get("signature", [])
-	if not sigs.is_empty():
-		_head("SIGNATURE MOVES", 16)
-		for sid in sigs:
-			_move(sid)
-	var others: Array = sp.get("skills", []).filter(func(s): return not s in sigs)
-	if not others.is_empty():
-		_head("OTHER MOVES", 16)
-		for sid in others:
-			_move(sid)
+	if not sp.get("skills", []).is_empty():
+		_head("BORN KNOWING", 16)
+		for sid in sp.get("skills", []):
+			_move(sid, "", sid in sigs)
+	if not sp.get("learns", []).is_empty():
+		_head("LEARNS", 16)
+		for pr in sp.get("learns", []):
+			_move(String(pr[1]), "Lv %d  " % int(pr[0]), String(pr[1]) in sigs)
 
 	_head("RESISTANCES", 16)
 	var by_level := {1: [], 2: [], 3: []}
@@ -304,13 +303,17 @@ func _entry(title: String, desc: String) -> void:
 	_line(title, 16, UI.ACCENT)
 	_line(desc, 14)
 
-func _move(sid: String) -> void:
+func _move(sid: String, prefix: String = "", sig: bool = false) -> void:
 	var sk: Dictionary = Data.db.skills.get(sid, {})
 	if sk.is_empty():
 		return
 	var mp := int(sk.get("mp", 0))
 	var tag := "%s%s" % [String(sk.get("type", "")), ("  %d MP" % mp) if mp > 0 else ""]
-	_entry("%s   [%s]" % [sk.get("name", sid), tag], sk.get("desc", ""))
+	var desc := String(sk.get("desc", ""))
+	var up: Dictionary = sk.get("upgrade", {})
+	if not up.is_empty() and Data.db.skills.has(String(up.get("to", ""))):
+		desc += " Grows into %s at Lv %d." % [Data.db.skills[up["to"]]["name"], int(up["level"])]
+	_entry("%s%s%s   [%s]" % [prefix, sk.get("name", sid), " *" if sig else "", tag], desc)
 
 func _stat_bar(st: String, v: int) -> void:
 	var h := HBoxContainer.new()

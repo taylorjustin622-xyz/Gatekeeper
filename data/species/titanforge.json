@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "earthquake",
-  "siege_fist",
-  "unbreakable",
   "shatter"
  ],
  "resist": {
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
-   "disarm"
+   8,
+   "body_slam"
   ],
   [
-   26,
+   14,
    "ironhide"
   ],
   [
-   42,
+   20,
+   "siege_fist"
+  ],
+  [
+   26,
+   "leg_sweep"
+  ],
+  [
+   32,
+   "earthquake"
+  ],
+  [
+   38,
    "cleaving_arc"
   ],
   [
-   59,
+   44,
    "ward"
+  ],
+  [
+   50,
+   "unbreakable"
+  ],
+  [
+   56,
+   "pressure_point"
+  ],
+  [
+   62,
+   "tremor"
+  ],
+  [
+   69,
+   "shell_wall"
   ]
  ]
 }

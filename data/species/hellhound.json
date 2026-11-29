@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "hellfire_breath",
-  "brimstone_maul",
   "twin_jab"
  ],
  "size": "medium",
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
-   "rush"
+   3,
+   "leg_sweep"
   ],
   [
-   10,
+   7,
+   "brimstone_maul"
+  ],
+  [
+   11,
    "finisher"
   ],
   [
-   17,
+   15,
+   "hellfire_breath"
+  ],
+  [
+   19,
    "ignite"
   ],
   [
-   24,
+   23,
    "sonic_thrust"
+  ],
+  [
+   28,
+   "shatter"
   ]
  ]
 }

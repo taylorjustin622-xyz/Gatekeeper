@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "star_fall",
-  "madness",
   "gravity_well"
  ],
  "size": "medium",
@@ -48,24 +46,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
    "drain_mana"
   ],
   [
-   16,
+   10,
+   "star_fall"
+  ],
+  [
+   15,
    "mark"
   ],
   [
+   20,
+   "pop"
+  ],
+  [
    25,
+   "madness"
+  ],
+  [
+   29,
+   "muddle"
+  ],
+  [
+   34,
    "mana_burst"
   ],
   [
-   33,
-   "blastwave"
+   39,
+   "unstable_orb"
   ],
   [
-   42,
+   44,
    "falling_star"
+  ],
+  [
+   49,
+   "graveyard_call"
   ]
  ]
 }

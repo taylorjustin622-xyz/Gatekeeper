@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "pebble_shot",
-  "harden"
+  "ironhide"
  ],
  "resist": {
   "poison": 3,
@@ -45,16 +44,28 @@
  ],
  "learns": [
   [
-   3,
+   2,
+   "shield_bash"
+  ],
+  [
+   5,
+   "pebble_shot"
+  ],
+  [
+   9,
+   "harden"
+  ],
+  [
+   13,
+   "ward"
+  ],
+  [
+   17,
    "bubble_shield"
   ],
   [
-   10,
+   21,
    "tremor"
-  ],
-  [
-   18,
-   "shell_wall"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "venom_barb",
-  "dive",
   "flash_step"
  ],
  "resist": {
@@ -45,19 +43,35 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "focus"
   ],
   [
-   12,
-   "hoar_breath"
+   7,
+   "venom_barb"
+  ],
+  [
+   11,
+   "blitz"
+  ],
+  [
+   15,
+   "dive"
   ],
   [
    19,
    "rust_breath"
   ],
   [
+   23,
+   "wyrmfire"
+  ],
+  [
    27,
+   "mana_shield"
+  ],
+  [
+   31,
    "chaos_breath"
   ]
  ]

@@ -24,9 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "hex_brew",
-  "bog_grasp",
-  "brew",
   "venom_spore"
  ],
  "size": "medium",
@@ -49,20 +46,44 @@
  ],
  "learns": [
   [
-   8,
-   "glint"
+   6,
+   "yawn"
   ],
   [
-   19,
+   10,
+   "hex_brew"
+  ],
+  [
+   15,
+   "chant"
+  ],
+  [
+   20,
+   "drowse"
+  ],
+  [
+   25,
+   "bog_grasp"
+  ],
+  [
+   29,
+   "filch"
+  ],
+  [
+   34,
+   "brew"
+  ],
+  [
+   39,
    "holy_smite"
   ],
   [
-   30,
-   "bloom"
+   44,
+   "radiance"
   ],
   [
-   42,
-   "cleanse"
+   49,
+   "bloom"
   ]
  ]
 }

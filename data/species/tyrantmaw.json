@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "tyrant_bite",
-  "earthquake_stomp",
-  "primal_roar",
   "charge_up"
  ],
  "size": "large",
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
-   "mp_gift"
-  ],
-  [
-   26,
+   8,
    "cheap_shot"
   ],
   [
-   42,
+   14,
    "gouge"
   ],
   [
-   59,
-   "leg_sweep"
+   20,
+   "tyrant_bite"
+  ],
+  [
+   26,
+   "armor_break"
+  ],
+  [
+   32,
+   "primal_roar"
+  ],
+  [
+   38,
+   "skewer"
+  ],
+  [
+   44,
+   "bubble_shield"
+  ],
+  [
+   50,
+   "earthquake_stomp"
+  ],
+  [
+   56,
+   "echo_chant"
+  ],
+  [
+   62,
+   "mana_shield"
+  ],
+  [
+   69,
+   "gravity_well"
   ]
  ]
 }

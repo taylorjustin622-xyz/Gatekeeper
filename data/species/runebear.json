@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "earth_spirit",
-  "stomp",
   "mend"
  ],
  "resist": {
@@ -46,24 +44,48 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "purify"
+  ],
+  [
+   10,
+   "sand_breath"
+  ],
+  [
+   14,
+   "stomp"
+  ],
+  [
+   18,
    "thornskin"
   ],
   [
-   16,
+   23,
+   "earth_spirit"
+  ],
+  [
+   27,
+   "mana_burst"
+  ],
+  [
+   31,
+   "contagion"
+  ],
+  [
+   36,
    "tremor"
   ],
   [
-   25,
+   40,
    "rockslide"
   ],
   [
-   33,
+   44,
    "terror"
   ],
   [
-   42,
-   "revive"
+   49,
+   "bloom"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "wall_up",
-  "topple",
   "bubble_shield"
  ],
  "resist": {
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
-   "headbutt"
+   4,
+   "raven_beak"
   ],
   [
-   12,
-   "ward"
+   7,
+   "topple"
+  ],
+  [
+   11,
+   "gamble_slash"
+  ],
+  [
+   15,
+   "wall_up"
   ],
   [
    19,
-   "pressure_point"
+   "goad"
+  ],
+  [
+   23,
+   "quicken"
   ],
   [
    27,
-   "shell_wall"
+   "ward"
+  ],
+  [
+   31,
+   "pressure_point"
   ]
  ]
 }

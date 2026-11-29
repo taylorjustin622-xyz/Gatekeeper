@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "spore_strike",
-  "cap_shield",
   "bubble_shield"
  ],
  "size": "medium",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
-   "gamble_slash"
+   4,
+   "mp_gift"
   ],
   [
-   12,
-   "lacerate"
+   7,
+   "spore_strike"
+  ],
+  [
+   11,
+   "raven_beak"
+  ],
+  [
+   15,
+   "cap_shield"
   ],
   [
    19,
-   "flurry"
+   "gamble_slash"
+  ],
+  [
+   23,
+   "tailspin"
   ],
   [
    27,
    "sand_breath"
+  ],
+  [
+   31,
+   "shatter"
   ]
  ]
 }

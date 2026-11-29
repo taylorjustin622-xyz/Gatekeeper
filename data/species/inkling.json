@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "blot",
-  "scribble",
   "spark"
  ],
  "resist": {
@@ -46,20 +44,32 @@
  ],
  "learns": [
   [
-   4,
-   "meditate"
+   3,
+   "sonic_thrust"
   ],
   [
-   10,
-   "pop"
+   7,
+   "scribble"
   ],
   [
-   17,
+   11,
    "static_mark"
   ],
   [
-   24,
-   "shrapnel"
+   15,
+   "blot"
+  ],
+  [
+   19,
+   "unstable_orb"
+  ],
+  [
+   23,
+   "volatile_charge"
+  ],
+  [
+   28,
+   "crackle"
   ]
  ]
 }

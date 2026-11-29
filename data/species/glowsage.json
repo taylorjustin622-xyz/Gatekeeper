@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "lumen_spores",
-  "mind_haze",
   "mend"
  ],
  "size": "medium",
@@ -47,24 +45,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "stone_dart"
+  ],
+  [
+   10,
+   "mind_haze"
+  ],
+  [
+   15,
+   "drowse"
+  ],
+  [
+   20,
    "mind_spike"
   ],
   [
-   16,
+   25,
+   "lumen_spores"
+  ],
+  [
+   29,
    "renew"
   ],
   [
-   25,
+   34,
    "sand_breath"
   ],
   [
-   33,
+   39,
    "soothe"
   ],
   [
-   42,
-   "rockslide"
+   44,
+   "tremor"
+  ],
+  [
+   49,
+   "bloom"
   ]
  ]
 }

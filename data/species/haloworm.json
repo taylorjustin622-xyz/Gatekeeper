@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "halo_ring",
-  "bless",
   "mend"
  ],
  "size": "small",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "chant"
+  ],
+  [
+   6,
+   "halo_ring"
   ],
   [
    10,
    "purify"
   ],
   [
+   13,
+   "bless"
+  ],
+  [
    17,
-   "blind_dust"
+   "soothe"
+  ],
+  [
+   20,
+   "holy_smite"
   ],
   [
    24,
-   "holy_smite"
+   "mend_all"
+  ],
+  [
+   28,
+   "radiance"
   ]
  ]
 }

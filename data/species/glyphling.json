@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "flicker",
-  "glyph_bolt",
   "mend",
   "drowse"
  ],
@@ -47,16 +45,32 @@
  ],
  "learns": [
   [
-   3,
-   "mind_spike"
+   2,
+   "arcane_bolt"
   ],
   [
-   10,
+   5,
+   "glyph_bolt"
+  ],
+  [
+   8,
+   "soothe"
+  ],
+  [
+   11,
+   "flicker"
+  ],
+  [
+   14,
    "unstable_orb"
   ],
   [
-   18,
+   17,
    "volatile_charge"
+  ],
+  [
+   21,
+   "blastwave"
   ]
  ]
 }

@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "pack_hunt",
-  "hamstring",
   "synergy"
  ],
  "resist": {
@@ -45,20 +43,40 @@
  ],
  "learns": [
   [
-   5,
-   "flash_step"
+   4,
+   "sidestep"
   ],
   [
-   12,
+   7,
+   "pack_hunt"
+  ],
+  [
+   10,
+   "cheap_shot"
+  ],
+  [
+   14,
    "last_stand"
   ],
   [
-   19,
-   "finisher"
+   17,
+   "hamstring"
+  ],
+  [
+   20,
+   "cleaving_arc"
+  ],
+  [
+   24,
+   "filch"
   ],
   [
    27,
    "hex_bolt"
+  ],
+  [
+   31,
+   "sonic_thrust"
   ]
  ]
 }

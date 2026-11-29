@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "bone_hex",
-  "spirit_rattle",
   "mend"
  ],
  "resist": {
@@ -46,24 +44,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
+   "arcane_bolt"
+  ],
+  [
+   10,
+   "bone_hex"
+  ],
+  [
+   15,
    "filch"
   ],
   [
-   16,
+   20,
    "hex_bolt"
   ],
   [
    25,
-   "renew"
+   "spirit_rattle"
   ],
   [
-   33,
+   29,
+   "mind_spike"
+  ],
+  [
+   34,
+   "purify"
+  ],
+  [
+   39,
    "soul_rend"
   ],
   [
-   42,
-   "mend_all"
+   44,
+   "cleanse"
+  ],
+  [
+   49,
+   "revive"
   ]
  ]
 }

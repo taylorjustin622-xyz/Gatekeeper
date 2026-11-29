@@ -24,8 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "ladle_bonk",
-  "hot_stew",
   "mend"
  ],
  "size": "small",
@@ -45,16 +43,32 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "transfuse"
   ],
   [
-   10,
+   5,
+   "ladle_bonk"
+  ],
+  [
+   8,
    "goad"
   ],
   [
-   18,
-   "purify"
+   11,
+   "hot_stew"
+  ],
+  [
+   14,
+   "mind_spike"
+  ],
+  [
+   17,
+   "soften"
+  ],
+  [
+   21,
+   "mend_all"
   ]
  ]
 }

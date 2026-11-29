@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "inferno",
-  "brimstone",
-  "dominion",
   "twin_jab"
  ],
  "size": "large",
@@ -48,19 +45,47 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "raven_beak"
+  ],
+  [
+   14,
    "cleaving_arc"
   ],
   [
+   20,
+   "brimstone"
+  ],
+  [
    26,
+   "finisher"
+  ],
+  [
+   32,
+   "dominion"
+  ],
+  [
+   38,
+   "flame_lash"
+  ],
+  [
+   44,
+   "flurry"
+  ],
+  [
+   50,
+   "inferno"
+  ],
+  [
+   56,
    "ignite"
   ],
   [
-   42,
-   "pressure_point"
+   62,
+   "hex"
   ],
   [
-   59,
+   69,
    "heat_wave"
   ]
  ]

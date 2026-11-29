@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "gorge",
-  "bile_flood",
   "ironhide"
  ],
  "size": "large",
@@ -46,19 +44,35 @@
  ],
  "learns": [
   [
-   5,
-   "twin_jab"
+   4,
+   "finisher"
   ],
   [
-   12,
-   "ember"
+   7,
+   "gorge"
+  ],
+  [
+   11,
+   "flame_lash"
+  ],
+  [
+   15,
+   "bile_flood"
   ],
   [
    19,
-   "blood_whip"
+   "ignite"
+  ],
+  [
+   23,
+   "can_opener"
   ],
   [
    27,
+   "hex"
+  ],
+  [
+   31,
    "heat_wave"
   ]
  ]

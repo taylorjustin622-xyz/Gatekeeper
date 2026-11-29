@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "faerie_fire",
-  "lead_astray"
+  "glint"
  ],
  "size": "small",
  "resist": {
@@ -46,16 +45,28 @@
  ],
  "learns": [
   [
-   3,
-   "ember"
-  ],
-  [
-   10,
-   "glint"
-  ],
-  [
-   18,
+   2,
    "yawn"
+  ],
+  [
+   5,
+   "faerie_fire"
+  ],
+  [
+   9,
+   "lead_astray"
+  ],
+  [
+   13,
+   "cinder_mark"
+  ],
+  [
+   17,
+   "emberstorm"
+  ],
+  [
+   21,
+   "radiance"
   ]
  ]
 }

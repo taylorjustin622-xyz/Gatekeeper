@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "triple_breath",
-  "rending_claws",
-  "roar",
   "charge_up"
  ],
  "size": "large",
@@ -49,20 +46,48 @@
  ],
  "learns": [
   [
-   10,
+   8,
    "scorch_breath"
   ],
   [
+   14,
+   "twin_jab"
+  ],
+  [
+   20,
+   "rending_claws"
+  ],
+  [
    26,
+   "tailspin"
+  ],
+  [
+   32,
+   "roar"
+  ],
+  [
+   38,
+   "cinder_mark"
+  ],
+  [
+   44,
    "flurry"
   ],
   [
-   42,
+   50,
+   "triple_breath"
+  ],
+  [
+   56,
+   "rust_breath"
+  ],
+  [
+   62,
    "wyrmfire"
   ],
   [
-   59,
-   "chaos_breath"
+   69,
+   "graveyard_call"
   ]
  ]
 }

@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "glamour_wave",
-  "thorn_court",
-  "wild_hunt",
   "mend"
  ],
  "size": "medium",
@@ -49,19 +46,47 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "transfuse"
+  ],
+  [
+   14,
    "glint"
   ],
   [
+   20,
+   "wild_hunt"
+  ],
+  [
    26,
+   "renew"
+  ],
+  [
+   32,
+   "glamour_wave"
+  ],
+  [
+   38,
    "sand_breath"
   ],
   [
-   42,
+   44,
+   "blind_dust"
+  ],
+  [
+   50,
+   "thorn_court"
+  ],
+  [
+   56,
+   "holy_smite"
+  ],
+  [
+   62,
    "radiance"
   ],
   [
-   59,
+   69,
    "bloom"
   ]
  ]

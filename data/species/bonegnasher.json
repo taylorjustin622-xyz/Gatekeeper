@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "frenzy",
-  "blood_rage",
   "twin_jab"
  ],
  "resist": {
@@ -45,24 +43,40 @@
  ],
  "learns": [
   [
-   6,
-   "feint"
+   5,
+   "haymaker"
   ],
   [
-   12,
-   "payback"
+   9,
+   "frenzy"
   ],
   [
-   19,
-   "wild_swing"
+   13,
+   "tailspin"
   ],
   [
-   26,
-   "mana_shield"
+   17,
+   "reckless_charge"
+  ],
+  [
+   21,
+   "blood_rage"
+  ],
+  [
+   25,
+   "skewer"
+  ],
+  [
+   29,
+   "empower"
   ],
   [
    33,
-   "graveyard_call"
+   "war_cry"
+  ],
+  [
+   38,
+   "soul_link"
   ]
  ]
 }

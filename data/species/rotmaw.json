@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "rot_bite",
-  "devour",
   "drowse"
  ],
  "size": "large",
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "lacerate"
   ],
   [
-   12,
+   9,
+   "devour"
+  ],
+  [
+   13,
    "ground_pound"
   ],
   [
-   19,
+   17,
+   "leech_seed"
+  ],
+  [
+   21,
+   "rot_bite"
+  ],
+  [
+   25,
    "sand_breath"
   ],
   [
-   26,
-   "skewer"
+   29,
+   "pressure_point"
   ],
   [
    33,
-   "lure"
+   "blood_whip"
+  ],
+  [
+   38,
+   "rockslide"
   ]
  ]
 }

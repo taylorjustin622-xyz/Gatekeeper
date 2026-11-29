@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "basilisk_gaze",
-  "stone_crunch",
   "charge_up"
  ],
  "size": "large",
@@ -46,24 +44,40 @@
  ],
  "learns": [
   [
-   6,
+   5,
    "body_slam"
   ],
   [
-   12,
-   "stone_dart"
+   9,
+   "stone_crunch"
   ],
   [
-   19,
+   13,
+   "gouge"
+  ],
+  [
+   17,
    "ground_pound"
   ],
   [
-   26,
-   "soften"
+   21,
+   "basilisk_gaze"
+  ],
+  [
+   25,
+   "lure"
+  ],
+  [
+   29,
+   "crushing_drop"
   ],
   [
    33,
-   "crushing_drop"
+   "tremor"
+  ],
+  [
+   38,
+   "rockslide"
   ]
  ]
 }

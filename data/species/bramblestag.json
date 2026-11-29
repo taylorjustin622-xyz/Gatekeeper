@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "thorn_charge",
-  "entangle",
   "charge_up"
  ],
  "resist": {
@@ -45,19 +43,35 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "rush"
   ],
   [
-   12,
+   7,
+   "thorn_charge"
+  ],
+  [
+   11,
    "sidestep"
+  ],
+  [
+   15,
+   "entangle"
   ],
   [
    19,
    "flash_step"
   ],
   [
+   23,
+   "payback"
+  ],
+  [
    27,
+   "quicken"
+  ],
+  [
+   31,
    "sonic_thrust"
   ]
  ]

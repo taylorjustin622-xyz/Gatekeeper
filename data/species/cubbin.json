@@ -24,8 +24,7 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "swipe",
-  "nap"
+  "mend"
  ],
  "resist": {
   "weaken": 1,
@@ -44,16 +43,32 @@
  ],
  "learns": [
   [
-   3,
+   2,
+   "shield_bash"
+  ],
+  [
+   5,
+   "swipe"
+  ],
+  [
+   8,
+   "stone_dart"
+  ],
+  [
+   11,
+   "nap"
+  ],
+  [
+   14,
    "purify"
   ],
   [
-   10,
+   17,
    "tremor"
   ],
   [
-   18,
-   "rockslide"
+   21,
+   "mend_all"
   ]
  ]
 }

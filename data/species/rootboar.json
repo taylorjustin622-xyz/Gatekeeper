@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "gore",
-  "uproot",
   "sidestep"
  ],
  "resist": {
@@ -45,24 +43,44 @@
  ],
  "learns": [
   [
-   6,
-   "flash_step"
+   5,
+   "gamble_slash"
+  ],
+  [
+   8,
+   "gore"
   ],
   [
    12,
    "payback"
   ],
   [
-   19,
+   16,
    "ground_pound"
   ],
   [
-   26,
+   19,
+   "uproot"
+  ],
+  [
+   23,
+   "reckless_charge"
+  ],
+  [
+   27,
    "thornskin"
   ],
   [
-   33,
+   30,
+   "lure"
+  ],
+  [
+   34,
    "war_cry"
+  ],
+  [
+   38,
+   "terror"
   ]
  ]
 }

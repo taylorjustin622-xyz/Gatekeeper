@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "maul",
-  "pack_tactics",
   "twin_jab"
  ],
  "resist": {
@@ -45,20 +43,40 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "blitz"
   ],
   [
-   12,
+   7,
+   "maul"
+  ],
+  [
+   10,
+   "flash_step"
+  ],
+  [
+   14,
+   "headbutt"
+  ],
+  [
+   17,
+   "pack_tactics"
+  ],
+  [
+   20,
    "leg_sweep"
   ],
   [
-   19,
+   24,
    "hasten"
   ],
   [
    27,
-   "pressure_point"
+   "synergy"
+  ],
+  [
+   31,
+   "snowfall"
   ]
  ]
 }

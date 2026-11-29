@@ -15,8 +15,6 @@
  "crit_type": 1,
  "exp_type": 1,
  "skills": [
-  "mulch_bite",
-  "burrow",
   "second_wind"
  ],
  "resist": {
@@ -55,20 +53,36 @@
  "wild_level": 3,
  "learns": [
   [
-   4,
-   "raven_beak"
+   3,
+   "twin_jab"
+  ],
+  [
+   6,
+   "mulch_bite"
   ],
   [
    10,
-   "feint"
+   "lacerate"
+  ],
+  [
+   13,
+   "burrow"
   ],
   [
    17,
+   "shield_bash"
+  ],
+  [
+   20,
    "stone_dart"
   ],
   [
    24,
-   "tailspin"
+   "sand_breath"
+  ],
+  [
+   28,
+   "skewer"
   ]
  ]
 }

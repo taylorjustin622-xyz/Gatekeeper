@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "toll",
-  "grab",
   "lure"
  ],
  "resist": {
@@ -45,19 +43,35 @@
  ],
  "learns": [
   [
-   4,
-   "haymaker"
+   3,
+   "raven_beak"
+  ],
+  [
+   6,
+   "grab"
   ],
   [
    10,
-   "shield_bash"
+   "disarm"
+  ],
+  [
+   13,
+   "toll"
   ],
   [
    17,
-   "hasten"
+   "shield_bash"
+  ],
+  [
+   20,
+   "stone_dart"
   ],
   [
    24,
+   "wild_swing"
+  ],
+  [
+   28,
    "rockslide"
   ]
  ]

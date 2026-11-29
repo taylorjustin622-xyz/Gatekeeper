@@ -24,8 +24,6 @@
  "wild_level": 5,
  "crit_type": 1,
  "skills": [
-  "trance_gaze",
-  "charm",
   "life_tap"
  ],
  "resist": {
@@ -47,24 +45,44 @@
  ],
  "learns": [
   [
-   8,
+   6,
    "frost_breath"
   ],
   [
-   16,
-   "yawn"
+   10,
+   "charm"
+  ],
+  [
+   15,
+   "chill"
+  ],
+  [
+   20,
+   "headbutt"
   ],
   [
    25,
-   "frost_mark"
+   "trance_gaze"
   ],
   [
-   33,
+   29,
+   "drowse"
+  ],
+  [
+   34,
+   "mind_spike"
+  ],
+  [
+   39,
    "muddle"
   ],
   [
-   42,
-   "mana_burst"
+   44,
+   "slow"
+  ],
+  [
+   49,
+   "snowfall"
   ]
  ]
 }

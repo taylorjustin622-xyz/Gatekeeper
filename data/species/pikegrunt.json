@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 2,
  "skills": [
-  "spear_thrust",
-  "pike_wall",
   "twin_jab"
  ],
  "size": "medium",
@@ -45,20 +43,36 @@
  ],
  "learns": [
   [
-   4,
-   "drain_mana"
-  ],
-  [
-   10,
+   3,
    "last_stand"
   ],
   [
+   6,
+   "spear_thrust"
+  ],
+  [
+   10,
+   "wild_swing"
+  ],
+  [
+   13,
+   "pike_wall"
+  ],
+  [
    17,
-   "payback"
+   "leech_bite"
+  ],
+  [
+   20,
+   "skewer"
   ],
   [
    24,
-   "can_opener"
+   "life_tap"
+  ],
+  [
+   28,
+   "mana_leak"
   ]
  ]
 }

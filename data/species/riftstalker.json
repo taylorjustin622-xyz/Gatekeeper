@@ -24,8 +24,6 @@
  "wild_level": 4,
  "crit_type": 2,
  "skills": [
-  "rift_step",
-  "fold",
   "flash_step"
  ],
  "size": "large",
@@ -46,23 +44,39 @@
  ],
  "learns": [
   [
-   6,
+   5,
+   "feint"
+  ],
+  [
+   9,
+   "rift_step"
+  ],
+  [
+   13,
+   "disarm"
+  ],
+  [
+   17,
    "headbutt"
   ],
   [
-   12,
+   21,
+   "fold"
+  ],
+  [
+   25,
+   "pop"
+  ],
+  [
+   29,
    "sonic_thrust"
   ],
   [
-   19,
+   33,
    "blastwave"
   ],
   [
-   26,
-   "shatter"
-  ],
-  [
-   33,
+   38,
    "falling_star"
   ]
  ]

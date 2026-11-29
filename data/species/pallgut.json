@@ -24,7 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "wide_swing",
   "ironhide",
   "charge_up"
  ],
@@ -44,19 +43,35 @@
  ],
  "learns": [
   [
-   5,
+   4,
    "body_slam"
   ],
   [
-   12,
-   "haymaker"
+   7,
+   "wide_swing"
+  ],
+  [
+   11,
+   "goad"
+  ],
+  [
+   15,
+   "shield_bash"
   ],
   [
    19,
-   "crushing_drop"
+   "reckless_charge"
+  ],
+  [
+   23,
+   "lure"
   ],
   [
    27,
+   "crushing_drop"
+  ],
+  [
+   31,
    "war_cry"
   ]
  ]

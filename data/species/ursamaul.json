@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 2,
  "skills": [
-  "mountain_crush",
-  "rage_roar",
-  "royal_maul",
   "twin_jab"
  ],
  "resist": {
@@ -48,20 +45,48 @@
  ],
  "learns": [
   [
-   10,
-   "payback"
+   8,
+   "flash_step"
+  ],
+  [
+   14,
+   "tailspin"
+  ],
+  [
+   20,
+   "royal_maul"
   ],
   [
    26,
-   "cleaving_arc"
-  ],
-  [
-   42,
    "thornskin"
   ],
   [
-   59,
-   "shatter"
+   32,
+   "rage_roar"
+  ],
+  [
+   38,
+   "can_opener"
+  ],
+  [
+   44,
+   "lure"
+  ],
+  [
+   50,
+   "mountain_crush"
+  ],
+  [
+   56,
+   "blood_whip"
+  ],
+  [
+   62,
+   "terror"
+  ],
+  [
+   69,
+   "mana_shield"
   ]
  ]
 }

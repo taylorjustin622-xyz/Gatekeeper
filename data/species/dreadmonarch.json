@@ -24,9 +24,6 @@
  "wild_level": 6,
  "crit_type": 1,
  "skills": [
-  "doom_sentence",
-  "curse_all",
-  "chains_of_rule",
   "life_tap",
   "void_wave"
  ],
@@ -50,15 +47,43 @@
  ],
  "learns": [
   [
-   10,
+   8,
+   "frost_breath"
+  ],
+  [
+   14,
+   "curse_all"
+  ],
+  [
+   21,
    "frost_mark"
   ],
   [
-   34,
-   "siphon"
+   28,
+   "leech_seed"
   ],
   [
-   59,
+   35,
+   "chains_of_rule"
+  ],
+  [
+   41,
+   "slow"
+  ],
+  [
+   48,
+   "doom_sentence"
+  ],
+  [
+   55,
+   "soul_rend"
+  ],
+  [
+   62,
+   "blood_link"
+  ],
+  [
+   69,
    "hailstorm"
   ]
  ]

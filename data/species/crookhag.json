@@ -24,8 +24,6 @@
  "wild_level": 2,
  "crit_type": 1,
  "skills": [
-  "crones_hex",
-  "wart_charm",
   "mend"
  ],
  "size": "medium",
@@ -45,19 +43,35 @@
  ],
  "learns": [
   [
-   4,
+   3,
    "goad"
   ],
   [
+   6,
+   "crones_hex"
+  ],
+  [
    10,
-   "crushing_drop"
+   "stone_dart"
+  ],
+  [
+   13,
+   "wart_charm"
   ],
   [
    17,
-   "tremor"
+   "mind_spike"
+  ],
+  [
+   20,
+   "renew"
   ],
   [
    24,
+   "sand_breath"
+  ],
+  [
+   28,
    "rockslide"
   ]
  ]

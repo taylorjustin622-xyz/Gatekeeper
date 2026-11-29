@@ -24,7 +24,6 @@
  "wild_level": 1,
  "crit_type": 0,
  "skills": [
-  "club_smash",
   "twin_jab"
  ],
  "resist": {
@@ -43,16 +42,32 @@
  ],
  "learns": [
   [
-   3,
+   2,
    "goad"
   ],
   [
-   10,
+   5,
+   "club_smash"
+  ],
+  [
+   8,
+   "haymaker"
+  ],
+  [
+   11,
    "stone_dart"
   ],
   [
-   18,
+   14,
+   "wild_swing"
+  ],
+  [
+   17,
    "tremor"
+  ],
+  [
+   21,
+   "rockslide"
   ]
  ]
 }

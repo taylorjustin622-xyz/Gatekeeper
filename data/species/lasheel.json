@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "shock",
-  "lash",
   "spark"
  ],
  "size": "medium",
@@ -47,19 +45,39 @@
  ],
  "learns": [
   [
-   5,
-   "frost_mark"
+   4,
+   "hoar_breath"
   ],
   [
-   12,
-   "leech_seed"
+   7,
+   "shock"
   ],
   [
-   19,
-   "numbing_bolt"
+   10,
+   "leech_bite"
+  ],
+  [
+   14,
+   "slow"
+  ],
+  [
+   17,
+   "lash"
+  ],
+  [
+   20,
+   "static_mark"
+  ],
+  [
+   24,
+   "life_tap"
   ],
   [
    27,
+   "numbing_bolt"
+  ],
+  [
+   31,
    "snowfall"
   ]
  ]

@@ -15,8 +15,6 @@
  "crit_type": 1,
  "exp_type": 3,
  "skills": [
-  "spitfire",
-  "coal_bite",
   "ember"
  ],
  "resist": {
@@ -55,15 +53,27 @@
  "wild_level": 3,
  "learns": [
   [
-   3,
+   2,
    "scorch_breath"
   ],
   [
-   13,
+   7,
+   "spitfire"
+  ],
+  [
+   12,
+   "coal_bite"
+  ],
+  [
+   17,
+   "cinder_mark"
+  ],
+  [
+   22,
    "venom_spore"
   ],
   [
-   24,
+   28,
    "wyrmfire"
   ]
  ]

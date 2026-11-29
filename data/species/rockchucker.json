@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 2,
  "skills": [
-  "boulder_toss",
-  "rockfall",
   "charge_up"
  ],
  "size": "large",
@@ -46,20 +44,36 @@
  ],
  "learns": [
   [
-   5,
-   "disarm"
+   4,
+   "mp_gift"
   ],
   [
-   12,
-   "skewer"
+   7,
+   "boulder_toss"
+  ],
+  [
+   11,
+   "twin_jab"
+  ],
+  [
+   15,
+   "rockfall"
   ],
   [
    19,
-   "pressure_point"
+   "payback"
+  ],
+  [
+   23,
+   "stone_dart"
   ],
   [
    27,
-   "mirror_shield"
+   "armor_break"
+  ],
+  [
+   31,
+   "reckless_charge"
   ]
  ]
 }

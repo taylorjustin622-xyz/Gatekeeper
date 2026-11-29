@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "bolt_peck",
-  "tailwind",
   "spark"
  ],
  "resist": {
@@ -46,19 +44,39 @@
  ],
  "learns": [
   [
-   5,
+   4,
+   "sidestep"
+  ],
+  [
+   7,
+   "bolt_peck"
+  ],
+  [
+   10,
    "blitz"
   ],
   [
-   12,
-   "gale"
+   14,
+   "gust"
   ],
   [
-   19,
-   "cyclone"
+   17,
+   "tailwind"
+  ],
+  [
+   20,
+   "spirit_sap"
+  ],
+  [
+   24,
+   "chain_bolt"
   ],
   [
    27,
+   "cyclone"
+  ],
+  [
+   31,
    "thunderhead"
   ]
  ]

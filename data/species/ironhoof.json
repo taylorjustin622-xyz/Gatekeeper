@@ -24,8 +24,6 @@
  "wild_level": 3,
  "crit_type": 1,
  "skills": [
-  "shield_charge",
-  "hold_the_line",
   "twin_jab"
  ],
  "size": "large",
@@ -47,20 +45,36 @@
  ],
  "learns": [
   [
-   5,
-   "raven_beak"
+   4,
+   "meditate"
   ],
   [
-   12,
-   "payback"
+   7,
+   "shield_charge"
+  ],
+  [
+   11,
+   "disarm"
+  ],
+  [
+   15,
+   "hold_the_line"
   ],
   [
    19,
-   "thornskin"
+   "payback"
+  ],
+  [
+   23,
+   "flurry"
   ],
   [
    27,
    "empower"
+  ],
+  [
+   31,
+   "echo_chant"
   ]
  ]
 }

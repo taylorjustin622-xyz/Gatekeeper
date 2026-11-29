@@ -178,8 +178,8 @@ func validate() -> Array:
 		for sid in sp.get("signature", []):
 			if not skills.has(sid):
 				out.append("Monster %s has a missing signature move '%s'." % [nm, sid])
-			elif not sid in sp.get("skills", []):
-				out.append("Monster %s doesn't know its own signature move '%s'." % [nm, sid])
+			elif not sid in sp.get("skills", []) and not sp.get("learns", []).any(func(p): return typeof(p) == TYPE_ARRAY and p.size() == 2 and String(p[1]) == sid):
+				out.append("Monster %s never gets its own signature move '%s'." % [nm, sid])
 		var sk_list: Array = sp.get("skills", [])
 		if sk_list.size() > 8:
 			out.append("Monster %s knows more than 8 moves." % nm)

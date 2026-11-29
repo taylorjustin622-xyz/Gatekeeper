@@ -15,8 +15,6 @@
  "crit_type": 1,
  "exp_type": 2,
  "skills": [
-  "puff_gust",
-  "tumble",
   "gale",
   "quicken"
  ],
@@ -56,15 +54,31 @@
  "wild_level": 3,
  "learns": [
   [
-   3,
+   2,
+   "blitz"
+  ],
+  [
+   6,
+   "puff_gust"
+  ],
+  [
+   10,
+   "gust"
+  ],
+  [
+   15,
+   "tumble"
+  ],
+  [
+   19,
+   "spark"
+  ],
+  [
+   23,
    "static_mark"
   ],
   [
-   13,
-   "crackle"
-  ],
-  [
-   24,
+   28,
    "cyclone"
   ]
  ]
