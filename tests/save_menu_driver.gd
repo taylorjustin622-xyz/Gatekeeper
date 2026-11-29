@@ -43,6 +43,10 @@ func _initialize() -> void:
 		func(): shot("05_status"),
 		func(): press("a"),                     # moves page
 		func(): shot("06_status_moves"),
+		func(): g().party[1].talent = "lucky"; press("a"),
+		func(): shot("06b_status_profile"),
+		func(): press("a"),
+		func(): shot("06c_status_traits"),
 		func(): press("b"); press("b"),
 		func(): press("down"); press("a"),        # BAG
 		func(): g().party[0].hp = 4,

@@ -2,6 +2,7 @@
 extends RefCounted
 
 const F = preload("res://scripts/core/formulas.gd")
+const Ind = preload("res://scripts/core/individual.gd")
 
 ## Growth curves by id (set by the data loader): {id: {name, data: [100 per-level gains]}}.
 static var curve_table: Dictionary = {}
@@ -41,6 +42,10 @@ var plus := 0
 var gender := "+"         # "+" or "-" (breeding needs one of each)
 var is_egg := false
 var parents: Array = []
+var potential: Dictionary = {"hp": 7, "mp": 7, "atk": 7, "def": 7, "agl": 7, "int": 7}   # 0-15, hidden
+var quirk := "balanced"
+var build := 0           # -1 small, 0 normal, 1 large (for its kind)
+var talent := ""         # rare personal trait id ("" = none)
 
 # Battle-only state
 var side := 0          # 0 = player party, 1 = enemies
@@ -77,6 +82,8 @@ static func from_species(sp: Dictionary, lvl: int, rng, wild: bool = false):
 	b.def = int(base["def"])
 	b.agl = int(base["agl"])
 	b.intel = int(base["int"])
+	Ind.roll(b, rng)
+	Ind.apply_birth(b)
 	for i in range(2, lvl + 1):
 		b._grow(rng, i)
 	b.level = lvl
@@ -115,6 +122,7 @@ func _grow(rng, to_level: int) -> Dictionary:
 				inc += rng.rand(3) - 1
 		else:
 			inc = maxi(0, int(growth.get(k, 2)) - 1 + rng.rand(3))
+		inc += Ind.level_bonus(self, k, rng)
 		g[k] = maxi(0, inc)
 	max_hp = mini(999, max_hp + g["hp"])
 	max_mp = mini(999, max_mp + g["mp"])
@@ -219,4 +227,5 @@ func to_dict() -> Dictionary:
 		"atk": atk, "def": def, "agl": agl, "int": intel,
 		"skills": skills, "personality": personality, "wildness": wildness,
 		"gender": gender, "is_egg": is_egg, "parents": parents,
+		"potential": potential, "quirk": quirk, "build": build, "talent": talent,
 	}

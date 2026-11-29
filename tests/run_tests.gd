@@ -2,6 +2,7 @@
 extends SceneTree
 
 const Rng = preload("res://scripts/core/rng.gd")
+const Ind = preload("res://scripts/core/individual.gd")
 const DB = preload("res://scripts/core/data_db.gd")
 const F = preload("res://scripts/core/formulas.gd")
 const P = preload("res://scripts/core/personality.gd")
@@ -37,6 +38,7 @@ func _init() -> void:
 	test_general_moves(db)
 	test_support_moves(db)
 	test_spell_moves(db)
+	test_individual(db)
 	test_breeding(db)
 	test_forge(db)
 	test_tiles(db)
@@ -130,6 +132,9 @@ func duel(db, seed_v: int, a_id: String = "bristlehog", b_id: String = "gustling
 	var rng = Rng.new(seed_v)
 	var a = Battler.from_species(db.species[a_id], lv, rng)
 	var b = Battler.from_species(db.species[b_id], lv, rng)
+	for x in [a, b]:
+		x.build = 0      # keep size-based checks exact
+		x.talent = ""
 	var eng = BattleEngine.new()
 	eng.setup(db, rng, [a], [b])
 	return eng
@@ -339,6 +344,7 @@ func test_traits(db) -> void:
 	eng = duel(db, 49, "dreadmonarch", "cryptbreaker")
 	t = eng.enemies[0]
 	t.hp = t.max_hp
+	t.resist["death"] = 0
 	eng._apply_target_effect(eng.party[0], t, {"id": "doom", "value": 1, "chance": 100}, {})
 	eng._end_of_turn()
 	check(not t.alive(), "doom ignores undying")
@@ -526,6 +532,8 @@ func test_support_moves(db) -> void:
 	check(before - f.hp == 15, "exposed foe takes +50 percent")
 	# Heal block
 	f.hp = 5
+	f.resist["curse"] = 0
+	f.traits = []
 	eng._apply_target_effect(a, f, {"id": "heal_block", "chance": 100, "value": 3}, {})
 	check(f.heal(50) == 0 and f.hp == 5, "heal block stops healing")
 	# Burn and seed tick; seed heals the user
@@ -701,6 +709,79 @@ func test_spell_moves(db) -> void:
 	var e2hp: int = e2.hp
 	eng.use_move(p1, db.skills["shrapnel"], [e1], true)
 	check(not e1.alive() and e2.hp < e2hp, "shrapnel spills onto the next foe")
+
+func test_individual(db) -> void:
+	# Two of the same kind at the same level aren't identical
+	var sp: Dictionary = db.species["grubling"]
+	var differ := 0
+	var talents := 0
+	var builds := {-1: 0, 0: 0, 1: 0}
+	for i in 200:
+		var x = Battler.from_species(sp, 9, Rng.new(1000 + i))
+		var y = Battler.from_species(sp, 9, Rng.new(5000 + i))
+		if [x.max_hp, x.atk, x.def, x.agl, x.intel] != [y.max_hp, y.atk, y.def, y.agl, y.intel]:
+			differ += 1
+		if x.talent != "":
+			talents += 1
+		builds[x.build] += 1
+		for k in x.potential:
+			check(int(x.potential[k]) >= 0 and int(x.potential[k]) <= 15, "potential in 0-15")
+	check(differ >= 195, "same-level grublings differ (%d/200)" % differ)
+	check(talents > 8 and talents < 40, "about 10 percent have a talent (%d/200)" % talents)
+	check(builds[-1] > 20 and builds[1] > 20 and builds[0] > 80, "builds spread 20/60/20 (%s)" % str(builds))
+	# High potential grows more than low potential
+	var hi_sum := 0
+	var lo_sum := 0
+	for i in 60:
+		var h = Battler.from_species(sp, 1, Rng.new(i))
+		var l = Battler.from_species(sp, 1, Rng.new(i))
+		for b in [h, l]:
+			b.quirk = "balanced"
+			b.build = 0
+		h.potential["atk"] = 15
+		l.potential["atk"] = 0
+		var r1 = Rng.new(77 + i)
+		var r2 = Rng.new(77 + i)
+		for lv in range(2, 31):
+			h._grow(r1, lv)
+			l._grow(r2, lv)
+		hi_sum += h.atk
+		lo_sum += l.atk
+	check(hi_sum > lo_sum + 60 * 8, "potential 15 out-grows 0 by ~13 ATK over 29 levels (%d vs %d)" % [hi_sum / 60, lo_sum / 60])
+	# Quirks push their stats
+	var q = Battler.new()
+	q.quirk = "brawny"
+	check(Ind.push(q, "atk") == 5 and Ind.push(q, "int") == -5, "brawny: +ATK -INT")
+	# Talent shows up as a battle trait
+	var eng = duel(db, 140, "grubling", "grubling")
+	eng.party[0].talent = "lucky"
+	eng.setup(db, eng.rng, eng.party, eng.enemies)
+	check(eng.party[0].traits.any(func(t): return t.get("id", "") == "talent_lucky"), "talent becomes a trait in battle")
+	# Build changes weight moves by half a size step
+	eng = duel(db, 141, "maze_king", "maze_king")
+	var big = eng.party[0]
+	var foe = eng.enemies[0]
+	big.build = 1
+	check(eng._apply_move_modifiers(big, foe, db.skills["body_slam"], 100) == 117, "large-for-its-kind: +half a step")
+	# Save keeps it all
+	var x = Battler.from_species(sp, 12, Rng.new(9))
+	x.talent = "hardy"
+	x.quirk = "nimble"
+	x.build = -1
+	var back = SaveGame.battler_from_dict(SaveGame.battler_to_dict(x), db)
+	check(back.potential == x.potential and back.quirk == "nimble" and back.build == -1 and back.talent == "hardy", "individuality saves")
+	var old = SaveGame.battler_from_dict({"species": "grubling", "level": 5}, db)
+	check(old.quirk == "balanced" and old.build == 0 and int(old.potential["atk"]) == 7, "old saves load as average")
+	# Breeding passes potential down
+	var p1 = Battler.from_species(sp, 12, Rng.new(1))
+	var p2 = Battler.from_species(sp, 12, Rng.new(2))
+	p1.gender = "+"
+	p2.gender = "-"
+	for k in p1.potential:
+		p1.potential[k] = 15
+		p2.potential[k] = 15
+	var kid = Breeding.breed(db, p1, p2, Rng.new(3))
+	check(kid.potential.values().all(func(v): return int(v) >= 13), "two superb parents breed a superb child")
 
 func test_effects(db) -> void:
 	check(db.validate().is_empty(), "data validates clean: %s" % str(db.validate()))

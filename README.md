@@ -33,6 +33,10 @@ To update later, download the ZIP again and replace the folder.
   Monster Creator). Each family has a *usual* trait (`"family"` in `data/traits.json`) that new
   monsters start with; it is no longer forced on the whole family.
 
+## No two monsters alike
+
+Every monster rolls its own hidden **potential** (0-15 per stat; above average adds +1 to that stat on some level-ups, below average takes 1 away), a **quirk** (Balanced, or one stat up and one down, e.g. Brawny +ATK -INT), a **build** (small / normal / large for its kind: large has more HP and ATK, less AGL, and hits half a size harder with weight moves) and, 1 time in 10, a **talent** (a personal trait such as Lucky, Hardy or Stubborn). Hatchlings average their parents' potential with a small upward drift and may inherit a talent. The party status screen shows it all (A to page: stats, moves, profile, traits). Logic in `scripts/core/individual.gd`.
+
 ## Learning moves
 
 Each monster starts with its own 2-4 moves and learns 3-5 general moves as it levels (`"learns": [[level, move id], ...]` in its species file, up to 8 moves in all). A wild monster arrives already knowing what it would have learned by its level. `tools/gen_learnsets.py` drew the first learnsets from each monster's stats, element, size and family (`--write --keep` only fills monsters that have none, so hand edits survive). Every monster's main signature move also grows into a stronger form late in its career.

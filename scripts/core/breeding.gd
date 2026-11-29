@@ -10,6 +10,7 @@
 ##   5. default: same species as the pedigree
 extends RefCounted
 
+const Ind = preload("res://scripts/core/individual.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 
 const DEFAULT_RULES := {"min_level": 10, "opposite_gender": true, "stat_divisor": 4, "max_skills": 8,
@@ -94,6 +95,7 @@ static func breed(db, ped, mate, rng):
 	child.skills = inherit_skills(sp.get("skills", []), ped.skills, mate.skills, int(r["max_skills"]),
 		db, rng, int(r["signature_pct"]), sp["id"])
 	child.gender = "+" if rng.rand(2) == 0 else "-"
+	Ind.inherit(child, ped, mate, rng)
 	child.is_egg = true
 	child.parents = [ped.name, mate.name]
 	return child

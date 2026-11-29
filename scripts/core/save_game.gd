@@ -4,6 +4,7 @@
 ## looked up again on load, so data edits made in the Studio reach old saves too.
 extends RefCounted
 
+const Ind = preload("res://scripts/core/individual.gd")
 const Battler = preload("res://scripts/core/battler.gd")
 const Gates = preload("res://scripts/core/gates.gd")
 
@@ -32,6 +33,7 @@ static func battler_to_dict(b) -> Dictionary:
 		"skills": b.skills.duplicate(), "personality": b.personality.duplicate(),
 		"wildness": b.wildness, "gender": b.gender, "is_egg": b.is_egg,
 		"parents": b.parents.duplicate(true), "poison": b.poison,
+		"potential": b.potential.duplicate(), "quirk": b.quirk, "build": b.build, "talent": b.talent,
 	}
 
 ## Returns null if the species no longer exists (deleted in the Studio).
@@ -76,6 +78,16 @@ static func battler_from_dict(d: Dictionary, db):
 	b.is_egg = bool(d.get("is_egg", false))
 	b.parents = d.get("parents", [])
 	b.poison = clampi(int(d.get("poison", 0)), 0, 2)
+	var pot: Dictionary = d.get("potential", {})
+	for k in b.potential:
+		b.potential[k] = clampi(int(pot.get(k, 7)), 0, 15)
+	b.quirk = String(d.get("quirk", "balanced"))
+	if not Ind.QUIRKS.has(b.quirk):
+		b.quirk = "balanced"
+	b.build = clampi(int(d.get("build", 0)), -1, 1)
+	b.talent = String(d.get("talent", ""))
+	if b.talent != "" and not Ind.TALENTS.has(b.talent):
+		b.talent = ""
 	b.reset_battle_stats()
 	return b
 

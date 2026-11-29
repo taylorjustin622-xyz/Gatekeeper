@@ -9,6 +9,7 @@ const F = preload("res://scripts/core/formulas.gd")
 const P = preload("res://scripts/core/personality.gd")
 const AI = preload("res://scripts/core/ai.gd")
 const E = preload("res://scripts/core/effects.gd")
+const Ind = preload("res://scripts/core/individual.gd")
 
 ## Tuning assumption (not from the original): FP every defeated wild monster gets at
 ## victory, before the wild-level multiplier. Makes recruiting possible without meat.
@@ -58,6 +59,9 @@ func setup(p_db, p_rng, p_party: Array, p_enemies: Array, p_owned: Dictionary = 
 			b.upgrade_moves(db.skills)
 			b.set_meta("orig", [b.resist.duplicate(), b.family])
 			b.traits = db.traits_for(b.species_id) if db.has_method("traits_for") else []
+			var tal: Dictionary = Ind.talent_trait(b)
+			if not tal.is_empty():
+				b.traits = b.traits + [tal]
 			for sid in b.skills:
 				var sk: Dictionary = db.skills.get(sid, {})
 				for e in sk.get("effects", []):
@@ -445,10 +449,11 @@ func _apply_move_modifiers(a, t, sk: Dictionary, dmg: int) -> int:
 		dmg = dmg * r / 100
 	var wt := E.get_effect(sk, "weight")
 	if not wt.is_empty():
-		var steps := body_size(a) - body_size(t)
-		if steps != 0:
-			_msg("%s's bulk %s!" % [a.name, "crushes down" if steps > 0 else "barely counts"])
-			dmg = maxi(1, dmg * (100 + steps * int(wt.get("value", 30))) / 100)
+		# half steps: a large-for-its-kind monster counts half a size bigger
+		var half := (body_size(a) * 2 + int(a.build)) - (body_size(t) * 2 + int(t.build))
+		if half != 0:
+			_msg("%s's bulk %s!" % [a.name, "crushes down" if half > 0 else "barely counts"])
+			dmg = maxi(1, dmg * (200 + half * int(wt.get("value", 30))) / 200)
 	var ex := E.get_effect(sk, "execute")
 	if not ex.is_empty() and t.max_hp > 0:
 		dmg = dmg * (100 + int(ex.get("value", 100)) * (t.max_hp - t.hp) / t.max_hp) / 100

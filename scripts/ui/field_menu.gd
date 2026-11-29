@@ -8,6 +8,8 @@ const T = preload("res://scripts/ui/pixel_text.gd")
 const Field = preload("res://scripts/core/field.gd")
 const SaveGame = preload("res://scripts/core/save_game.gd")
 const E = preload("res://scripts/core/effects.gd")
+const Ind = preload("res://scripts/core/individual.gd")
+const PAGES := 4                 # status: stats, moves, profile, traits
 
 const C0 := Color8(15, 26, 32)
 const C1 := Color8(48, 72, 80)
@@ -107,8 +109,10 @@ func press(bn: String) -> String:
 					sel = (sel + n - 1) % n
 				"right":
 					sel = (sel + 1) % n
-				"up", "down", "a":
-					page = 1 - page
+				"down", "a":
+					page = (page + 1) % PAGES
+				"up":
+					page = (page + PAGES - 1) % PAGES
 				"b":
 					cur = sel
 					state = "party"
@@ -313,22 +317,51 @@ func _draw_status(ci: CanvasItem) -> void:
 			T.draw(ci, txt.substr(0, 9), Vector2(x, y), C3)
 		var nxt := Field.exp_to_next(b)
 		T.draw(ci, ("NEXT %d" % nxt) if nxt > 0 else "MAX LEVEL", Vector2(7, 112), C2)
-		T.draw(ci, "<>MON  A:MOVES", Vector2(7, 128), C1.lightened(0.4))
-	else:
-		T.draw(ci, b.name.substr(0, 10) + " MOVES", Vector2(7, 7), C3)
-		var y := 20
-		for s in b.skills.slice(0, 8):
+		T.draw(ci, "<>MON  A:MORE", Vector2(7, 128), C1.lightened(0.4))
+	elif page == 1:
+		T.draw(ci, b.name.substr(0, 10) + " MOVES", Vector2(7, 6), C2)
+		var y := 17
+		for s in b.skills.slice(0, 12):
 			var sk: Dictionary = Data.db.skills.get(s, {})
 			var mp := int(sk.get("mp", 0))
 			T.draw(ci, String(sk.get("name", s)).substr(0, 13), Vector2(7, y), C3)
 			if mp > 0:
 				T.draw(ci, "%2d" % mp, Vector2(136, y), C2)
 			y += 10
-		var tr: Array = Data.db.traits_for(b.species_id).map(func(x): return x["name"])
-		if not tr.is_empty():
-			T.draw(ci, "TRAITS", Vector2(7, 104), C2)
-			for i in tr.size():
-				T.draw(ci, String(tr[i]).substr(0, 18), Vector2(7, 115 + i * 10), C3)
+	elif page == 2:
+		T.draw(ci, b.name.substr(0, 10) + " PROFILE", Vector2(7, 6), C2)
+		T.draw(ci, "BUILD", Vector2(7, 19), C2)
+		T.draw(ci, Ind.build_text(b).to_upper(), Vector2(62, 19), C3)
+		var q: Array = Ind.QUIRKS.get(b.quirk, Ind.QUIRKS["balanced"])
+		T.draw(ci, "QUIRK", Vector2(7, 30), C2)
+		T.draw(ci, String(q[0]).to_upper(), Vector2(62, 30), C3)
+		if q[1] != "":
+			T.draw(ci, "+%s -%s" % [Ind.STAT_NAMES[q[1]], Ind.STAT_NAMES[q[2]]], Vector2(62, 41), C2)
+		T.draw(ci, "TALENT", Vector2(7, 52), C2)
+		var tal: Dictionary = Ind.TALENTS.get(b.talent, {})
+		T.draw(ci, String(tal.get("name", "NONE")).to_upper().substr(0, 12), Vector2(62, 52), C3 if not tal.is_empty() else C1.lightened(0.4))
+		T.draw(ci, "POTENTIAL", Vector2(7, 67), C2)
+		var ks := ["hp", "atk", "def", "mp", "agl", "int"]
+		for i in ks.size():
+			var x := 7 if i < 3 else 84
+			var yy := 78 + (i % 3) * 11
+			T.draw(ci, "%-3s %s" % [Ind.STAT_NAMES[ks[i]], Ind.grade(int(b.potential.get(ks[i], 7))).to_upper()], Vector2(x, yy), C3)
+		T.draw(ci, "<>MON  A:MORE", Vector2(7, 128), C1.lightened(0.4))
+	else:
+		T.draw(ci, b.name.substr(0, 10) + " TRAITS", Vector2(7, 6), C2)
+		var lines := []
+		var trs: Array = Data.db.traits_for(b.species_id).duplicate()
+		var tal2: Dictionary = Ind.talent_trait(b)
+		if not tal2.is_empty():
+			trs.append(tal2)
+		for t in trs:
+			lines.append([String(t["name"]).to_upper(), C3])
+			for w in T.wrap(String(t.get("desc", "")), 18).slice(0, 3):
+				lines.append([w, C2])
+		var y2 := 18
+		for ln in lines.slice(0, 12):
+			T.draw(ci, ln[0], Vector2(7, y2), ln[1])
+			y2 += 10
 
 func _draw_bag(ci: CanvasItem) -> void:
 	ci.draw_rect(Rect2(0, 0, 160, 144), C0)
