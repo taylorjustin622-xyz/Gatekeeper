@@ -10,6 +10,15 @@ const DANGER := Color8(170, 70, 70)
 static func make_theme() -> Theme:
 	var t := Theme.new()
 	t.default_font_size = 17
+	# No scroll bars anywhere: lists and pages scroll by dragging (touch_scroll.gd) or the
+	# mouse wheel. Empty styles give the bars zero width, so they take no space and can't be hit.
+	var none := StyleBoxEmpty.new()
+	var blank := ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_RGBA8))
+	for bar in ["VScrollBar", "HScrollBar"]:
+		for sb in ["scroll", "scroll_focus", "grabber", "grabber_highlight", "grabber_pressed"]:
+			t.set_stylebox(sb, bar, none)
+		for ic in ["increment", "increment_highlight", "increment_pressed", "decrement", "decrement_highlight", "decrement_pressed"]:
+			t.set_icon(ic, bar, blank)
 	var btn := StyleBoxFlat.new()
 	btn.bg_color = Color8(46, 74, 82)
 	btn.set_corner_radius_all(6)
