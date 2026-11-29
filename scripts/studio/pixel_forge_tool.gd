@@ -13,6 +13,7 @@ const FileBrowser = preload("res://scripts/studio/file_browser.gd")
 
 
 var pages := {}
+var page_tabs: HBoxContainer
 var page_btns := {}
 var status_lbl: Label
 
@@ -55,6 +56,12 @@ var confirm_overwrite := ""
 var pal_base: Array = []      # colours before the Hue/Sat/Light shift
 var shift_sl := {}            # hue | sat | lit -> HSlider
 var back_btn: Button
+var tool_rows: VBoxContainer
+var sheet_colours: VBoxContainer
+var sheet_save: VBoxContainer
+var mirror_btn: Button
+
+signal focus(on: bool)    # the editor wants the whole screen
 var back_id := ""
 
 signal back_to_monsters(id: String)
@@ -62,6 +69,7 @@ signal back_to_monsters(id: String)
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
 	var tabs := HBoxContainer.new()
+	page_tabs = tabs
 	for p in ["1 Source", "2 Forge", "3 Edit"]:
 		var b := UI.button(p, _show_page.bind(p), 38)
 		b.toggle_mode = true
@@ -92,6 +100,9 @@ func _show_page(p: String) -> void:
 	for k in pages:
 		pages[k].visible = k == p
 		page_btns[k].button_pressed = k == p
+	# the editor takes the whole screen: hide the page tabs (the Studio hides its own bars)
+	page_tabs.visible = p != "3 Edit"
+	focus.emit(p == "3 Edit")
 	if p == "2 Forge" and src_img != null and res_clean.is_empty():
 		_run_forge()
 
@@ -390,91 +401,180 @@ func _use(which: String) -> void:
 # --- 3 Edit & Save ------------------------------------------------------------------------
 
 func _build_edit(page: VBoxContainer) -> void:
+	# Full-screen editor laid out like a phone sprite app: a top bar, a big canvas, then tool
+	# rows and a big palette at the bottom. Colours and Save open sheets in place of the tools.
+	page.add_theme_constant_override("separation", 4)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 3)
+	for spec in [["< BACK", _leave_edit], ["COLOURS", _open_sheet.bind("colours")], ["SAVE", _open_sheet.bind("save")],
+			["GRID", _toggle_grid]]:
+		var b := _ebtn(spec[0], spec[1], 40)
+		top.add_child(b)
+	page.add_child(top)
+
 	canvas = PixelCanvas.new()
 	canvas.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	canvas.custom_minimum_size = Vector2(0, 150)
+	canvas.custom_minimum_size = Vector2(0, 260)
 	canvas.picked.connect(func(i):
-		if i > 0:
-			_slot(i)
+		_slot(i)
 		_set_tool("pen"))
 	page.add_child(canvas)
-	var tools := HBoxContainer.new()
-	for spec in [["Pen", "pen"], ["Fill", "fill"], ["Erase", "erase"], ["Pick", "pick"], ["Hand", "hand"]]:
-		var b := UI.button(spec[0], _set_tool.bind(spec[1]), 38)
-		b.add_theme_font_size_override("font_size", 14)
+
+	tool_rows = VBoxContainer.new()
+	tool_rows.add_theme_constant_override("separation", 3)
+	page.add_child(tool_rows)
+	var r1 := HBoxContainer.new()
+	r1.add_theme_constant_override("separation", 3)
+	r1.add_child(_ebtn("UNDO", func(): canvas.undo(), 42))
+	for spec in [["PEN", "pen"], ["FILL", "fill"], ["GET", "pick"], ["HAND", "hand"]]:
+		var b := _ebtn(spec[0], _set_tool.bind(spec[1]), 42)
 		b.toggle_mode = true
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tool_btns[spec[1]] = b
-		tools.add_child(b)
-	page.add_child(tools)
-	var t2 := HBoxContainer.new()
-	for spec in [["Undo", func(): canvas.undo()], ["Mirror", _toggle_mirror], ["Flip", func(): canvas.flip_h()],
-			["Outline", _auto_outline], ["Zoom", _cycle_zoom]]:
-		var b := UI.button(spec[0], spec[1], 38)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 14)
-		t2.add_child(b)
-	page.add_child(t2)
+		r1.add_child(b)
+	tool_rows.add_child(r1)
+	var r2 := HBoxContainer.new()
+	r2.add_theme_constant_override("separation", 3)
+	mirror_btn = _ebtn("MIRR", _toggle_mirror, 42)
+	mirror_btn.toggle_mode = true
+	for b in [_ebtn("OUTLN", _auto_outline, 42), mirror_btn, _ebtn("FLIP", func(): canvas.flip_h(), 42),
+			_ebtn("-", _zoom_by.bind(-1), 42), _ebtn("+", _zoom_by.bind(1), 42)]:
+		r2.add_child(b)
+	tool_rows.add_child(r2)
+	var r3 := HBoxContainer.new()
+	r3.add_theme_constant_override("separation", 3)
+	for i in Forge.MAX_COLORS + 1:
+		var sb := Button.new()
+		sb.custom_minimum_size = Vector2(0, 50)
+		sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sb.focus_mode = Control.FOCUS_NONE
+		sb.text = "T" if i == 0 else ""
+		sb.add_theme_font_size_override("font_size", 20)
+		sb.pressed.connect(_slot.bind(i))
+		swatches.append(sb)
+		r3.add_child(sb)
+	tool_rows.add_child(r3)
+
+	# --- Colours sheet
+	sheet_colours = VBoxContainer.new()
+	sheet_colours.add_theme_constant_override("separation", 6)
+	sheet_colours.visible = false
+	page.add_child(sheet_colours)
+	sheet_colours.add_child(UI.label("Tap a colour to change it.", 14, UI.ACCENT))
 	var sw := HBoxContainer.new()
 	for i in Forge.MAX_COLORS:
 		var cp := ColorPickerButton.new()
-		cp.custom_minimum_size = Vector2(0, 40)
+		cp.custom_minimum_size = Vector2(0, 44)
 		cp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cp.edit_alpha = false
-		cp.toggle_mode = true
-		cp.pressed.connect(_slot.bind(i + 1))
 		cp.color_changed.connect(_recolor.bind(i + 1))
 		pickers.append(cp)
 		sw.add_child(cp)
-	page.add_child(sw)
-	var rc := HBoxContainer.new()
+	sheet_colours.add_child(sw)
 	for spec in [["Hue", "hue", -180.0, 180.0, 0.0], ["Sat", "sat", 0.0, 2.0, 1.0], ["Light", "lit", 0.5, 1.5, 1.0]]:
-		rc.add_child(UI.label(spec[0], 13))
+		var rc := HBoxContainer.new()
+		var lb := UI.label(spec[0], 15)
+		lb.custom_minimum_size = Vector2(52, 0)
+		rc.add_child(lb)
 		var sl := HSlider.new()
 		sl.min_value = spec[2]
 		sl.max_value = spec[3]
 		sl.step = 0.01 if spec[1] != "hue" else 1.0
 		sl.value = spec[4]
-		sl.custom_minimum_size = Vector2(0, 36)
+		sl.custom_minimum_size = Vector2(0, 40)
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sl.size_flags_stretch_ratio = 1.6 if spec[1] == "hue" else 1.0
 		sl.value_changed.connect(func(_v): _apply_shift())
 		shift_sl[spec[1]] = sl
 		rc.add_child(sl)
-	page.add_child(rc)
+		sheet_colours.add_child(rc)
 	var rb := HBoxContainer.new()
-	for spec in [["Random", _random_shift], ["Reset colours", _reset_shift]]:
-		var b := UI.button(spec[0], spec[1], 36)
-		b.add_theme_font_size_override("font_size", 14)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		rb.add_child(b)
-	back_btn = UI.button("< Monsters", func(): back_to_monsters.emit(back_id), 36)
-	back_btn.add_theme_font_size_override("font_size", 14)
-	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	back_btn.visible = false
-	rb.add_child(back_btn)
-	page.add_child(rb)
-	var nr := HBoxContainer.new()
+	for spec in [["Random", _random_shift], ["Reset", _reset_shift], ["Done", _close_sheets]]:
+		rb.add_child(_ebtn(spec[0], spec[1], 44))
+	sheet_colours.add_child(rb)
+
+	# --- Save sheet
+	sheet_save = VBoxContainer.new()
+	sheet_save.add_theme_constant_override("separation", 6)
+	sheet_save.visible = false
+	page.add_child(sheet_save)
 	name_edit = LineEdit.new()
 	name_edit.placeholder_text = "file name"
 	name_edit.max_length = 24
-	name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nr.add_child(name_edit)
+	name_edit.custom_minimum_size = Vector2(0, 44)
+	sheet_save.add_child(name_edit)
 	assign = UI.option(["(no monster)"])
-	assign.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nr.add_child(assign)
-	page.add_child(nr)
+	sheet_save.add_child(assign)
 	for id in assign_ids:
 		assign.add_item("for " + Data.db.species[id]["name"])
 	var sv := HBoxContainer.new()
 	for spec in [["SAVE SPRITE", _save], ["SAVE VARIANT", _save_variant]]:
-		var b := UI.button(spec[0], spec[1], 46)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sv.add_child(b)
-	page.add_child(sv)
+		sv.add_child(_ebtn(spec[0], spec[1], 48))
+	sheet_save.add_child(sv)
+	var bk := HBoxContainer.new()
+	back_btn = _ebtn("< Monsters", func(): back_to_monsters.emit(back_id), 44)
+	back_btn.visible = false
+	bk.add_child(back_btn)
+	bk.add_child(_ebtn("Done", _close_sheets, 44))
+	sheet_save.add_child(bk)
+
 	_to_editor("0".repeat(96 * 96), 96, [Color8(24, 20, 32), Color8(52, 48, 72), Color8(80, 76, 104), Color8(110, 108, 136),
 		Color8(142, 140, 166), Color8(176, 174, 196), Color8(210, 208, 226), Color8(244, 242, 250)])
 	_set_tool("pen")
+
+func _ebtn(text: String, cb: Callable, h: int) -> Button:
+	var b := UI.button(text, cb, h)
+	b.add_theme_font_size_override("font_size", 15)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+func _open_sheet(which: String) -> void:
+	var opening := not (sheet_colours.visible if which == "colours" else sheet_save.visible)
+	_close_sheets()
+	if not opening:
+		return
+	tool_rows.visible = false
+	sheet_colours.visible = which == "colours"
+	sheet_save.visible = which == "save"
+
+func _close_sheets() -> void:
+	sheet_colours.visible = false
+	sheet_save.visible = false
+	tool_rows.visible = true
+
+func _toggle_grid() -> void:
+	canvas.show_grid = not canvas.show_grid
+	canvas.queue_redraw()
+
+func _zoom_by(d: int) -> void:
+	canvas.set_zoom(canvas.zoom + d)
+	if canvas.zoom == 1:
+		canvas.pan = Vector2.ZERO
+		canvas.queue_redraw()
+	elif canvas.tool != "hand":
+		_say("Zoom %dx - HAND to move around." % canvas.zoom)
+
+func _leave_edit() -> void:
+	_close_sheets()
+	if back_id != "":
+		back_to_monsters.emit(back_id)
+	else:
+		_show_page("2 Forge" if src_img != null else "1 Source")
+
+## Paint the palette buttons with the current colours and mark the selected one.
+func _refresh_swatches() -> void:
+	for i in swatches.size():
+		var b: Button = swatches[i]
+		var col: Color = Color8(255, 0, 255) if i == 0 else (pal[i - 1] if i - 1 < pal.size() else Color.BLACK)
+		var used: bool = i == 0 or not pickers[i - 1].disabled
+		b.visible = used
+		for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = col
+			var sel: bool = i == canvas.color_idx
+			sb.set_border_width_all(4 if sel else 1)
+			sb.border_color = Color.WHITE if sel else Color(0, 0, 0, 0.6)
+			b.add_theme_stylebox_override(st, sb)
+		b.add_theme_color_override("font_color", Color.WHITE if col.get_luminance() < 0.6 else Color.BLACK)
 
 func _to_editor(px: String, size: int, palette: Array) -> void:
 	pal = palette.duplicate()
@@ -493,13 +593,13 @@ func _to_editor(px: String, size: int, palette: Array) -> void:
 
 func _slot(i: int) -> void:
 	canvas.color_idx = i
-	for k in Forge.MAX_COLORS:
-		pickers[k].set_pressed_no_signal(k + 1 == i)
+	_refresh_swatches()
 
 func _recolor(c: Color, i: int) -> void:
 	pal[i - 1] = c
 	canvas.colors[i] = c
 	canvas.queue_redraw()
+	_refresh_swatches()
 	# A hand-picked colour becomes the new starting point for the sliders.
 	pal_base = pal.duplicate()
 	for k in shift_sl:
@@ -518,6 +618,7 @@ func _apply_shift() -> void:
 		pal[i] = shift_color(pal_base[i], shift_sl["hue"].value, shift_sl["sat"].value, shift_sl["lit"].value)
 		canvas.colors[i + 1] = pal[i]
 		pickers[i].color = pal[i]
+	_refresh_swatches()
 	canvas.queue_redraw()
 
 func _random_shift() -> void:
@@ -545,6 +646,7 @@ func _cycle_zoom() -> void:
 
 func _toggle_mirror() -> void:
 	canvas.mirror_x = not canvas.mirror_x
+	mirror_btn.set_pressed_no_signal(canvas.mirror_x)
 	canvas.queue_redraw()
 
 func _auto_outline() -> void:

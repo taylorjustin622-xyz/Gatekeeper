@@ -31,7 +31,33 @@ func _process(_d: float) -> bool:
 			shot("3_forge")
 			print("forge: ", pf.status_lbl.text)
 			pf._use("outline")
+		50:
+			# pinch: two fingers spreading apart zoom in, a stroke started by finger 1 is undone
+			var c = pf.canvas
+			var before: String = c.get_pixels()
+			var t0 := InputEventScreenTouch.new(); t0.index = 0; t0.pressed = true; t0.position = Vector2(150, 150)
+			c._gui_input(t0)
+			var m := InputEventMouseButton.new(); m.button_index = MOUSE_BUTTON_LEFT; m.pressed = true; m.position = Vector2(150, 150)
+			c._gui_input(m)
+			var t1 := InputEventScreenTouch.new(); t1.index = 1; t1.pressed = true; t1.position = Vector2(200, 200)
+			c._gui_input(t1)
+			var d := InputEventScreenDrag.new(); d.index = 1; d.position = Vector2(300, 300)
+			c._gui_input(d)
+			print("pinch zoom=", c.zoom, " stroke undone=", c.get_pixels() == before)
+			for i in [0, 1]:
+				var u := InputEventScreenTouch.new(); u.index = i; u.pressed = false
+				c._gui_input(u)
+			c.set_zoom(1)
+			c.pan = Vector2.ZERO
+		52:
+			pf._open_sheet("colours")
+		53:
+			shot("4b_colours")
+			pf._open_sheet("save")
 		54:
+			shot("4c_save")
+			pf._close_sheets()
+		56:
 			shot("4_edit")
 			pf.name_edit.text = "zz_forge_test"
 			pf.assign.select(pf.assign_ids.find("gustling") + 1)

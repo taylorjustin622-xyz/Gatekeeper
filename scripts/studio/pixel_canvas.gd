@@ -13,12 +13,18 @@ var show_onion := true
 var show_grid := true
 var tool := "pen"            # pen | erase | fill | pick | hand
 var opaque_zero := false     # tiles: colour 0 is a real colour
-var zoom := 1                # 1..4; with "hand" to pan
+var zoom := 1                # 1..8; with "hand" to pan
 var pan := Vector2.ZERO
 var color_idx := 1
 var mirror_x := false
 
 var _undo: Array = []
+var _tex: ImageTexture
+var _touches := {}            # finger index -> position (two fingers = pinch zoom / pan)
+var _gesture := false
+var _g_dist := 1.0
+var _g_zoom := 1
+var _g_mid := Vector2.ZERO
 var _stroking := false
 var _last := Vector2i(-1, -1)
 
@@ -65,14 +71,18 @@ func clear_undo() -> void:
 	_undo.clear()
 
 func _cell() -> float:
-	return floorf(minf(size.x, size.y) / grid_size) * zoom
+	# fill the space: big grids get fractional cells rather than a small sprite with wide margins
+	var c := minf(size.x, size.y) / grid_size
+	if c >= 6.0:
+		c = floorf(c)
+	return c * zoom
 
 func _origin() -> Vector2:
 	var side := _cell() * grid_size
 	return ((size - Vector2(side, side)) / 2.0).floor() + pan
 
 func set_zoom(z: int) -> void:
-	zoom = clampi(z, 1, 4)
+	zoom = clampi(z, 1, 8)
 	_clamp_pan()
 	queue_redraw()
 
@@ -83,23 +93,32 @@ func _clamp_pan() -> void:
 
 func _draw() -> void:
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var c := _cell()
 	var o := _origin()
 	var side := c * grid_size
-	# Checkerboard so transparency is visible.
+	var r := Rect2(o, Vector2(side, side))
+	# One image per layer, scaled with nearest filtering: crisp at any size, no seams.
+	var img := Image.create(grid_size, grid_size, false, Image.FORMAT_RGBA8)
 	for y in grid_size:
 		for x in grid_size:
-			var dark := (x + y) % 2 == 0
-			draw_rect(Rect2(o + Vector2(x, y) * c, Vector2(c, c)), Color8(26, 38, 44) if dark else Color8(34, 48, 56))
+			img.set_pixel(x, y, Color8(26, 38, 44) if (x + y) % 2 == 0 else Color8(34, 48, 56))
 	if show_onion and onion.size() == px.size():
 		for i in onion.size():
 			if onion[i] > 0 and onion[i] < colors.size():
-				var col: Color = colors[onion[i]]
-				col.a = 0.28
-				draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), col)
+				var bgc: Color = img.get_pixel(i % grid_size, i / grid_size)
+				img.set_pixel(i % grid_size, i / grid_size, bgc.lerp(colors[onion[i]], 0.28))
 	for i in px.size():
 		if (px[i] > 0 or opaque_zero) and px[i] < colors.size():
-			draw_rect(Rect2(o + Vector2(i % grid_size, i / grid_size) * c, Vector2(c, c)), colors[px[i]])
+			var col: Color = colors[px[i]]
+			col.a = 1.0
+			img.set_pixel(i % grid_size, i / grid_size, col)
+	# keep a reference: the texture must outlive this call until it's drawn
+	if _tex == null or _tex.get_width() != grid_size:
+		_tex = ImageTexture.create_from_image(img)
+	else:
+		_tex.update(img)
+	draw_texture_rect(_tex, r, false)
 	if show_grid and c >= 6:
 		var gc := Color(1, 1, 1, 0.07)
 		for i in grid_size + 1:
@@ -107,9 +126,15 @@ func _draw() -> void:
 			draw_line(o + Vector2(0, i * c), o + Vector2(side, i * c), gc)
 	if mirror_x:
 		draw_line(o + Vector2(side / 2, 0), o + Vector2(side / 2, side), Color(1, 0.8, 0.2, 0.5), 1.0)
-	draw_rect(Rect2(o, Vector2(side, side)), Color8(139, 176, 160), false, 1.0)
+	draw_rect(r, Color8(139, 176, 160), false, 1.0)
 
 func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch or ev is InputEventScreenDrag:
+		_touch(ev)
+		return
+	if _gesture or _touches.size() >= 2:
+		accept_event()
+		return
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
 		if ev.pressed and tool == "hand":
 			_stroking = true
@@ -132,6 +157,42 @@ func _gui_input(ev: InputEvent) -> void:
 	elif ev is InputEventMouseMotion and _stroking:
 		_apply(ev.position)
 		accept_event()
+
+## Two fingers: pinch to zoom, drag to pan. A stroke the first finger had started is undone.
+func _touch(ev: InputEvent) -> void:
+	accept_event()
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			_touches[ev.index] = ev.position
+			if _touches.size() == 2 and not _gesture:
+				if _stroking and tool != "hand":
+					undo()
+				_stroking = false
+				_gesture = true
+				var pts: Array = _touches.values()
+				_g_dist = maxf(1.0, (pts[0] as Vector2).distance_to(pts[1]))
+				_g_zoom = zoom
+				_g_mid = ((pts[0] as Vector2) + (pts[1] as Vector2)) / 2.0
+		else:
+			_touches.erase(ev.index)
+			if _touches.is_empty():
+				_gesture = false
+	elif ev is InputEventScreenDrag and _touches.has(ev.index):
+		_touches[ev.index] = ev.position
+		if _gesture and _touches.size() >= 2:
+			var pts: Array = _touches.values()
+			var a: Vector2 = pts[0]
+			var b: Vector2 = pts[1]
+			var z := clampi(roundi(_g_zoom * a.distance_to(b) / _g_dist), 1, 8)
+			if z != zoom:
+				set_zoom(z)
+				if zoom == 1:
+					pan = Vector2.ZERO
+			var mid := (a + b) / 2.0
+			pan += mid - _g_mid
+			_g_mid = mid
+			_clamp_pan()
+			queue_redraw()
 
 func _to_cell(p: Vector2) -> Vector2i:
 	var q := (p - _origin()) / _cell()

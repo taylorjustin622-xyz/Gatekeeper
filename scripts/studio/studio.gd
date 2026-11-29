@@ -18,6 +18,8 @@ const TOOLS := [
 var body: Control
 var title: Label
 var tool_bar: HBoxContainer
+var top_bar: HBoxContainer
+var bar_box: ScrollContainer
 var tools := {}               # id -> tool node (kept alive so unsaved work survives switching)
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func _ready() -> void:
 	top.add_child(title)
 	top.add_child(UI.button("Test", func(): Game.goto("res://scenes/battle_test.tscn")))
 	root.add_child(top)
+	top_bar = top
 
 	var bar_scroll := ScrollContainer.new()
 	bar_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -55,6 +58,7 @@ func _ready() -> void:
 		tool_bar.add_child(b)
 	bar_scroll.add_child(tool_bar)
 	root.add_child(bar_scroll)
+	bar_box = bar_scroll
 
 	body = VBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -85,6 +89,7 @@ func _open(id: String, name_: String) -> Control:
 			"forge":
 				t = PixelForgeTool.new()
 				t.back_to_monsters.connect(_on_art_done)
+				t.focus.connect(_set_focus)
 			"tiles":
 				t = TileCreator.new()
 			"maps":
@@ -96,7 +101,14 @@ func _open(id: String, name_: String) -> Control:
 		tools[id] = t
 	for k in tools:
 		tools[k].visible = k == id
+	_set_focus(id == "forge" and tools[id].pages["3 Edit"].visible)
 	return tools[id]
+
+## Full-screen tools (the sprite editor) hide the Studio's own bars.
+func _set_focus(on: bool) -> void:
+	if top_bar:
+		top_bar.visible = not on
+		bar_box.visible = not on
 
 func _on_edit_anim(anim_id: String, move_name: String) -> void:
 	var maker = _open("anim", "Anims")
